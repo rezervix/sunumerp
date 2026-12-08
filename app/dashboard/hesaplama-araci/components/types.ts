@@ -15,6 +15,8 @@ export interface CalcCapabilitiesUi {
   canViewCostAndMargin: boolean
   canManageSettings: boolean
   canPublishTemplates: boolean
+  canApproveQuotes?: boolean
+  canConvertToOrder?: boolean
   roleNames: string[]
 }
 
@@ -221,6 +223,27 @@ export interface CalcBootstrapData {
       }>
     }>
   }>
+  termsTemplates?: Array<{
+    id: string
+    code: string
+    name: string
+    category: string
+    bodyText: string
+    isDefault: boolean
+    isSample: boolean
+    isActive: boolean
+  }>
+  part2Policy?: {
+    approvalMinMarginPct: number
+    approvalDiscountThresholdPct: number
+    approverRoleNames: string[]
+    approverUserIds: string[]
+    defaultValidityDays: number
+    expiryWarningDaysBefore: number
+    followUpReminderDays: number
+    autoCreateInvoiceOnConvert: boolean
+    defaultTermsTemplateId?: string | null
+  }
   catalog: {
     products: Array<{
       id: string

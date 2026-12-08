@@ -24,11 +24,17 @@ import {
   Scale,
   CheckCircle2,
   RefreshCw,
+  GitBranch,
+  BarChart3,
+  Smartphone,
+  Copy,
+  GripVertical,
+  WifiOff,
+  Printer,
 } from "lucide-react"
 import {
   calculateBreakEven,
   COST_LAYER_LABELS,
-  PRICING_MODEL_LABELS,
   runCalculationEngine,
   simulateWhatIf,
   solveForTargetProfit,
@@ -39,15 +45,32 @@ import {
   type EngineCalculationInput,
   type PricingModelType,
 } from "@/lib/calculator/engine"
+import {
+  cacheOfflineCatalog,
+  isCatalogCacheStale,
+  readOfflineCatalogCache,
+  upsertOfflineQuoteDraft,
+} from "@/lib/calculator/offline/calcOfflineSync"
 import { AnimatedNumber } from "@/components/ui/motion-primitives"
 import { FormulaEditorBox } from "./components/FormulaEditorBox"
 import { TemplatesAndQuestionnaireTab } from "./components/TemplatesAndQuestionnaireTab"
 import { RulesAndVariablesTab } from "./components/RulesAndVariablesTab"
 import { SettingsTab } from "./components/SettingsTab"
 import { HistoryAndLegacyTab } from "./components/HistoryAndLegacyTab"
+import { QuoteLifecycleTab } from "./components/QuoteLifecycleTab"
+import { ReportsAndApprovalsTab } from "./components/ReportsAndApprovalsTab"
+import { QuickMobileAndOfflinePanel } from "./components/QuickMobileAndOfflinePanel"
 import { formatMoney, type CalcBootstrapData } from "./components/types"
 
-type WorkspaceTab = "calculator" | "templates" | "rules_formulas" | "settings" | "history"
+type WorkspaceTab =
+  | "calculator"
+  | "lifecycle"
+  | "templates"
+  | "rules_formulas"
+  | "reports"
+  | "quick_offline"
+  | "settings"
+  | "history"
 
 const MODEL_SELECTOR_LIST: Array<{ key: PricingModelType; short: string; desc: string }> = [
   { key: "fixed", short: "Sabit Birim", desc: "Miktar × birim fiyat" },
@@ -326,6 +349,12 @@ export default function HesaplamaAraciPage() {
   // ── Aktif Hesaplama Durumu
   const [editingId, setEditingId] = useState<string | null>(null)
   const [editingCode, setEditingCode] = useState<string | null>(null)
+  const [editingVersionNo, setEditingVersionNo] = useState<number>(1)
+  const [revisionReason, setRevisionReason] = useState("")
+  const [validUntil, setValidUntil] = useState(() => {
+    const d = new Date(Date.now() + 15 * 86400000)
+    return d.toISOString().slice(0, 10)
+  })
   const [title, setTitle] = useState("Yeni Fiyat ve Teklif Hesaplaması")
   const [pricingModel, setPricingModel] = useState<PricingModelType>("fixed")
   const [currency, setCurrency] = useState("TRY")
@@ -334,7 +363,7 @@ export default function HesaplamaAraciPage() {
   const [customerId, setCustomerId] = useState("")
   const [leadId, setLeadId] = useState("")
   const [templateId, setTemplateId] = useState<string | null>(null)
-  const [status, setStatus] = useState<"draft" | "calculated" | "quoted" | "approved" | "archived">("calculated")
+  const [status, setStatus] = useState<string>("draft")
   const [campaignCode, setCampaignCode] = useState("")
   const [isFirstOrder, setIsFirstOrder] = useState(false)
   const [globalDiscountPercent, setGlobalDiscountPercent] = useState("0")
@@ -346,6 +375,19 @@ export default function HesaplamaAraciPage() {
   const [customVariables, setCustomVariables] = useState<Record<string, number>>({})
   const [questionnaireAnswers, setQuestionnaireAnswers] = useState<Record<string, unknown> | undefined>(undefined)
   const [openFormulaLineIdx, setOpenFormulaLineIdx] = useState<number | null>(null)
+
+  // ── Masaüstü Kalem Tablosu Kolaylıkları (Filtre, Sütun Gizleme, Çoklu Seçim, Sürükle-Bırak)
+  const [lineFilter, setLineFilter] = useState("")
+  const [selectedLineIndices, setSelectedLineIndices] = useState<number[]>([])
+  const [dragLineIdx, setDragLineIdx] = useState<number | null>(null)
+  const [showColDiscount, setShowColDiscount] = useState(true)
+  const [showColWithholding, setShowColWithholding] = useState(true)
+  const [showColCost, setShowColCost] = useState(true)
+  const [bulkDiscountVal, setBulkDiscountVal] = useState("5")
+
+  // ── Çevrimdışı Durum & Önbellek
+  const [isOnline, setIsOnline] = useState(true)
+  const [catalogCachedAt, setCatalogCachedAt] = useState<string | null>(null)
 
   // ── Ne-Olurdu (What-If) ve Ters Hesap Durumları
   const [whatIfDiscountPct, setWhatIfDiscountPct] = useState(0)
@@ -370,6 +412,8 @@ export default function HesaplamaAraciPage() {
       if (!res.ok) throw new Error("Bootstrap yüklenemedi")
       const json: CalcBootstrapData = await res.json()
       setBootstrap(json)
+      cacheOfflineCatalog(json)
+      setCatalogCachedAt(new Date().toISOString())
       if (isInitial) {
         setCurrency(json.settings.defaultCurrency || "TRY")
         setCostCurrency(json.settings.defaultCurrency || "TRY")
@@ -391,13 +435,62 @@ export default function HesaplamaAraciPage() {
               currency: c.currency,
             }))
         )
+        // CRM / Bildirim URL parametrelerini otomatik uygula (?customerId, ?leadId, ?calcId)
+        if (typeof window !== "undefined") {
+          const sp = new URLSearchParams(window.location.search)
+          const qCust = sp.get("customerId")
+          const qLead = sp.get("leadId")
+          const qCalc = sp.get("calcId")
+          if (qCust) {
+            setCustomerId(qCust)
+            const cObj = json.catalog.customers.find((c) => c.id === qCust)
+            if (cObj) setTitle(`${cObj.company || cObj.name} — Teklif Hesabı`)
+          }
+          if (qLead) {
+            setLeadId(qLead)
+            const lObj = json.catalog.leads.find((l) => l.id === qLead)
+            if (lObj) setTitle(`${lObj.company || lObj.name} (Fırsat) — Teklif Hesabı`)
+          }
+          if (qCalc) {
+            setTimeout(() => {
+              handleOpenSavedV2(qCalc)
+            }, 0)
+          }
+        }
       }
     } catch {
-      toast.error("Hesaplama motoru verileri yüklenemedi.")
+      const cached = readOfflineCatalogCache<CalcBootstrapData>()
+      if (cached?.data) {
+        setBootstrap(cached.data)
+        setCatalogCachedAt(cached.cachedAt)
+        toast.info("Çevrimdışı önbellek kataloğu yüklendi.")
+      } else {
+        toast.error("Hesaplama motoru verileri yüklenemedi.")
+      }
     } finally {
       setLoadingBootstrap(false)
     }
   }, [])
+
+  // Çevrimiçi/çevrimdışı dinleyici + periyodik önbellek yenileme
+  useEffect(() => {
+    if (typeof window === "undefined") return
+    setIsOnline(navigator.onLine)
+    const onUp = () => {
+      setIsOnline(true)
+      const cached = readOfflineCatalogCache<CalcBootstrapData>()
+      if (isCatalogCacheStale(cached?.cachedAt, 30)) {
+        loadBootstrap(false)
+      }
+    }
+    const onDown = () => setIsOnline(false)
+    window.addEventListener("online", onUp)
+    window.addEventListener("offline", onDown)
+    return () => {
+      window.removeEventListener("online", onUp)
+      window.removeEventListener("offline", onDown)
+    }
+  }, [loadBootstrap])
 
   useEffect(() => {
     if (session) {
@@ -621,19 +714,43 @@ export default function HesaplamaAraciPage() {
     }
   }
 
-  // ── Sunucu Hesaplama ve Kayıt
+  // ── Sunucu Hesaplama ve Değiştirilemez Sürüm Kayıt (v1, v2, v3...)
   const handleSaveCalculation = async (mode: "save" | "update") => {
     if (lines.length === 0) return toast.error("En az bir hesap kalemi ekleyiniz.")
+
+    if (!isOnline && liveResult) {
+      upsertOfflineQuoteDraft({
+        baseServerCalculationId: editingId,
+        baseServerVersionNo: editingId ? editingVersionNo : null,
+        title: title.trim() || "Çevrimdışı Teklif Taslağı",
+        customerId: customerId || null,
+        leadId: leadId || null,
+        templateId,
+        notes: notes.trim() || null,
+        validUntil: validUntil || null,
+        input: engineInput,
+        localResult: liveResult,
+        localGrandTotal: liveResult.roundedGrandTotal,
+        localNetRevenue: liveResult.netRevenue,
+        currency,
+      })
+      toast.success("Çevrimdışı taslak yerel kuyruğa kaydedildi; bağlantı gelince eşitlenecek.")
+      return
+    }
+
     setSaving(true)
     try {
-      const res = await fetch("/api/calculator/v2/calculate", {
+      const res = await fetch("/api/calculator/v2/versions", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          mode,
-          calculationId: mode === "update" ? editingId ?? undefined : undefined,
-          title: title.trim() || "Fiyat Hesaplaması",
+          sourceCalculationId: mode === "update" ? editingId : null,
+          revisionReason:
+            revisionReason.trim() ||
+            (mode === "update" ? "Revizyon güncellemesi" : "İlk teklif sürümü"),
+          title: title.trim() || "Fiyat Teklifi",
           status,
+          validUntil: validUntil ? new Date(validUntil).toISOString() : null,
           pricingModel,
           currency,
           costCurrency,
@@ -649,25 +766,48 @@ export default function HesaplamaAraciPage() {
           isFirstOrder,
           lines,
           costComponents: canViewCost ? costComponents : [],
-          questionnaireAnswers,
           notes: notes.trim() || null,
         }),
       })
       const json = await res.json()
       if (!res.ok) throw new Error(json.error || "Kayıt başarısız")
-      setEditingId(json.savedId)
-      setEditingCode(json.savedCode)
+      const calc = json.calculation
+      setEditingId(calc.id)
+      setEditingCode(calc.quoteNumber || calc.code)
+      setEditingVersionNo(Number(calc.versionNo || 1))
+      setStatus(calc.status || "draft")
+      setRevisionReason("")
       setHistoryRefreshKey((k) => k + 1)
       toast.success(
-        mode === "update"
-          ? `Hesaplama güncellendi (${json.savedCode}, v${json.versionNo}).`
-          : `Hesaplama sunucuda doğrulandı ve kaydedildi (${json.savedCode}).`
+        json.approvalRequired
+          ? `${calc.quoteNumber || calc.code} v${calc.versionNo} kaydedildi (Eşik nedeniyle yönetici onayı bekliyor).`
+          : `${calc.quoteNumber || calc.code} v${calc.versionNo} değiştirilemez sürüm olarak kaydedildi.`
       )
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Kayıt sırasında hata oluştu")
     } finally {
       setSaving(false)
     }
+  }
+
+  const handleSaveOfflineDraft = () => {
+    if (!liveResult) return toast.error("Önce en az bir kalem ekleyin.")
+    const saved = upsertOfflineQuoteDraft({
+      baseServerCalculationId: editingId,
+      baseServerVersionNo: editingId ? editingVersionNo : null,
+      title: title.trim() || "Çevrimdışı Teklif Taslağı",
+      customerId: customerId || null,
+      leadId: leadId || null,
+      templateId,
+      notes: notes.trim() || null,
+      validUntil: validUntil || null,
+      input: engineInput,
+      localResult: liveResult,
+      localGrandTotal: liveResult.roundedGrandTotal,
+      localNetRevenue: liveResult.netRevenue,
+      currency,
+    })
+    toast.success(`Çevrimdışı taslak kaydedildi (${saved.clientSyncId.slice(0, 12)}).`)
   }
 
   const handleSaveAsTemplate = async () => {
@@ -734,7 +874,11 @@ export default function HesaplamaAraciPage() {
       const savedInput = rec.calculationInputJson ? JSON.parse(rec.calculationInputJson) : null
 
       setEditingId(rec.id)
-      setEditingCode(rec.code || null)
+      setEditingCode(rec.quoteNumber || rec.code || null)
+      setEditingVersionNo(Number(rec.versionNo || 1))
+      if (rec.validUntil) {
+        setValidUntil(String(rec.validUntil).slice(0, 10))
+      }
       setTitle(rec.title || "Kayıtlı Hesaplama")
       setPricingModel((rec.pricingModel as PricingModelType) || "fixed")
       setCurrency(rec.currency || "TRY")
@@ -839,12 +983,37 @@ export default function HesaplamaAraciPage() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
+          {!isOnline && (
+            <span className="px-3 py-1 rounded-full text-xs bg-[var(--warn-soft)] text-[var(--warn)] border border-[var(--warn)]/25 flex items-center gap-1.5">
+              <WifiOff className="size-3.5" />
+              Çevrimdışı Mod
+            </span>
+          )}
           {!canViewCost && bootstrap && (
             <span className="px-3 py-1 rounded-full text-xs bg-[var(--warn-soft)] text-[var(--warn)] border border-[var(--warn)]/25 flex items-center gap-1.5">
               <ShieldAlert className="size-3.5" />
               Satış Görünümü (Maliyet/Marj Gizli)
             </span>
           )}
+          {editingId && (
+            <a
+              href={`/dashboard/hesaplama-araci/${editingId}/print`}
+              target="_blank"
+              rel="noreferrer"
+              className="px-3 py-2 rounded-full text-xs border border-[var(--line)] bg-[var(--bg)] text-[var(--text-2)] hover:border-[var(--brand-line)] flex items-center gap-1.5"
+            >
+              <Printer className="size-3.5" />
+              PDF
+            </a>
+          )}
+          <button
+            type="button"
+            onClick={handleSaveOfflineDraft}
+            className="px-3 py-2 rounded-full text-xs border border-[var(--line)] bg-[var(--bg)] text-[var(--text-2)] hover:border-[var(--brand-line)] cursor-pointer hidden sm:inline-flex items-center gap-1"
+            title="Yerel çevrimdışı taslak olarak sakla"
+          >
+            Çevrimdışı Kaydet
+          </button>
           <button
             type="button"
             onClick={() => loadBootstrap(false)}
@@ -860,7 +1029,11 @@ export default function HesaplamaAraciPage() {
             className="px-4 py-2 rounded-full text-xs font-semibold bg-gradient-to-r from-[var(--brand)] to-[var(--blue)] hover:from-[var(--brand-hover)] hover:to-[var(--brand)] text-white shadow-sm flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
           >
             <Save className="size-3.5" />
-            {saving ? "Kaydediliyor..." : editingId ? `Güncelle (${editingCode})` : "Hesabı Kaydet"}
+            {saving
+              ? "Kaydediliyor..."
+              : editingId
+                ? `Yeni Sürüm Kaydet (${editingCode} v${editingVersionNo + 1})`
+                : "Teklif Sürümü Kaydet (v1)"}
           </button>
         </div>
       </div>
@@ -958,14 +1131,17 @@ export default function HesaplamaAraciPage() {
       )}
 
       {/* ── Bölge 2: Ana Çalışma Sekmeleri ── */}
-      <div className="flex flex-wrap items-center gap-1.5 bg-[var(--muted-bg)] p-1 rounded-full w-fit">
+      <div className="flex flex-wrap items-center gap-1.5 bg-[var(--muted-bg)] p-1 rounded-2xl sm:rounded-full w-fit">
         {(
           [
-            { id: "calculator", label: "Hesaplayıcı", icon: Calculator },
-            { id: "templates", label: `Şablon & Soru Formu (${bootstrap?.templates.length || 0})`, icon: Layers },
-            { id: "rules_formulas", label: `Formül, Değişken & Kurallar`, icon: Scale },
-            { id: "settings", label: "Ayarlar (KDV, Kur, Birim)", icon: Settings },
-            { id: "history", label: "Kayıtlı Hesaplar & v1", icon: History },
+            { id: "calculator", label: "Hesaplayıcı", icon: Calculator, hideMobile: false },
+            { id: "lifecycle", label: "Sürüm, Fark, A/B/C & Dönüşüm", icon: GitBranch, hideMobile: false },
+            { id: "quick_offline", label: "Hızlı Teklif & Çevrimdışı", icon: Smartphone, hideMobile: false },
+            { id: "templates", label: `Şablon & Anket (${bootstrap?.templates.length || 0})`, icon: Layers, hideMobile: false },
+            { id: "reports", label: "Raporlar & Onay Kuyruğu", icon: BarChart3, hideMobile: false },
+            { id: "rules_formulas", label: "Formül & Kurallar", icon: Scale, hideMobile: true },
+            { id: "settings", label: "Ayarlar", icon: Settings, hideMobile: true },
+            { id: "history", label: "Kayıtlar & v1", icon: History, hideMobile: false },
           ] as const
         ).map((tab) => {
           const Icon = tab.icon
@@ -975,7 +1151,9 @@ export default function HesaplamaAraciPage() {
               key={tab.id}
               type="button"
               onClick={() => setActiveTab(tab.id)}
-              className={`px-3.5 py-1.5 rounded-full text-xs font-medium flex items-center gap-1.5 transition-all cursor-pointer ${
+              className={`px-3 py-1.5 rounded-full text-xs font-medium items-center gap-1.5 transition-all cursor-pointer ${
+                tab.hideMobile ? "hidden md:inline-flex" : "inline-flex"
+              } ${
                 active
                   ? "bg-[var(--bg)] text-[var(--brand)] shadow-xs"
                   : "text-[var(--text-muted)] hover:text-[var(--text)]"
@@ -1043,9 +1221,9 @@ export default function HesaplamaAraciPage() {
               </div>
             </div>
 
-            {/* Hesap Bağlamı: Başlık, Müşteri, Fırsat, Para Birimi, Kampanya, İskonto */}
+            {/* Hesap Bağlamı: Başlık, Durum, Geçerlilik, Revizyon Nedeni, Müşteri, Fırsat, Para Birimi */}
             <div className="rounded-2xl border border-[var(--line)] bg-[var(--bg)] p-5 shadow-sm space-y-3">
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+              <div className="grid grid-cols-1 md:grid-cols-4 gap-3 text-xs">
                 <div className="md:col-span-2 space-y-1">
                   <label className="font-medium text-[var(--text-2)]">Hesaplama / Teklif Başlığı</label>
                   <input
@@ -1056,20 +1234,43 @@ export default function HesaplamaAraciPage() {
                   />
                 </div>
                 <div className="space-y-1">
-                  <label className="font-medium text-[var(--text-2)]">Durum</label>
+                  <label className="font-medium text-[var(--text-2)]">Teklif Durumu</label>
                   <select
                     value={status}
-                    onChange={(e) => setStatus(e.target.value as any)}
+                    onChange={(e) => setStatus(e.target.value)}
                     className="w-full px-3 py-2 rounded-xl bg-[var(--page)] border border-[var(--line)]"
                   >
                     <option value="draft">Taslak</option>
-                    <option value="calculated">Hesaplandı</option>
-                    <option value="quoted">Teklif Hazır</option>
+                    <option value="pending_approval">Onay Bekliyor</option>
+                    <option value="sent">Gönderildi</option>
+                    <option value="customer_pending">Müşteride Beklemede</option>
                     <option value="approved">Onaylandı</option>
-                    <option value="archived">Arşiv</option>
+                    <option value="rejected">Reddedildi</option>
+                    <option value="expired">Süresi Doldu</option>
+                    <option value="converted">Siparişe Dönüştü</option>
                   </select>
                 </div>
+                <div className="space-y-1">
+                  <label className="font-medium text-[var(--text-2)]">Geçerlilik Tarihi</label>
+                  <input
+                    type="date"
+                    value={validUntil}
+                    onChange={(e) => setValidUntil(e.target.value)}
+                    className="w-full px-3 py-2 font-mono rounded-xl bg-[var(--page)] border border-[var(--line)]"
+                  />
+                </div>
               </div>
+              {editingId && (
+                <div className="text-xs">
+                  <input
+                    type="text"
+                    value={revisionReason}
+                    onChange={(e) => setRevisionReason(e.target.value)}
+                    placeholder={`Yeni sürüm (v${editingVersionNo + 1}) revizyon nedeni notu (opsiyonel)...`}
+                    className="w-full px-3 py-1.5 rounded-xl bg-[var(--page)] border border-[var(--brand-line)] text-[var(--text)]"
+                  />
+                </div>
+              )}
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
                 <div className="space-y-1">
@@ -1251,27 +1452,141 @@ export default function HesaplamaAraciPage() {
                 </div>
               </div>
 
-              {/* Kalem Kartları */}
+              {/* Masaüstü Kalem Araç Çubuğu: Filtre, Sütun Gizleme, Çoklu Seçim & Toplu İşlem */}
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs bg-[var(--page)] border border-[var(--line)] rounded-xl px-3 py-2">
+                <div className="flex flex-wrap items-center gap-2">
+                  <input
+                    type="text"
+                    value={lineFilter}
+                    onChange={(e) => setLineFilter(e.target.value)}
+                    placeholder="Kalem ara / filtrele..."
+                    className="px-2.5 py-1 rounded-lg bg-[var(--bg)] border border-[var(--line)] w-44"
+                  />
+                  <label className="inline-flex items-center gap-1 text-[var(--text-muted)] cursor-pointer">
+                    <input type="checkbox" checked={showColDiscount} onChange={(e) => setShowColDiscount(e.target.checked)} />
+                    İskonto
+                  </label>
+                  <label className="inline-flex items-center gap-1 text-[var(--text-muted)] cursor-pointer">
+                    <input type="checkbox" checked={showColWithholding} onChange={(e) => setShowColWithholding(e.target.checked)} />
+                    Tevkifat
+                  </label>
+                  {canViewCost && (
+                    <label className="inline-flex items-center gap-1 text-[var(--text-muted)] cursor-pointer">
+                      <input type="checkbox" checked={showColCost} onChange={(e) => setShowColCost(e.target.checked)} />
+                      Maliyet
+                    </label>
+                  )}
+                </div>
+
+                {selectedLineIndices.length > 0 && (
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span className="font-medium text-[var(--brand)]">
+                      {selectedLineIndices.length} seçili:
+                    </span>
+                    <input
+                      type="number"
+                      min={0}
+                      max={100}
+                      value={bulkDiscountVal}
+                      onChange={(e) => setBulkDiscountVal(e.target.value)}
+                      className="w-14 px-1.5 py-1 font-mono rounded-lg bg-[var(--bg)] border border-[var(--line)]"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const pct = Number(bulkDiscountVal) || 0
+                        setLines((prev) =>
+                          prev.map((l, i) =>
+                            selectedLineIndices.includes(i) ? { ...l, discountPercent: pct } : l
+                          )
+                        )
+                        toast.success(`Seçili satırlara %${pct} iskonto uygulandı.`)
+                      }}
+                      className="px-2.5 py-1 rounded-full bg-[var(--brand-soft)] text-[var(--brand)] border border-[var(--brand-line)] cursor-pointer"
+                    >
+                      Toplu İskonto
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (selectedLineIndices.length >= lines.length) {
+                          return toast.error("En az bir satır kalmalıdır.")
+                        }
+                        setLines((prev) => prev.filter((_, i) => !selectedLineIndices.includes(i)))
+                        setSelectedLineIndices([])
+                      }}
+                      className="px-2.5 py-1 rounded-full bg-[var(--bad-soft)] text-[var(--bad)] border border-[var(--bad)]/25 cursor-pointer"
+                    >
+                      Seçilileri Sil
+                    </button>
+                  </div>
+                )}
+              </div>
+
+              {/* Kalem Kartları (Sürükle-Bırak Sıralama, Klavye Enter Geçişi, Çoğaltma) */}
               <div className="space-y-4">
                 {lines.map((line, idx) => {
+                  if (
+                    lineFilter.trim() &&
+                    !line.name.toLocaleLowerCase("tr-TR").includes(lineFilter.trim().toLocaleLowerCase("tr-TR"))
+                  ) {
+                    return null
+                  }
                   const resLine = liveResult?.lines[idx]
                   const tierGroups = Array.from(
                     new Set((bootstrap?.tiers || []).map((t) => t.tierGroupCode))
                   )
+                  const isBulkSelected = selectedLineIndices.includes(idx)
 
                   return (
                     <div
                       key={line.id || idx}
-                      className="rounded-xl border border-[var(--line)] bg-[var(--page)] p-4 space-y-3"
+                      draggable
+                      onDragStart={() => setDragLineIdx(idx)}
+                      onDragOver={(e) => e.preventDefault()}
+                      onDrop={() => {
+                        if (dragLineIdx === null || dragLineIdx === idx) return
+                        setLines((prev) => {
+                          const next = [...prev]
+                          const [moved] = next.splice(dragLineIdx, 1)
+                          next.splice(idx, 0, moved)
+                          return next
+                        })
+                        setDragLineIdx(null)
+                      }}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter" && (e.target as HTMLElement).tagName === "INPUT") {
+                          if (idx === lines.length - 1) {
+                            addLineFromCatalog("free")
+                          }
+                        }
+                      }}
+                      className={`rounded-xl border p-4 space-y-3 transition-colors ${
+                        isBulkSelected
+                          ? "border-[var(--brand)] bg-[var(--brand-soft)]/30"
+                          : "border-[var(--line)] bg-[var(--page)]"
+                      }`}
                     >
                       {/* Satır Üst Bilgisi */}
                       <div className="flex flex-wrap items-center gap-2 justify-between">
                         <div className="flex items-center gap-2 flex-1 min-w-48">
+                          <span
+                            className="text-[var(--text-muted)] cursor-grab"
+                            title="Sürükleyerek sıralayın"
+                          >
+                            <GripVertical className="size-4" />
+                          </span>
                           <input
                             type="checkbox"
-                            checked={line.isSelected !== false}
-                            onChange={(e) => updateLine(idx, { isSelected: e.target.checked })}
-                            title="Kalemi dahil et"
+                            checked={isBulkSelected}
+                            onChange={(e) =>
+                              setSelectedLineIndices((prev) =>
+                                e.target.checked
+                                  ? [...prev, idx]
+                                  : prev.filter((x) => x !== idx)
+                              )
+                            }
+                            title="Toplu işlem için seç"
                           />
                           <input
                             type="text"
@@ -1281,7 +1596,22 @@ export default function HesaplamaAraciPage() {
                           />
                         </div>
 
-                        <div className="flex items-center gap-2 text-xs">
+                        <div className="flex items-center gap-1.5 text-xs">
+                          <button
+                            type="button"
+                            title="Satırı Çoğalt"
+                            onClick={() =>
+                              setLines((prev) => {
+                                const copy = { ...line, id: `ln-${Date.now()}-${idx}` }
+                                const next = [...prev]
+                                next.splice(idx + 1, 0, copy)
+                                return next
+                              })
+                            }
+                            className="p-1.5 rounded-lg border border-[var(--line)] bg-[var(--bg)] text-[var(--text-2)] hover:text-[var(--brand)] cursor-pointer"
+                          >
+                            <Copy className="size-3.5" />
+                          </button>
                           <select
                             value={line.pricingModel}
                             onChange={(e) => {
@@ -1377,7 +1707,7 @@ export default function HesaplamaAraciPage() {
                           </div>
                         )}
 
-                        {canViewCost && line.pricingModel !== "bundle" && (
+                        {canViewCost && showColCost && line.pricingModel !== "bundle" && (
                           <div>
                             <label className="text-[var(--text-muted)] block mb-1">
                               Birim Maliyet ({line.costCurrency || costCurrency})
@@ -1403,20 +1733,22 @@ export default function HesaplamaAraciPage() {
                           </div>
                         )}
 
-                        <div>
-                          <label className="text-[var(--text-muted)] block mb-1">Satır İskonto (%)</label>
-                          <input
-                            type="number"
-                            step="0.5"
-                            min={0}
-                            max={100}
-                            value={line.discountPercent ?? 0}
-                            onChange={(e) =>
-                              updateLine(idx, { discountPercent: Number(e.target.value) || 0 })
-                            }
-                            className="w-full px-2.5 py-1.5 font-mono rounded-lg bg-[var(--bg)] border border-[var(--line)]"
-                          />
-                        </div>
+                        {showColDiscount && (
+                          <div>
+                            <label className="text-[var(--text-muted)] block mb-1">Satır İskonto (%)</label>
+                            <input
+                              type="number"
+                              step="0.5"
+                              min={0}
+                              max={100}
+                              value={line.discountPercent ?? 0}
+                              onChange={(e) =>
+                                updateLine(idx, { discountPercent: Number(e.target.value) || 0 })
+                              }
+                              className="w-full px-2.5 py-1.5 font-mono rounded-lg bg-[var(--bg)] border border-[var(--line)]"
+                            />
+                          </div>
+                        )}
 
                         <div>
                           <label className="text-[var(--text-muted)] block mb-1">KDV Oranı</label>
@@ -1436,30 +1768,32 @@ export default function HesaplamaAraciPage() {
                           </select>
                         </div>
 
-                        <div>
-                          <label className="text-[var(--text-muted)] block mb-1">Tevkifat</label>
-                          <select
-                            value={line.withholdingRateId || ""}
-                            onChange={(e) => {
-                              const wr = bootstrap?.withholdingRates.find(
-                                (w) => w.id === e.target.value
-                              )
-                              updateLine(idx, {
-                                withholdingRateId: wr?.id ?? null,
-                                withholdingNumerator: wr?.numerator ?? null,
-                                withholdingDenominator: wr?.denominator ?? null,
-                              })
-                            }}
-                            className="w-full px-2 py-1.5 rounded-lg bg-[var(--bg)] border border-[var(--line)]"
-                          >
-                            <option value="">Tevkifat Yok</option>
-                            {(bootstrap?.withholdingRates || []).map((wr) => (
-                              <option key={wr.id} value={wr.id}>
-                                {wr.numerator}/{wr.denominator} ({wr.name})
-                              </option>
-                            ))}
-                          </select>
-                        </div>
+                        {showColWithholding && (
+                          <div>
+                            <label className="text-[var(--text-muted)] block mb-1">Tevkifat</label>
+                            <select
+                              value={line.withholdingRateId || ""}
+                              onChange={(e) => {
+                                const wr = bootstrap?.withholdingRates.find(
+                                  (w) => w.id === e.target.value
+                                )
+                                updateLine(idx, {
+                                  withholdingRateId: wr?.id ?? null,
+                                  withholdingNumerator: wr?.numerator ?? null,
+                                  withholdingDenominator: wr?.denominator ?? null,
+                                })
+                              }}
+                              className="w-full px-2 py-1.5 rounded-lg bg-[var(--bg)] border border-[var(--line)]"
+                            >
+                              <option value="">Tevkifat Yok</option>
+                              {(bootstrap?.withholdingRates || []).map((wr) => (
+                                <option key={wr.id} value={wr.id}>
+                                  {wr.numerator}/{wr.denominator} ({wr.name})
+                                </option>
+                              ))}
+                            </select>
+                          </div>
+                        )}
                       </div>
 
                       {/* ── Model-Spesifik Kontroller ── */}
@@ -2592,6 +2926,40 @@ export default function HesaplamaAraciPage() {
             )}
           </div>
         </div>
+      )}
+
+      {/* ── SEKME: TEKLİF AKIŞI (SÜRÜM, FARK, A/B/C, PDF, MÜŞTERİ ONAYI, DÖNÜŞÜM) ── */}
+      {activeTab === "lifecycle" && bootstrap && (
+        <QuoteLifecycleTab
+          calculationId={editingId}
+          bootstrap={bootstrap}
+          onOpenVersion={handleOpenSavedV2}
+          onStartRevisionFromVersion={async (verId) => {
+            await handleOpenSavedV2(verId)
+            setRevisionReason(`v${editingVersionNo} sürümünden yeni revizyon`)
+            toast.info("Eski sürüm hesaplayıcıya yüklendi; değişiklik yapıp 'Yeni Sürüm Kaydet' ile revizyon oluşturabilirsiniz.")
+          }}
+          onStatusChanged={() => setHistoryRefreshKey((k) => k + 1)}
+        />
+      )}
+
+      {/* ── SEKME: MOBİL / SAHA HIZLI TEKLİF & ÇEVRİMDIŞI EŞİTLEME ── */}
+      {activeTab === "quick_offline" && bootstrap && (
+        <QuickMobileAndOfflinePanel
+          bootstrap={bootstrap}
+          isOnline={isOnline}
+          catalogCachedAt={catalogCachedAt}
+          onRefreshCatalog={() => loadBootstrap(false)}
+          onOpenSyncedQuote={handleOpenSavedV2}
+        />
+      )}
+
+      {/* ── SEKME: RAPORLAR & YÖNETİCİ ONAY KUYRUĞU ── */}
+      {activeTab === "reports" && bootstrap && (
+        <ReportsAndApprovalsTab
+          bootstrap={bootstrap}
+          onOpenCalculation={handleOpenSavedV2}
+        />
       )}
 
       {/* ── SEKME 2: ŞABLON KÜTÜPHANESİ & SORU FORMU ── */}

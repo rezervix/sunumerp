@@ -43,7 +43,33 @@ export function SettingsTab({ data, onRefresh }: SettingsTabProps) {
     (data.settings.roundingConfig.fxSensitivityPoints || [-10, -5, 0, 5, 10, 20]).join(", ")
   )
   const [defaultTaxIncluded, setDefaultTaxIncluded] = useState(data.settings.defaultTaxIncluded)
+  const [approvalMinMarginPct, setApprovalMinMarginPct] = useState(
+    String(data.part2Policy?.approvalMinMarginPct ?? 18)
+  )
+  const [approvalDiscountThresholdPct, setApprovalDiscountThresholdPct] = useState(
+    String(data.part2Policy?.approvalDiscountThresholdPct ?? 15)
+  )
+  const [approverRolesText, setApproverRolesText] = useState(
+    (data.part2Policy?.approverRoleNames || ["Super Admin", "Şube Müdürü", "Muhasebe & Finans"]).join(", ")
+  )
+  const [defaultValidityDays, setDefaultValidityDays] = useState(
+    String(data.part2Policy?.defaultValidityDays ?? 15)
+  )
+  const [expiryWarningDays, setExpiryWarningDays] = useState(
+    String(data.part2Policy?.expiryWarningDaysBefore ?? 3)
+  )
+  const [followUpDays, setFollowUpDays] = useState(
+    String(data.part2Policy?.followUpReminderDays ?? 4)
+  )
+  const [autoInvoiceOnConvert, setAutoInvoiceOnConvert] = useState(
+    Boolean(data.part2Policy?.autoCreateInvoiceOnConvert)
+  )
   const [savingEngine, setSavingEngine] = useState(false)
+
+  // ── Yeni Şart & Koşul Metni Şablonu
+  const [termsCode, setTermsCode] = useState("")
+  const [termsName, setTermsName] = useState("")
+  const [termsBody, setTermsBody] = useState("")
 
   // ── Yeni KDV Oranı
   const [taxCode, setTaxCode] = useState("")
@@ -121,6 +147,16 @@ export function SettingsTab({ data, onRefresh }: SettingsTabProps) {
           defaultTaxIncluded,
           fxSensitivityPoints: fxPoints.length > 0 ? fxPoints : [-10, -5, 0, 5, 10, 20],
           exchangeRateProvider: data.settings.exchangeRateProvider || "manual_table",
+          approvalMinMarginPct: Number(approvalMinMarginPct) || 18,
+          approvalDiscountThresholdPct: Number(approvalDiscountThresholdPct) || 15,
+          approverRoleNames: approverRolesText
+            .split(",")
+            .map((s) => s.trim())
+            .filter(Boolean),
+          defaultValidityDays: Math.max(1, Number(defaultValidityDays) || 15),
+          expiryWarningDaysBefore: Math.max(1, Number(expiryWarningDays) || 3),
+          followUpReminderDays: Math.max(1, Number(followUpDays) || 4),
+          autoCreateInvoiceOnConvert: autoInvoiceOnConvert,
         },
         data.settings.id || undefined
       )
@@ -369,7 +405,195 @@ export function SettingsTab({ data, onRefresh }: SettingsTabProps) {
           />
           Varsayılan olarak fiyatları KDV dahil giriş kabul et
         </label>
+
+        {/* Parça 2: Onay Eşikleri, Onaycı Rolleri, Geçerlilik ve Hatırlatıcı Ayarları */}
+        <div className="pt-4 border-t border-[var(--line)] space-y-3">
+          <p className="text-xs font-semibold text-[var(--text)]">
+            İç Onay Eşikleri, Onaycılar, Geçerlilik ve Dönüşüm Ayarları
+          </p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+            <div className="space-y-1">
+              <label className="font-medium text-[var(--text-2)]">Onay Gerektiren Alt Marj (%)</label>
+              <input
+                type="number"
+                step="0.5"
+                disabled={!canEdit}
+                value={approvalMinMarginPct}
+                onChange={(e) => setApprovalMinMarginPct(e.target.value)}
+                className="w-full px-3 py-2 font-mono rounded-xl bg-[var(--bg)] border border-[var(--line)]"
+              />
+            </div>
+            <div className="space-y-1">
+              <label className="font-medium text-[var(--text-2)]">Onay Gerektiren Üst İskonto (%)</label>
+              <input
+                type="number"
+                step="0.5"
+                disabled={!canEdit}
+                value={approvalDiscountThresholdPct}
+                onChange={(e) => setApprovalDiscountThresholdPct(e.target.value)}
+                className="w-full px-3 py-2 font-mono rounded-xl bg-[var(--bg)] border border-[var(--line)]"
+              />
+            </div>
+            <div className="space-y-1 sm:col-span-2">
+              <label className="font-medium text-[var(--text-2)]">Yetkili Onaycı Rolleri (virgülle ayırın)</label>
+              <input
+                type="text"
+                disabled={!canEdit}
+                value={approverRolesText}
+                onChange={(e) => setApproverRolesText(e.target.value)}
+                className="w-full px-3 py-2 rounded-xl bg-[var(--bg)] border border-[var(--line)]"
+              />
+            </div>
+            <div className="space-y-1">
+              <label className="font-medium text-[var(--text-2)]">Varsayılan Teklif Geçerliliği (Gün)</label>
+              <input
+                type="number"
+                min={1}
+                disabled={!canEdit}
+                value={defaultValidityDays}
+                onChange={(e) => setDefaultValidityDays(e.target.value)}
+                className="w-full px-3 py-2 font-mono rounded-xl bg-[var(--bg)] border border-[var(--line)]"
+              />
+            </div>
+            <div className="space-y-1">
+              <label className="font-medium text-[var(--text-2)]">Süre Dolumu Ön Uyarısı (Gün Önce)</label>
+              <input
+                type="number"
+                min={1}
+                disabled={!canEdit}
+                value={expiryWarningDays}
+                onChange={(e) => setExpiryWarningDays(e.target.value)}
+                className="w-full px-3 py-2 font-mono rounded-xl bg-[var(--bg)] border border-[var(--line)]"
+              />
+            </div>
+            <div className="space-y-1">
+              <label className="font-medium text-[var(--text-2)]">Müşteri Yanıt Takip Hatırlatıcısı (Gün)</label>
+              <input
+                type="number"
+                min={1}
+                disabled={!canEdit}
+                value={followUpDays}
+                onChange={(e) => setFollowUpDays(e.target.value)}
+                className="w-full px-3 py-2 font-mono rounded-xl bg-[var(--bg)] border border-[var(--line)]"
+              />
+            </div>
+            <label className="flex items-center gap-2 text-xs text-[var(--text-2)] pt-5">
+              <input
+                type="checkbox"
+                disabled={!canEdit}
+                checked={autoInvoiceOnConvert}
+                onChange={(e) => setAutoInvoiceOnConvert(e.target.checked)}
+              />
+              Dönüşümde fatura taslağını varsayılan seç
+            </label>
+          </div>
+        </div>
       </form>
+
+      {/* Şart ve Koşul Metni Şablonları (Hukuki Gözden Geçirme Notu ile) */}
+      <div className="rounded-2xl border border-[var(--line)] bg-[var(--bg)] p-5 shadow-sm space-y-4">
+        <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[var(--line)] pb-3">
+          <div>
+            <h3 className="text-sm font-semibold text-[var(--text)]">
+              Teklif Şart ve Koşul Metni Şablonları ({data.termsTemplates?.length || 0})
+            </h3>
+            <p className="text-xs text-[var(--text-muted)]">
+              PDF teklif belgesinin ve müşteri onay ekranının altında yer alacak şart metinleri.
+            </p>
+          </div>
+          <div className="flex items-center gap-2 rounded-xl border border-[var(--warn)]/30 bg-[var(--warn-soft)] px-3.5 py-2 text-xs font-medium text-[var(--warn)]">
+            <AlertCircle className="size-4 shrink-0" />
+            Bu metinler başlangıç şablonudur; hukuki geçerlilik için hukuk danışmanınızla gözden geçirin.
+          </div>
+        </div>
+
+        {canEdit && (
+          <div className="space-y-2 text-xs rounded-xl bg-[var(--page)] border border-[var(--line)] p-3.5">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <input
+                placeholder="Kod (ör: SRT-HIZMET)"
+                value={termsCode}
+                onChange={(e) => setTermsCode(e.target.value)}
+                className="px-2.5 py-1.5 font-mono rounded-lg bg-[var(--bg)] border border-[var(--line)]"
+              />
+              <input
+                placeholder="Şablon Başlığı"
+                value={termsName}
+                onChange={(e) => setTermsName(e.target.value)}
+                className="sm:col-span-2 px-2.5 py-1.5 rounded-lg bg-[var(--bg)] border border-[var(--line)]"
+              />
+            </div>
+            <textarea
+              rows={3}
+              placeholder="Teklif şart ve koşul metni..."
+              value={termsBody}
+              onChange={(e) => setTermsBody(e.target.value)}
+              className="w-full px-2.5 py-1.5 rounded-lg bg-[var(--bg)] border border-[var(--line)]"
+            />
+            <div className="flex justify-end">
+              <button
+                type="button"
+                onClick={async () => {
+                  if (!termsCode.trim() || !termsName.trim() || !termsBody.trim()) {
+                    return toast.error("Kod, başlık ve metin zorunludur.")
+                  }
+                  try {
+                    await postSetting("terms_template", {
+                      code: termsCode.trim().toUpperCase(),
+                      name: termsName.trim(),
+                      category: "Genel",
+                      bodyText: termsBody.trim(),
+                      isSample: false,
+                      isActive: true,
+                    })
+                    toast.success("Şart şablonu eklendi.")
+                    setTermsCode("")
+                    setTermsName("")
+                    setTermsBody("")
+                    await onRefresh()
+                  } catch (err) {
+                    toast.error(err instanceof Error ? err.message : "Eklenemedi")
+                  }
+                }}
+                className="px-3.5 py-1.5 rounded-full bg-[var(--brand-soft)] text-[var(--brand)] border border-[var(--brand-line)] font-medium cursor-pointer"
+              >
+                + Şart Şablonu Ekle
+              </button>
+            </div>
+          </div>
+        )}
+
+        <div className="space-y-2 text-xs">
+          {(data.termsTemplates || []).map((t) => (
+            <div
+              key={t.id}
+              className="rounded-xl border border-[var(--line)] bg-[var(--page)] p-3.5 flex items-start justify-between gap-3"
+            >
+              <div className="space-y-1">
+                <p className="font-semibold text-[var(--text)]">
+                  <span className="font-mono text-[var(--brand)] mr-1.5">{t.code}</span>
+                  {t.name}
+                  {t.isSample && (
+                    <span className="ml-1.5 px-2 py-0.5 rounded-full bg-[var(--warn-soft)] text-[var(--warn)]">
+                      Şablon
+                    </span>
+                  )}
+                </p>
+                <p className="text-[var(--text-2)] whitespace-pre-line">{t.bodyText}</p>
+              </div>
+              {canEdit && (
+                <button
+                  type="button"
+                  onClick={() => deleteSetting("terms_template", t.id)}
+                  className="p-1 text-[var(--text-muted)] hover:text-[var(--bad)] cursor-pointer shrink-0"
+                >
+                  <Trash2 className="size-3.5" />
+                </button>
+              )}
+            </div>
+          ))}
+        </div>
+      </div>
 
       {/* 2. KDV ve Tevkifat Oran Tabloları (Zorunlu Mali Müşavir Notu) */}
       <div className="rounded-2xl border border-[var(--line)] bg-[var(--bg)] p-5 shadow-sm space-y-4">

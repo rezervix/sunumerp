@@ -7,7 +7,7 @@ import {
   getProfitMargin,
   type RoundingStrategy,
 } from "@/lib/services/calculationService"
-import { PRICING_MODEL_LABELS, type PricingModelType } from "@/lib/calculator/engine"
+import { PRICING_MODEL_LABELS, QUOTE_STATUS_META, type PricingModelType } from "@/lib/calculator/engine"
 import {
   History,
   RefreshCw,
@@ -185,10 +185,13 @@ export function HistoryAndLegacyTab({
           >
             <option value="all">Tüm Durumlar</option>
             <option value="draft">Taslak</option>
-            <option value="calculated">Hesaplandı</option>
-            <option value="quoted">Teklife Dönüştü</option>
+            <option value="pending_approval">Onay Bekliyor</option>
+            <option value="sent">Gönderildi</option>
+            <option value="customer_pending">Müşteride Beklemede</option>
             <option value="approved">Onaylandı</option>
-            <option value="archived">Arşiv</option>
+            <option value="rejected">Reddedildi</option>
+            <option value="expired">Süresi Doldu</option>
+            <option value="converted">Siparişe Dönüştü</option>
           </select>
         </div>
 
@@ -367,14 +370,27 @@ export function HistoryAndLegacyTab({
                     <tr key={rec.id} className="hover:bg-[var(--muted-bg)]/40">
                       <td className="px-3 py-2.5 whitespace-nowrap">
                         <p className="font-mono font-medium text-[var(--brand)]">
-                          {rec.code || (isV1 ? "V1-KLASİK" : rec.id.slice(0, 8))}
+                          {rec.quoteNumber || rec.code || (isV1 ? "V1-KLASİK" : rec.id.slice(0, 8))}
+                          {!isV1 && <span className="ml-1 text-[var(--text-muted)]">v{rec.versionNo || 1}</span>}
                         </p>
                         <p className="font-mono text-[var(--text-muted)]">
                           {new Date(rec.createdAt).toLocaleDateString("tr-TR")}
                         </p>
                       </td>
                       <td className="px-3 py-2.5">
-                        <p className="font-medium text-[var(--text)]">{rec.title}</p>
+                        <p className="font-medium text-[var(--text)] flex flex-wrap items-center gap-1.5">
+                          <span>{rec.title}</span>
+                          {rec.isLatestApproved && (
+                            <span className="px-1.5 py-0.5 rounded-full text-xs bg-[var(--ok-soft)] text-[var(--ok)]">
+                              En Son Onaylı
+                            </span>
+                          )}
+                          {rec.syncedFromOffline && (
+                            <span className="px-1.5 py-0.5 rounded-full text-xs bg-[var(--brand-soft)] text-[var(--brand)]">
+                              Çevrimdışı Eşitlendi
+                            </span>
+                          )}
+                        </p>
                         {rec.customerName && (
                           <p className="text-[var(--text-muted)]">{rec.customerName}</p>
                         )}
@@ -387,17 +403,26 @@ export function HistoryAndLegacyTab({
                         </span>
                       </td>
                       <td className="px-3 py-2.5">
-                        <span
-                          className={`px-2 py-0.5 rounded-full ${
-                            rec.status === "approved"
-                              ? "bg-[var(--ok-soft)] text-[var(--ok)]"
-                              : rec.status === "quoted"
-                                ? "bg-[var(--brand-soft)] text-[var(--brand)]"
-                                : "bg-[var(--muted-bg)] text-[var(--text-2)]"
-                          }`}
-                        >
-                          {rec.status}
-                        </span>
+                        {(() => {
+                          const meta = QUOTE_STATUS_META[rec.status || "draft"] || QUOTE_STATUS_META.draft
+                          return (
+                            <span
+                              className={`px-2 py-0.5 rounded-full whitespace-nowrap ${
+                                meta.tone === "ok"
+                                  ? "bg-[var(--ok-soft)] text-[var(--ok)]"
+                                  : meta.tone === "warn"
+                                    ? "bg-[var(--warn-soft)] text-[var(--warn)]"
+                                    : meta.tone === "bad"
+                                      ? "bg-[var(--bad-soft)] text-[var(--bad)]"
+                                      : meta.tone === "brand"
+                                        ? "bg-[var(--brand-soft)] text-[var(--brand)]"
+                                        : "bg-[var(--muted-bg)] text-[var(--text-2)]"
+                              }`}
+                            >
+                              {meta.label}
+                            </span>
+                          )
+                        })()}
                       </td>
                       <td className="px-3 py-2.5 font-mono font-semibold text-right text-[var(--text)] whitespace-nowrap">
                         {formatMoney(Number(rec.grandTotal ?? rec.finalPrice ?? 0), rec.currency || "TRY")}
