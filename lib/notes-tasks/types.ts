@@ -69,6 +69,7 @@ export type ActivityEventType =
   | "TaskReminderSent"
   | "TaskRecurrenceSpawned"
   | "RecordOpened"
+  | "MeetingCompleted"
   | "EntityFollowed"
 
 export type ThemeColorToken =
@@ -946,4 +947,161 @@ export interface NotesTasksOverviewHubDTO {
   recentActivities: ActivityEventDTO[]
   isManager: boolean
   teamWorkload: WorkloadUserRowDTO[]
+}
+
+// ── FAZ 6: YAPAY ZEKA YARDIMCILARI (ÖNERİ TABANLI, KVKK MASKELİ) ────────────
+
+export type AiAssistPurpose =
+  | "note_summarize"
+  | "note_extract_actions"
+  | "nl_create_task"
+  | "task_suggest"
+  | "record_context_summary"
+  | "nl_query"
+  | "meeting_note_assist"
+
+export interface AiRuntimeStatusDTO {
+  showAiButtons: boolean
+  mode: "live" | "demo_sample" | "disabled"
+  isDemoEnv: boolean
+  hasLiveApiKey: boolean
+  isEnabledByAdmin: boolean
+  isDisabledForUser: boolean
+  speechToTextAvailable: boolean
+  providerName: string
+  modelName: string
+  hasAcceptedConsent: boolean
+  consentVersion: string
+  consentTextTemplate: string
+  dailyQuotaPerUser: number
+  usedToday: number
+  quotaRemainingToday: number
+  supportedQueryTools: Array<{ name: string; label: string; description: string }>
+}
+
+export interface AiSuggestedActionTask {
+  title: string
+  description?: string | null
+  assigneeId: string | null
+  assigneeName: string | null
+  dueDate: string | null
+  priority: TaskPriority
+}
+
+export interface AiNoteSummaryOutput {
+  summary: string
+  keyPoints: string[]
+  isDemoSample: boolean
+  maskedPiiCount: number
+}
+
+export interface AiExtractActionsOutput {
+  items: AiSuggestedActionTask[]
+  isDemoSample: boolean
+  maskedPiiCount: number
+}
+
+export interface AiNaturalTaskOutput {
+  title: string
+  description: string | null
+  assigneeId: string | null
+  assigneeName: string | null
+  assigneeAmbiguous: boolean
+  candidateAssignees: Array<{ id: string; fullName: string; department: string | null }>
+  dueDate: string | null
+  priority: TaskPriority
+  tagIds: string[]
+  tagNames: string[]
+  recordType: LinkableRecordType | null
+  recordId: string | null
+  recordLabel: string | null
+  isDemoSample: boolean
+  maskedPiiCount: number
+}
+
+export interface AiTaskSuggestionOutput {
+  priority: TaskPriority
+  estimatedMinutes: number
+  recommendedAssigneeId: string | null
+  recommendedAssigneeName: string | null
+  assigneeReason: string
+  suggestedTagIds: string[]
+  suggestedTagNames: string[]
+  reasoning: string
+  isDemoSample: boolean
+  maskedPiiCount: number
+}
+
+export interface AiRecordContextSummaryOutput {
+  summary: string
+  recurringTopics: string[]
+  openRisks: string[]
+  similarRecords: Array<{ recordType: string; recordId: string; label: string; reason: string }>
+  notesAnalyzedCount: number
+  tasksAnalyzedCount: number
+  isDemoSample: boolean
+  maskedPiiCount: number
+}
+
+export interface AiNaturalQueryOutput {
+  question: string
+  toolUsed: string
+  toolLabel: string
+  answer: string
+  items: Array<{
+    kind: "note" | "todo" | "record"
+    id: string
+    title: string
+    subtitle: string | null
+    href: string
+  }>
+  isDemoSample: boolean
+  maskedPiiCount: number
+}
+
+export interface AiMeetingAssistOutput {
+  summary: string
+  decisions: string[]
+  actionItems: AiSuggestedActionTask[]
+  isDemoSample: boolean
+  maskedPiiCount: number
+}
+
+export interface AiAdminConfigDTO {
+  id: string
+  branchId: string | null
+  isEnabled: boolean
+  providerName: string
+  modelName: string
+  dailyQuotaPerUser: number
+  rateLimitPerMinute: number
+  consentTextTemplate: string
+  consentVersion: string
+  speechProviderName: string
+  userDisabledIds: string[]
+  hasLiveApiKey: boolean
+  isDemoEnv: boolean
+  speechToTextAvailable: boolean
+  updatedAt: string
+}
+
+export interface AiUsageLogDTO {
+  id: string
+  userId: string
+  userName?: string | null
+  purpose: string
+  providerName: string
+  entityType: string | null
+  entityId: string | null
+  recordType: string | null
+  recordId: string | null
+  inputLength: number
+  outputLength: number
+  maskedPiiCount: number
+  includedConfidential: boolean
+  isDemoFallback: boolean
+  success: boolean
+  errorCode: string | null
+  summaryNote: string | null
+  createdAt: string
 }

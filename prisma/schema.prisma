@@ -7053,6 +7053,69 @@ model UserNotesTasksPrefs {
   updatedAt             DateTime @updatedAt
 }
 
+model NotesTasksAiConfig {
+  id                  String   @id @default(uuid())
+  branchId            String?  @unique
+  isEnabled           Boolean  @default(true)
+  providerName        String   @default("gemini")
+  modelName           String   @default("gemini-2.5-flash")
+  dailyQuotaPerUser   Int      @default(30)
+  rateLimitPerMinute  Int      @default(6)
+  consentTextTemplate String   @default("Yapay zeka yardımcısı yalnızca erişim yetkiniz olan kayıtların maskelenmiş özetini işler ve tüm çıktıları onayınıza öneri olarak sunar.")
+  consentVersion      String   @default("v1")
+  speechProviderName  String   @default("none")
+  userDisabledIdsJson String   @default("[]")
+  updatedById         String?
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+}
+
+model NotesTasksAiConsent {
+  id             String    @id @default(uuid())
+  userId         String    @unique
+  consentVersion String    @default("v1")
+  accepted       Boolean   @default(true)
+  acceptedAt     DateTime  @default(now())
+  revokedAt      DateTime?
+  updatedAt      DateTime  @updatedAt
+}
+
+model NotesTasksAiUsageLog {
+  id                   String   @id @default(uuid())
+  userId               String
+  branchId             String?
+  purpose              String
+  providerName         String
+  entityType           String?
+  entityId             String?
+  recordType           String?
+  recordId             String?
+  inputLength          Int      @default(0)
+  outputLength         Int      @default(0)
+  maskedPiiCount       Int      @default(0)
+  includedConfidential Boolean  @default(false)
+  isDemoFallback       Boolean  @default(false)
+  success              Boolean  @default(true)
+  errorCode            String?
+  summaryNote          String?
+  createdAt            DateTime @default(now())
+
+  @@index([userId, createdAt])
+  @@index([purpose, createdAt])
+}
+
+model NotesTasksAiDemoOutput {
+  id           String   @id @default(uuid())
+  purpose      String
+  matchKey     String?
+  title        String
+  outputJson   String
+  isDemoSample Boolean  @default(true)
+  createdAt    DateTime @default(now())
+
+  @@index([purpose, matchKey])
+}
+
 
 
 
