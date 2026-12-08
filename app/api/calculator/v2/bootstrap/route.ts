@@ -6,6 +6,8 @@ import {
   loadActiveEngineReferenceData,
 } from "@/lib/calculator/server/calcServerService"
 import { listRegisteredExchangeRateProviders } from "@/lib/calculator/server/exchangeRateProvider"
+import { prisma } from "@/lib/db"
+import { getPart2EnginePolicy } from "@/lib/calculator/server/quoteLifecycleService"
 
 export const dynamic = "force-dynamic"
 
@@ -16,12 +18,14 @@ export async function GET() {
 
   try {
     const capabilities = await getCalcCapabilities(payload)
-    const [refData, erpCatalog] = await Promise.all([
+    const [refData, erpCatalog, termsTemplates, part2Policy] = await Promise.all([
       loadActiveEngineReferenceData(payload.branchId),
       getErpCatalogForCalculator({
         branchId: payload.branchId,
         canViewCostAndMargin: capabilities.canViewCostAndMargin,
       }),
+      (prisma as any).quoteTermsTemplate.findMany({ where: { isActive: true } }).catch(() => []),
+      getPart2EnginePolicy(payload.branchId),
     ])
 
     // Maliyet/marj yetkisi olmayan roller için maliyet kalemleri ve gizli maliyet alanlarını filtrele
@@ -78,6 +82,8 @@ export async function GET() {
       pricingModelConfigs: refData.pricingModelConfigs,
       templateCategories: refData.templateCategories,
       templates: visibleTemplates,
+      termsTemplates: termsTemplates || [],
+      part2Policy,
       catalog: erpCatalog,
     })
   } catch (error) {

@@ -216,6 +216,31 @@ export const TODO_PERMISSION_ACTION_LABELS: Record<TodoPermissionAction, string>
   manage_automation: "Otomasyon Yönet",
 }
 
+// ── Hesaplama ve Teklif Motoru İzin Kodları ───────────────────────────────────
+export const HESAPLAMA_PERMISSION_ACTIONS = [
+  "read",
+  "create",
+  "update",
+  "delete",
+  "approve",
+  "view_cost",
+  "manage_settings",
+  "convert_order",
+] as const
+
+export type HesaplamaPermissionAction = (typeof HESAPLAMA_PERMISSION_ACTIONS)[number]
+
+export const HESAPLAMA_PERMISSION_ACTION_LABELS: Record<HesaplamaPermissionAction, string> = {
+  read: "Teklif Görüntüle",
+  create: "Teklif Oluştur",
+  update: "Teklif Düzenle",
+  delete: "Teklif Sil",
+  approve: "Teklif Onayla",
+  view_cost: "Maliyet ve Marj Görüntüle",
+  manage_settings: "Ayar ve Kural Yönet",
+  convert_order: "Siparişe Dönüştür",
+}
+
 const EXTENDED_ACTION_ALIASES: Record<string, string> = {
   ...PRODUCTION_ACTION_ALIASES,
   share: "share",
@@ -226,6 +251,15 @@ const EXTENDED_ACTION_ALIASES: Record<string, string> = {
   manage_automation: "manage_automation",
   "otomasyon_yonet": "manage_automation",
   "otomasyon yönet": "manage_automation",
+  view_cost: "view_cost",
+  maliyet_goruntule: "view_cost",
+  "maliyet görüntüle": "view_cost",
+  manage_settings: "manage_settings",
+  ayar_yonet: "manage_settings",
+  "ayar yönet": "manage_settings",
+  convert_order: "convert_order",
+  siparise_donustur: "convert_order",
+  "siparişe dönüştür": "convert_order",
 }
 
 export function normalizeProductionPermissionAction(action: string): string {
@@ -375,7 +409,7 @@ export const DEFAULT_ROLES: Record<string, Permissions> = {
     tasks: ["create", "read", "update", "delete"],
     cargo: ["create", "read", "update", "delete"],
     b2b: ["create", "read", "update", "delete"],
-    hesaplama: ["create", "read", "update", "delete"],
+    hesaplama: ["create", "read", "update", "delete", "approve", "view_cost", "manage_settings", "convert_order"],
     "sosyal-medya": ["create", "read", "update", "delete"],
     hr: ["create", "read", "update", "delete"],
     announcements: ["create", "read", "update", "delete"],

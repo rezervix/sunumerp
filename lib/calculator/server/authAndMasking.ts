@@ -23,6 +23,8 @@ export interface CalcCapabilities {
   canViewCostAndMargin: boolean
   canManageSettings: boolean
   canPublishTemplates: boolean
+  canApproveQuotes: boolean
+  canConvertToOrder: boolean
   roleNames: string[]
 }
 
@@ -63,6 +65,8 @@ export async function getCalcCapabilities(payload: AuthPayload): Promise<CalcCap
       canViewCostAndMargin: true,
       canManageSettings: true,
       canPublishTemplates: true,
+      canApproveQuotes: true,
+      canConvertToOrder: true,
       roleNames: [payload.roleName || "Super Admin"],
     }
   }
@@ -85,18 +89,56 @@ export async function getCalcCapabilities(payload: AuthPayload): Promise<CalcCap
 
   const lowerRoles = roleNames.map((r) => r.toLocaleLowerCase("tr-TR"))
 
-  const [canRead, canWrite, hasFinanceRead, hasCalcManage] = await Promise.all([
+  const [
+    canRead,
+    canWrite,
+    hasFinanceRead,
+    hasCalcManage,
+    hasViewCost,
+    hasManageSettings,
+    hasApprove,
+    hasConvert,
+  ] = await Promise.all([
     checkPermission(payload.userId, payload.branchId, "hesaplama", "read"),
     checkPermission(payload.userId, payload.branchId, "hesaplama", "create"),
     checkPermission(payload.userId, payload.branchId, "financial", "read"),
     checkPermission(payload.userId, payload.branchId, "hesaplama", "manage"),
+    checkPermission(payload.userId, payload.branchId, "hesaplama", "view_cost"),
+    checkPermission(payload.userId, payload.branchId, "hesaplama", "manage_settings"),
+    checkPermission(payload.userId, payload.branchId, "hesaplama", "approve"),
+    checkPermission(payload.userId, payload.branchId, "hesaplama", "convert_order"),
   ])
+
+  // Ayarlanabilir onaycı rolleri/kullanıcıları (CalcEngineSetting'den okunur, kodda sabit tek kural yok)
+  let isConfiguredApprover = false
+  try {
+    const settingsList: any[] = (await (prisma as any).calcEngineSetting.findMany({})) || []
+    const cfg =
+      settingsList.find((s) => s.branchId === payload.branchId) ||
+      settingsList.find((s) => !s.branchId) ||
+      settingsList[0]
+    if (cfg) {
+      const configuredRoles: string[] = JSON.parse(cfg.approverRoleNamesJson || "[]")
+      const configuredUsers: string[] = JSON.parse(cfg.approverUserIdsJson || "[]")
+      const lowerCfgRoles = configuredRoles.map((r) => String(r).toLocaleLowerCase("tr-TR"))
+      if (
+        configuredUsers.includes(payload.userId) ||
+        lowerRoles.some((r) => lowerCfgRoles.includes(r))
+      ) {
+        isConfiguredApprover = true
+      }
+    }
+  } catch {
+    // Varsayılan rol/izin değerlendirmesine devam
+  }
 
   const hasCostRole = lowerRoles.some((r) => COST_AUTHORIZED_ROLES.has(r))
   const hasSettingsRole = lowerRoles.some((r) => SETTINGS_ADMIN_ROLES.has(r))
 
-  const canViewCostAndMargin = hasCostRole || hasFinanceRead || hasCalcManage
-  const canManageSettings = hasSettingsRole || hasCalcManage
+  const canViewCostAndMargin = hasCostRole || hasFinanceRead || hasCalcManage || hasViewCost
+  const canManageSettings = hasSettingsRole || hasCalcManage || hasManageSettings
+  const canApproveQuotes = hasApprove || isConfiguredApprover || hasSettingsRole
+  const canConvertToOrder = hasConvert || canWrite || hasSettingsRole
 
   return {
     canRead,
@@ -104,6 +146,8 @@ export async function getCalcCapabilities(payload: AuthPayload): Promise<CalcCap
     canViewCostAndMargin,
     canManageSettings,
     canPublishTemplates: canManageSettings,
+    canApproveQuotes,
+    canConvertToOrder,
     roleNames,
   }
 }

@@ -28,6 +28,7 @@ const RESOURCE_TYPES = [
   "bundle",
   "subscription_plan",
   "template_category",
+  "terms_template",
 ] as const
 
 type SettingsResource = (typeof RESOURCE_TYPES)[number]
@@ -54,6 +55,7 @@ function modelNameFor(resource: SettingsResource): string {
     bundle: "bundle",
     subscription_plan: "subscriptionPlan",
     template_category: "templateCategory",
+    terms_template: "quoteTermsTemplate",
   }
   return map[resource]
 }
@@ -140,6 +142,14 @@ export async function POST(req: Request) {
       if (Array.isArray(recordData.fxSensitivityPoints)) {
         recordData.fxSensitivityPointsJson = JSON.stringify(recordData.fxSensitivityPoints)
         delete recordData.fxSensitivityPoints
+      }
+      if (Array.isArray(recordData.approverRoleNames)) {
+        recordData.approverRoleNamesJson = JSON.stringify(recordData.approverRoleNames)
+        delete recordData.approverRoleNames
+      }
+      if (Array.isArray(recordData.approverUserIds)) {
+        recordData.approverUserIdsJson = JSON.stringify(recordData.approverUserIds)
+        delete recordData.approverUserIds
       }
       recordData.updatedById = payload.userId
     }

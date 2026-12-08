@@ -6,3 +6,6 @@ export * from "./money"
 export * from "./formula"
 export * from "./rules"
 export * from "./calculator"
+export * from "./quoteDiff"
+export * from "./quoteReports"
+
