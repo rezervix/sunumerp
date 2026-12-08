@@ -28,12 +28,18 @@ import {
   publishActivityEvent,
   syncMentionsAndNotify,
 } from "./eventPublisher"
+import { sanitizeNoteHtml } from "./htmlSanitizer"
+import { parseRecurrenceRule } from "./recurrenceHelper"
 import { resolveRecordSummariesBatch } from "./recordLinkResolver"
 import {
   getTagsMapForEntities,
   loadUserSummaryMap,
   syncEntityTags,
 } from "./sharedMetaService"
+import {
+  generateRecurrenceSeriesId,
+  spawnNextRecurringTodoIfNeeded,
+} from "./taskCronEngine"
 import type {
   ChecklistItemDTO,
   ExtendedTodoDTO,
@@ -42,9 +48,12 @@ import type {
   TaskCommentDTO,
   TaskDependencyDTO,
   TaskDependencyType,
+  TaskGroupBy,
   TaskPriority,
+  TaskSavedViewDTO,
   TaskStatusCategory,
   TaskStatusConfigDTO,
+  TaskViewMode,
   TaskVisibility,
   TodoFilterParams,
 } from "./types"
@@ -171,13 +180,17 @@ export async function listTodos(
     checklistProgressMap.set(todoId, cur)
   }
 
-  // Engelleyen (blocking) bağımlılıklar
+  // Engelleyen (blocking) bağımlılıklar ve başlıkları
   const blockedTodoIds = new Set<string>()
+  const blockingTitlesByTodo = new Map<string, string[]>()
   for (const dep of allDeps) {
     if (dep.dependencyType === "finish_to_start" || dep.dependencyType === "finish_to_finish") {
       const pred = todoById.get(dep.predecessorTaskId)
       if (pred && !pred.isDeleted && !closedKeys.has(pred.status)) {
         blockedTodoIds.add(dep.successorTaskId)
+        const list = blockingTitlesByTodo.get(dep.successorTaskId) ?? []
+        list.push(pred.title)
+        blockingTitlesByTodo.set(dep.successorTaskId, list)
       }
     }
   }
@@ -315,6 +328,13 @@ export async function listTodos(
         reminderAt: toIsoStringOrNull(todo.reminderAt),
         reminderSentAt: toIsoStringOrNull(todo.reminderSentAt),
         recurrenceRule: todo.recurrenceRule ?? null,
+        recurrenceSeriesId: todo.recurrenceSeriesId ?? null,
+        recurrenceEndDate: toIsoStringOrNull(todo.recurrenceEndDate),
+        recurrenceMaxCount: todo.recurrenceMaxCount ?? null,
+        recurrenceIndex: Number(todo.recurrenceIndex ?? 0),
+        recurrenceSpawnedNextId: todo.recurrenceSpawnedNextId ?? null,
+        dailyUrgentReminder: Boolean(todo.dailyUrgentReminder),
+        lastUrgentRemindedAt: toIsoStringOrNull(todo.lastUrgentRemindedAt),
         estimatedMinutes: todo.estimatedMinutes ?? null,
         sourceNoteId: todo.sourceNoteId ?? null,
         isWaiting: Boolean(todo.isWaiting),
@@ -345,9 +365,12 @@ export async function listTodos(
         tags: tagsMap.get(todo.id) ?? [],
         subtaskCount: subStat.total,
         completedSubtaskCount: subStat.completed,
+        subtaskProgressPct:
+          subStat.total > 0 ? Math.round((subStat.completed / subStat.total) * 100) : 0,
         checklistProgress: checklistProgressMap.get(todo.id) ?? { completed: 0, total: 0 },
         commentCount: commentCountByTodo.get(todo.id) ?? 0,
         isBlocked: blockedTodoIds.has(todo.id),
+        blockingTaskTitles: blockingTitlesByTodo.get(todo.id) ?? [],
         isOverdue: Boolean(dueMs && dueMs < nowMs && !closedKeys.has(todo.status)),
         followerCount: followers?.size ?? 0,
         isFollowing: Boolean(followers?.has(ctx.userId)),
@@ -402,6 +425,10 @@ export interface CreateTodoInput {
   startDate?: string | null
   reminderAt?: string | null
   recurrenceRule?: string | null
+  recurrenceSeriesId?: string | null
+  recurrenceEndDate?: string | null
+  recurrenceMaxCount?: number | null
+  dailyUrgentReminder?: boolean
   estimatedMinutes?: number | null
   assigneeId?: string | null
   recordType?: LinkableRecordType | null
@@ -493,12 +520,24 @@ export async function createTodo(
   const closedKeys = await resolveClosedStatusKeys()
   const isClosedNow = closedKeys.has(resolvedStatus)
 
+  const recurrenceRule = input.recurrenceRule?.trim() || null
+  const parsedRec = parseRecurrenceRule(recurrenceRule)
+  const recurrenceEndDate =
+    parseOptionalDate(input.recurrenceEndDate ?? parsedRec?.endDate, "recurrenceEndDate") ?? null
+  const recurrenceMaxCount =
+    typeof input.recurrenceMaxCount === "number"
+      ? input.recurrenceMaxCount
+      : (parsedRec?.maxCount ?? null)
+  const safeDescription = input.description
+    ? sanitizeNoteHtml(input.description.trim(), "rich_text")
+    : null
+
   const created = await prisma.todo.create({
     data: {
       userId: ctx.userId,
       branchId: ctx.branchId ?? null,
       title,
-      description: input.description?.trim() || null,
+      description: safeDescription,
       priority,
       status: resolvedStatus,
       statusConfigId: stCfg?.id ?? null,
@@ -506,7 +545,14 @@ export async function createTodo(
       startDate,
       dueDate,
       reminderAt,
-      recurrenceRule: input.recurrenceRule?.trim() || null,
+      recurrenceRule,
+      recurrenceSeriesId: recurrenceRule
+        ? input.recurrenceSeriesId || generateRecurrenceSeriesId()
+        : null,
+      recurrenceEndDate,
+      recurrenceMaxCount,
+      recurrenceIndex: 0,
+      dailyUrgentReminder: Boolean(input.dailyUrgentReminder && priority === "urgent"),
       estimatedMinutes:
         typeof input.estimatedMinutes === "number" && input.estimatedMinutes >= 0
           ? Math.round(input.estimatedMinutes)
@@ -630,6 +676,11 @@ export interface UpdateTodoInput {
   startDate?: string | null
   reminderAt?: string | null
   recurrenceRule?: string | null
+  recurrenceEndDate?: string | null
+  recurrenceMaxCount?: number | null
+  dailyUrgentReminder?: boolean
+  editScope?: "this" | "series"
+  overrideBlock?: boolean
   estimatedMinutes?: number | null
   assigneeId?: string | null
   recordType?: LinkableRecordType | null
@@ -673,7 +724,11 @@ export async function updateTodo(
     }
     data.title = trimmed
   }
-  if (input.description !== undefined) data.description = input.description?.trim() || null
+  if (input.description !== undefined) {
+    data.description = input.description
+      ? sanitizeNoteHtml(input.description.trim(), "rich_text")
+      : null
+  }
   if (input.priority !== undefined) {
     if (!isValidTaskPriority(input.priority)) {
       throw new NotesTasksDomainError("Geçersiz öncelik değeri.", 400)
@@ -693,7 +748,30 @@ export async function updateTodo(
     throw new NotesTasksDomainError("Başlangıç tarihi bitiş tarihinden sonra olamaz.", 400)
   }
 
-  if (input.recurrenceRule !== undefined) data.recurrenceRule = input.recurrenceRule?.trim() || null
+  if (input.recurrenceRule !== undefined) {
+    const nextRule = input.recurrenceRule?.trim() || null
+    data.recurrenceRule = nextRule
+    if (nextRule && !existing.recurrenceSeriesId) {
+      data.recurrenceSeriesId = generateRecurrenceSeriesId()
+    }
+    const parsedRec = parseRecurrenceRule(nextRule)
+    if (parsedRec?.endDate && input.recurrenceEndDate === undefined) {
+      data.recurrenceEndDate = parseOptionalDate(parsedRec.endDate, "recurrenceEndDate")
+    }
+    if (parsedRec?.maxCount !== undefined && input.recurrenceMaxCount === undefined) {
+      data.recurrenceMaxCount = parsedRec.maxCount
+    }
+  }
+  if (input.recurrenceEndDate !== undefined) {
+    data.recurrenceEndDate = parseOptionalDate(input.recurrenceEndDate, "recurrenceEndDate")
+  }
+  if (input.recurrenceMaxCount !== undefined) {
+    data.recurrenceMaxCount =
+      input.recurrenceMaxCount === null ? null : Math.max(1, Math.round(Number(input.recurrenceMaxCount)))
+  }
+  if (input.dailyUrgentReminder !== undefined) {
+    data.dailyUrgentReminder = Boolean(input.dailyUrgentReminder)
+  }
   if (input.estimatedMinutes !== undefined) {
     data.estimatedMinutes =
       input.estimatedMinutes === null ? null : Math.max(0, Math.round(Number(input.estimatedMinutes)))
@@ -761,6 +839,40 @@ export async function updateTodo(
     data.status = nextStatus
     if (stCfg) data.statusConfigId = stCfg.id
 
+    // Bağımlılık bloklama kuralı (bitişte-başla öncül tamamlanmamışsa başlatma/tamamlama engellenir)
+    const isActivatingOrClosing =
+      nextStatus !== prevStatus &&
+      nextStatus !== "pending" &&
+      nextStatus !== "planned" &&
+      nextStatus !== "waiting"
+
+    if (isActivatingOrClosing) {
+      const predDeps = await prisma.taskDependency.findMany({
+        where: { successorTaskId: todoId },
+      })
+      const blockingTasks: Array<{ id: string; title: string; status: string }> = []
+      for (const dep of predDeps) {
+        if (dep.dependencyType !== "finish_to_start" && dep.dependencyType !== "finish_to_finish") {
+          continue
+        }
+        const pred = await prisma.todo.findUnique({ where: { id: dep.predecessorTaskId } })
+        if (pred && !pred.isDeleted && !closedKeys.has(pred.status)) {
+          blockingTasks.push({ id: pred.id, title: pred.title, status: pred.status })
+        }
+      }
+      if (blockingTasks.length > 0) {
+        const canOverride = Boolean(input.overrideBlock && (ctx.isSuperAdmin || ctx.isBranchAdmin))
+        if (!canOverride) {
+          throw new NotesTasksDomainError(
+            `Bu görev henüz tamamlanmamış öncül görevlere bağlı (${blockingTasks.map((b) => b.title).join(", ")}); öncül görev bitmeden başlatılamaz.`,
+            409,
+            "DEPENDENCY_BLOCKED",
+            { blockingTasks }
+          )
+        }
+      }
+    }
+
     const wasClosed = closedKeys.has(prevStatus)
     const isClosedNow = closedKeys.has(nextStatus)
     if (!wasClosed && isClosedNow) {
@@ -773,6 +885,30 @@ export async function updateTodo(
   }
 
   const updated = await prisma.todo.update({ where: { id: todoId }, data })
+
+  // Tüm seri düzenleme seçeneği: aynı serideki açık diğer oluşumları da güncelle
+  if (input.editScope === "series" && updated.recurrenceSeriesId) {
+    const seriesSiblings = await prisma.todo.findMany({
+      where: { recurrenceSeriesId: updated.recurrenceSeriesId, isDeleted: false },
+    })
+    const seriesPatch: Record<string, any> = {}
+    if (data.title !== undefined) seriesPatch.title = data.title
+    if (data.description !== undefined) seriesPatch.description = data.description
+    if (data.priority !== undefined) seriesPatch.priority = data.priority
+    if (data.assigneeId !== undefined) seriesPatch.assigneeId = data.assigneeId
+    if (data.recurrenceRule !== undefined) seriesPatch.recurrenceRule = data.recurrenceRule
+    if (data.recurrenceEndDate !== undefined) seriesPatch.recurrenceEndDate = data.recurrenceEndDate
+    if (data.recurrenceMaxCount !== undefined) seriesPatch.recurrenceMaxCount = data.recurrenceMaxCount
+    if (data.estimatedMinutes !== undefined) seriesPatch.estimatedMinutes = data.estimatedMinutes
+    if (data.dailyUrgentReminder !== undefined) seriesPatch.dailyUrgentReminder = data.dailyUrgentReminder
+
+    if (Object.keys(seriesPatch).length > 0) {
+      for (const sib of seriesSiblings) {
+        if (sib.id === todoId || closedKeys.has(sib.status)) continue
+        await prisma.todo.update({ where: { id: sib.id }, data: seriesPatch })
+      }
+    }
+  }
 
   if (Array.isArray(input.tagIds)) {
     await syncEntityTags(ctx, "todo", todoId, input.tagIds)
@@ -826,6 +962,11 @@ export async function updateTodo(
 
     // Bağımlı görevlerin engelinin kalkıp kalkmadığını kontrol et
     await checkAndEmitDependencyUnblocked(todoId, ctx.userId, ctx.fullName)
+
+    // Tekrarlayan görev tamamlandıysa sonraki oluşumu otomatik üret (idempotent)
+    if (updated.recurrenceRule) {
+      await spawnNextRecurringTodoIfNeeded(updated, ctx.userId)
+    }
   } else if (statusChanged) {
     await publishActivityEvent({
       eventType: "TaskStatusChanged",
@@ -1315,6 +1456,23 @@ export async function addTaskDependency(
     },
   })
 
+  // Bitişte-başla bağımlılığında öncül görev henüz tamamlanmadıysa ardıl görevi "Bekliyor" durumuna al
+  const closedKeysNow = await resolveClosedStatusKeys()
+  if (
+    (dependencyType === "finish_to_start" || dependencyType === "finish_to_finish") &&
+    !closedKeysNow.has(predTask.status) &&
+    !closedKeysNow.has(succTask.status)
+  ) {
+    await prisma.todo.update({
+      where: { id: successorTaskId },
+      data: {
+        isWaiting: true,
+        waitingReason: `Öncül görev tamamlanması bekleniyor: ${predTask.title}`,
+        waitingSince: succTask.waitingSince ?? new Date(),
+      },
+    })
+  }
+
   await publishActivityEvent({
     eventType: "TaskDependencyAdded",
     entityType: "todo",
@@ -1627,7 +1785,11 @@ export async function updateTaskStatusConfig(
     }
     data.label = trimmed
   }
-  if (input.description !== undefined) data.description = input.description?.trim() || null
+  if (input.description !== undefined) {
+    data.description = input.description
+      ? sanitizeNoteHtml(input.description.trim(), "rich_text")
+      : null
+  }
   if (input.colorToken !== undefined && (THEME_COLOR_TOKENS as readonly string[]).includes(input.colorToken)) {
     data.colorToken = input.colorToken
   }
@@ -1680,4 +1842,284 @@ export async function deleteTaskStatusConfig(ctx: UserAccessContext, id: string)
     resourceId: id,
     details: { key: existing.key, label: existing.label },
   })
+}
+
+// ── NOTTAN GÖREV OLUŞTURMA (TEKİL / ALT GÖREV / KONTROL LİSTESİ TOPLU) ──────
+
+export async function createTodosFromNote(
+  ctx: UserAccessContext,
+  input: {
+    noteId: string
+    mode?: "single" | "checklist_bulk"
+    title?: string
+    description?: string
+    items?: string[]
+    priority?: TaskPriority
+    assigneeId?: string | null
+    dueDate?: string | null
+    parentId?: string | null
+  }
+): Promise<{ created: ExtendedTodoDTO[]; count: number }> {
+  const note = await prisma.note.findUnique({ where: { id: input.noteId } })
+  if (!note) throw new NotesTasksDomainError("Kaynak not bulunamadı.", 404, "NOT_FOUND")
+
+  const noteAccess = await canAccess({ ctx, entityType: "note", entity: note, action: "read" })
+  if (!noteAccess.allowed) {
+    throw new NotesTasksDomainError("Kaynak nota erişim yetkiniz yok.", 403, "FORBIDDEN")
+  }
+
+  // Nottaki mevcut takipçileri görevlere devralmak için oku
+  const noteFollowers = await prisma.follow.findMany({
+    where: { entityType: "note", entityId: note.id },
+  })
+  const followerUserIds = Array.from(new Set(noteFollowers.map((f: any) => f.userId)))
+
+  const inheritFollowers = async (todoId: string) => {
+    for (const uid of followerUserIds) {
+      try {
+        const exists = await prisma.follow.findFirst({
+          where: { entityType: "todo", entityId: todoId, userId: uid },
+        })
+        if (!exists) {
+          await prisma.follow.create({
+            data: {
+              entityType: "todo",
+              entityId: todoId,
+              userId: uid,
+              notifyOnUpdate: true,
+              notifyOnComment: true,
+              notifyOnStatus: true,
+            },
+          })
+        }
+      } catch {
+        // ignore
+      }
+    }
+  }
+
+  const createdList: ExtendedTodoDTO[] = []
+
+  if (input.mode === "checklist_bulk") {
+    const rawItems = Array.isArray(input.items)
+      ? input.items.map((s) => String(s || "").trim()).filter(Boolean)
+      : []
+    if (rawItems.length === 0) {
+      throw new NotesTasksDomainError("Göreve dönüştürülecek en az bir kontrol maddesi gereklidir.", 400)
+    }
+
+    for (const itemTitle of rawItems.slice(0, 30)) {
+      const td = await createTodo(ctx, {
+        title: itemTitle.slice(0, 220),
+        description: `<p>Kaynak not: ${note.title}</p>`,
+        priority: input.priority || "medium",
+        assigneeId: input.assigneeId ?? null,
+        dueDate: input.dueDate ?? null,
+        parentId: input.parentId ?? null,
+        sourceNoteId: note.id,
+        recordType: (note.recordType as LinkableRecordType) ?? null,
+        recordId: note.recordId ?? null,
+      })
+      await inheritFollowers(td.id)
+      createdList.push(td)
+    }
+    return { created: createdList, count: createdList.length }
+  }
+
+  const title = (input.title || "").trim()
+  if (!title) {
+    throw new NotesTasksDomainError("Görev başlığı zorunludur.", 400)
+  }
+
+  const single = await createTodo(ctx, {
+    title: title.slice(0, 220),
+    description: input.description?.trim() || `<p>Kaynak not: ${note.title}</p>`,
+    priority: input.priority || "medium",
+    assigneeId: input.assigneeId ?? null,
+    dueDate: input.dueDate ?? null,
+    parentId: input.parentId ?? null,
+    sourceNoteId: note.id,
+    recordType: (note.recordType as LinkableRecordType) ?? null,
+    recordId: note.recordId ?? null,
+  })
+  await inheritFollowers(single.id)
+  return { created: [single], count: 1 }
+}
+
+// ── TOPLU GÖREV İŞLEMLERİ (Liste Görünümü) ───────────────────────────────────
+
+export async function bulkUpdateTodos(
+  ctx: UserAccessContext,
+  input: {
+    ids: string[]
+    action: "status" | "priority" | "assign" | "archive" | "delete" | "add_tag"
+    value?: string | null
+  }
+): Promise<{ processed: number; failed: Array<{ id: string; reason: string }> }> {
+  if (!Array.isArray(input.ids) || input.ids.length === 0) {
+    throw new NotesTasksDomainError("Toplu işlem için en az bir görev seçin.", 400)
+  }
+
+  let processed = 0
+  const failed: Array<{ id: string; reason: string }> = []
+
+  for (const id of input.ids.slice(0, 100)) {
+    try {
+      if (input.action === "status" && input.value) {
+        await updateTodo(ctx, id, { status: input.value })
+      } else if (input.action === "priority" && input.value) {
+        await updateTodo(ctx, id, { priority: input.value as TaskPriority })
+      } else if (input.action === "assign") {
+        await updateTodo(ctx, id, { assigneeId: input.value || null })
+      } else if (input.action === "archive") {
+        await updateTodo(ctx, id, { isArchived: true })
+      } else if (input.action === "delete") {
+        await softDeleteTodo(ctx, id)
+      } else if (input.action === "add_tag" && input.value) {
+        const existingLinks = await prisma.tagLink.findMany({
+          where: { entityType: "todo", entityId: id },
+        })
+        const nextIds = Array.from(new Set([...existingLinks.map((l: any) => l.tagId), input.value]))
+        await updateTodo(ctx, id, { tagIds: nextIds })
+      } else {
+        throw new NotesTasksDomainError("Geçersiz toplu işlem parametresi.", 400)
+      }
+      processed++
+    } catch (err: any) {
+      failed.push({ id, reason: err?.message || "İşlem başarısız" })
+    }
+  }
+
+  return { processed, failed }
+}
+
+// ── KULLANICI GÖRÜNÜM TERCİHİ VE KAYITLI FİLTRE GÖRÜNÜMLERİ (TaskSavedView) ──
+
+export async function listTaskSavedViews(ctx: UserAccessContext): Promise<TaskSavedViewDTO[]> {
+  const rows = await prisma.taskSavedView.findMany({
+    where: { userId: ctx.userId },
+    orderBy: { createdAt: "asc" },
+  })
+  return rows.map((r: any) => ({
+    id: r.id,
+    userId: r.userId,
+    name: r.name,
+    viewMode: (r.viewMode as TaskViewMode) || "list",
+    filters: safeJsonParse<Record<string, unknown>>(r.filtersJson, {}),
+    groupBy: (r.groupBy as TaskGroupBy) || "none",
+    sortBy: r.sortBy ?? null,
+    sortDir: r.sortDir === "desc" ? "desc" : "asc",
+    isDefault: Boolean(r.isDefault),
+    isPersonal: r.isPersonal !== false,
+    createdAt: toIsoString(r.createdAt),
+    updatedAt: toIsoString(r.updatedAt),
+  }))
+}
+
+export async function upsertTaskSavedView(
+  ctx: UserAccessContext,
+  input: {
+    id?: string
+    name: string
+    viewMode?: TaskViewMode
+    filters?: Record<string, unknown>
+    groupBy?: TaskGroupBy
+    sortBy?: string | null
+    sortDir?: "asc" | "desc"
+    isDefault?: boolean
+  }
+): Promise<TaskSavedViewDTO> {
+  const name = (input.name || "").trim()
+  if (!name || name.length > 80) {
+    throw new NotesTasksDomainError("Görünüm adı 1–80 karakter arasında olmalıdır.", 400)
+  }
+  const viewMode: TaskViewMode =
+    input.viewMode === "kanban" || input.viewMode === "calendar" ? input.viewMode : "list"
+
+  if (input.isDefault) {
+    await prisma.taskSavedView.updateMany({
+      where: { userId: ctx.userId, isDefault: true },
+      data: { isDefault: false },
+    })
+  }
+
+  let saved: any
+  if (input.id) {
+    const existing = await prisma.taskSavedView.findUnique({ where: { id: input.id } })
+    if (existing && existing.userId === ctx.userId) {
+      saved = await prisma.taskSavedView.update({
+        where: { id: input.id },
+        data: {
+          name,
+          viewMode,
+          filtersJson: JSON.stringify(input.filters ?? {}),
+          groupBy: input.groupBy ?? "none",
+          sortBy: input.sortBy ?? null,
+          sortDir: input.sortDir === "desc" ? "desc" : "asc",
+          isDefault: Boolean(input.isDefault),
+        },
+      })
+    }
+  }
+
+  if (!saved) {
+    // Varsayılan görünüm tercihi (`__default_pref__`) tekilleştirilir
+    const existingDefaultPref =
+      input.isDefault && name === "Varsayılan Görünüm"
+        ? await prisma.taskSavedView.findFirst({
+            where: { userId: ctx.userId, name: "Varsayılan Görünüm" },
+          })
+        : null
+
+    if (existingDefaultPref) {
+      saved = await prisma.taskSavedView.update({
+        where: { id: existingDefaultPref.id },
+        data: {
+          viewMode,
+          filtersJson: JSON.stringify(input.filters ?? {}),
+          groupBy: input.groupBy ?? "none",
+          sortBy: input.sortBy ?? null,
+          sortDir: input.sortDir === "desc" ? "desc" : "asc",
+          isDefault: true,
+        },
+      })
+    } else {
+      saved = await prisma.taskSavedView.create({
+        data: {
+          userId: ctx.userId,
+          name,
+          viewMode,
+          filtersJson: JSON.stringify(input.filters ?? {}),
+          groupBy: input.groupBy ?? "none",
+          sortBy: input.sortBy ?? null,
+          sortDir: input.sortDir === "desc" ? "desc" : "asc",
+          isDefault: Boolean(input.isDefault),
+          isPersonal: true,
+        },
+      })
+    }
+  }
+
+  return {
+    id: saved.id,
+    userId: saved.userId,
+    name: saved.name,
+    viewMode: (saved.viewMode as TaskViewMode) || "list",
+    filters: safeJsonParse<Record<string, unknown>>(saved.filtersJson, {}),
+    groupBy: (saved.groupBy as TaskGroupBy) || "none",
+    sortBy: saved.sortBy ?? null,
+    sortDir: saved.sortDir === "desc" ? "desc" : "asc",
+    isDefault: Boolean(saved.isDefault),
+    isPersonal: true,
+    createdAt: toIsoString(saved.createdAt),
+    updatedAt: toIsoString(saved.updatedAt),
+  }
+}
+
+export async function deleteTaskSavedView(ctx: UserAccessContext, id: string): Promise<void> {
+  const existing = await prisma.taskSavedView.findUnique({ where: { id } })
+  if (!existing || existing.userId !== ctx.userId) {
+    throw new NotesTasksDomainError("Kayıtlı görünüm bulunamadı.", 404, "NOT_FOUND")
+  }
+  await prisma.taskSavedView.delete({ where: { id } })
 }

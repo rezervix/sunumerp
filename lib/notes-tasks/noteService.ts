@@ -582,6 +582,8 @@ export async function getNoteById(ctx: UserAccessContext, noteId: string): Promi
     attachments,
     versions,
     follows,
+    spawnedTodoRows,
+    closedStatusRows,
     editRes,
     deleteRes,
     shareRes,
@@ -595,9 +597,19 @@ export async function getNoteById(ctx: UserAccessContext, noteId: string): Promi
     prisma.noteAttachment.findMany({ where: { noteId }, orderBy: { createdAt: "desc" } }),
     prisma.noteVersion.findMany({ where: { noteId } }),
     prisma.follow.findMany({ where: { entityType: "note", entityId: noteId } }),
+    prisma.todo.findMany({ where: { sourceNoteId: noteId, isDeleted: false } }),
+    prisma.taskStatusConfig.findMany({ where: { isClosed: true } }),
     canAccess({ ctx, entityType: "note", entity: note, action: "update", preloadedShares: shares }),
     canAccess({ ctx, entityType: "note", entity: note, action: "delete", preloadedShares: shares }),
     canAccess({ ctx, entityType: "note", entity: note, action: "share", preloadedShares: shares }),
+  ])
+
+  const closedTodoKeys = new Set<string>([
+    "completed",
+    "done",
+    "tamamlandi",
+    "cancelled",
+    ...closedStatusRows.map((s: any) => s.key),
   ])
 
   return {
@@ -666,6 +678,14 @@ export async function getNoteById(ctx: UserAccessContext, noteId: string): Promi
     canEdit: editRes.allowed,
     canDelete: deleteRes.allowed,
     canShare: shareRes.allowed,
+    spawnedTodos: spawnedTodoRows.map((t: any) => ({
+      id: t.id,
+      title: t.title,
+      status: t.status || "pending",
+      priority: (t.priority as any) || "medium",
+      dueDate: toIsoStringOrNull(t.dueDate),
+      isClosed: closedTodoKeys.has(t.status),
+    })),
   }
 }
 

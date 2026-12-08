@@ -8,6 +8,7 @@
 import { prisma } from "@/lib/db"
 import { createNotification, createNotificationMany } from "./notificationService"
 import { evaluateAndDispatchLogisticsAlerts } from "@/lib/logistics/notifications"
+import { runTaskScheduledChecks } from "@/lib/notes-tasks/taskCronEngine"
 
 class ContentCronService {
   private intervalId: NodeJS.Timeout | null = null
@@ -51,6 +52,9 @@ class ContentCronService {
         this.checkOverdueTasks(),
         evaluateAndDispatchLogisticsAlerts().catch((err) => {
           console.error("Logistics Alert Rules Cron Error:", err)
+        }),
+        runTaskScheduledChecks().catch((err) => {
+          console.error("Notes/Tasks Scheduled Checks Cron Error:", err)
         }),
       ])
     } catch (error) {

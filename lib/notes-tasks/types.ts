@@ -66,6 +66,9 @@ export type ActivityEventType =
   | "TaskChecklistUpdated"
   | "TaskDependencyAdded"
   | "DependencyUnblocked"
+  | "TaskReminderSent"
+  | "TaskRecurrenceSpawned"
+  | "RecordOpened"
   | "EntityFollowed"
 
 export type ThemeColorToken =
@@ -293,6 +296,34 @@ export interface MentionCandidateDTO {
   memberCount?: number
 }
 
+export type TaskViewMode = "list" | "kanban" | "calendar"
+
+export type TaskGroupBy = "none" | "status" | "assignee" | "priority" | "record"
+
+export interface TaskSavedViewDTO {
+  id: string
+  userId: string
+  name: string
+  viewMode: TaskViewMode
+  filters: Record<string, unknown>
+  groupBy: TaskGroupBy
+  sortBy: string | null
+  sortDir: "asc" | "desc"
+  isDefault: boolean
+  isPersonal: boolean
+  createdAt: string
+  updatedAt: string
+}
+
+export interface SpawnedTodoBadgeDTO {
+  id: string
+  title: string
+  status: string
+  priority: TaskPriority
+  dueDate: string | null
+  isClosed: boolean
+}
+
 export interface ExtendedNoteDTO {
   id: string
   userId: string
@@ -334,6 +365,7 @@ export interface ExtendedNoteDTO {
   matchSnippet?: string | null
   matchedIn?: SearchMatchField[]
   daysUntilPurge?: number | null
+  spawnedTodos?: SpawnedTodoBadgeDTO[]
 }
 
 export interface TaskStatusConfigDTO {
@@ -431,6 +463,13 @@ export interface ExtendedTodoDTO {
   reminderAt: string | null
   reminderSentAt: string | null
   recurrenceRule: string | null
+  recurrenceSeriesId?: string | null
+  recurrenceEndDate?: string | null
+  recurrenceMaxCount?: number | null
+  recurrenceIndex?: number
+  recurrenceSpawnedNextId?: string | null
+  dailyUrgentReminder?: boolean
+  lastUrgentRemindedAt?: string | null
   estimatedMinutes: number | null
   sourceNoteId: string | null
   isWaiting: boolean
@@ -452,9 +491,11 @@ export interface ExtendedTodoDTO {
   tags?: TagDTO[]
   subtaskCount?: number
   completedSubtaskCount?: number
+  subtaskProgressPct?: number
   checklistProgress?: { completed: number; total: number }
   commentCount?: number
   isBlocked?: boolean
+  blockingTaskTitles?: string[]
   isOverdue?: boolean
   followerCount?: number
   isFollowing?: boolean

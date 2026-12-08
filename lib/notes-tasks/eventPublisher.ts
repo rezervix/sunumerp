@@ -363,6 +363,20 @@ export async function checkAndEmitDependencyUnblocked(
       }
 
       if (!stillBlocked) {
+        // Bekleme durumundaki bağımlı görevi otomatik aktifleştir
+        const updatePayload: Record<string, any> = {
+          isWaiting: false,
+          waitingReason: null,
+          waitingSince: null,
+        }
+        if (successor.status === "waiting") {
+          updatePayload.status = "pending"
+        }
+        await prisma.todo.update({
+          where: { id: successor.id },
+          data: updatePayload,
+        })
+
         const recipients = [successor.assigneeId, successor.userId].filter(Boolean) as string[]
         await publishActivityEvent({
           eventType: "DependencyUnblocked",
@@ -373,11 +387,12 @@ export async function checkAndEmitDependencyUnblocked(
           actorUserId,
           actorName,
           branchId: successor.branchId ?? null,
-          title: `Görev engeli kalktı: ${successor.title}`,
-          summary: `Öncül görev tamamlandığı için "${successor.title}" görevi artık başlatılabilir.`,
+          title: `Görev engeli kalktı ve aktifleştirildi: ${successor.title}`,
+          summary: `Öncül görev tamamlandığı için "${successor.title}" görevi otomatik olarak aktif hâle geldi.`,
           metadata: {
             unblockedByTaskId: completedTaskId,
             dependencyType: dep.dependencyType,
+            autoActivated: true,
           },
           visibility: successor.visibility ?? "workspace",
           notifyUserIds: recipients,
