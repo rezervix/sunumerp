@@ -1,7 +1,7 @@
 "use client"
 
 import React, { useMemo } from "react"
-import { AlertTriangle, GitMerge, RefreshCw, Save, X } from "lucide-react"
+import { AlertTriangle, GitMerge, RefreshCw, Save, X } from "./NoteIcons"
 import { computeLineDiff } from "@/lib/notes-tasks/diffHelper"
 import { htmlToPlainText } from "@/lib/notes-tasks/htmlSanitizer"
 import type { NoteVersionConflictPayload } from "@/lib/notes-tasks/types"

@@ -1,7 +1,7 @@
 "use client"
 
 import React, { useEffect, useState } from "react"
-import { Lock, Plus, Share2, ShieldAlert, Trash2, Users, X } from "lucide-react"
+import { Lock, Plus, Share2, ShieldAlert, Trash2, Users, X } from "./NoteIcons"
 import { toast } from "sonner"
 import {
   NOTE_SHARE_PERMISSIONS,

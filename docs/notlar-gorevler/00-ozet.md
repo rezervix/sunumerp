@@ -38,3 +38,11 @@
 - **Yeni Alt API Uçları (eski `/api/notes` ve `/api/todos` korundu)**: `/api/notes/{workspace,workspace/[id],folders,templates,[id]/versions,[id]/shares,[id]/attachments}`, `/api/todos/{workspace,workspace/[id],statuses,[id]/checklists,[id]/dependencies,[id]/comments}`, `/api/notes-tasks/{records/picker,tags,follows,mentions,activity}`.
 - **Demo Seed**: `lib/notes-tasks/seed/{faz1-temel-notlar-ve-gorevler,index}.ts`, `scripts/seed-notes-tasks-demo.ts` (12 etiket, 10 wiki klasörü, 8 parametreli şablon, 6 kanban durumu, Aralık 2026 demo not/görevleri; `ntf1-*` ID, geri alınabilir).
 
+## Faz 2 Özeti (Notlar Çalışma Alanı — Tamamlandı)
+- **Migration & DB**: `prisma/migrations/20261208120000_notlar_faz2_arama_ve_cop_kutusu/{migration,rollback}.sql`, `NoteWorkspaceConfig` (ayarlanabilir çöp saklama süresi) + arama indeksleri.
+- **Saf Yardımcılar & Sunucu**: `lib/notes-tasks/htmlSanitizer.ts` (istemci+sunucu XSS allowlist, `#etiket`, arama özeti), `diffHelper.ts` (LCS satır farkı), `presenceStore.ts` (30sn TTL presence), `noteService.ts` (409 sürüm çakışması, çok alanlı tam metin arama, kalıcı silme/süresi dolan temizliği, kişisel/ortak şablon).
+- **Yeni API Uçları**: `/api/notes/[id]/presence`, `/api/notes/trash`, `/api/notes-tasks/mention-candidates`; `GET /api/notes?search=` geriye uyumlu korundu.
+- **Yeniden Kullanılabilir UI Bileşenleri (`components/notes/`)**: `RecordNotesPanel.tsx` (Faz 5'te diğer kayıt sayfalarına yerleştirilecek), `RichNoteEditor.tsx` (kütüphanesiz contentEditable + XSS + `@mention`/`@ekip` + `#etiket` + ek/görsel), `RecordPickerControl.tsx`, `FolderTreeSidebar.tsx` (sürükle-bırak), `NoteVersionHistoryModal.tsx`, `NoteShareModal.tsx`, `TemplatePickerModal.tsx`, `NoteConflictModal.tsx`, `NotesWorkspace.tsx`; `/dashboard/notes` yerinde genişletildi.
+- **Demo Seed**: `lib/notes-tasks/seed/faz2-kapsamli-notlar.ts` (`ntf2-*` ID, 54 not / toplam 60 demo not, 120 sürüm, 16 ek, 9 paylaşım, 4 çöp kutusu notu; idempotent & geri alınabilir).
+
+

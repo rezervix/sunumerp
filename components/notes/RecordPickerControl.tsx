@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react"
 import Link from "next/link"
-import { ExternalLink, Link2, Search, X } from "lucide-react"
+import { ExternalLink, Link2, Search, X } from "./NoteIcons"
 import type {
   LinkableRecordMeta,
   LinkableRecordType,

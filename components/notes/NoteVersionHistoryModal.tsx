@@ -1,7 +1,7 @@
 "use client"
 
 import React, { useEffect, useMemo, useState } from "react"
-import { Clock, GitCompare, History, RotateCcw, X } from "lucide-react"
+import { Clock, GitCompare, History, RotateCcw, X } from "./NoteIcons"
 import { toast } from "sonner"
 import { computeLineDiff } from "@/lib/notes-tasks/diffHelper"
 import { htmlToPlainText } from "@/lib/notes-tasks/htmlSanitizer"

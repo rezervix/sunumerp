@@ -8,21 +8,21 @@ import {
   Heading1,
   Heading2,
   Heading3,
-  Image as ImageIcon,
+  ImageIcon,
   Italic,
-  Link as LinkIcon,
+  LinkIcon,
   List,
   ListOrdered,
   Paperclip,
   Quote,
   Redo2,
   Strikethrough,
-  Table as TableIcon,
+  TableIcon,
   Underline,
   Undo2,
   AtSign,
   Hash,
-} from "lucide-react"
+} from "./NoteIcons"
 import { toast } from "sonner"
 import {
   ensureEditorHtml,

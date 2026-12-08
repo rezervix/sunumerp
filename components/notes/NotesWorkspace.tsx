@@ -27,11 +27,11 @@ import {
   Search,
   Share2,
   SlidersHorizontal,
-  Tag as TagIcon,
+  TagIcon,
   Trash2,
   Users,
   X,
-} from "lucide-react"
+} from "./NoteIcons"
 import { toast } from "sonner"
 import { useAuth } from "@/lib/auth/context"
 import {

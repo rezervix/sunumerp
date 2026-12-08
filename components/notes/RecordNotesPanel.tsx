@@ -11,7 +11,7 @@ import {
   Search,
   ChevronDown,
   ChevronUp,
-} from "lucide-react"
+} from "./NoteIcons"
 import { toast } from "sonner"
 import { useAuth } from "@/lib/auth/context"
 import { htmlToPlainText, sanitizeNoteHtml } from "@/lib/notes-tasks/htmlSanitizer"

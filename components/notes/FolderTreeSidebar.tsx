@@ -14,9 +14,9 @@ import {
   Pin,
   Plus,
   Share2,
-  Tag as TagIcon,
+  TagIcon,
   Trash2,
-} from "lucide-react"
+} from "./NoteIcons"
 import type { NoteFolderDTO, TagDTO } from "@/lib/notes-tasks/types"
 import { getTokenBadgeClass, getTokenDotClass } from "./noteThemeHelpers"
 

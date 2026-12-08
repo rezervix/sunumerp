@@ -1,7 +1,7 @@
 "use client"
 
 import React, { useEffect, useMemo, useState } from "react"
-import { BookTemplate, Globe, Lock, Plus, Search, Trash2, X } from "lucide-react"
+import { BookTemplate, Globe, Lock, Plus, Search, Trash2, X } from "./NoteIcons"
 import { toast } from "sonner"
 import { renderNoteTemplate } from "@/lib/notes-tasks/constants"
 import { htmlToPlainText } from "@/lib/notes-tasks/htmlSanitizer"
