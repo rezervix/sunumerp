@@ -7,7 +7,7 @@
 
 import crypto from "crypto"
 import { prisma } from "@/lib/db"
-import { createNotificationMany } from "@/lib/services/notificationService"
+import { dispatchFilteredNotesTasksNotifications } from "./preferencesService"
 import { publishActivityEvent, scanAndEmitOverdueTodos } from "./eventPublisher"
 import { computeNextOccurrenceDates, parseRecurrenceRule } from "./recurrenceHelper"
 import type { LinkableRecordType } from "./types"
@@ -223,7 +223,7 @@ export async function runTaskScheduledChecks(): Promise<{
             data: { reminderSentAt: now },
           })
           if (recipients.length > 0) {
-            await createNotificationMany(
+            await dispatchFilteredNotesTasksNotifications(
               recipients.map((userId) => ({
                 userId,
                 title: "Görev Hatırlatıcısı",
@@ -231,7 +231,8 @@ export async function runTaskScheduledChecks(): Promise<{
                 type: "reminder",
                 moduleType: "todos",
                 link: `/dashboard/todos?id=${todo.id}`,
-              }))
+              })),
+              "reminder"
             )
           }
           await publishActivityEvent({
@@ -263,7 +264,7 @@ export async function runTaskScheduledChecks(): Promise<{
             data: { lastUrgentRemindedAt: now },
           })
           if (recipients.length > 0) {
-            await createNotificationMany(
+            await dispatchFilteredNotesTasksNotifications(
               recipients.map((userId) => ({
                 userId,
                 title: "Günlük Acil Görev Hatırlatması",
@@ -271,7 +272,8 @@ export async function runTaskScheduledChecks(): Promise<{
                 type: "warning",
                 moduleType: "todos",
                 link: `/dashboard/todos?id=${todo.id}`,
-              }))
+              })),
+              "reminder"
             )
           }
           urgentDailySent++

@@ -12,7 +12,7 @@
 import crypto from "crypto"
 import { prisma } from "@/lib/db"
 import { createAuditLog } from "@/lib/audit"
-import { createNotificationMany } from "@/lib/services/notificationService"
+import { dispatchFilteredNotesTasksNotifications } from "./preferencesService"
 import { getTriggerCatalogItem, renderAutomationTemplate } from "./automationCatalog"
 import { maskSensitiveInlineText, safeJsonParse, toIsoString, toIsoStringOrNull } from "./constants"
 import { NotesTasksDomainError } from "./errors"
@@ -417,7 +417,7 @@ export async function emitDomainAutomationEvent(
               recipientIds.add(input.recordOwnerUserId)
             }
             if (recipientIds.size > 0) {
-              await createNotificationMany(
+              await dispatchFilteredNotesTasksNotifications(
                 Array.from(recipientIds).map((userId) => ({
                   userId,
                   title,
@@ -425,7 +425,8 @@ export async function emitDomainAutomationEvent(
                   type: "warning",
                   moduleType: "todos",
                   link: createdTodoId ? `/dashboard/todos?id=${createdTodoId}` : "/dashboard/todos",
-                }))
+                })),
+                "automation_task"
               )
               summaryParts.push(`${recipientIds.size} kişiye bildirim gönderildi`)
             }

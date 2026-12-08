@@ -7044,6 +7044,15 @@ model TaskAnalyticsConfig {
   updatedAt                  DateTime  @updatedAt
 }
 
+model UserNotesTasksPrefs {
+  id                    String   @id @default(uuid())
+  userId                String   @unique
+  notificationPrefsJson String   @default("{}")
+  shortcutsJson         String   @default("{}")
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+}
+
 
 
 

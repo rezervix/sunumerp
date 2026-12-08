@@ -13,7 +13,8 @@
  */
 
 import { prisma } from "@/lib/db"
-import { createNotificationMany } from "@/lib/services/notificationService"
+import { dispatchFilteredNotesTasksNotifications } from "./preferencesService"
+import type { NotesTasksNotificationCategory } from "./shortcutConfig"
 import { extractMentionUsernames, maskSensitiveInlineText, slugifyTr } from "./constants"
 import type {
   ActivityEntityType,
@@ -154,7 +155,20 @@ export async function publishActivityEvent(input: PublishEventInput): Promise<vo
       ? `${actorName}: ${safeSummary}`
       : `${actorName} — ${safeTitle}`
 
-    await createNotificationMany(
+    const category: NotesTasksNotificationCategory =
+      input.eventType === "Mentioned"
+        ? "mention"
+        : input.eventType === "TaskOverdue"
+          ? "overdue"
+          : input.eventType === "DependencyUnblocked"
+            ? "dependency_unblocked"
+            : input.eventType === "TaskReminderSent"
+              ? "reminder"
+              : input.metadata && "automationRuleId" in input.metadata
+                ? "automation_task"
+                : "assignment"
+
+    await dispatchFilteredNotesTasksNotifications(
       Array.from(recipientSet).map((userId) => ({
         userId,
         title: safeTitle,
@@ -162,7 +176,8 @@ export async function publishActivityEvent(input: PublishEventInput): Promise<vo
         type: input.notificationType ?? (moduleType === "todos" ? "task" : "info"),
         moduleType,
         link,
-      }))
+      })),
+      category
     )
   } catch (error) {
     console.error("[EventPublisher] Olay yayınlanırken hata oluştu (ana işlem korundu):", error)

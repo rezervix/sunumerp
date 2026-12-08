@@ -10,7 +10,7 @@
 
 import { prisma } from "@/lib/db"
 import { createAuditLog } from "@/lib/audit"
-import { createNotificationMany } from "@/lib/services/notificationService"
+import { dispatchFilteredNotesTasksNotifications } from "./preferencesService"
 import {
   exportLogisticsReportToExcelBuffer,
   exportLogisticsReportToPdfBuffer,
@@ -509,7 +509,7 @@ export async function evaluateKpiThresholdsAndAlert(branchId?: string | null): P
   if (recipients.length === 0) return { alerted: false }
 
   const summary = report.kpiBreaches.map((b) => `${b.label}: ${b.currentValue}${b.unit}`).join(" · ")
-  await createNotificationMany(
+  await dispatchFilteredNotesTasksNotifications(
     recipients.map((userId) => ({
       userId,
       title: "Görev Performans KPI Eşiği Uyarısı",
@@ -517,7 +517,8 @@ export async function evaluateKpiThresholdsAndAlert(branchId?: string | null): P
       type: "warning",
       moduleType: "todos",
       link: "/dashboard/todos?tab=reports",
-    }))
+    })),
+    "kpi_alert"
   )
 
   await (prisma as any).taskAnalyticsConfig
