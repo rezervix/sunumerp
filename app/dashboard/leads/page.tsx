@@ -389,6 +389,13 @@ export default function LeadsPage() {
                     <td className="px-6 py-4 text-right">
                       <div className="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 max-lg:opacity-100 transition-opacity">
                         <button
+                          onClick={() => router.push(`/dashboard/hesaplama-araci?leadId=${lead.id}`)}
+                          className="px-2.5 py-1 text-xs font-medium text-[--brand] bg-[--brand-soft] border border-[--brand-line] hover:bg-[--brand-soft-2] rounded-full transition-colors whitespace-nowrap"
+                          title="Bu fırsat için hesaplama ve teklif oluştur"
+                        >
+                          Teklif Oluştur
+                        </button>
+                        <button
                           onClick={() => handleGenerateMessage(lead)}
                           className="p-1.5 text-[--text-muted] hover:text-[--brand] hover:bg-[--brand-soft] rounded-lg transition-colors"
                           title="WhatsApp Mesajı Hazırla"

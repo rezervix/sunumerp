@@ -540,11 +540,19 @@ export default function CustomersPage() {
 
                {activeTab === "satis" && (
                  <div className="space-y-5">
-                    <div className="flex justify-between items-center">
+                    <div className="flex justify-between items-center gap-2 flex-wrap">
                       <h4 className="text-sm font-semibold text-[--navy]">Sipariş Geçmişi</h4>
-                      <button onClick={() => router.push(`/dashboard/orders?customerId=${selectedCustomer.id}`)} className="text-xs font-semibold text-[--brand] hover:underline flex items-center gap-1">
-                        Tüm Siparişleri Gör <span className="material-symbols-outlined text-[14px]">open_in_new</span>
-                      </button>
+                      <div className="flex items-center gap-3">
+                        <button
+                          onClick={() => router.push(`/dashboard/hesaplama-araci?customerId=${selectedCustomer.id}`)}
+                          className="text-xs font-semibold px-3 py-1 rounded-full bg-[--brand-soft] text-[--brand] border border-[--brand-line] hover:bg-[--brand-soft-2] flex items-center gap-1"
+                        >
+                          Hesaplama / Teklif Oluştur
+                        </button>
+                        <button onClick={() => router.push(`/dashboard/orders?customerId=${selectedCustomer.id}`)} className="text-xs font-semibold text-[--brand] hover:underline flex items-center gap-1">
+                          Tüm Siparişleri Gör <span className="material-symbols-outlined text-[14px]">open_in_new</span>
+                        </button>
+                      </div>
                     </div>
                     <div className="bg-white border border-[--line] rounded-[20px] overflow-hidden shadow-xs">
                       <table className="w-full text-left text-sm border-collapse">
