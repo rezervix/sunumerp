@@ -17,6 +17,7 @@ export const RESOURCE_ALIASES: Record<string, string> = {
   duyurular: "announcements",
   announcements: "announcements",
   notlarim: "notes",
+  notlar: "notes",
   notes: "notes",
   projeler: "projects",
   projects: "projects",
@@ -32,6 +33,7 @@ export const RESOURCE_ALIASES: Record<string, string> = {
   socialMedia: "sosyal-medya",
   sosyalmedya: "sosyal-medya",
   yapilacaklar: "todos",
+  gorevler: "todos",
   todos: "todos",
   customers: "customers",
   musteriler: "customers",
@@ -175,8 +177,59 @@ export const LOGISTICS_PERMISSION_ACTION_LABELS = PRODUCTION_PERMISSION_ACTION_L
 export const TOURISM_PERMISSION_ACTIONS = PRODUCTION_PERMISSION_ACTIONS
 export const TOURISM_PERMISSION_ACTION_LABELS = PRODUCTION_PERMISSION_ACTION_LABELS
 
+// ── Notlar & Yapılacaklar İzin Kodları ────────────────────────────────────────
+export const NOTE_PERMISSION_ACTIONS = [
+  "read",
+  "create",
+  "update",
+  "delete",
+  "share",
+] as const
+
+export type NotePermissionAction = (typeof NOTE_PERMISSION_ACTIONS)[number]
+
+export const NOTE_PERMISSION_ACTION_LABELS: Record<NotePermissionAction, string> = {
+  read: "Görüntüle",
+  create: "Oluştur",
+  update: "Düzenle",
+  delete: "Sil",
+  share: "Paylaş",
+}
+
+export const TODO_PERMISSION_ACTIONS = [
+  "read",
+  "create",
+  "update",
+  "delete",
+  "assign",
+  "manage_automation",
+] as const
+
+export type TodoPermissionAction = (typeof TODO_PERMISSION_ACTIONS)[number]
+
+export const TODO_PERMISSION_ACTION_LABELS: Record<TodoPermissionAction, string> = {
+  read: "Görüntüle",
+  create: "Oluştur",
+  update: "Düzenle",
+  delete: "Sil",
+  assign: "Ata",
+  manage_automation: "Otomasyon Yönet",
+}
+
+const EXTENDED_ACTION_ALIASES: Record<string, string> = {
+  ...PRODUCTION_ACTION_ALIASES,
+  share: "share",
+  paylas: "share",
+  "paylaş": "share",
+  assign: "assign",
+  ata: "assign",
+  manage_automation: "manage_automation",
+  "otomasyon_yonet": "manage_automation",
+  "otomasyon yönet": "manage_automation",
+}
+
 export function normalizeProductionPermissionAction(action: string): string {
-  return PRODUCTION_ACTION_ALIASES[action.toLowerCase()] ?? action
+  return EXTENDED_ACTION_ALIASES[action.toLowerCase()] ?? action
 }
 
 export const normalizePermissionAction = normalizeProductionPermissionAction
@@ -230,7 +283,9 @@ export function hasPermission(
     normalizedResource === "stok" ||
     normalizedResource === "wms" ||
     normalizedResource === "satinalma" ||
-    normalizedResource === "omnichannel"
+    normalizedResource === "omnichannel" ||
+    normalizedResource === "notes" ||
+    normalizedResource === "todos"
   ) {
     const normalizedAction = normalizeProductionPermissionAction(action)
     return permissions.some((p) => normalizeProductionPermissionAction(p) === normalizedAction)
@@ -314,8 +369,8 @@ export const DEFAULT_ROLES: Record<string, Permissions> = {
     reports: ["view_all_branches"],
     settings: ["manage_system", "manage_branches"],
     takvim: ["create", "read", "update", "delete"],
-    todos: ["create", "read", "update", "delete"],
-    notes: ["create", "read", "update", "delete"],
+    todos: ["read", "create", "update", "delete", "assign", "manage_automation"],
+    notes: ["read", "create", "update", "delete", "share"],
     projects: ["create", "read", "update", "delete"],
     tasks: ["create", "read", "update", "delete"],
     cargo: ["create", "read", "update", "delete"],
@@ -365,8 +420,8 @@ export const DEFAULT_ROLES: Record<string, Permissions> = {
     takvim: ["read", "create", "update"],
     ai: ["read", "upload"],
     projects: ["read", "create", "update"],
-    todos: ["read", "create", "update"],
-    notes: ["read", "create", "update"],
+    todos: ["read", "create", "update", "delete", "assign", "manage_automation"],
+    notes: ["read", "create", "update", "delete", "share"],
     hesaplama: ["read", "create"],
     b2b: ["read", "create"],
     cargo: ["read", "create", "update"],
@@ -414,8 +469,8 @@ export const DEFAULT_ROLES: Record<string, Permissions> = {
     takvim: ["read", "create"],
     ai: ["read"],
     projects: ["read"],
-    todos: ["read", "create", "update"],
-    notes: ["read", "create", "update"],
+    todos: ["read", "create", "update", "assign"],
+    notes: ["read", "create", "update", "share"],
     hesaplama: ["read"],
     b2b: ["read"],
     cargo: ["read"],
@@ -485,7 +540,7 @@ export const DEFAULT_ROLES: Record<string, Permissions> = {
     announcements: ["read"],
     chat: ["read", "create"],
     todos: ["read", "create", "update"],
-    notes: ["read", "create", "update"],
+    notes: ["read", "create", "update", "share"],
     satinalma: ["read"],
     omnichannel: ["read"],
     lojistik_tedarikci: ["read"],
@@ -505,8 +560,12 @@ export const DEFAULT_ROLES: Record<string, Permissions> = {
   },
   "Temizlik Personeli": {
     turizm_otel: ["read", "update"],
+    notes: ["read"],
+    todos: ["read", "update"],
   },
   "Tur Rehberi": {
     turizm_tur: ["read", "update"],
+    notes: ["read"],
+    todos: ["read", "update"],
   },
 }

@@ -55,6 +55,8 @@ export interface Permissions {
   chat?: string[]
   announcements?: string[]
   takvim?: string[]
+  notes?: string[]
+  todos?: string[]
   ai?: string[]
   "ajans-kutuphanesi"?: string[]
   "personel-talepleri"?: string[]

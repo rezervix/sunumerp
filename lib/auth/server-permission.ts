@@ -161,8 +161,10 @@ export async function checkPermission(
       const normalizedPermissions = normalizePermissionsObject(permissions)
       const normalizedResource = normalizePermissionResource(resource)
       const resourcePerms = normalizedPermissions[normalizedResource]
+      const normalizedAction = normalizePermissionAction(action)
       return Array.isArray(resourcePerms) && (
         resourcePerms.includes(action) ||
+        resourcePerms.some((p) => normalizePermissionAction(p) === normalizedAction) ||
         (action === "view" && resourcePerms.includes("read")) ||
         (action === "read" && resourcePerms.includes("view"))
       )

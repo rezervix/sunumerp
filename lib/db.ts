@@ -298,6 +298,22 @@ interface JsonDbData {
   turizmPartnerLedgerEntry?: any[]
   turizmPartnerMessage?: any[]
   turizmPartnerConflictLog?: any[]
+  // ── Notlar ve Yapılacaklar Faz 1: Ortak Temel koleksiyonları ──
+  noteFolder?: any[]
+  noteTemplate?: any[]
+  noteVersion?: any[]
+  noteAttachment?: any[]
+  noteShare?: any[]
+  tag?: any[]
+  tagLink?: any[]
+  follow?: any[]
+  mention?: any[]
+  activityEvent?: any[]
+  taskStatusConfig?: any[]
+  taskChecklist?: any[]
+  checklistItem?: any[]
+  taskDependency?: any[]
+  taskComment?: any[]
 }
 
 const initialData: JsonDbData = {
@@ -509,7 +525,22 @@ const initialData: JsonDbData = {
   turizmPartnerSettlement: [],
   turizmPartnerLedgerEntry: [],
   turizmPartnerMessage: [],
-  turizmPartnerConflictLog: []
+  turizmPartnerConflictLog: [],
+  noteFolder: [],
+  noteTemplate: [],
+  noteVersion: [],
+  noteAttachment: [],
+  noteShare: [],
+  tag: [],
+  tagLink: [],
+  follow: [],
+  mention: [],
+  activityEvent: [],
+  taskStatusConfig: [],
+  taskChecklist: [],
+  checklistItem: [],
+  taskDependency: [],
+  taskComment: []
 }
 
 const globalForJsonDb = globalThis as unknown as {
@@ -2275,7 +2306,23 @@ export const prisma = new Proxy(rawPrisma, {
       "turizmPartnerSettlement",
       "turizmPartnerLedgerEntry",
       "turizmPartnerMessage",
-      "turizmPartnerConflictLog"
+      "turizmPartnerConflictLog",
+      // ── Notlar ve Yapılacaklar Faz 1 additive modelleri ──
+      "noteFolder",
+      "noteTemplate",
+      "noteVersion",
+      "noteAttachment",
+      "noteShare",
+      "tag",
+      "tagLink",
+      "follow",
+      "mention",
+      "activityEvent",
+      "taskStatusConfig",
+      "taskChecklist",
+      "checklistItem",
+      "taskDependency",
+      "taskComment"
     ]
 
     // $queryRaw stats simülasyonu (yerel test için veritabanı kapalıyken istatistik grafiklerini çalıştırır)

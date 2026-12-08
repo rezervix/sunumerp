@@ -791,34 +791,100 @@ model AuditLog {
   @@index([action])
 }
 
-// To-Do Module
+// To-Do Module (Extended in-place — Faz 1 Notlar & Yapılacaklar)
 model Todo {
-  id          String    @id @default(uuid())
-  userId      String
-  title       String
-  description String?
-  priority    String    @default("medium") // low, medium, high
-  status      String    @default("pending") // pending, completed
-  dueDate     DateTime?
-  attachments String?  @default("[]") // JSON array of uploaded file URLs
-  startDate   DateTime?
-  createdAt   DateTime  @default(now())
-  updatedAt   DateTime  @updatedAt
+  id               String    @id @default(uuid())
+  userId           String
+  title            String
+  description      String?
+  priority         String    @default("medium") // low, medium, high, urgent
+  status           String    @default("pending") // configurable status key (pending, in_progress, waiting, in_review, completed, ...)
+  dueDate          DateTime?
+  attachments      String?   @default("[]") // JSON array of uploaded file URLs
+  startDate        DateTime?
+  branchId         String?
+  assigneeId       String?
+  recordType       String?
+  recordId         String?
+  parentId         String?
+  statusConfigId   String?
+  sortOrder        Int       @default(0)
+  reminderAt       DateTime?
+  reminderSentAt   DateTime?
+  recurrenceRule   String?
+  estimatedMinutes Int?
+  sourceNoteId     String?
+  isWaiting        Boolean   @default(false)
+  waitingReason    String?
+  waitingSince     DateTime?
+  visibility       String    @default("workspace") // private, shared, department, workspace
+  department       String?
+  completedAt      DateTime?
+  isArchived       Boolean   @default(false)
+  isDeleted        Boolean   @default(false)
+  deletedAt        DateTime?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
 
-  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user            User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  parent          Todo?             @relation("TodoSubtasks", fields: [parentId], references: [id], onDelete: SetNull)
+  subtasks        Todo[]            @relation("TodoSubtasks")
+  statusConfig    TaskStatusConfig? @relation(fields: [statusConfigId], references: [id], onDelete: SetNull)
+  sourceNote      Note?             @relation("NoteSpawnedTodos", fields: [sourceNoteId], references: [id], onDelete: SetNull)
+  checklists      TaskChecklist[]
+  predecessorDeps TaskDependency[]  @relation("DependencySuccessor")
+  successorDeps   TaskDependency[]  @relation("DependencyPredecessor")
+  comments        TaskComment[]
+
+  @@index([userId, isDeleted])
+  @@index([assigneeId, status])
+  @@index([recordType, recordId])
+  @@index([parentId])
+  @@index([status, sortOrder])
+  @@index([dueDate])
+  @@index([sourceNoteId])
 }
 
-// Notes Module
+// Notes Module (Extended in-place — Faz 1 Notlar & Yapılacaklar)
 model Note {
-  id        String   @id @default(uuid())
-  userId    String
-  title     String
-  content   String
-  isDeleted Boolean  @default(false)
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  id             String    @id @default(uuid())
+  userId         String
+  title          String
+  content        String
+  isDeleted      Boolean   @default(false)
+  branchId       String?
+  recordType     String?
+  recordId       String?
+  folderId       String?
+  visibility     String    @default("private") // private, shared, role, department, branch, workspace
+  visibilityRole String?
+  visibilityDept String?
+  isConfidential Boolean   @default(false)
+  contentFormat  String    @default("rich_text") // plain, markdown, rich_text, html
+  isPinned       Boolean   @default(false)
+  templateId     String?
+  isTemplate     Boolean   @default(false)
+  version        Int       @default(1)
+  isArchived     Boolean   @default(false)
+  archivedAt     DateTime?
+  deletedAt      DateTime?
+  deletedBy      String?
+  lastEditedBy   String?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
 
-  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user         User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  folder       NoteFolder?      @relation(fields: [folderId], references: [id], onDelete: SetNull)
+  template     NoteTemplate?    @relation(fields: [templateId], references: [id], onDelete: SetNull)
+  versions     NoteVersion[]
+  attachments  NoteAttachment[]
+  shares       NoteShare[]
+  spawnedTodos Todo[]           @relation("NoteSpawnedTodos")
+
+  @@index([userId, isDeleted, isArchived])
+  @@index([recordType, recordId])
+  @@index([folderId])
+  @@index([isPinned])
 }
 
 // Smart Pricing Engine (Hesaplama Araci)
@@ -6555,6 +6621,291 @@ model TurizmPartnerConflictLog {
 
   @@index([ownerCompanyId, attemptedAt])
   @@index([bookingCompanyId, attemptedAt])
+}
+
+// -----------------------------------------------------------------------------
+// NOTLAR VE YAPILACAKLAR — FAZ 1: ORTAK TEMEL MODELLERI (ADDITIVE)
+// -----------------------------------------------------------------------------
+
+model NoteFolder {
+  id          String   @id @default(uuid())
+  name        String
+  slug        String?
+  description String?
+  icon        String?
+  colorToken  String   @default("primary")
+  parentId    String?
+  branchId    String?
+  visibility  String   @default("workspace") // workspace, department, role, private
+  department  String?
+  sortOrder   Int      @default(0)
+  isWiki      Boolean  @default(true)
+  createdById String
+  isDeleted   Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  parent    NoteFolder?    @relation("NoteFolderHierarchy", fields: [parentId], references: [id], onDelete: SetNull)
+  children  NoteFolder[]   @relation("NoteFolderHierarchy")
+  notes     Note[]
+  templates NoteTemplate[]
+
+  @@index([parentId, sortOrder])
+  @@index([branchId])
+}
+
+model NoteTemplate {
+  id                String   @id @default(uuid())
+  code              String   @unique
+  name              String
+  description       String?
+  category          String   @default("genel")
+  titleTemplate     String
+  contentTemplate   String
+  contentFormat     String   @default("rich_text")
+  variablesJson     String   @default("[]")
+  defaultFolderId   String?
+  defaultVisibility String   @default("workspace")
+  defaultTagsJson   String   @default("[]")
+  isSystem          Boolean  @default(false)
+  isActive          Boolean  @default(true)
+  usageCount        Int      @default(0)
+  createdById       String
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  defaultFolder NoteFolder? @relation(fields: [defaultFolderId], references: [id], onDelete: SetNull)
+  notes         Note[]
+
+  @@index([category, isActive])
+}
+
+model NoteVersion {
+  id            String   @id @default(uuid())
+  noteId        String
+  version       Int
+  title         String
+  content       String
+  contentFormat String   @default("rich_text")
+  changeSummary String?
+  createdById   String
+  createdAt     DateTime @default(now())
+
+  note Note @relation(fields: [noteId], references: [id], onDelete: Cascade)
+
+  @@unique([noteId, version])
+  @@index([noteId, createdAt])
+}
+
+model NoteAttachment {
+  id           String   @id @default(uuid())
+  noteId       String
+  fileName     String
+  fileUrl      String
+  fileId       String?
+  mimeType     String?
+  fileSize     Int?
+  uploadedById String
+  createdAt    DateTime @default(now())
+
+  note Note @relation(fields: [noteId], references: [id], onDelete: Cascade)
+
+  @@index([noteId])
+}
+
+model NoteShare {
+  id         String    @id @default(uuid())
+  noteId     String
+  targetType String    // user, role, department
+  targetId   String
+  permission String    @default("view") // view, comment, edit, manage
+  sharedById String
+  expiresAt  DateTime?
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+
+  note Note @relation(fields: [noteId], references: [id], onDelete: Cascade)
+
+  @@unique([noteId, targetType, targetId])
+  @@index([targetType, targetId])
+}
+
+model Tag {
+  id          String   @id @default(uuid())
+  name        String
+  slug        String   @unique
+  colorToken  String   @default("primary")
+  category    String?  @default("genel")
+  description String?
+  branchId    String?
+  createdById String?
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  links TagLink[]
+
+  @@index([category, isActive])
+}
+
+model TagLink {
+  id          String   @id @default(uuid())
+  tagId       String
+  entityType  String   // note, todo
+  entityId    String
+  createdById String?
+  createdAt   DateTime @default(now())
+
+  tag Tag @relation(fields: [tagId], references: [id], onDelete: Cascade)
+
+  @@unique([tagId, entityType, entityId])
+  @@index([entityType, entityId])
+}
+
+model Follow {
+  id              String   @id @default(uuid())
+  entityType      String   // note, todo, record
+  entityId        String
+  userId          String
+  notifyOnUpdate  Boolean  @default(true)
+  notifyOnComment Boolean  @default(true)
+  notifyOnStatus  Boolean  @default(true)
+  createdAt       DateTime @default(now())
+
+  @@unique([entityType, entityId, userId])
+  @@index([userId])
+  @@index([entityType, entityId])
+}
+
+model Mention {
+  id              String    @id @default(uuid())
+  sourceType      String    // note, task_comment, todo
+  sourceId        String
+  mentionedUserId String
+  authorUserId    String
+  excerpt         String?
+  isRead          Boolean   @default(false)
+  readAt          DateTime?
+  createdAt       DateTime  @default(now())
+
+  @@index([mentionedUserId, isRead])
+  @@index([sourceType, sourceId])
+}
+
+model ActivityEvent {
+  id             String   @id @default(uuid())
+  eventType      String
+  entityType     String   // note, todo, folder, template
+  entityId       String
+  recordType     String?
+  recordId       String?
+  actorUserId    String
+  actorName      String?
+  branchId       String?
+  title          String
+  summary        String?
+  metadataJson   String?
+  visibility     String   @default("workspace")
+  isConfidential Boolean  @default(false)
+  createdAt      DateTime @default(now())
+
+  @@index([recordType, recordId, createdAt])
+  @@index([entityType, entityId, createdAt])
+  @@index([actorUserId, createdAt])
+  @@index([eventType])
+}
+
+model TaskStatusConfig {
+  id          String   @id @default(uuid())
+  key         String   @unique
+  label       String
+  description String?
+  colorToken  String   @default("muted")
+  category    String   @default("todo") // todo, in_progress, waiting, done, cancelled
+  sortOrder   Int      @default(0)
+  wipLimit    Int?
+  isDefault   Boolean  @default(false)
+  isClosed    Boolean  @default(false)
+  isSystem    Boolean  @default(false)
+  isActive    Boolean  @default(true)
+  branchId    String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  todos Todo[]
+
+  @@index([sortOrder, isActive])
+}
+
+model TaskChecklist {
+  id          String   @id @default(uuid())
+  todoId      String
+  title       String
+  sortOrder   Int      @default(0)
+  createdById String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  todo  Todo            @relation(fields: [todoId], references: [id], onDelete: Cascade)
+  items ChecklistItem[]
+
+  @@index([todoId, sortOrder])
+}
+
+model ChecklistItem {
+  id            String    @id @default(uuid())
+  checklistId   String
+  title         String
+  isCompleted   Boolean   @default(false)
+  assigneeId    String?
+  dueDate       DateTime?
+  sortOrder     Int       @default(0)
+  completedAt   DateTime?
+  completedById String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  checklist TaskChecklist @relation(fields: [checklistId], references: [id], onDelete: Cascade)
+
+  @@index([checklistId, sortOrder])
+}
+
+model TaskDependency {
+  id                String   @id @default(uuid())
+  predecessorTaskId String
+  successorTaskId   String
+  dependencyType    String   @default("finish_to_start") // finish_to_start, start_to_start, finish_to_finish, start_to_finish
+  lagMinutes        Int      @default(0)
+  createdById       String?
+  createdAt         DateTime @default(now())
+
+  predecessorTask Todo @relation("DependencyPredecessor", fields: [predecessorTaskId], references: [id], onDelete: Cascade)
+  successorTask   Todo @relation("DependencySuccessor", fields: [successorTaskId], references: [id], onDelete: Cascade)
+
+  @@unique([predecessorTaskId, successorTaskId])
+  @@index([predecessorTaskId])
+  @@index([successorTaskId])
+}
+
+model TaskComment {
+  id              String   @id @default(uuid())
+  todoId          String
+  userId          String
+  parentCommentId String?
+  content         String
+  contentFormat   String   @default("rich_text")
+  attachmentsJson String?  @default("[]")
+  isEdited        Boolean  @default(false)
+  isDeleted       Boolean  @default(false)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  todo          Todo          @relation(fields: [todoId], references: [id], onDelete: Cascade)
+  parentComment TaskComment?  @relation("TaskCommentReplies", fields: [parentCommentId], references: [id], onDelete: SetNull)
+  replies       TaskComment[] @relation("TaskCommentReplies")
+
+  @@index([todoId, createdAt])
+  @@index([userId])
 }
 
 

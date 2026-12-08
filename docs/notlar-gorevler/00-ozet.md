@@ -1,0 +1,31 @@
+# Notlar ve Yapılacaklar — Keşif ve Mimari Özet
+
+## 1. Mevcut Modüller ve Dosya Yolları
+- **Notlar**: `app/dashboard/notes/page.tsx`, `app/api/notes/route.ts`, `app/api/notes/[id]/route.ts`.
+  - Model `Note` (`prisma/schema.prisma`): `id, userId, title, content, isDeleted, createdAt, updatedAt`.
+  - Menü (`app/dashboard/layout.tsx`): `/dashboard/notes` (`resource: "notlarim"` → `notes`).
+- **Yapılacaklar**: `app/dashboard/todos/page.tsx`, `app/api/todos/route.ts`, `app/api/todos/[id]/route.ts`.
+  - Model `Todo` (`prisma/schema.prisma`): `id, userId, title, description, priority, status, dueDate, attachments, startDate, createdAt, updatedAt`.
+  - Menü (`app/dashboard/layout.tsx`): `/dashboard/todos` (`resource: "yapilacaklar"` → `todos`).
+- **Diğer İlişkili Modüller (dokunulmaz)**: `InternalTask` (`app/api/tasks`, `app/dashboard/tasks`), `CustomerNote`/`CustomerTask` (`app/dashboard/customers/relation-tabs.tsx`).
+
+## 2. Yeniden Kullanılacak Altyapı ve Servisler
+- **DB & JSON Fallback**: `lib/db.ts` (PostgreSQL Prisma + `storage/ajans-kutuphanesi/.local-db.json` simülatörü `ModelSimulate`, `fallbackModels`).
+- **Yetki & Kullanıcı/Rol/Departman**: `lib/auth/server-permission.ts` (`getAuthPayload`, `requirePermission`, `checkPermission`, `isSuperAdminUser`), `lib/auth/permissions.ts` (`RESOURCE_ALIASES`, `DEFAULT_ROLES`, `hasPermission`), `lib/auth/types.ts`. Modeller: `User` (`department, position, supplierId, partnerCompanyId`), `Role` (`permissions` JSON), `UserBranchRole`.
+- **Denetim (Audit)**: `lib/audit.ts` (`createAuditLog`).
+- **Bildirim**: `lib/services/notificationService.ts` (`createNotification`, `createNotificationMany`, SSE `notificationEmitter`) + `Notification` tablosu.
+- **Dosya Yükleme**: `app/api/upload/route.ts` (`/api/uploads/[filename]`, 20MB) ve `components/shared/file-picker.tsx`.
+- **Zamanlanmış İş (Cron)**: `lib/services/cronService.ts` (60sn `ContentCronService`, `SUNUM_DISABLE_CRON=1` ile devre dışı).
+- **Kayıt İlişki Sekmeleri**: `app/dashboard/customers/relation-tabs.tsx` (`/api/customers/relations`).
+- **Global Arama**: Sunucu tarafı tekil global arama API'si yok; istemcide `components/ui/command.tsx` mevcut.
+- **KVKK Maskeleme**: `lib/logistics/fleet/constantsAndHelpers.ts` (`maskTckn`, `maskPhone`, `maskDocumentNo`).
+- **Yapay Zeka (Gemini)**: `lib/gemini.ts` (`generateWithRotation`, varsayılan `gemini-2.5-flash`).
+- **Demo Seed Çerçevesi**: `lib/logistics/seed/framework.ts` (`executeLogisticsDemoSeed`, `executeLogisticsDemoRollback`, `isDemoEnvironment()` demo kilidi, `lib/services/databaseBackupService.ts` yedekleme).
+
+## 3. Mimari Kararlar
+1. **Yerinde ve Eklemeli Genişletme**: `Note` ve `Todo` modellerine yalnızca nullable/varsayılanlı yeni kolonlar + yeni yardımcı tablolar eklenir (`rollback.sql` + `lib/db.ts` JSON DB kaydı ile). Eski kayıtlar bozulmaz.
+2. **Eski API Koruması**: Mevcut `/api/notes`, `/api/notes/[id]`, `/api/todos`, `/api/todos/[id]` dosyalarının yetkisine ve sözleşmesine dokunulmaz. Yeni işlevler yeni alt uçlardan (`/api/notes/...`, `/api/todos/...`, `/api/notes-tasks/...`) sunulur.
+3. **İstemci/Sunucu Ayrımı**: Saf tip/sabit/doğrulayıcılar `lib/notes-tasks/types.ts` ve `lib/notes-tasks/constants.ts` içinde; sunucu servisleri (`recordLinkResolver`, `eventPublisher`, `accessControl`, `noteService`, `taskService`) yalnızca sunucu kodunda.
+4. **Tekil Erişim & Kayıt Bağlantısı**: Tüm yeni uçlar `requirePermission` + tek `canAccess` (kayıt erişimi + görünürlük + rol/departman + gizli not kuralı) + `createAuditLog` kullanır. Kayıt seçici yalnızca sistemde var olan modellere bağlanır.
+5. **İzin Kodları**: `notes` (`read, create, update, delete, share`) ve `todos` (`read, create, update, delete, assign, manage_automation`) izinleri mevcut rollere varsayılanla eklenir.
+6. **Demo Seed**: `scripts/seed-demo-database.js` değiştirilmez; `lib/notes-tasks/seed/` ve `scripts/seed-notes-tasks-demo.ts` mevcut demo seed çerçevesiyle idempotent ve rollback'li çalışır.
