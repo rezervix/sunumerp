@@ -336,6 +336,9 @@ export async function listTodos(
         dailyUrgentReminder: Boolean(todo.dailyUrgentReminder),
         lastUrgentRemindedAt: toIsoStringOrNull(todo.lastUrgentRemindedAt),
         estimatedMinutes: todo.estimatedMinutes ?? null,
+        actualMinutes: Number(todo.actualMinutes ?? 0),
+        automationRuleId: todo.automationRuleId ?? null,
+        automationRunId: todo.automationRunId ?? null,
         sourceNoteId: todo.sourceNoteId ?? null,
         isWaiting: Boolean(todo.isWaiting),
         waitingReason: todo.waitingReason ?? null,
@@ -966,6 +969,33 @@ export async function updateTodo(
     // Tekrarlayan görev tamamlandıysa sonraki oluşumu otomatik üret (idempotent)
     if (updated.recurrenceRule) {
       await spawnNextRecurringTodoIfNeeded(updated, ctx.userId)
+    }
+
+    // Faz 4 otomasyon kancası: görev tamamlandı olayı (sonsuz döngü korumalı)
+    try {
+      const { emitDomainAutomationEvent } = await import("./automationEngine")
+      await emitDomainAutomationEvent({
+        triggerType: "task_completed",
+        eventKey: `todo:${todoId}:completed`,
+        entityType: "todo",
+        entityId: todoId,
+        recordType: (updated.recordType as LinkableRecordType) ?? null,
+        recordId: updated.recordId ?? null,
+        recordOwnerUserId: updated.assigneeId ?? updated.userId,
+        branchId: updated.branchId ?? ctx.branchId ?? null,
+        actorUserId: ctx.userId,
+        originAutomationRuleId: updated.automationRuleId ?? null,
+        payload: {
+          taskTitle: updated.title,
+          priority: updated.priority,
+          department: updated.department || "",
+          actorName: ctx.fullName,
+          recordCode: updated.recordId || todoId,
+          recordTitle: updated.title,
+        },
+      })
+    } catch (hookErr) {
+      console.warn("[TaskService] task_completed otomasyon kancası hatası:", hookErr)
     }
   } else if (statusChanged) {
     await publishActivityEvent({
@@ -2034,7 +2064,9 @@ export async function upsertTaskSavedView(
     throw new NotesTasksDomainError("Görünüm adı 1–80 karakter arasında olmalıdır.", 400)
   }
   const viewMode: TaskViewMode =
-    input.viewMode === "kanban" || input.viewMode === "calendar" ? input.viewMode : "list"
+    input.viewMode === "kanban" || input.viewMode === "calendar" || input.viewMode === "gantt"
+      ? input.viewMode
+      : "list"
 
   if (input.isDefault) {
     await prisma.taskSavedView.updateMany({

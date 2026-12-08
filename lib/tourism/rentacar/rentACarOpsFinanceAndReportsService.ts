@@ -844,6 +844,36 @@ export async function submitVehicleReturnInspection(
     },
   })
 
+  if (hasNewDamage) {
+    try {
+      const { emitDomainAutomationEvent } = await import("@/lib/notes-tasks/automationEngine")
+      await emitDomainAutomationEvent({
+        triggerType: "rent_handover_damage",
+        eventKey: `rent-return-damage:${savedReturnForm.id}`,
+        entityType: "record",
+        entityId: reservation.id,
+        recordType: "rent_reservation",
+        recordId: reservation.id,
+        recordOwnerUserId: scope.userId,
+        branchId: scope.branchId,
+        actorUserId: scope.userId,
+        payload: {
+          reservationNo: reservation.reservationNo,
+          vehiclePlate: vehicle?.plate || vehicle?.plateNumber || reservation.vehicleId || "-",
+          customerName: reservation.customer?.name || "Kiracı",
+          hasNewDamage: true,
+          damageCostTry: Number(comparison.damageChargeTry || 0),
+          sendToMaintenance: Boolean(input.sendToMaintenance),
+          formNo: savedReturnForm.formNo,
+          recordCode: reservation.reservationNo,
+          recordTitle: `Araç İade ${reservation.reservationNo}`,
+        },
+      })
+    } catch (hookErr) {
+      console.warn("[RentACar] Otomasyon kancası hatası (asıl işlem korundu):", hookErr)
+    }
+  }
+
   return {
     returnForm: savedReturnForm,
     comparison,

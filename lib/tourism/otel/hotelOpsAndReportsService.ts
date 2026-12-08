@@ -1005,6 +1005,34 @@ export async function performHotelCheckOut(
     },
   })
 
+  if (Number(balanceSummary?.balanceDueTry || 0) > 0 || !housekeepingTask) {
+    try {
+      const { emitDomainAutomationEvent } = await import("@/lib/notes-tasks/automationEngine")
+      await emitDomainAutomationEvent({
+        triggerType: "hotel_checkout_incomplete",
+        eventKey: `hotel-checkout:${updatedRes.id}`,
+        entityType: "record",
+        entityId: updatedRes.id,
+        recordType: "hotel_reservation",
+        recordId: updatedRes.id,
+        recordOwnerUserId: scope.userId,
+        branchId: scope.branchId,
+        actorUserId: scope.userId,
+        payload: {
+          reservationNo: updatedRes.reservationNo,
+          recordCode: updatedRes.reservationNo,
+          recordTitle: `Otel ${updatedRes.reservationNo}`,
+          roomNumber: room?.roomNumber || "-",
+          balanceDueTry: Number(balanceSummary?.balanceDueTry || 0),
+          guestName: updatedRes.guestName || "Misafir",
+          missingCheckout: false,
+        },
+      })
+    } catch (hookErr) {
+      console.warn("[HotelOps] Otomasyon kancası hatası (asıl işlem korundu):", hookErr)
+    }
+  }
+
   return {
     reservation: updatedRes,
     balanceSummary,

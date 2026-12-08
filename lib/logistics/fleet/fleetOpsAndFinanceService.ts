@@ -353,6 +353,31 @@ export async function createFleetWorkOrder(
     metadata: { workOrderNumber: woNum, vehicleId: vehicle.id, orderType },
   })
 
+  try {
+    const { emitDomainAutomationEvent } = await import("@/lib/notes-tasks/automationEngine")
+    await emitDomainAutomationEvent({
+      triggerType: "fleet_maintenance_opened",
+      eventKey: `fleet-wo:${wo.id}`,
+      entityType: "record",
+      entityId: vehicle.id,
+      recordType: "vehicle",
+      recordId: vehicle.id,
+      recordOwnerUserId: actor.userId,
+      actorUserId: actor.userId,
+      payload: {
+        workOrderNumber: woNum,
+        vehiclePlate: vehicle.plate || vehicle.plateNumber || vehicle.id,
+        recordCode: vehicle.plate || vehicle.plateNumber || woNum,
+        recordTitle: `Bakım İş Emri ${woNum}`,
+        orderType,
+        priority: wo.priority,
+        title: wo.title,
+      },
+    })
+  } catch (hookErr) {
+    console.warn("[FleetService] Otomasyon kancası hatası (asıl işlem korundu):", hookErr)
+  }
+
   return wo
 }
 

@@ -822,6 +822,32 @@ export async function transitionRmaStatus(params: {
     metadata: { fromStatus, toStatus: params.toStatus },
   })
 
+  if (params.toStatus === "ONAYLANDI") {
+    try {
+      const { emitDomainAutomationEvent } = await import("@/lib/notes-tasks/automationEngine")
+      await emitDomainAutomationEvent({
+        triggerType: "rma_approved",
+        eventKey: `rma-approved:${rma.id}`,
+        entityType: "record",
+        entityId: rma.id,
+        recordType: "rma",
+        recordId: rma.id,
+        recordOwnerUserId: params.actorUserId || null,
+        actorUserId: params.actorUserId || "system",
+        payload: {
+          rmaNumber: rma.rmaNumber,
+          recordCode: rma.rmaNumber,
+          recordTitle: `RMA ${rma.rmaNumber}`,
+          customerName: rma.customerName || "Müşteri",
+          channelCode: rma.channelCode || "ERP",
+          totalRefundAmount: Number(rma.totalRefundAmount || 0),
+        },
+      })
+    } catch (hookErr) {
+      console.warn("[RmaService] Otomasyon kancası hatası (asıl işlem korundu):", hookErr)
+    }
+  }
+
   return { rma: updated, webhookSync }
 }
 

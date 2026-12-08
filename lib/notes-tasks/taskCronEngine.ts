@@ -292,6 +292,21 @@ export async function runTaskScheduledChecks(): Promise<{
   }
 
   const overdueRes = await scanAndEmitOverdueTodos()
+
+  // Faz 4: Zamanlanmış otomasyon kural taramaları + KPI eşik kontrolü (hata yalıtımlı)
+  try {
+    const { runScheduledAutomationScans } = await import("./automationEngine")
+    await runScheduledAutomationScans(now)
+  } catch (err) {
+    console.warn("[TaskCronEngine] Otomasyon tarama hatası:", err)
+  }
+  try {
+    const { evaluateKpiThresholdsAndAlert } = await import("./analyticsReportService")
+    await evaluateKpiThresholdsAndAlert()
+  } catch (err) {
+    console.warn("[TaskCronEngine] KPI eşik bildirim hatası:", err)
+  }
+
   return {
     remindersSent,
     urgentDailySent,

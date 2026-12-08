@@ -462,6 +462,36 @@ export async function scanAndEmitOverdueTodos(): Promise<{ emitted: number }> {
         notificationType: "warning",
         moduleType: "todos",
       })
+
+      // Faz 4 otomasyon kancası: geciken görev olayı
+      try {
+        const { emitDomainAutomationEvent } = await import("./automationEngine")
+        const daysOverdue = Math.max(1, Math.floor((now.getTime() - dueMs) / 86_400_000))
+        await emitDomainAutomationEvent({
+          triggerType: "task_overdue",
+          eventKey: `todo:${todo.id}:overdue:${now.toISOString().slice(0, 7)}`,
+          entityType: "todo",
+          entityId: todo.id,
+          recordType: (todo.recordType as LinkableRecordType) ?? null,
+          recordId: todo.recordId ?? null,
+          recordOwnerUserId: todo.assigneeId ?? todo.userId,
+          branchId: todo.branchId ?? null,
+          actorUserId: "system",
+          originAutomationRuleId: (todo as any).automationRuleId ?? null,
+          silentOnConditionMiss: true,
+          payload: {
+            taskTitle: todo.title,
+            priority: todo.priority,
+            daysOverdue,
+            assigneeName: todo.assigneeId || "",
+            recordCode: todo.recordId || todo.id,
+            recordTitle: todo.title,
+          },
+        })
+      } catch (hookErr) {
+        console.warn("[EventPublisher] task_overdue otomasyon kancası hatası:", hookErr)
+      }
+
       emitted++
     }
   } catch (error) {

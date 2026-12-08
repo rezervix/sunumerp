@@ -568,7 +568,7 @@ export async function createLojistikPurchaseOrder(
     ? new Date(input.expectedDeliveryDate)
     : new Date(Date.now() + Number(supplier.leadTimeDays || 5) * 86_400_000)
 
-  return prisma.lojistikPurchaseOrder.create({
+  const createdPo = await prisma.lojistikPurchaseOrder.create({
     data: {
       poNumber,
       supplierId: supplier.id,
@@ -604,6 +604,32 @@ export async function createLojistikPurchaseOrder(
     },
     include: { lines: true, approvals: true },
   })
+
+  try {
+    const { emitDomainAutomationEvent } = await import("@/lib/notes-tasks/automationEngine")
+    await emitDomainAutomationEvent({
+      triggerType: "po_created",
+      eventKey: `po-created:${createdPo.id}`,
+      entityType: "record",
+      entityId: createdPo.id,
+      recordType: "purchase_order",
+      recordId: createdPo.id,
+      recordOwnerUserId: actor,
+      actorUserId: actor,
+      payload: {
+        poNumber,
+        recordCode: poNumber,
+        recordTitle: `Satın Alma ${poNumber}`,
+        supplierName: supplier.name || "Tedarikçi",
+        agreedTotalAmount,
+        priority: input.priority || "NORMAL",
+      },
+    })
+  } catch (hookErr) {
+    console.warn("[RfqAndPoService] Otomasyon kancası hatası (asıl işlem korundu):", hookErr)
+  }
+
+  return createdPo
 }
 
 export async function processPoApprovalStep(
