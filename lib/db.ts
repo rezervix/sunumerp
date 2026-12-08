@@ -325,6 +325,27 @@ interface JsonDbData {
   notesTasksAiConsent?: any[]
   notesTasksAiUsageLog?: any[]
   notesTasksAiDemoOutput?: any[]
+  // ── Hesaplama ve Teklif Motoru v2 (Parça 1 — Additive) ──
+  calcEngineSetting?: any[]
+  pricingModelConfig?: any[]
+  priceTier?: any[]
+  rateCard?: any[]
+  unitOfMeasure?: any[]
+  unitOfMeasureConversion?: any[]
+  bundle?: any[]
+  bundleItem?: any[]
+  subscriptionPlan?: any[]
+  costComponent?: any[]
+  taxRate?: any[]
+  withholdingRate?: any[]
+  exchangeRate?: any[]
+  calcVariable?: any[]
+  pricingRule?: any[]
+  templateCategory?: any[]
+  calcTemplate?: any[]
+  questionnaireForm?: any[]
+  question?: any[]
+  calcLine?: any[]
 }
 
 const initialData: JsonDbData = {
@@ -562,7 +583,28 @@ const initialData: JsonDbData = {
   notesTasksAiConfig: [],
   notesTasksAiConsent: [],
   notesTasksAiUsageLog: [],
-  notesTasksAiDemoOutput: []
+  notesTasksAiDemoOutput: [],
+  // ── Hesaplama ve Teklif Motoru v2 (Parça 1 — Additive) ──
+  calcEngineSetting: [],
+  pricingModelConfig: [],
+  priceTier: [],
+  rateCard: [],
+  unitOfMeasure: [],
+  unitOfMeasureConversion: [],
+  bundle: [],
+  bundleItem: [],
+  subscriptionPlan: [],
+  costComponent: [],
+  taxRate: [],
+  withholdingRate: [],
+  exchangeRate: [],
+  calcVariable: [],
+  pricingRule: [],
+  templateCategory: [],
+  calcTemplate: [],
+  questionnaireForm: [],
+  question: [],
+  calcLine: []
 }
 
 const globalForJsonDb = globalThis as unknown as {
@@ -2355,7 +2397,27 @@ export const prisma = new Proxy(rawPrisma, {
       "notesTasksAiConfig",
       "notesTasksAiConsent",
       "notesTasksAiUsageLog",
-      "notesTasksAiDemoOutput"
+      "notesTasksAiDemoOutput",
+      "calcEngineSetting",
+      "pricingModelConfig",
+      "priceTier",
+      "rateCard",
+      "unitOfMeasure",
+      "unitOfMeasureConversion",
+      "bundle",
+      "bundleItem",
+      "subscriptionPlan",
+      "costComponent",
+      "taxRate",
+      "withholdingRate",
+      "exchangeRate",
+      "calcVariable",
+      "pricingRule",
+      "templateCategory",
+      "calcTemplate",
+      "questionnaireForm",
+      "question",
+      "calcLine"
     ]
 
     // $queryRaw stats simülasyonu (yerel test için veritabanı kapalıyken istatistik grafiklerini çalıştırır)

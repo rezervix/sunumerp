@@ -916,7 +916,51 @@ model CalculationHistory {
   roundingStrategy  String
   createdAt         DateTime @default(now())
 
-  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  // ── Hesaplama Motoru v2 (Parça 1 — Additive) ──
+  schemaVersion            Int       @default(1)
+  code                     String?
+  title                    String?
+  pricingModel             String?   @default("legacy_v1")
+  currency                 String?   @default("TRY")
+  costCurrency             String?   @default("TRY")
+  exchangeRate             Float?
+  exchangeRateDate         DateTime?
+  customerId               String?
+  leadId                   String?
+  orderId                  String?
+  branchId                 String?
+  status                   String?   @default("draft")
+  templateId               String?
+  versionNo                Int       @default(1)
+  subtotalAmount           Float?
+  discountAmount           Float?
+  taxAmount                Float?
+  withholdingAmount        Float?
+  grandTotal               Float?
+  grossProfit              Float?
+  netProfit                Float?
+  marginPercent            Float?
+  markupPercent            Float?
+  marginWarning            Boolean   @default(false)
+  campaignCode             String?
+  isFirstOrder             Boolean   @default(false)
+  taxIncluded              Boolean   @default(false)
+  appliedRulesJson         String?
+  costBreakdownJson        String?
+  variablesSnapshotJson    String?
+  questionnaireAnswersJson String?
+  calculationInputJson     String?
+  calculationResultJson    String?
+  notes                    String?
+  updatedAt                DateTime? @updatedAt
+
+  user  User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lines CalcLine[]
+
+  @@index([userId, createdAt])
+  @@index([customerId])
+  @@index([templateId])
+  @@index([status])
 }
 
 model Notification {
@@ -7114,6 +7158,475 @@ model NotesTasksAiDemoOutput {
   createdAt    DateTime @default(now())
 
   @@index([purpose, matchKey])
+}
+
+// =====================================================
+// HESAPLAMA VE TEKLİF MOTORU v2 (PARÇA 1 — ADDITIVE)
+// =====================================================
+
+model CalcEngineSetting {
+  id                          String   @id @default(uuid())
+  branchId                    String?  @unique
+  defaultCurrency             String   @default("TRY")
+  roundingMode                String   @default("half_up") // half_up | bankers | ceil | floor
+  roundingPoint               String   @default("line") // line | total
+  defaultPriceRounding        String   @default("none") // none | hundred | 90 | 99 | premium
+  discountOrder               String   @default("line_then_global") // line_then_global | global_then_line | compound
+  defaultMarginWarningPercent Float    @default(15)
+  criticalMarginPercent       Float    @default(5)
+  defaultTaxIncluded          Boolean  @default(false)
+  fxSensitivityPointsJson     String   @default("[-10,-5,0,5,10,15,20]")
+  exchangeRateProvider        String   @default("manual_table")
+  updatedById                 String?
+  createdAt                   DateTime @default(now())
+  updatedAt                   DateTime @updatedAt
+}
+
+model PricingModelConfig {
+  id                       String   @id @default(uuid())
+  code                     String   @unique
+  name                     String
+  description              String?
+  modelType                String   // fixed | tiered | time_based | dimension_based | bundle | subscription | cost_plus
+  productId                String?
+  inventoryItemId          String?
+  bomId                    String?
+  currency                 String   @default("TRY")
+  baseUnitPrice            Float    @default(0)
+  costMultiplier           Float?   @default(1.35)
+  tierMode                 String?  @default("volume") // volume | graduated
+  minQuantity              Float?   @default(1)
+  minDuration              Float?
+  overtimeMultiplier       Float?   @default(1.5)
+  weekendMultiplier        Float?   @default(2.0)
+  overageThresholdDays     Int?
+  overageExtraPercent      Float?   @default(0)
+  wasteFactorPercent       Float?   @default(0)
+  defaultTaxRateId         String?
+  defaultWithholdingRateId String?
+  configJson               String?
+  isActive                 Boolean  @default(true)
+  branchId                 String?
+  createdById              String?
+  createdAt                DateTime @default(now())
+  updatedAt                DateTime @updatedAt
+
+  tiers PriceTier[]
+
+  @@index([modelType, isActive])
+  @@index([productId])
+  @@index([inventoryItemId])
+}
+
+model PriceTier {
+  id                   String   @id @default(uuid())
+  pricingModelConfigId String?
+  tierGroupCode        String
+  name                 String?
+  minQty               Float
+  maxQty               Float?
+  unitPrice            Float?
+  discountPercent      Float?
+  mode                 String   @default("volume") // volume | graduated
+  currency             String   @default("TRY")
+  sortOrder            Int      @default(0)
+  isActive             Boolean  @default(true)
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+
+  pricingModelConfig PricingModelConfig? @relation(fields: [pricingModelConfigId], references: [id], onDelete: Cascade)
+
+  @@index([tierGroupCode, sortOrder])
+  @@index([pricingModelConfigId])
+}
+
+model RateCard {
+  id                   String    @id @default(uuid())
+  code                 String    @unique
+  name                 String
+  roleTitle            String
+  category             String    @default("Genel")
+  billingUnit          String    @default("day") // hour | day | man_day
+  standardRate         Float
+  overtimeRate         Float?
+  weekendRate          Float?
+  overtimeMultiplier   Float     @default(1.5)
+  weekendMultiplier    Float     @default(2.0)
+  minDuration          Float     @default(1)
+  overageThresholdDays Int?
+  overageExtraPercent  Float     @default(0)
+  costRate             Float     @default(0)
+  currency             String    @default("TRY")
+  effectiveFrom        DateTime  @default(now())
+  effectiveTo          DateTime?
+  isActive             Boolean   @default(true)
+  createdAt            DateTime  @default(now())
+  updatedAt            DateTime  @updatedAt
+
+  @@index([category, isActive])
+}
+
+model UnitOfMeasure {
+  id          String   @id @default(uuid())
+  code        String   @unique
+  name        String
+  symbol      String
+  dimension   String   // count | length | area | volume | weight | time
+  isBaseUnit  Boolean  @default(false)
+  factorToBase Float   @default(1)
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([dimension, isActive])
+}
+
+model UnitOfMeasureConversion {
+  id           String   @id @default(uuid())
+  fromUnitCode String
+  toUnitCode   String
+  multiplier   Float
+  offset       Float    @default(0)
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@unique([fromUnitCode, toUnitCode])
+}
+
+model Bundle {
+  id                  String   @id @default(uuid())
+  code                String   @unique
+  name                String
+  description         String?
+  category            String   @default("Genel")
+  pricingMode         String   @default("discount_percent") // fixed_price | discount_percent | discount_amount
+  fixedPrice          Float?
+  discountPercent     Float    @default(0)
+  discountAmount      Float    @default(0)
+  distributionMethod  String   @default("proportional_price") // proportional_price | equal | proportional_cost
+  currency            String   @default("TRY")
+  isActive            Boolean  @default(true)
+  createdById         String?
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  items BundleItem[]
+
+  @@index([category, isActive])
+}
+
+model BundleItem {
+  id              String   @id @default(uuid())
+  bundleId        String
+  productId       String?
+  inventoryItemId String?
+  name            String
+  quantity        Float    @default(1)
+  unitCode        String   @default("ADET")
+  unitPrice       Float    @default(0)
+  unitCost        Float    @default(0)
+  isOptional      Boolean  @default(false)
+  defaultSelected Boolean  @default(true)
+  sortOrder       Int      @default(0)
+  createdAt       DateTime @default(now())
+
+  bundle Bundle @relation(fields: [bundleId], references: [id], onDelete: Cascade)
+
+  @@index([bundleId, sortOrder])
+}
+
+model SubscriptionPlan {
+  id                       String   @id @default(uuid())
+  code                     String   @unique
+  name                     String
+  tier                     String   @default("starter") // starter | professional | enterprise
+  description              String?
+  billingPeriod            String   @default("monthly") // monthly | yearly | custom
+  customPeriodMonths       Int?
+  recurringPrice           Float
+  recurringCost            Float    @default(0)
+  setupFee                 Float    @default(0)
+  setupCost                Float    @default(0)
+  trialDays                Int      @default(0)
+  firstPeriodDiscountPct   Float    @default(0)
+  includedSeats            Int      @default(1)
+  extraSeatPrice           Float    @default(0)
+  extraSeatCost            Float    @default(0)
+  assumedMonthlyChurnPct   Float    @default(3.5)
+  assumedLifetimeMonths    Int      @default(24)
+  currency                 String   @default("TRY")
+  featuresJson             String?
+  isActive                 Boolean  @default(true)
+  createdAt                DateTime @default(now())
+  updatedAt                DateTime @updatedAt
+
+  @@index([tier, isActive])
+}
+
+model CostComponent {
+  id             String   @id @default(uuid())
+  code           String   @unique
+  name           String
+  layer          String   // direct | labor | overhead | sales_distribution | other
+  subCategory    String?  // raw_material | commission | payment_gateway | shipping | marketing | packaging
+  valueType      String   @default("fixed") // fixed | percent | formula
+  value          Float    @default(0)
+  formula        String?
+  percentBase    String   @default("sales_net") // direct_cost | subtotal_cost | sales_net | sales_gross
+  currency       String   @default("TRY")
+  isDefault      Boolean  @default(false)
+  sortOrder      Int      @default(0)
+  notes          String?
+  isActive       Boolean  @default(true)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@index([layer, isActive])
+}
+
+model TaxRate {
+  id            String    @id @default(uuid())
+  code          String    @unique
+  name          String
+  rate          Float
+  taxType       String    @default("KDV")
+  effectiveFrom DateTime  @default(now())
+  effectiveTo   DateTime?
+  isDefault     Boolean   @default(false)
+  isSample      Boolean   @default(false)
+  notes         String?
+  isActive      Boolean   @default(true)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  @@index([taxType, isActive, effectiveFrom])
+}
+
+model WithholdingRate {
+  id            String    @id @default(uuid())
+  code          String    @unique
+  name          String
+  numerator     Int
+  denominator   Int       @default(10)
+  ratePercent   Float
+  effectiveFrom DateTime  @default(now())
+  effectiveTo   DateTime?
+  isSample      Boolean   @default(false)
+  notes         String?
+  isActive      Boolean   @default(true)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  @@index([isActive, effectiveFrom])
+}
+
+model ExchangeRate {
+  id            String   @id @default(uuid())
+  baseCurrency  String   // USD, EUR, GBP, TRY
+  quoteCurrency String   @default("TRY")
+  rate          Float
+  effectiveDate DateTime
+  providerName  String   @default("manual_table")
+  sourceType    String   @default("manual") // manual | adapter
+  notes         String?
+  isActive      Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@unique([baseCurrency, quoteCurrency, effectiveDate])
+  @@index([baseCurrency, quoteCurrency, effectiveDate])
+}
+
+model CalcVariable {
+  id                String    @id @default(uuid())
+  scope             String    @default("global") // global | template | calculation
+  scopeId           String?
+  key               String
+  label             String
+  description       String?
+  valueType         String    @default("number") // number | percent | currency | formula
+  numericValue      Float     @default(0)
+  formulaExpression String?
+  unit              String?
+  effectiveFrom     DateTime  @default(now())
+  effectiveTo       DateTime?
+  isActive          Boolean   @default(true)
+  createdById       String?
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  @@index([scope, scopeId, key])
+  @@index([key, isActive])
+}
+
+model PricingRule {
+  id                  String    @id @default(uuid())
+  code                String    @unique
+  name                String
+  description         String?
+  priority            Int       @default(100) // Küçük sayı yüksek öncelik
+  conflictResolution  String    @default("stack") // stack | highest_priority | exclusive | best_for_customer
+  conditionsJson      String    // JSON: { customerSegments?, campaignCode?, firstOrderOnly?, minQuantity?, minSubtotal?, pricingModels?, currencies? }
+  effectType          String    // discount_percent | discount_amount | surcharge_percent | surcharge_amount | free_shipping
+  effectValue         Float     @default(0)
+  effectCurrency      String    @default("TRY")
+  effectiveFrom       DateTime?
+  effectiveTo         DateTime?
+  appliedCount        Int       @default(0)
+  isActive            Boolean   @default(true)
+  createdById         String?
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+
+  @@index([isActive, priority])
+}
+
+model TemplateCategory {
+  id          String   @id @default(uuid())
+  code        String   @unique
+  name        String
+  description String?
+  icon        String?
+  sortOrder   Int      @default(0)
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  templates CalcTemplate[]
+}
+
+model CalcTemplate {
+  id                        String   @id @default(uuid())
+  code                      String   @unique
+  name                      String
+  description               String?
+  categoryId                String?
+  sector                    String   @default("Genel")
+  pricingModel              String   @default("fixed")
+  currency                  String   @default("TRY")
+  isPublic                  Boolean  @default(true)
+  isSystem                  Boolean  @default(false)
+  publishedById             String?
+  ownerUserId               String?
+  branchId                  String?
+  defaultLinesJson          String   @default("[]")
+  defaultCostComponentsJson String   @default("[]")
+  defaultVariablesJson      String   @default("[]")
+  formulasJson              String   @default("{}")
+  roundingConfigJson        String?
+  notes                     String?
+  usageCount                Int      @default(0)
+  isActive                  Boolean  @default(true)
+  createdAt                 DateTime @default(now())
+  updatedAt                 DateTime @updatedAt
+
+  category           TemplateCategory?   @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  questionnaireForms QuestionnaireForm[]
+
+  @@index([categoryId, isActive])
+  @@index([pricingModel, isActive])
+  @@index([isPublic, ownerUserId])
+}
+
+model QuestionnaireForm {
+  id          String   @id @default(uuid())
+  templateId  String
+  code        String   @unique
+  name        String
+  description String?
+  isActive    Boolean  @default(true)
+  createdById String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  template  CalcTemplate @relation(fields: [templateId], references: [id], onDelete: Cascade)
+  questions Question[]
+
+  @@index([templateId, isActive])
+}
+
+model Question {
+  id                   String   @id @default(uuid())
+  formId               String
+  code                 String
+  label                String
+  helpText             String?
+  questionType         String   // number | select | multi_select | boolean | dimension
+  variableKey          String
+  optionsJson          String?
+  conditionalLogicJson String?
+  lineMappingJson      String?
+  unit                 String?
+  minValue             Float?
+  maxValue             Float?
+  defaultValue         String?
+  isRequired           Boolean  @default(false)
+  sortOrder            Int      @default(0)
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+
+  form QuestionnaireForm @relation(fields: [formId], references: [id], onDelete: Cascade)
+
+  @@index([formId, sortOrder])
+}
+
+model CalcLine {
+  id                    String   @id @default(uuid())
+  calculationId         String
+  sortOrder             Int      @default(0)
+  lineType              String   @default("item") // item | service | bundle | subscription | fee
+  name                  String
+  description           String?
+  productId             String?
+  inventoryItemId       String?
+  bomId                 String?
+  pricingModelConfigId  String?
+  rateCardId            String?
+  bundleId              String?
+  subscriptionPlanId    String?
+  pricingModel          String   @default("fixed")
+  quantity              Float    @default(1)
+  unitCode              String   @default("ADET")
+  targetUnitCode        String?
+  unitConversionFactor  Float    @default(1)
+  width                 Float?
+  length                Float?
+  height                Float?
+  wasteFactorPercent    Float    @default(0)
+  duration              Float?
+  durationUnit          String?
+  overtimeHours         Float    @default(0)
+  weekendHours          Float    @default(0)
+  teamSize              Int      @default(1)
+  unitPrice             Float    @default(0)
+  unitCost              Float    @default(0)
+  costCurrency          String   @default("TRY")
+  discountPercent       Float    @default(0)
+  discountAmount        Float    @default(0)
+  taxRateId             String?
+  taxRatePercent        Float    @default(0)
+  withholdingRateId     String?
+  withholdingNumerator  Int?
+  withholdingDenominator Int?
+  formulaExpression     String?
+  isOptional            Boolean  @default(false)
+  isSelected            Boolean  @default(true)
+  lineNetAmount         Float    @default(0)
+  lineDiscountAmount    Float    @default(0)
+  lineTaxAmount         Float    @default(0)
+  lineWithholdingAmount Float    @default(0)
+  lineGrossAmount       Float    @default(0)
+  lineCostTotal         Float    @default(0)
+  lineProfit            Float    @default(0)
+  lineMarginPercent     Float    @default(0)
+  metadataJson          String?
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+
+  calculation CalculationHistory @relation(fields: [calculationId], references: [id], onDelete: Cascade)
+
+  @@index([calculationId, sortOrder])
 }
 
 
