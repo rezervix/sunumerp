@@ -1,6 +1,7 @@
 "use client"
 
 import React, { useCallback, useEffect, useMemo, useState } from "react"
+import Link from "next/link"
 import { useSearchParams } from "next/navigation"
 import {
   Archive,
@@ -8,6 +9,7 @@ import {
   Bell,
   BellOff,
   BookTemplate,
+  CheckSquare,
   ChevronLeft,
   ChevronRight,
   Clock,
@@ -56,6 +58,7 @@ import type {
 import { FolderTreeSidebar, type NoteQuickView } from "./FolderTreeSidebar"
 import { NoteConflictModal } from "./NoteConflictModal"
 import { NoteShareModal } from "./NoteShareModal"
+import { NoteToTaskModal } from "./NoteToTaskModal"
 import { NoteVersionHistoryModal } from "./NoteVersionHistoryModal"
 import { RecordPickerControl } from "./RecordPickerControl"
 import { RichNoteEditor, type UploadedNoteFile } from "./RichNoteEditor"
@@ -151,6 +154,12 @@ export function NotesWorkspace() {
   const [showShareModal, setShowShareModal] = useState(false)
   const [showTemplatePicker, setShowTemplatePicker] = useState(false)
   const [showSaveTemplateModal, setShowSaveTemplateModal] = useState(false)
+  const [noteToTaskState, setNoteToTaskState] = useState<{
+    open: boolean
+    mode: "single" | "checklist_bulk"
+    selectedText: string
+    checklistItems: string[]
+  }>({ open: false, mode: "single", selectedText: "", checklistItems: [] })
   const [retentionInput, setRetentionInput] = useState("30")
   const [purgingTrash, setPurgingTrash] = useState(false)
 
@@ -1459,7 +1468,59 @@ export function NotesWorkspace() {
                 mentionCandidates={candidates}
                 availableTags={tags}
                 onAttachFile={handleAttachFile}
+                onCreateTaskFromSelection={
+                  activeNote && !activeNote.isDeleted && (isSuperAdmin || hasPermission("todos", "create"))
+                    ? (selectedText) =>
+                        setNoteToTaskState({
+                          open: true,
+                          mode: "single",
+                          selectedText,
+                          checklistItems: [],
+                        })
+                    : undefined
+                }
+                onConvertChecklistToTasks={
+                  activeNote && !activeNote.isDeleted && (isSuperAdmin || hasPermission("todos", "create"))
+                    ? (items) =>
+                        setNoteToTaskState({
+                          open: true,
+                          mode: "checklist_bulk",
+                          selectedText: "",
+                          checklistItems: items,
+                        })
+                    : undefined
+                }
               />
+
+              {/* Bu Nottan Üretilen Görevler (İki Yönlü Bağ Rozetleri) */}
+              {activeNote && (activeNote.spawnedTodos?.length ?? 0) > 0 && (
+                <div className="rounded-[var(--radius-control)] border border-[var(--brand-line)] bg-[var(--brand-soft)] p-3 space-y-2">
+                  <div className="flex items-center justify-between text-xs font-semibold text-[var(--brand)]">
+                    <span className="inline-flex items-center gap-1.5">
+                      <CheckSquare className="h-3.5 w-3.5" />
+                      Bu Nottan Üretilen Görevler ({activeNote.spawnedTodos!.length})
+                    </span>
+                  </div>
+                  <div className="flex flex-wrap gap-1.5">
+                    {activeNote.spawnedTodos!.map((st) => (
+                      <Link
+                        key={st.id}
+                        href={`/dashboard/todos?id=${encodeURIComponent(st.id)}`}
+                        className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-medium transition-colors ${
+                          st.isClosed
+                            ? "border-[var(--line)] bg-[var(--ok-soft)] text-[var(--ok)] line-through"
+                            : "border-[var(--brand-line)] bg-[var(--bg)] text-[var(--text)] hover:border-[var(--brand)]"
+                        }`}
+                      >
+                        <span className="max-w-44 truncate">{st.title}</span>
+                        <span className="rounded bg-[var(--muted-bg)] px-1.5 py-0.5 text-[10px] text-[var(--text-muted)] no-underline">
+                          {st.status}
+                        </span>
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              )}
 
               {/* Ek Dosya Listesi */}
               {activeNote && (activeNote.attachments?.length ?? 0) > 0 && (
@@ -1591,6 +1652,21 @@ export function NotesWorkspace() {
         defaultFolderId={draftFolderId}
         onSaved={loadMeta}
         onClose={() => setShowSaveTemplateModal(false)}
+      />
+
+      <NoteToTaskModal
+        open={noteToTaskState.open}
+        mode={noteToTaskState.mode}
+        note={activeNote}
+        initialSelectedText={noteToTaskState.selectedText}
+        initialChecklistItems={noteToTaskState.checklistItems}
+        candidates={candidates}
+        onCreated={() => {
+          if (activeNote) openNoteById(activeNote.id)
+        }}
+        onClose={() =>
+          setNoteToTaskState({ open: false, mode: "single", selectedText: "", checklistItems: [] })
+        }
       />
 
       <NoteConflictModal

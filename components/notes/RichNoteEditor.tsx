@@ -47,6 +47,8 @@ interface RichNoteEditorProps {
   mentionCandidates?: MentionCandidateDTO[]
   availableTags?: TagDTO[]
   onAttachFile?: (file: UploadedNoteFile) => Promise<void> | void
+  onCreateTaskFromSelection?: (selectedText: string) => void
+  onConvertChecklistToTasks?: (items: string[]) => void
   compact?: boolean
 }
 
@@ -61,6 +63,8 @@ export function RichNoteEditor({
   mentionCandidates = [],
   availableTags = [],
   onAttachFile,
+  onCreateTaskFromSelection,
+  onConvertChecklistToTasks,
   compact = false,
 }: RichNoteEditorProps) {
   const editorRef = useRef<HTMLDivElement | null>(null)
@@ -70,6 +74,7 @@ export function RichNoteEditor({
   const lastEmittedHtmlRef = useRef<string>("")
 
   const [uploading, setUploading] = useState(false)
+  const [selectedSnippet, setSelectedSnippet] = useState("")
   const [linkOpen, setLinkOpen] = useState(false)
   const [linkUrl, setLinkUrl] = useState("https://")
   const [linkText, setLinkText] = useState("")
@@ -371,6 +376,30 @@ export function RichNoteEditor({
     }
   }
 
+  const captureSelectionText = () => {
+    const sel = window.getSelection()
+    if (sel && !sel.isCollapsed && editorRef.current?.contains(sel.anchorNode)) {
+      setSelectedSnippet(sel.toString().trim())
+    } else {
+      setSelectedSnippet("")
+    }
+  }
+
+  const extractUncheckedChecklistTexts = (): string[] => {
+    const el = editorRef.current
+    if (!el) return []
+    const items: string[] = []
+    const checklistLis = el.querySelectorAll('ul[data-type="checklist"] li, li')
+    checklistLis.forEach((li) => {
+      const cb = li.querySelector('input[type="checkbox"]') as HTMLInputElement | null
+      if (!cb) return
+      if (cb.checked) return
+      const txt = (li.textContent || "").trim()
+      if (txt) items.push(txt)
+    })
+    return items
+  }
+
   const toolBtnClass =
     "inline-flex items-center justify-center rounded-lg p-1.5 text-[var(--text-2)] hover:bg-[var(--muted-bg)] hover:text-[var(--text)] transition-colors disabled:opacity-40"
 
@@ -483,6 +512,49 @@ export function RichNoteEditor({
             <Hash className="h-4 w-4" />
           </button>
 
+          {onCreateTaskFromSelection && (
+            <>
+              <span className="mx-1 h-4 w-px bg-[var(--line)]" />
+              <button
+                type="button"
+                onMouseDown={(e) => {
+                  e.preventDefault()
+                  const sel = window.getSelection()?.toString().trim() || selectedSnippet
+                  onCreateTaskFromSelection(sel)
+                }}
+                className={`inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-semibold transition-colors ${
+                  selectedSnippet
+                    ? "bg-[var(--brand)] text-white hover:bg-[var(--brand-hover)]"
+                    : "border border-[var(--brand-line)] bg-[var(--brand-soft)] text-[var(--brand)] hover:bg-[var(--brand-soft-2)]"
+                }`}
+                title="Seçili metinden veya nottan görev oluştur"
+              >
+                <CheckSquare className="h-3.5 w-3.5" />
+                Görev Oluştur
+              </button>
+            </>
+          )}
+
+          {onConvertChecklistToTasks && (
+            <button
+              type="button"
+              onMouseDown={(e) => {
+                e.preventDefault()
+                const items = extractUncheckedChecklistTexts()
+                if (items.length === 0) {
+                  toast.info("Notta dönüştürülecek işaretsiz kontrol listesi maddesi bulunamadı.")
+                  return
+                }
+                onConvertChecklistToTasks(items)
+              }}
+              className="inline-flex items-center gap-1 rounded-lg border border-[var(--line)] bg-[var(--bg)] px-2 py-1 text-[11px] font-medium text-[var(--text-2)] hover:bg-[var(--muted-bg)]"
+              title="Nottaki kontrol listesi maddelerini toplu göreve çevir"
+            >
+              <List className="h-3.5 w-3.5" />
+              Listeyi Göreve Çevir
+            </button>
+          )}
+
           <div className="ml-auto flex items-center gap-0.5">
             <button type="button" onClick={() => execCmd("undo")} className={toolBtnClass} title="Geri Al">
               <Undo2 className="h-4 w-4" />
@@ -550,7 +622,11 @@ export function RichNoteEditor({
           emitChange()
           inspectTrigger()
         }}
-        onKeyUp={inspectTrigger}
+        onKeyUp={() => {
+          inspectTrigger()
+          captureSelectionText()
+        }}
+        onMouseUp={captureSelectionText}
         onKeyDown={handleKeyDown}
         onPaste={handlePaste}
         onClick={handleClick}
