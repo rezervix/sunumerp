@@ -451,6 +451,9 @@ export async function createTodo(
 
   if (input.parentId) {
     const parent = await prisma.todo.findUnique({ where: { id: input.parentId } })
+    if (!parent) {
+      throw new NotesTasksDomainError("Üst görev bulunamadı.", 404, "NOT_FOUND")
+    }
     const pAccess = await canAccess({ ctx, entityType: "todo", entity: parent, action: "read" })
     if (!pAccess.allowed) {
       throw new NotesTasksDomainError("Üst görev bulunamadı veya erişiminiz yok.", 403, "FORBIDDEN")
@@ -464,6 +467,9 @@ export async function createTodo(
 
   if (input.sourceNoteId) {
     const srcNote = await prisma.note.findUnique({ where: { id: input.sourceNoteId } })
+    if (!srcNote) {
+      throw new NotesTasksDomainError("Kaynak not bulunamadı.", 404, "NOT_FOUND")
+    }
     const nAccess = await canAccess({ ctx, entityType: "note", entity: srcNote, action: "read" })
     if (!nAccess.allowed) {
       throw new NotesTasksDomainError("Kaynak nota erişiminiz yok.", 403, "FORBIDDEN")
@@ -994,6 +1000,7 @@ export async function createTaskChecklist(
   input: { title: string; items?: Array<{ title: string; assigneeId?: string | null; dueDate?: string | null }> }
 ): Promise<TaskChecklistDTO> {
   const todo = await prisma.todo.findUnique({ where: { id: todoId } })
+  if (!todo) throw new NotesTasksDomainError("Görev bulunamadı.", 404, "NOT_FOUND")
   const access = await canAccess({ ctx, entityType: "todo", entity: todo, action: "update" })
   if (!access.allowed) {
     throw new NotesTasksDomainError("Kontrol listesi ekleme yetkiniz yok.", 403, "FORBIDDEN")
@@ -1421,6 +1428,7 @@ export async function addTaskComment(
   }
 ): Promise<TaskCommentDTO> {
   const todo = await prisma.todo.findUnique({ where: { id: todoId } })
+  if (!todo) throw new NotesTasksDomainError("Görev bulunamadı.", 404, "NOT_FOUND")
   const access = await canAccess({ ctx, entityType: "todo", entity: todo, action: "comment" })
   if (!access.allowed) {
     throw new NotesTasksDomainError(access.reason || "Bu göreve yorum ekleme yetkiniz yok.", 403, "FORBIDDEN")

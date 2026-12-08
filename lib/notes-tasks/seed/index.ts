@@ -1,0 +1,47 @@
+/**
+ * Notlar ve Yapılacaklar — Demo Seed Kayıt Defteri
+ *
+ * Mevcut `lib/logistics/seed/framework.ts` demo kilidi, yedekleme ve bütünlük doğrulama
+ * altyapısını yeniden kullanır.
+ */
+
+import {
+  executeLogisticsDemoRollback,
+  executeLogisticsDemoSeed,
+  type LogisticsSeedModule,
+} from "@/lib/logistics/seed/framework"
+import { faz1NotesTasksFoundationSeedModule } from "./faz1-temel-notlar-ve-gorevler"
+
+export const ALL_NOTES_TASKS_SEED_MODULES: readonly LogisticsSeedModule[] = [
+  faz1NotesTasksFoundationSeedModule,
+] as const
+
+function filterModules(onlyModuleKeys?: string[]): readonly LogisticsSeedModule[] {
+  if (!onlyModuleKeys || onlyModuleKeys.length === 0) return ALL_NOTES_TASKS_SEED_MODULES
+  const keySet = new Set(onlyModuleKeys)
+  return ALL_NOTES_TASKS_SEED_MODULES.filter((m) => keySet.has(m.moduleKey))
+}
+
+export async function runAllNotesTasksDemoSeeds(options?: {
+  onlyModuleKeys?: string[]
+  createBackup?: boolean
+  backupLabel?: string
+}) {
+  return await executeLogisticsDemoSeed(filterModules(options?.onlyModuleKeys), {
+    createBackup: options?.createBackup,
+    backupLabel: options?.backupLabel ?? "pre-notes-tasks-seed",
+  })
+}
+
+export function rollbackAllNotesTasksDemoSeeds(options?: {
+  onlyModuleKeys?: string[]
+  createSafetyBackup?: boolean
+  backupLabel?: string
+}) {
+  return executeLogisticsDemoRollback(filterModules(options?.onlyModuleKeys), {
+    createSafetyBackup: options?.createSafetyBackup,
+    backupLabel: options?.backupLabel ?? "pre-notes-tasks-rollback",
+  })
+}
+
+export { faz1NotesTasksFoundationSeedModule }

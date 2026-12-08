@@ -336,6 +336,7 @@ async function verifyFollowTargetAccess(
 ): Promise<{ title: string; recordType?: LinkableRecordType | null; recordId?: string | null }> {
   if (entityType === "note") {
     const note = await prisma.note.findUnique({ where: { id: entityId } })
+    if (!note) throw new NotesTasksDomainError("Not bulunamadı.", 404, "NOT_FOUND")
     const access = await canAccess({ ctx, entityType: "note", entity: note, action: "read" })
     if (!access.allowed) {
       throw new NotesTasksDomainError(access.reason || "Bu nota erişim yetkiniz yok.", 403, "FORBIDDEN")
@@ -348,6 +349,7 @@ async function verifyFollowTargetAccess(
   }
   if (entityType === "todo") {
     const todo = await prisma.todo.findUnique({ where: { id: entityId } })
+    if (!todo) throw new NotesTasksDomainError("Görev bulunamadı.", 404, "NOT_FOUND")
     const access = await canAccess({ ctx, entityType: "todo", entity: todo, action: "read" })
     if (!access.allowed) {
       throw new NotesTasksDomainError(access.reason || "Bu göreve erişim yetkiniz yok.", 403, "FORBIDDEN")
@@ -515,7 +517,7 @@ export async function markMentionRead(ctx: UserAccessContext, mentionId: string)
   })
   return {
     id: updated.id,
-    sourceType: updated.sourceType,
+    sourceType: updated.sourceType as MentionDTO["sourceType"],
     sourceId: updated.sourceId,
     mentionedUserId: updated.mentionedUserId,
     authorUserId: updated.authorUserId,

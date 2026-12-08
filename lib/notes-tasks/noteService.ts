@@ -996,6 +996,7 @@ export async function restoreNoteVersion(
   versionNumber: number
 ): Promise<ExtendedNoteDTO> {
   const note = await prisma.note.findUnique({ where: { id: noteId } })
+  if (!note) throw new NotesTasksDomainError("Not bulunamadı.", 404, "NOT_FOUND")
   const access = await canAccess({ ctx, entityType: "note", entity: note, action: "update" })
   if (!access.allowed) {
     throw new NotesTasksDomainError(access.reason || "Sürüm geri yükleme yetkiniz yok.", 403, "FORBIDDEN")
@@ -1072,6 +1073,7 @@ export async function upsertNoteShare(
   }
 ): Promise<NoteShareDTO> {
   const note = await prisma.note.findUnique({ where: { id: noteId } })
+  if (!note) throw new NotesTasksDomainError("Not bulunamadı.", 404, "NOT_FOUND")
   const access = await canAccess({ ctx, entityType: "note", entity: note, action: "share" })
   if (!access.allowed) {
     throw new NotesTasksDomainError(access.reason || "Bu notu paylaşma yetkiniz yok.", 403, "FORBIDDEN")
@@ -1221,6 +1223,7 @@ export async function addNoteAttachment(
   }
 ): Promise<NoteAttachmentDTO> {
   const note = await prisma.note.findUnique({ where: { id: noteId } })
+  if (!note) throw new NotesTasksDomainError("Not bulunamadı.", 404, "NOT_FOUND")
   const access = await canAccess({ ctx, entityType: "note", entity: note, action: "update" })
   if (!access.allowed) {
     throw new NotesTasksDomainError("Nota dosya ekleme yetkiniz yok.", 403, "FORBIDDEN")
@@ -1464,6 +1467,7 @@ export async function updateNoteFolder(
 
 export async function deleteNoteFolder(ctx: UserAccessContext, folderId: string): Promise<void> {
   const existing = await prisma.noteFolder.findUnique({ where: { id: folderId } })
+  if (!existing) throw new NotesTasksDomainError("Klasör bulunamadı.", 404, "NOT_FOUND")
   const access = await canAccess({ ctx, entityType: "folder", entity: existing, action: "delete" })
   if (!access.allowed) {
     throw new NotesTasksDomainError(access.reason || "Klasör silme yetkiniz yok.", 403, "FORBIDDEN")

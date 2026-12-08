@@ -29,3 +29,12 @@
 4. **Tekil Erişim & Kayıt Bağlantısı**: Tüm yeni uçlar `requirePermission` + tek `canAccess` (kayıt erişimi + görünürlük + rol/departman + gizli not kuralı) + `createAuditLog` kullanır. Kayıt seçici yalnızca sistemde var olan modellere bağlanır.
 5. **İzin Kodları**: `notes` (`read, create, update, delete, share`) ve `todos` (`read, create, update, delete, assign, manage_automation`) izinleri mevcut rollere varsayılanla eklenir.
 6. **Demo Seed**: `scripts/seed-demo-database.js` değiştirilmez; `lib/notes-tasks/seed/` ve `scripts/seed-notes-tasks-demo.ts` mevcut demo seed çerçevesiyle idempotent ve rollback'li çalışır.
+
+## Faz 1 Özeti (Ortak Temel — Tamamlandı)
+- **Migration & DB**: `prisma/migrations/20261208100000_notlar_gorevler_faz1_temel/{migration,rollback}.sql`, `prisma/schema.prisma`, `lib/db.ts` (Note/Todo eklemeli kolonları + 15 yeni tablo ve JSON DB koleksiyonu).
+- **Saf Tipler & Sabitler (istemci-güvenli)**: `lib/notes-tasks/types.ts`, `lib/notes-tasks/constants.ts` (tema tokenları, şablon render, `@mention` ayrıştırıcı, KVKK satır içi TC maskeleme).
+- **Ortak Sunucu Servisleri**: `lib/notes-tasks/recordLinkResolver.ts` (19 kayıt türü çözücü + picker), `accessControl.ts` (tekil `canAccess`), `eventPublisher.ts` (`ActivityEvent` + bildirim + mention + `DependencyUnblocked` + `TaskOverdue`), `noteService.ts`, `taskService.ts`, `sharedMetaService.ts`, `authHelper.ts`, `errors.ts`.
+- **İzinler**: `lib/auth/{permissions,server-permission,types}.ts` (`notes`: `read/create/update/delete/share`, `todos`: `read/create/update/delete/assign/manage_automation`).
+- **Yeni Alt API Uçları (eski `/api/notes` ve `/api/todos` korundu)**: `/api/notes/{workspace,workspace/[id],folders,templates,[id]/versions,[id]/shares,[id]/attachments}`, `/api/todos/{workspace,workspace/[id],statuses,[id]/checklists,[id]/dependencies,[id]/comments}`, `/api/notes-tasks/{records/picker,tags,follows,mentions,activity}`.
+- **Demo Seed**: `lib/notes-tasks/seed/{faz1-temel-notlar-ve-gorevler,index}.ts`, `scripts/seed-notes-tasks-demo.ts` (12 etiket, 10 wiki klasörü, 8 parametreli şablon, 6 kanban durumu, Aralık 2026 demo not/görevleri; `ntf1-*` ID, geri alınabilir).
+
