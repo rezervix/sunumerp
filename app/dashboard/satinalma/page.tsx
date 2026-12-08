@@ -16,6 +16,7 @@ import {
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { toast } from 'sonner';
 
+import { RecordContextPanel } from '@/components/notes-tasks/RecordContextPanel';
 import { ProcurementSummaryCards } from './components/ProcurementSummaryCards';
 import { CriticalStockRopTable } from './components/CriticalStockRopTable';
 import { PurchaseRequisitionsList } from './components/PurchaseRequisitionsList';
@@ -351,6 +352,14 @@ export default function SmartProcurementAndConsignmentPage() {
             <Handshake className="w-3.5 h-3.5 text-[--brand]" />
             Konsinye Stoklar ({consignmentStocks.length})
           </TabsTrigger>
+
+          <TabsTrigger
+            value="notes_tasks"
+            className="flex items-center gap-2 py-2 px-3.5 rounded-xl text-xs font-medium text-[--text-muted] hover:text-[--text] transition data-[state=active]:bg-[--brand-soft] data-[state=active]:text-[--brand] data-[state=active]:border data-[state=active]:border-[--brand-line] data-[state=active]:shadow-sm"
+          >
+            <FileCheck2 className="w-3.5 h-3.5 text-[--brand]" />
+            Notlar, Görevler & Etkinlik
+          </TabsTrigger>
         </TabsList>
 
         {/* SEKME 1: KRİTİK STOK VE EOQ/ROP */}
@@ -440,6 +449,11 @@ export default function SmartProcurementAndConsignmentPage() {
             consignmentStocks={consignmentStocks}
             onUpdated={() => fetchProcurementData(true)}
           />
+        </TabsContent>
+
+        {/* SEKME 9: NOTLAR, GÖREVLER & ETKİNLİK */}
+        <TabsContent value="notes_tasks" className="focus-visible:outline-none">
+          <RecordContextPanel recordType="purchase_order" secondaryRecordType="supplier" />
         </TabsContent>
       </Tabs>
 

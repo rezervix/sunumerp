@@ -33,6 +33,8 @@ import {
   TourProfitabilityAndExpensesTab,
 } from './components/TourProfitAgenciesAndReportsTabs';
 
+import { RecordContextPanel } from '@/components/notes-tasks/RecordContextPanel';
+
 type TourTabId =
   | 'packages'
   | 'seat_map'
@@ -40,7 +42,8 @@ type TourTabId =
   | 'resources'
   | 'profit'
   | 'agencies_guides'
-  | 'reports';
+  | 'reports'
+  | 'notes_tasks';
 
 export default function TourOperatorDashboardPage() {
   const [activeTab, setActiveTab] = useState<TourTabId>('packages');
@@ -131,6 +134,7 @@ export default function TourOperatorDashboardPage() {
     { id: 'profit', label: 'Maliyet-Kâr Analizi', icon: CreditCard },
     { id: 'agencies_guides', label: 'Acenta & Rehberler', icon: ShieldCheck, badge: agencies.length },
     { id: 'reports', label: 'Raporlar & Dışa Aktar', icon: BarChart3 },
+    { id: 'notes_tasks', label: 'Notlar, Görevler & Etkinlik', icon: Compass },
   ];
 
   return (
@@ -441,6 +445,10 @@ export default function TourOperatorDashboardPage() {
 
           {activeTab === 'reports' && (
             <TourAnalyticsAndReportsTab analytics={analytics} demoCompanyId={demoCompanyId} />
+          )}
+
+          {activeTab === 'notes_tasks' && (
+            <RecordContextPanel recordType="tour_booking" />
           )}
         </div>
       ) : (

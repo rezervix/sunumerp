@@ -37,6 +37,8 @@ import {
   RentKabisPreparationTab,
 } from './components/RentClassesKabisAndReportsTabs';
 
+import { RecordContextPanel } from '@/components/notes-tasks/RecordContextPanel';
+
 type RentTabId =
   | 'gantt'
   | 'reservations'
@@ -45,7 +47,8 @@ type RentTabId =
   | 'classes_tariffs'
   | 'customers_kvkk'
   | 'kabis'
-  | 'reports';
+  | 'reports'
+  | 'notes_tasks';
 
 export default function RentACarDashboardPage() {
   const [activeTab, setActiveTab] = useState<RentTabId>('gantt');
@@ -393,6 +396,11 @@ export default function RentACarDashboardPage() {
             label: 'Raporlar & Filo TCO Kârlılık',
             icon: BarChart3,
           },
+          {
+            id: 'notes_tasks',
+            label: 'Notlar, Görevler & Etkinlik',
+            icon: ShieldCheck,
+          },
         ].map((tab) => {
           const Icon = tab.icon;
           const active = activeTab === tab.id;
@@ -539,6 +547,10 @@ export default function RentACarDashboardPage() {
               analytics={analytics}
               demoCompanyId={demoCompanyId}
             />
+          )}
+
+          {activeTab === 'notes_tasks' && (
+            <RecordContextPanel recordType="rent_reservation" />
           )}
         </>
       )}

@@ -10,6 +10,7 @@ import { ContextualHelp } from "@/components/shared/contextual-help"
 import { mockDatabase } from "@/lib/data/mockDatabase"
 import { AnimatedNumber, StaggerContainer, StaggerItem } from "@/components/ui/motion-primitives"
 import { RmaCreateModal, type EligibleOrder } from "@/app/dashboard/omnichannel/components/RmaCreateModal"
+import { RecordContextPanel } from "@/components/notes-tasks/RecordContextPanel"
 import { safeNumber, safeText, safeCurrency, safeDate } from "@/lib/utils/safe-display"
 
 const statusColors = {
@@ -1046,6 +1047,15 @@ export default function OrdersPage() {
                   className="w-full px-4 py-2.5 bg-white border border-[--line] rounded-xl text-sm text-[--text] outline-none focus:border-[--brand] transition-all resize-none"
                 />
               </div>
+
+              {selectedOrder && (
+                <RecordContextPanel
+                  recordType="order"
+                  recordId={selectedOrder.id}
+                  recordLabel={`${selectedOrder.orderNumber} — ${selectedOrder.title}`}
+                  compact
+                />
+              )}
             </div>
 
             <div className="p-6 border-t border-[--line] bg-[--page] flex justify-end gap-3">

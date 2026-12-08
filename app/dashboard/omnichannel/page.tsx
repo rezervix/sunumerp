@@ -13,6 +13,7 @@ import {
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { toast } from 'sonner';
 
+import { RecordContextPanel } from '@/components/notes-tasks/RecordContextPanel';
 import { OmnichannelSummaryCards } from './components/OmnichannelSummaryCards';
 import { OmnichannelOrdersManager } from './components/OmnichannelOrdersManager';
 import { RmaReturnManager } from './components/RmaReturnManager';
@@ -322,6 +323,14 @@ export default function OmnichannelLogisticsAndEDocumentPage() {
             <FileText className="w-4 h-4 text-[--brand]" />
             GİB E-İrsaliye & Fatura ({eDocuments.length})
           </TabsTrigger>
+
+          <TabsTrigger
+            value="notes_tasks"
+            className="flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-medium text-[--text-muted] hover:text-[--text] transition data-[state=active]:bg-[--brand-soft] data-[state=active]:text-[--brand] data-[state=active]:border data-[state=active]:border-[--brand-line] data-[state=active]:shadow-sm"
+          >
+            <FileText className="w-4 h-4 text-[--brand]" />
+            Notlar, Görevler & Etkinlik
+          </TabsTrigger>
         </TabsList>
 
         {/* SEKME 1: SİPARİŞ KARŞILAMA VE PARÇALI SEVKİYAT */}
@@ -367,6 +376,11 @@ export default function OmnichannelLogisticsAndEDocumentPage() {
             onCloseNewModal={() => setIsEdocModalOpen(false)}
             onCreated={() => fetchOmnichannelData(true)}
           />
+        </TabsContent>
+
+        {/* SEKME 5: RMA NOTLAR, GÖREVLER & ETKİNLİK */}
+        <TabsContent value="notes_tasks" className="focus-visible:outline-none">
+          <RecordContextPanel recordType="rma" />
         </TabsContent>
       </Tabs>
     </div>

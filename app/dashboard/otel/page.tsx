@@ -37,6 +37,8 @@ import {
   HotelRoomTypesTariffsPolicyTab,
 } from './components/HotelHkKbsAllotmentAndReportsTabs';
 
+import { RecordContextPanel } from '@/components/notes-tasks/RecordContextPanel';
+
 type HotelTabId =
   | 'floor_plan'
   | 'gantt'
@@ -46,7 +48,8 @@ type HotelTabId =
   | 'allotments'
   | 'kbs'
   | 'settings'
-  | 'reports';
+  | 'reports'
+  | 'notes_tasks';
 
 export default function HotelMiniPmsDashboardPage() {
   const [activeTab, setActiveTab] = useState<HotelTabId>('floor_plan');
@@ -157,6 +160,7 @@ export default function HotelMiniPmsDashboardPage() {
     { id: 'kbs', label: 'KBS Hazırlık', icon: ShieldCheck, badge: kbsRecords.length },
     { id: 'settings', label: 'Oda Tipleri & Tarifeler', icon: Settings },
     { id: 'reports', label: 'Raporlar & KPI', icon: BarChart3 },
+    { id: 'notes_tasks', label: 'Notlar, Görevler & Etkinlik', icon: FileText },
   ];
 
   return (
@@ -496,6 +500,10 @@ export default function HotelMiniPmsDashboardPage() {
 
           {activeTab === 'reports' && (
             <HotelAnalyticsAndReportsTab analytics={analytics} demoCompanyId={demoCompanyId} />
+          )}
+
+          {activeTab === 'notes_tasks' && (
+            <RecordContextPanel recordType="hotel_reservation" />
           )}
         </div>
       ) : (

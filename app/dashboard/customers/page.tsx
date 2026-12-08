@@ -7,6 +7,7 @@ import { motion } from "framer-motion"
 import { useAuth } from "@/lib/auth/context"
 import { toast } from "sonner"
 import { NotesTab, TasksTab, ChatsTab, DocumentsTab, ContactsTab } from "./relation-tabs"
+import { RecordContextPanel } from "@/components/notes-tasks/RecordContextPanel"
 import { ContextualHelp } from "@/components/shared/contextual-help"
 import { mockDatabase } from "@/lib/data/mockDatabase"
 import { AnimatedNumber } from "@/components/ui/motion-primitives"
@@ -269,6 +270,7 @@ export default function CustomersPage() {
       { id: "satis", label: "Satış & Siparişler", icon: "shopping_cart" },
       { id: "belgeler", label: "Belgeler", icon: "folder" },
       { id: "gorevler", label: "Görevler", icon: "checklist" },
+      { id: "notlar_gorevler_erp", label: "ERP Not & Görev", icon: "fact_check" },
       { id: "kisiler", label: "İlişkili Kişiler", icon: "diversity_3" },
     ]
 
@@ -525,6 +527,13 @@ export default function CustomersPage() {
 
                {activeTab === "notlar" && <NotesTab customerId={selectedCustomer.id} />}
                {activeTab === "gorevler" && <TasksTab customerId={selectedCustomer.id} />}
+               {activeTab === "notlar_gorevler_erp" && (
+                 <RecordContextPanel
+                   recordType="customer"
+                   recordId={selectedCustomer.id}
+                   recordLabel={selectedCustomer.name}
+                 />
+               )}
                {activeTab === "sohbet" && <ChatsTab customerId={selectedCustomer.id} />}
                {activeTab === "belgeler" && <DocumentsTab customerId={selectedCustomer.id} />}
                {activeTab === "kisiler" && <ContactsTab customerId={selectedCustomer.id} />}

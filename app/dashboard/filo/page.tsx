@@ -15,6 +15,7 @@ import {
   Webhook,
 } from 'lucide-react';
 import { toast } from 'sonner';
+import { RecordContextPanel } from '@/components/notes-tasks/RecordContextPanel';
 import { FleetLiveMap } from './components/FleetLiveMap';
 import {
   FleetDocsAndPenaltiesTab,
@@ -38,7 +39,8 @@ type FiloTabId =
   | 'maintenance'
   | 'fuel'
   | 'tco'
-  | 'telematics';
+  | 'telematics'
+  | 'notes_tasks';
 
 export default function FleetDashboardPage() {
   const [activeTab, setActiveTab] = useState<FiloTabId>('map');
@@ -183,6 +185,7 @@ export default function FleetDashboardPage() {
           { id: 'fuel', label: 'Yakıt & Mutabakat', icon: CreditCard },
           { id: 'tco', label: 'Maliyet (TCO) & CO₂', icon: BarChart3 },
           { id: 'telematics', label: 'Telematik Entegrasyonları', icon: Webhook },
+          { id: 'notes_tasks', label: 'Notlar, Görevler & Etkinlik', icon: FileCheck2 },
         ].map((tab) => {
           const Icon = tab.icon;
           const active = activeTab === tab.id;
@@ -275,6 +278,10 @@ export default function FleetDashboardPage() {
 
           {activeTab === 'telematics' && (
             <FleetTelematicsTab vehicles={vehicles} telematics={telematics} isDemoMode={isDemoMode} onRefresh={() => loadSnapshot()} />
+          )}
+
+          {activeTab === 'notes_tasks' && (
+            <RecordContextPanel recordType="vehicle" />
           )}
         </>
       )}

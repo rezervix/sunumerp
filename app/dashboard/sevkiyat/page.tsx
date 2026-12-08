@@ -12,11 +12,12 @@ import {
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { AnimatedNumber, StaggerContainer, StaggerItem } from '@/components/ui/motion-primitives';
+import { RecordContextPanel } from '@/components/notes-tasks/RecordContextPanel';
 import { DispatchPlanningAndTripsTab } from './components/DispatchPlanningAndTripsTab';
 import { DispatchPodsAndAnalyticsTab } from './components/DispatchPodsAndAnalyticsTab';
 
 export default function SevkiyatVeRotaPage() {
-  const [activeTab, setActiveTab] = useState<'planning' | 'pods' | 'analytics'>('planning');
+  const [activeTab, setActiveTab] = useState<'planning' | 'pods' | 'analytics' | 'notes_tasks'>('planning');
   const [loading, setLoading] = useState<boolean>(true);
   const [refreshing, setRefreshing] = useState<boolean>(false);
   const [submitting, setSubmitting] = useState<boolean>(false);
@@ -231,6 +232,13 @@ export default function SevkiyatVeRotaPage() {
         >
           <BarChart3 className="w-3.5 h-3.5" /> Göstergeler, İş Geçmişi &amp; Adaptörler
         </button>
+        <button
+          type="button"
+          onClick={() => setActiveTab('notes_tasks')}
+          className={`px-4 py-2 rounded-full text-xs font-medium inline-flex items-center gap-1.5 transition ${ activeTab === 'notes_tasks' ? 'bg-white text-[--brand] font-semibold shadow-sm border border-[--line]' : 'text-[--text-muted] hover:text-[--text]' }`}
+        >
+          <FileCheck2 className="w-3.5 h-3.5" /> Notlar, Görevler &amp; Etkinlik
+        </button>
       </StaggerItem>
 
       {/* İçerik */}
@@ -260,6 +268,8 @@ export default function SevkiyatVeRotaPage() {
           adapterStatus={adapterStatus}
           onAction={handleAction}
         />
+      ) : activeTab === 'notes_tasks' ? (
+        <RecordContextPanel recordType="shipment" recordId={preselectedTripId} />
       ) : (
         <DispatchPodsAndAnalyticsTab
           mode="analytics"
