@@ -45,4 +45,12 @@
 - **Yeniden Kullanılabilir UI Bileşenleri (`components/notes/`)**: `RecordNotesPanel.tsx` (Faz 5'te diğer kayıt sayfalarına yerleştirilecek), `RichNoteEditor.tsx` (kütüphanesiz contentEditable + XSS + `@mention`/`@ekip` + `#etiket` + ek/görsel), `RecordPickerControl.tsx`, `FolderTreeSidebar.tsx` (sürükle-bırak), `NoteVersionHistoryModal.tsx`, `NoteShareModal.tsx`, `TemplatePickerModal.tsx`, `NoteConflictModal.tsx`, `NotesWorkspace.tsx`; `/dashboard/notes` yerinde genişletildi.
 - **Demo Seed**: `lib/notes-tasks/seed/faz2-kapsamli-notlar.ts` (`ntf2-*` ID, 54 not / toplam 60 demo not, 120 sürüm, 16 ek, 9 paylaşım, 4 çöp kutusu notu; idempotent & geri alınabilir).
 
+## Faz 3 Özeti (Yapılacaklar Çalışma Alanı — Tamamlandı)
+- **Migration & DB**: `prisma/migrations/20261208140000_gorevler_faz3_gorunum_ve_tekrar/{migration,rollback}.sql`, `Todo` eklemeli kolonları (`recurrenceSeriesId/EndDate/MaxCount/Index/SpawnedNextId`, `dailyUrgentReminder`, `lastUrgentRemindedAt`) + `TaskSavedView` tablosu ve JSON DB karşılığı.
+- **Saf Yardımcı & Otomasyon**: `lib/notes-tasks/recurrenceHelper.ts` (istemci+sunucu tekrarlama kuralı & tarih hesaplayıcı), `lib/notes-tasks/taskCronEngine.ts` + `lib/services/cronService.ts` (saatlik hatırlatıcı, acil günlük hatırlatıcı, gecikme bildirimi, tekrarlayan sonraki görev üretimi).
+- **Servis & Yeni API Uçları (eski `/api/todos` korundu)**: `taskService.ts` (409 bağımlılık engeli + otomatik engel çözümü, tek/seri güncelleme, nottan tek/toplu görev, toplu işlemler, kayıtlı görünüm); `noteService.ts` (çift yönlü `spawnedTodos`); `/api/todos/{views,bulk,from-note}`, `POST /api/notes-tasks/activity` (`record_opened`).
+- **UI & Yeniden Kullanılabilir Bileşenler (`components/tasks-workspace/`, `components/notes/NoteToTaskModal.tsx`)**: Liste (sıralama/gruplama/toplu işlem), Kanban (dinamik sütun + WIP + sürükle-bırak + buton alternatifi), Takvim (ay/hafta + sürükle-taşı + hızlı ekleme), zengin `TaskDetailDrawer`, çift yönlü Nottan Görev akışı ve Faz 5 için `RecordTasksPanel.tsx`; `/dashboard/todos` yerinde genişletildi.
+- **Demo Seed**: `lib/notes-tasks/seed/faz3-kapsamli-gorevler.ts` (`ntf3-*` ID, 78 görev / toplam 86 demo görev, 14 alt görev, 16 kontrol listesi, 51 madde, 10 bağımlılık, 10 tekrarlayan seri, 25 yorum, 6 kayıtlı görünüm; idempotent & geri alınabilir).
+
+
 

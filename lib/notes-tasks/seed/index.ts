@@ -12,10 +12,12 @@ import {
 } from "@/lib/logistics/seed/framework"
 import { faz1NotesTasksFoundationSeedModule } from "./faz1-temel-notlar-ve-gorevler"
 import { faz2ComprehensiveNotesSeedModule } from "./faz2-kapsamli-notlar"
+import { faz3ComprehensiveTasksSeedModule } from "./faz3-kapsamli-gorevler"
 
 export const ALL_NOTES_TASKS_SEED_MODULES: readonly LogisticsSeedModule[] = [
   faz1NotesTasksFoundationSeedModule,
   faz2ComprehensiveNotesSeedModule,
+  faz3ComprehensiveTasksSeedModule,
 ] as const
 
 function filterModules(onlyModuleKeys?: string[]): readonly LogisticsSeedModule[] {
@@ -46,4 +48,8 @@ export function rollbackAllNotesTasksDemoSeeds(options?: {
   })
 }
 
-export { faz1NotesTasksFoundationSeedModule, faz2ComprehensiveNotesSeedModule }
+export {
+  faz1NotesTasksFoundationSeedModule,
+  faz2ComprehensiveNotesSeedModule,
+  faz3ComprehensiveTasksSeedModule,
+}
