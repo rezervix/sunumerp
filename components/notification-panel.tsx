@@ -6,6 +6,7 @@ import { ScrollArea } from "@/components/ui/scroll-area"
 import { Separator } from "@/components/ui/separator"
 import { Badge } from "@/components/ui/badge"
 import { LogisticsNotificationPrefsPanel } from "@/components/shared/logistics-notification-prefs-panel"
+import { NotesTasksNotificationPrefsSection } from "@/components/notes-tasks/NotesTasksNotificationPrefsSection"
 import { IconBell, IconCheck, IconSettings } from "@/components/ui/app-icons"
 import { safeDate, safeText } from "@/lib/utils/safe-display"
 
@@ -14,6 +15,7 @@ interface Notification {
   title: string
   message: string
   type: string
+  moduleType?: string | null
   isRead: boolean
   link?: string
   createdAt: string
@@ -23,6 +25,7 @@ export function NotificationCenter() {
   const [notifications, setNotifications] = useState<Notification[]>([])
   const [open, setOpen] = useState(false)
   const [activeView, setActiveView] = useState<"list" | "prefs">("list")
+  const [moduleFilter, setModuleFilter] = useState<"all" | "notes_tasks" | "other">("all")
 
   useEffect(() => {
     loadNotifications()
@@ -62,6 +65,12 @@ export function NotificationCenter() {
   }
 
   const unreadCount = notifications.filter((n) => !n.isRead).length
+  const filteredNotifications = notifications.filter((n) => {
+    const isNt = n.moduleType === "notes" || n.moduleType === "todos"
+    if (moduleFilter === "notes_tasks") return isNt
+    if (moduleFilter === "other") return !isNt
+    return true
+  })
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
@@ -117,13 +126,39 @@ export function NotificationCenter() {
           </div>
         </div>
 
+        {activeView === "list" && notifications.length > 0 && (
+          <div className="flex items-center gap-1 border-b border-[var(--line-soft)] bg-[var(--bg)] px-3 py-1.5 text-[11px]">
+            {[
+              { k: "all" as const, label: "Tümü" },
+              { k: "notes_tasks" as const, label: "Not & Görev" },
+              { k: "other" as const, label: "Diğer" },
+            ].map((f) => (
+              <button
+                key={f.k}
+                type="button"
+                onClick={() => setModuleFilter(f.k)}
+                className={`rounded-full px-2.5 py-0.5 font-semibold transition-colors cursor-pointer ${
+                  moduleFilter === f.k
+                    ? "bg-[var(--brand-soft)] text-[var(--brand)]"
+                    : "text-[var(--text-muted)] hover:bg-[var(--muted-bg)]"
+                }`}
+              >
+                {f.label}
+              </button>
+            ))}
+          </div>
+        )}
+
         <ScrollArea className="max-h-[400px]">
           {activeView === "prefs" ? (
-            <LogisticsNotificationPrefsPanel
-              compact
-              onNotificationsRefreshed={loadNotifications}
-            />
-          ) : notifications.length === 0 ? (
+            <div>
+              <LogisticsNotificationPrefsPanel
+                compact
+                onNotificationsRefreshed={loadNotifications}
+              />
+              <NotesTasksNotificationPrefsSection />
+            </div>
+          ) : filteredNotifications.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-10 gap-2">
               <div className="size-9 rounded-full bg-[var(--muted-bg)] flex items-center justify-center text-[var(--text-muted)]">
                 <IconBell size={16} />
@@ -132,7 +167,7 @@ export function NotificationCenter() {
             </div>
           ) : (
             <div>
-              {notifications.map((n, idx) => (
+              {filteredNotifications.map((n, idx) => (
                 <div key={n.id}>
                   {idx > 0 && <Separator />}
                   <div
@@ -151,11 +186,18 @@ export function NotificationCenter() {
                       <span className="absolute left-2 top-1/2 -translate-y-1/2 size-1.5 rounded-full bg-[var(--brand)]" />
                     )}
                     <div className="pl-2.5">
-                      <p
-                        className={`text-xs leading-snug ${ !n.isRead ? "font-semibold text-[var(--text)]" : "text-[var(--text-2)]" }`}
-                      >
-                        {safeText(n.title, "Bildirim")}
-                      </p>
+                      <div className="flex items-center justify-between gap-1.5">
+                        <p
+                          className={`text-xs leading-snug ${ !n.isRead ? "font-semibold text-[var(--text)]" : "text-[var(--text-2)]" }`}
+                        >
+                          {safeText(n.title, "Bildirim")}
+                        </p>
+                        {(n.moduleType === "notes" || n.moduleType === "todos") && (
+                          <span className="shrink-0 rounded-full bg-[var(--brand-soft)] px-1.5 py-0.5 text-[9px] font-semibold text-[var(--brand)]">
+                            {n.moduleType === "notes" ? "Not" : "Görev"}
+                          </span>
+                        )}
+                      </div>
                       <p className="text-[11px] text-[var(--text-muted)] mt-0.5 line-clamp-2">
                         {safeText(n.message, "")}
                       </p>

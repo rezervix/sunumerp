@@ -46,6 +46,7 @@ import {
 } from "./TaskIcons"
 import { TaskKanbanView } from "./TaskKanbanView"
 import { TaskListView } from "./TaskListView"
+import { TaskOverviewHubView } from "./TaskOverviewHubView"
 import { TaskReportsView } from "./TaskReportsView"
 import { TaskTimesheetView } from "./TaskTimesheetView"
 
@@ -247,7 +248,8 @@ export function TasksWorkspace() {
       setDrawerOpen(true)
     }
     const tabParam = searchParams?.get("tab")
-    if (tabParam === "automations" && canManageColumns) setWorkspaceTab("automations")
+    if (tabParam === "overview") setWorkspaceTab("overview")
+    else if (tabParam === "automations" && canManageColumns) setWorkspaceTab("automations")
     else if (tabParam === "timesheet") setWorkspaceTab("timesheet")
     else if (tabParam === "reports") setWorkspaceTab("reports")
   }, [searchParams, session, canManageColumns])
@@ -599,9 +601,10 @@ export function TasksWorkspace() {
         </div>
       </div>
 
-      {/* Üst Çalışma Alanı Sekmeleri (Görevler / Zaman Çizelgesi / Raporlar / Otomasyonlar) */}
+      {/* Üst Çalışma Alanı Sekmeleri (Genel Bakış / Görevler / Zaman Çizelgesi / Raporlar / Otomasyonlar) */}
       <div className="flex flex-wrap items-center gap-1.5 border-b border-[var(--line)] pb-2 text-xs">
         {[
+          { k: "overview" as const, label: "Genel Bakış", Icon: BookmarkIcon, visible: true },
           { k: "tasks" as const, label: "Görevler", Icon: List, visible: true },
           { k: "timesheet" as const, label: "Zaman Çizelgesi", Icon: TimerIcon, visible: true },
           { k: "reports" as const, label: "Performans & İş Yükü", Icon: BarChartIcon, visible: true },
@@ -625,7 +628,16 @@ export function TasksWorkspace() {
           ))}
       </div>
 
-      {workspaceTab === "automations" ? (
+      {workspaceTab === "overview" ? (
+        <TaskOverviewHubView
+          onOpenTask={(id) => {
+            setDrawerTodoId(id)
+            setDrawerIsNew(false)
+            setDrawerOpen(true)
+          }}
+          onSwitchTab={(t) => setWorkspaceTab(t)}
+        />
+      ) : workspaceTab === "automations" ? (
         <TaskAutomationsView
           statuses={statuses}
           tags={tags}

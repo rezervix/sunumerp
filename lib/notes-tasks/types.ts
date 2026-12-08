@@ -298,7 +298,7 @@ export interface MentionCandidateDTO {
 
 export type TaskViewMode = "list" | "kanban" | "calendar" | "gantt"
 
-export type TaskWorkspaceTab = "tasks" | "automations" | "timesheet" | "reports"
+export type TaskWorkspaceTab = "overview" | "tasks" | "automations" | "timesheet" | "reports"
 
 export type TaskGroupBy = "none" | "status" | "assignee" | "priority" | "record"
 
@@ -898,4 +898,52 @@ export interface TaskPerformanceReportDTO {
     completed: number
     loggedHours: number
   }>
+}
+
+export interface UnifiedSearchResultDTO {
+  query: string
+  notes: Array<{
+    id: string
+    title: string
+    snippet: string | null
+    folderName: string | null
+    isConfidential: boolean
+    linkedRecord: ExtendedNoteDTO["linkedRecord"]
+    updatedAt: string
+    href: string
+  }>
+  todos: Array<{
+    id: string
+    title: string
+    status: string
+    statusLabel: string
+    priority: ExtendedTodoDTO["priority"]
+    dueDate: string | null
+    isOverdue: boolean
+    assigneeName: string | null
+    linkedRecord: ExtendedTodoDTO["linkedRecord"]
+    href: string
+  }>
+  total: number
+}
+
+export interface NotesTasksOverviewHubDTO {
+  referenceDate: string
+  counts: {
+    assignedToMe: number
+    overdue: number
+    dueToday: number
+    upcoming7Days: number
+    unreadMentions: number
+    recentNotesCount: number
+  }
+  assignedToMe: ExtendedTodoDTO[]
+  overdueTasks: ExtendedTodoDTO[]
+  todayTasks: ExtendedTodoDTO[]
+  upcomingTasks: ExtendedTodoDTO[]
+  recentNotes: ExtendedNoteDTO[]
+  mentions: MentionDTO[]
+  recentActivities: ActivityEventDTO[]
+  isManager: boolean
+  teamWorkload: WorkloadUserRowDTO[]
 }

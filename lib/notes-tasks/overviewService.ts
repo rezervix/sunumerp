@@ -14,39 +14,9 @@ import { listNotes } from "./noteService"
 import { listActivityEvents, listMentionsForUser } from "./sharedMetaService"
 import { listTodos } from "./taskService"
 import type {
-  ActivityEventDTO,
-  ExtendedNoteDTO,
-  ExtendedTodoDTO,
-  MentionDTO,
-  WorkloadUserRowDTO,
+  NotesTasksOverviewHubDTO,
+  UnifiedSearchResultDTO,
 } from "./types"
-
-export interface UnifiedSearchResultDTO {
-  query: string
-  notes: Array<{
-    id: string
-    title: string
-    snippet: string | null
-    folderName: string | null
-    isConfidential: boolean
-    linkedRecord: ExtendedNoteDTO["linkedRecord"]
-    updatedAt: string
-    href: string
-  }>
-  todos: Array<{
-    id: string
-    title: string
-    status: string
-    statusLabel: string
-    priority: ExtendedTodoDTO["priority"]
-    dueDate: string | null
-    isOverdue: boolean
-    assigneeName: string | null
-    linkedRecord: ExtendedTodoDTO["linkedRecord"]
-    href: string
-  }>
-  total: number
-}
 
 export async function unifiedNotesTasksSearch(
   ctx: UserAccessContext,
@@ -102,27 +72,6 @@ export async function unifiedNotesTasksSearch(
     todos,
     total: notes.length + todos.length,
   }
-}
-
-export interface NotesTasksOverviewHubDTO {
-  referenceDate: string
-  counts: {
-    assignedToMe: number
-    overdue: number
-    dueToday: number
-    upcoming7Days: number
-    unreadMentions: number
-    recentNotesCount: number
-  }
-  assignedToMe: ExtendedTodoDTO[]
-  overdueTasks: ExtendedTodoDTO[]
-  todayTasks: ExtendedTodoDTO[]
-  upcomingTasks: ExtendedTodoDTO[]
-  recentNotes: ExtendedNoteDTO[]
-  mentions: MentionDTO[]
-  recentActivities: ActivityEventDTO[]
-  isManager: boolean
-  teamWorkload: WorkloadUserRowDTO[]
 }
 
 export async function buildNotesTasksOverviewHub(

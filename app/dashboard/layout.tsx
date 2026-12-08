@@ -8,6 +8,7 @@ import { motion, useReducedMotion } from "framer-motion"
 import type { Branch } from "@/lib/auth/types"
 import { useAuth } from "@/lib/auth/context"
 import { KuscuChat } from "@/components/kuscu-chat"
+import { NotesTasksQuickDrawer } from "@/components/notes-tasks/NotesTasksQuickDrawer"
 import { NotificationCenter } from "@/components/notification-panel"
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
 import {
@@ -1363,6 +1364,9 @@ export default function DashboardLayout({
 
         {/* Yüzen Asistan Butonu: "Daron AMA AI" */}
         <KuscuChat />
+
+        {/* Notlar & Görevler Hızlı Erişim Çekmecesi (Alt+K / Alt+N / Alt+G / Alt+/) */}
+        <NotesTasksQuickDrawer />
 
         {/* Teknik Destek Yüzen Widget */}
         <SupportWidget />
