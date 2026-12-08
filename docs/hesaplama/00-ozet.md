@@ -22,3 +22,11 @@
 3. **Sıfır Gömülü Vergi/Kur:** KDV, tevkifat ve döviz kurları tamamen geçerlilik tarihli veritabanı tablolarından okunur; kur için sağlayıcı adaptör arayüzü (`ManualTableExchangeRateProvider` varsayılan) kurulur.
 4. **Güvenli Formül Motoru:** `eval`/`new Function` kullanmadan tokenizer + AST (recursive descent / shunting-yard) ayrıştırıcı, uzunluk/derinlik/adım sınırı, döngüsel değişken kontrolü ve Türkçe hata konumlandırması yazılır.
 5. **Tasarım:** Yalnızca mevcut tema değişkenleri (`var(--bg)`, `var(--brand)`, `var(--line)`, `var(--ok/warn/bad)` vb.) ve mevcut UI bileşenleri kullanılır; sabit hex/px yazılmaz.
+
+## 4. Parça 1 Uygulama Özeti
+- **Migration & DB:** `prisma/migrations/20261208220000_hesaplama_motoru_v2_parca1/{migration,rollback}.sql`, `prisma/schema.prisma` (+20 tablo, `CalculationHistory` additive v2 alanları) ve `lib/db.ts` JSON DB koleksiyonları.
+- **Saf Motor & Test:** `lib/calculator/engine/{types,money,formula,rules,calculator,index}.ts` (7 fiyat modeli + karma, kuruş aritmetiği, eval'siz güvenli formül ayrıştırıcı, kural motoru, ters hesap, ne-olurdu, kur duyarlılığı, anket motoru); `scripts/test-hesaplama-motoru.ts` (80/80 başarılı).
+- **Sunucu & API'ler:** `lib/calculator/server/{authAndMasking,exchangeRateProvider,calcServerService}.ts` ve `/api/calculator/v2/{bootstrap,calculate,calculations,calculations/[id],templates,settings,formula-validate}` (oturum+yetki+audit+Zod+maliyet gizleme+KVKK maskeleme). Eski `/api/calculator/*` değişmedi.
+- **Arayüz (Yerinde Genişletme):** `app/dashboard/hesaplama-araci/page.tsx` ve `components/{types,FormulaEditorBox,TemplatesAndQuestionnaireTab,RulesAndVariablesTab,SettingsTab,HistoryAndLegacyTab}.tsx` (tema değişkenleriyle, eski v1 kayıtları destekli).
+- **Demo Seed:** `lib/calculator/seed/{faz1-hesaplama-motoru,index}.ts` + `scripts/seed-hesaplama-demo.ts` (249 kayıt: 10 şablon, 4 soru formu, 67 kur, 14 değişken, 7 kural, 22 örnek hesap; 2. çalıştırmada 0 ekleme).
+- **Parça 2 Notları:** Sürümleme (`versionNo` mevcut), marj eşiği altı onay akışı (`marginWarning` hazır), teklif PDF/yazdırma, sipariş/fatura dönüşümü ve dış paylaşım token'ı Parça 2'de bu v2 API ve `CalculationHistory`/`CalcLine` tabloları üzerine eklenecektir.
