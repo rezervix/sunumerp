@@ -35,6 +35,7 @@ import {
   type NotesTasksShortcutMap,
 } from "@/lib/notes-tasks/shortcutConfig"
 import type {
+  AiNaturalQueryOutput,
   LinkableRecordType,
   NotesTasksOverviewHubDTO,
   ResolvedRecordSummary,
@@ -51,8 +52,11 @@ import {
   Search,
   SettingsIcon,
   X,
+  ZapIcon,
 } from "@/components/tasks-workspace/TaskIcons"
+import { AiConsentModal } from "./AiConsentModal"
 import { ShortcutHelpModal } from "./ShortcutHelpModal"
+import { useAiAvailability } from "./useAiAvailability"
 
 const SHORTCUT_CACHE_KEY = "sunum_erp_notes_tasks_shortcuts_v1"
 
@@ -81,11 +85,46 @@ export function NotesTasksQuickDrawer() {
   const [overview, setOverview] = useState<NotesTasksOverviewHubDTO | null>(null)
   const [loadingOverview, setLoadingOverview] = useState(false)
 
-  // Birleşik arama
+  // Birleşik arama & Faz 6 Doğal Dilde Sorgu ("Ara / Sor")
   const [searchQ, setSearchQ] = useState("")
   const [searchRes, setSearchRes] = useState<UnifiedSearchResultDTO | null>(null)
   const [searching, setSearching] = useState(false)
   const searchInputRef = useRef<HTMLInputElement | null>(null)
+
+  const { status: aiStatus, showAiButtons, isDemoEnv, acceptConsent } = useAiAvailability()
+  const [searchMode, setSearchMode] = useState<"search" | "ask">("search")
+  const [aiQuestion, setAiQuestion] = useState("")
+  const [aiQueryLoading, setAiQueryLoading] = useState(false)
+  const [aiQueryResult, setAiQueryResult] = useState<AiNaturalQueryOutput | null>(null)
+  const [aiConsentOpen, setAiConsentOpen] = useState(false)
+
+  const runAiNaturalQuery = async (customQuestion?: string) => {
+    const q = (customQuestion ?? aiQuestion).trim()
+    if (!q) return
+    if (customQuestion) setAiQuestion(customQuestion)
+    setAiQueryLoading(true)
+    try {
+      const res = await fetch("/api/notes-tasks/ai/assist", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ purpose: "nl_query", question: q }),
+      })
+      const json = await res.json().catch(() => ({}))
+      if (res.status === 428 && json?.code === "CONSENT_REQUIRED") {
+        setAiConsentOpen(true)
+        return
+      }
+      if (!res.ok) {
+        toast.error(json?.error || "Sorgu çalıştırılamadı.")
+        return
+      }
+      setAiQueryResult(json as AiNaturalQueryOutput)
+    } catch {
+      toast.error("Yapay zeka sorgu servisine ulaşılamadı.")
+    } finally {
+      setAiQueryLoading(false)
+    }
+  }
 
   // Hızlı yeni not formu
   const [noteTitle, setNoteTitle] = useState("")
@@ -550,7 +589,120 @@ export function NotesTasksQuickDrawer() {
                 </form>
               ) : tab === "search" ? (
                 <div className="space-y-4">
-                  {!searchQ.trim() ? (
+                  {/* Ara / Sor (AI) Mod Seçici — API/demo yoksa Sor (AI) gizli */}
+                  {showAiButtons && (
+                    <div className="inline-flex w-full rounded-lg border border-[var(--line)] bg-[var(--page)] p-0.5 text-[11px]">
+                      <button
+                        type="button"
+                        onClick={() => setSearchMode("search")}
+                        className={`flex-1 rounded-md py-1.5 font-semibold transition-colors ${
+                          searchMode === "search"
+                            ? "bg-[var(--brand)] text-white"
+                            : "text-[var(--text-2)] hover:text-[var(--text)]"
+                        }`}
+                      >
+                        Klasik Arama
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setSearchMode("ask")}
+                        className={`inline-flex flex-1 items-center justify-center gap-1 rounded-md py-1.5 font-semibold transition-colors ${
+                          searchMode === "ask"
+                            ? "bg-[var(--brand)] text-white"
+                            : "text-[var(--text-2)] hover:text-[var(--text)]"
+                        }`}
+                      >
+                        <ZapIcon className="h-3 w-3" />
+                        Doğal Dilde Sor (AI)
+                      </button>
+                    </div>
+                  )}
+
+                  {showAiButtons && searchMode === "ask" ? (
+                    <div className="space-y-3">
+                      <form
+                        onSubmit={(e) => {
+                          e.preventDefault()
+                          runAiNaturalQuery()
+                        }}
+                        className="flex gap-1.5"
+                      >
+                        <input
+                          type="text"
+                          value={aiQuestion}
+                          onChange={(e) => setAiQuestion(e.target.value)}
+                          placeholder="Örn: Geciken görevlerim neler?"
+                          className="flex-1 rounded-lg border border-[var(--line)] bg-[var(--page)] px-2.5 py-1.5 text-xs text-[var(--text)] focus:border-[var(--brand)] focus:outline-none"
+                        />
+                        <button
+                          type="submit"
+                          disabled={aiQueryLoading || !aiQuestion.trim()}
+                          className="rounded-lg bg-[var(--brand)] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[var(--brand-hover)] disabled:opacity-50"
+                        >
+                          {aiQueryLoading ? "…" : "Sor"}
+                        </button>
+                      </form>
+
+                      <div className="flex flex-wrap gap-1">
+                        {[
+                          "Geciken görevlerim neler?",
+                          "Bu ay en çok görev bende hangi müşteri?",
+                          "Yaklaşan görevlerim",
+                          "Bekleyen veya bağımlı işlerim",
+                        ].map((example) => (
+                          <button
+                            key={example}
+                            type="button"
+                            onClick={() => runAiNaturalQuery(example)}
+                            className="rounded-full border border-[var(--line)] bg-[var(--page)] px-2 py-0.5 text-[10px] text-[var(--text-2)] hover:border-[var(--brand)] hover:text-[var(--brand)]"
+                          >
+                            {example}
+                          </button>
+                        ))}
+                      </div>
+
+                      <p className="text-[10px] text-[var(--text-muted)]">
+                        Yalnızca önceden tanımlı, yetki denetimli salt-okunur sorgu araçları kullanılır.
+                      </p>
+
+                      {aiQueryLoading ? (
+                        <div className="py-8 text-center text-[var(--text-muted)]">Yanıt hazırlanıyor…</div>
+                      ) : aiQueryResult ? (
+                        <div className="space-y-2.5 rounded-lg border border-[var(--brand-line)] bg-[var(--brand-soft)] p-3">
+                          <div className="flex flex-wrap items-center justify-between gap-1">
+                            <span className="rounded-full border border-[var(--brand-line)] bg-[var(--bg)] px-2 py-0.5 text-[10px] font-semibold text-[var(--brand)]">
+                              Araç: {aiQueryResult.toolLabel}
+                            </span>
+                            {aiQueryResult.isDemoSample && isDemoEnv && (
+                              <span className="rounded-full border border-[var(--brand-line)] bg-[var(--bg)] px-2 py-0.5 text-[10px] font-semibold text-[var(--brand)]">
+                                Örnek çıktı
+                              </span>
+                            )}
+                          </div>
+                          <p className="rounded-lg border border-[var(--line-soft)] bg-[var(--bg)] p-2.5 text-xs text-[var(--text)] leading-relaxed">
+                            {aiQueryResult.answer}
+                          </p>
+                          {aiQueryResult.items.length > 0 && (
+                            <div className="space-y-1.5">
+                              {aiQueryResult.items.map((item) => (
+                                <Link
+                                  key={`${item.kind}-${item.id}`}
+                                  href={item.href}
+                                  onClick={() => setOpen(false)}
+                                  className="block rounded-lg border border-[var(--line-soft)] bg-[var(--bg)] p-2 hover:border-[var(--brand)]"
+                                >
+                                  <div className="font-semibold text-[var(--text)]">{item.title}</div>
+                                  {item.subtitle && (
+                                    <div className="text-[10px] text-[var(--text-muted)]">{item.subtitle}</div>
+                                  )}
+                                </Link>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                      ) : null}
+                    </div>
+                  ) : !searchQ.trim() ? (
                     <div className="py-10 text-center text-[var(--text-muted)]">
                       Notlar ve görevlerde aramak için yukarıya en az bir kelime yazın.
                     </div>
@@ -799,6 +951,21 @@ export function NotesTasksQuickDrawer() {
         shortcuts={shortcuts}
         onSave={handleSaveShortcuts}
         onClose={() => setHelpOpen(false)}
+      />
+
+      <AiConsentModal
+        open={aiConsentOpen}
+        consentText={aiStatus?.consentTextTemplate || ""}
+        consentVersion={aiStatus?.consentVersion || "v1"}
+        onAccept={async () => {
+          const ok = await acceptConsent()
+          if (ok) {
+            setAiConsentOpen(false)
+            runAiNaturalQuery()
+          }
+          return ok
+        }}
+        onClose={() => setAiConsentOpen(false)}
       />
     </>
   )

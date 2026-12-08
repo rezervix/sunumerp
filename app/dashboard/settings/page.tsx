@@ -10,6 +10,7 @@ import { toast } from "sonner"
 import { extractBrandColorsFromImage, removeLogoBackground, getReadableForeground, generateDarkPaletteFromBrandColor } from "@/lib/utils/brand-engine"
 import type { SystemConfig } from "@/lib/system-config"
 import { LogisticsNotificationPrefsPanel } from "@/components/shared/logistics-notification-prefs-panel"
+import { AiAdminSettingsSection } from "@/components/notes-tasks/AiAdminSettingsSection"
 import {
   Building2,
   User,
@@ -485,7 +486,13 @@ export default function SettingsPage() {
     { id: "numbering", label: t.settings.tabs.numbering.label, description: t.settings.tabs.numbering.description, icon: Hash },
     { id: "workflows", label: t.settings.tabs.workflows.label, description: t.settings.tabs.workflows.description, icon: GitPullRequest },
     { id: "backup", label: t.settings.tabs.backup.label, description: t.settings.tabs.backup.description, icon: Database },
-    { id: "audit", label: t.settings.tabs.audit.label, description: t.settings.tabs.audit.description, icon: FileText }
+    { id: "audit", label: t.settings.tabs.audit.label, description: t.settings.tabs.audit.description, icon: FileText },
+    {
+      id: "ai_assistant",
+      label: "Yapay Zeka (Not & Görev)",
+      description: "AI aç/kapat, kota, rıza metni ve kullanım günlüğü",
+      icon: ShieldCheck,
+    }
   ], [t])
 
   // Filter tabs by search
@@ -1559,6 +1566,13 @@ export default function SettingsPage() {
                       </div>
                     )}
                   </div>
+                </div>
+              )}
+
+              {/* TAB 12B: Yapay Zeka (Not & Görev) Yönetici Ayarları */}
+              {activeTab === "ai_assistant" && (
+                <div id="panel-ai_assistant" role="tabpanel" aria-labelledby="tab-ai_assistant" className="space-y-6">
+                  <AiAdminSettingsSection />
                 </div>
               )}
 

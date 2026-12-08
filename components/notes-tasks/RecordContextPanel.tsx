@@ -15,17 +15,24 @@
  */
 
 import React, { useCallback, useEffect, useState } from "react"
+import { toast } from "sonner"
 import { RecordNotesPanel } from "@/components/notes/RecordNotesPanel"
 import { RecordTasksPanel } from "@/components/tasks-workspace/RecordTasksPanel"
 import {
   ActivityIcon,
+  AlertTriangle,
   CheckSquare,
   FileText,
+  X,
+  ZapIcon,
 } from "@/components/tasks-workspace/TaskIcons"
+import { AiConsentModal } from "./AiConsentModal"
+import { useAiAvailability } from "./useAiAvailability"
 import { LINKABLE_RECORD_META } from "@/lib/notes-tasks/constants"
 import { publishActiveRecordContext } from "@/lib/notes-tasks/pageContextBridge"
 import type {
   ActivityEventDTO,
+  AiRecordContextSummaryOutput,
   LinkableRecordType,
   ResolvedRecordSummary,
 } from "@/lib/notes-tasks/types"
@@ -76,6 +83,12 @@ export function RecordContextPanel({
 
   const [activities, setActivities] = useState<ActivityEventDTO[]>([])
   const [loadingActivity, setLoadingActivity] = useState(false)
+
+  // Faz 6: "Bu Kayıt İçin Özet" AI Bağlam Özeti (API/demo yoksa tamamen gizli)
+  const { status: aiStatus, showAiButtons, isDemoEnv, acceptConsent } = useAiAvailability()
+  const [aiSummaryLoading, setAiSummaryLoading] = useState(false)
+  const [aiSummary, setAiSummary] = useState<AiRecordContextSummaryOutput | null>(null)
+  const [aiConsentOpen, setAiConsentOpen] = useState(false)
 
   const resolvedRecordId = recordId || pickedId || null
   const resolvedLabel =
@@ -155,6 +168,40 @@ export function RecordContextPanel({
     }
   }, [activeTab, loadActivities])
 
+  useEffect(() => {
+    setAiSummary(null)
+  }, [activeRecordType, resolvedRecordId])
+
+  const handleLoadAiContextSummary = async () => {
+    if (!resolvedRecordId) return
+    setAiSummaryLoading(true)
+    try {
+      const res = await fetch("/api/notes-tasks/ai/assist", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          purpose: "record_context_summary",
+          recordType: activeRecordType,
+          recordId: resolvedRecordId,
+        }),
+      })
+      const json = await res.json().catch(() => ({}))
+      if (res.status === 428 && json?.code === "CONSENT_REQUIRED") {
+        setAiConsentOpen(true)
+        return
+      }
+      if (!res.ok) {
+        toast.error(json?.error || "Kayıt özeti oluşturulamadı.")
+        return
+      }
+      setAiSummary(json as AiRecordContextSummaryOutput)
+    } catch {
+      toast.error("Yapay zeka servisine bağlanılamadı.")
+    } finally {
+      setAiSummaryLoading(false)
+    }
+  }
+
   const typeLabel = LINKABLE_RECORD_META[activeRecordType]?.label || activeRecordType
 
   return (
@@ -202,6 +249,18 @@ export function RecordContextPanel({
               ))}
             </div>
           )}
+
+          {resolvedRecordId && showAiButtons && (
+            <button
+              type="button"
+              disabled={aiSummaryLoading}
+              onClick={handleLoadAiContextSummary}
+              className="inline-flex items-center gap-1 rounded-lg border border-[var(--brand-line)] bg-[var(--brand-soft)] px-2.5 py-1 text-[11px] font-semibold text-[var(--brand)] hover:opacity-90 disabled:opacity-50"
+            >
+              <ZapIcon className="h-3 w-3" />
+              {aiSummaryLoading ? "Özetleniyor…" : "Bu Kayıt İçin Özet"}
+            </button>
+          )}
         </div>
 
         {/* Modül sayfasındayken kayıt seçici */}
@@ -233,6 +292,85 @@ export function RecordContextPanel({
           </span>
         )}
       </div>
+
+      {/* AI Kayıt Bağlam Özeti Paneli */}
+      {aiSummary && (
+        <div className="border-b border-[var(--brand-line)] bg-[var(--brand-soft)] px-4 py-3 text-xs space-y-2.5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center gap-1.5 font-bold text-[var(--brand)]">
+              <ZapIcon className="h-3.5 w-3.5" />
+              Kayıt Bağlam Özeti
+              <span className="text-[10px] font-normal text-[var(--text-muted)]">
+                ({aiSummary.notesAnalyzedCount} not, {aiSummary.tasksAnalyzedCount} görev incelendi)
+              </span>
+              {aiSummary.isDemoSample && isDemoEnv && (
+                <span className="rounded-full border border-[var(--brand-line)] bg-[var(--bg)] px-2 py-0.5 text-[10px] font-semibold">
+                  Örnek çıktı
+                </span>
+              )}
+            </div>
+            <button
+              type="button"
+              onClick={() => setAiSummary(null)}
+              aria-label="Özeti kapat"
+              className="text-[var(--text-muted)] hover:text-[var(--text)]"
+            >
+              <X className="h-3.5 w-3.5" />
+            </button>
+          </div>
+
+          <p className="rounded-lg border border-[var(--line-soft)] bg-[var(--bg)] p-2.5 text-[var(--text)] leading-relaxed">
+            {aiSummary.summary}
+          </p>
+
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+            {aiSummary.recurringTopics.length > 0 && (
+              <div className="rounded-lg border border-[var(--line-soft)] bg-[var(--bg)] p-2.5 space-y-1">
+                <div className="text-[11px] font-bold text-[var(--text-2)]">Tekrar Eden Konular</div>
+                <div className="flex flex-wrap gap-1">
+                  {aiSummary.recurringTopics.map((topic, idx) => (
+                    <span
+                      key={idx}
+                      className="rounded-full border border-[var(--line)] bg-[var(--page)] px-2 py-0.5 text-[10px] font-medium text-[var(--text)]"
+                    >
+                      {topic}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {aiSummary.openRisks.length > 0 && (
+              <div className="rounded-lg border border-[var(--line-soft)] bg-[var(--bg)] p-2.5 space-y-1">
+                <div className="flex items-center gap-1 text-[11px] font-bold text-[var(--bad)]">
+                  <AlertTriangle className="h-3 w-3" /> Açık Riskler & Takip Noktaları
+                </div>
+                <ul className="list-disc space-y-0.5 pl-4 text-[11px] text-[var(--text-2)]">
+                  {aiSummary.openRisks.map((risk, idx) => (
+                    <li key={idx}>{risk}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
+
+          {aiSummary.similarRecords.length > 0 && (
+            <div className="rounded-lg border border-[var(--line-soft)] bg-[var(--bg)] p-2.5 space-y-1">
+              <div className="text-[11px] font-bold text-[var(--text-2)]">Benzer Kayıtlar</div>
+              <div className="flex flex-wrap gap-1.5">
+                {aiSummary.similarRecords.map((sim, idx) => (
+                  <span
+                    key={`${sim.recordId}-${idx}`}
+                    className="rounded-lg border border-[var(--line)] bg-[var(--page)] px-2 py-1 text-[10px] text-[var(--text)]"
+                  >
+                    <strong>{sim.label}</strong> — {sim.reason}
+                  </span>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      )}
 
       {/* Sekme İçeriği */}
       <div className="p-4">
@@ -301,6 +439,20 @@ export function RecordContextPanel({
           </div>
         )}
       </div>
+      <AiConsentModal
+        open={aiConsentOpen}
+        consentText={aiStatus?.consentTextTemplate || ""}
+        consentVersion={aiStatus?.consentVersion || "v1"}
+        onAccept={async () => {
+          const ok = await acceptConsent()
+          if (ok) {
+            setAiConsentOpen(false)
+            handleLoadAiContextSummary()
+          }
+          return ok
+        }}
+        onClose={() => setAiConsentOpen(false)}
+      />
     </div>
   )
 }

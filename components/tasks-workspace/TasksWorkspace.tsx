@@ -21,6 +21,7 @@ import type {
   TaskViewMode,
   TaskWorkspaceTab,
 } from "@/lib/notes-tasks/types"
+import { AiNaturalTaskBar } from "./AiNaturalTaskBar"
 import { TaskAutomationsView } from "./TaskAutomationsView"
 import { TaskCalendarView } from "./TaskCalendarView"
 import { TaskDetailDrawer } from "./TaskDetailDrawer"
@@ -713,6 +714,11 @@ export function TasksWorkspace() {
           <div className="text-lg font-bold text-[var(--ok)]">{stats.done}</div>
         </div>
       </div>
+
+      {/* Doğal Dilde Görev Oluşturma (API/demo yoksa gizli) */}
+      {canCreate && (
+        <AiNaturalTaskBar candidates={candidates} onTaskCreated={() => loadTodos()} />
+      )}
 
       {/* Ortak Filtre Çubuğu + Kayıtlı Kişisel Görünümler */}
       <div className="rounded-[var(--radius-card)] border border-[var(--line)] bg-[var(--bg)] p-3 shadow-[var(--shadow-card)] space-y-2.5">

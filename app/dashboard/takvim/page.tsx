@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/button"
 import { getUpcomingSpecialDays, getSpecialDaysForDate, SPECIAL_DAYS, type SpecialDay } from "@/lib/data/special-days"
 import type { CalendarEvent } from "@/app/api/calendar/events/route"
 import { mockDatabase } from "@/lib/data/mockDatabase"
+import { MeetingNoteModal } from "@/components/notes-tasks/MeetingNoteModal"
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Yardımcı
@@ -279,6 +280,7 @@ export default function TakvimPage() {
   const [selectedDate, setSelectedDate] = useState<Date | null>(null)
   const [showModal, setShowModal] = useState(false)
   const [selectedEvent, setSelectedEvent] = useState<CalendarEvent | null>(null)
+  const [meetingNoteEvent, setMeetingNoteEvent] = useState<CalendarEvent | null>(null)
   const [specialDayAlertShown, setSpecialDayAlertShown] = useState(false)
   const [deleting, setDeleting] = useState(false)
 
@@ -505,7 +507,19 @@ export default function TakvimPage() {
             </div>
 
             {selectedEvent.type === "appointment" && (
-              <div className="mt-4 pt-3 border-t border-border flex gap-2">
+              <div className="mt-4 pt-3 border-t border-border flex flex-col gap-2">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  className="w-full"
+                  onClick={() => {
+                    const ev = selectedEvent
+                    setSelectedEvent(null)
+                    setMeetingNoteEvent(ev)
+                  }}
+                >
+                  Toplantı Notu Oluştur
+                </Button>
                 <Button
                   variant="destructive"
                   size="sm"
@@ -722,6 +736,20 @@ export default function TakvimPage() {
         />
       )}
       {selectedEvent && <EventDetail />}
+      {meetingNoteEvent && (
+        <MeetingNoteModal
+          open={Boolean(meetingNoteEvent)}
+          meetingId={
+            meetingNoteEvent.id.startsWith("appointment-")
+              ? meetingNoteEvent.id.replace("appointment-", "")
+              : meetingNoteEvent.id
+          }
+          meetingTitle={meetingNoteEvent.title}
+          meetingDate={meetingNoteEvent.date}
+          meetingDescription={meetingNoteEvent.description}
+          onClose={() => setMeetingNoteEvent(null)}
+        />
+      )}
     </div>
   )
 }

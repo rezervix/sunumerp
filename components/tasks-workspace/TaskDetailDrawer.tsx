@@ -19,11 +19,14 @@ import {
   type RecurrenceFrequency,
 } from "@/lib/notes-tasks/recurrenceHelper"
 import { TaskTimeTrackerSection } from "./TaskTimeTrackerSection"
+import { AiConsentModal } from "@/components/notes-tasks/AiConsentModal"
+import { useAiAvailability } from "@/components/notes-tasks/useAiAvailability"
 import { RecordPickerControl } from "@/components/notes/RecordPickerControl"
 import { RichNoteEditor } from "@/components/notes/RichNoteEditor"
 import { getTokenBadgeClass } from "@/components/notes/noteThemeHelpers"
 import type {
   ActivityEventDTO,
+  AiTaskSuggestionOutput,
   ExtendedTodoDTO,
   FollowDTO,
   MentionCandidateDTO,
@@ -151,6 +154,68 @@ export function TaskDetailDrawer({
   const [followersOpen, setFollowersOpen] = useState(false)
   const [activities, setActivities] = useState<ActivityEventDTO[]>([])
   const [uploading, setUploading] = useState(false)
+
+  // Faz 6: Görev AI Önerisi (Öncelik, Süre, İş Yükü Duyarlı Sorumlu & Etiket)
+  const {
+    status: aiStatus,
+    showAiButtons,
+    isDemoEnv: aiIsDemoEnv,
+    acceptConsent: acceptAiConsent,
+  } = useAiAvailability()
+  const [aiSuggestLoading, setAiSuggestLoading] = useState(false)
+  const [aiSuggestion, setAiSuggestion] = useState<AiTaskSuggestionOutput | null>(null)
+  const [aiConsentOpen, setAiConsentOpen] = useState(false)
+
+  const handleRequestAiSuggestion = async () => {
+    if (!title.trim() && !detail?.id) {
+      toast.error("Öneri alabilmek için önce bir görev başlığı yazın.")
+      return
+    }
+    setAiSuggestLoading(true)
+    try {
+      const res = await fetch("/api/notes-tasks/ai/assist", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          purpose: "task_suggest",
+          todoId: detail?.id || undefined,
+          title: title.trim() || undefined,
+          description: description || undefined,
+          recordType: linkedRecord?.recordType ?? null,
+        }),
+      })
+      const json = await res.json().catch(() => ({}))
+      if (res.status === 428 && json?.code === "CONSENT_REQUIRED") {
+        setAiConsentOpen(true)
+        return
+      }
+      if (!res.ok) {
+        toast.error(json?.error || "Yapay zeka önerisi alınamadı.")
+        return
+      }
+      setAiSuggestion(json as AiTaskSuggestionOutput)
+    } catch {
+      toast.error("Yapay zeka servisine bağlanılamadı.")
+    } finally {
+      setAiSuggestLoading(false)
+    }
+  }
+
+  const handleApplyAiSuggestion = () => {
+    if (!aiSuggestion) return
+    setPriority(aiSuggestion.priority)
+    if (aiSuggestion.estimatedMinutes > 0) {
+      setEstimatedMinutes(String(aiSuggestion.estimatedMinutes))
+    }
+    if (aiSuggestion.recommendedAssigneeId) {
+      setAssigneeId(aiSuggestion.recommendedAssigneeId)
+    }
+    if (aiSuggestion.suggestedTagIds.length > 0) {
+      setTagIds((prev) => Array.from(new Set([...prev, ...aiSuggestion.suggestedTagIds])))
+    }
+    toast.success("Öneri form alanlarına aktarıldı. Kaydettiğinizde uygulanacaktır.")
+    setAiSuggestion(null)
+  }
 
   const userCandidates = candidates.filter((c) => c.kind === "user")
 
@@ -808,7 +873,98 @@ export function TaskDetailDrawer({
                     Kaynak Not: {detail.sourceNote.title}
                   </Link>
                 )}
+                {!readOnly && showAiButtons && (
+                  <button
+                    type="button"
+                    disabled={aiSuggestLoading}
+                    onClick={handleRequestAiSuggestion}
+                    className="ml-auto inline-flex items-center gap-1 rounded-full border border-[var(--brand-line)] bg-[var(--brand-soft)] px-2.5 py-1 text-[11px] font-semibold text-[var(--brand)] hover:opacity-90 disabled:opacity-50"
+                  >
+                    <ZapIcon className="h-3 w-3" />
+                    {aiSuggestLoading ? "Öneri hazırlanıyor…" : "AI Öneri Al"}
+                  </button>
+                )}
               </div>
+
+              {/* AI Görev Alan Öneri Kartı (Kullanıcı onaylamadan uygulanmaz) */}
+              {aiSuggestion && !readOnly && (
+                <div className="rounded-[var(--radius-control)] border border-[var(--brand-line)] bg-[var(--brand-soft)] p-3 text-xs space-y-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex items-center gap-1.5 font-bold text-[var(--brand)]">
+                      <ZapIcon className="h-3.5 w-3.5" />
+                      Yapay Zeka Görev Önerisi (Önizleme)
+                      {aiSuggestion.isDemoSample && aiIsDemoEnv && (
+                        <span className="rounded-full border border-[var(--brand-line)] bg-[var(--bg)] px-2 py-0.5 text-[10px] font-semibold">
+                          Örnek çıktı
+                        </span>
+                      )}
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setAiSuggestion(null)}
+                      className="text-[var(--text-muted)] hover:text-[var(--text)]"
+                      aria-label="Öneriyi kapat"
+                    >
+                      <X className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 text-[11px]">
+                    <div className="rounded-lg border border-[var(--line-soft)] bg-[var(--bg)] px-2.5 py-1.5">
+                      <div className="text-[var(--text-muted)]">Önerilen Öncelik</div>
+                      <div className="font-semibold text-[var(--text)]">
+                        {TASK_PRIORITY_LABELS[aiSuggestion.priority] || aiSuggestion.priority}
+                      </div>
+                    </div>
+                    <div className="rounded-lg border border-[var(--line-soft)] bg-[var(--bg)] px-2.5 py-1.5">
+                      <div className="text-[var(--text-muted)]">Tahmini Süre</div>
+                      <div className="font-semibold text-[var(--text)]">
+                        {aiSuggestion.estimatedMinutes} dk
+                      </div>
+                    </div>
+                    <div className="rounded-lg border border-[var(--line-soft)] bg-[var(--bg)] px-2.5 py-1.5">
+                      <div className="text-[var(--text-muted)]">İş Yükü Duyarlı Sorumlu</div>
+                      <div className="font-semibold text-[var(--text)]">
+                        {aiSuggestion.recommendedAssigneeName || "Mevcut sorumlu korunabilir"}
+                      </div>
+                    </div>
+                  </div>
+                  {aiSuggestion.assigneeReason && (
+                    <p className="text-[11px] text-[var(--text-2)]">{aiSuggestion.assigneeReason}</p>
+                  )}
+                  {aiSuggestion.reasoning && (
+                    <p className="text-[11px] text-[var(--text-muted)]">{aiSuggestion.reasoning}</p>
+                  )}
+                  {aiSuggestion.suggestedTagNames.length > 0 && (
+                    <div className="flex flex-wrap items-center gap-1 text-[10px]">
+                      <span className="text-[var(--text-muted)]">Önerilen Etiketler:</span>
+                      {aiSuggestion.suggestedTagNames.map((tn) => (
+                        <span
+                          key={tn}
+                          className="rounded-full border border-[var(--line)] bg-[var(--bg)] px-2 py-0.5 font-medium text-[var(--text)]"
+                        >
+                          #{tn}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                  <div className="flex items-center justify-end gap-2 pt-1">
+                    <button
+                      type="button"
+                      onClick={() => setAiSuggestion(null)}
+                      className="rounded-lg border border-[var(--line)] bg-[var(--bg)] px-2.5 py-1 text-[11px] text-[var(--text-2)]"
+                    >
+                      Vazgeç
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleApplyAiSuggestion}
+                      className="rounded-lg bg-[var(--brand)] px-3 py-1 text-[11px] font-semibold text-white hover:bg-[var(--brand-hover)]"
+                    >
+                      Öneriyi Forma Uygula
+                    </button>
+                  </div>
+                </div>
+              )}
 
               {/* Temel Alanlar Grid */}
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
@@ -1510,6 +1666,21 @@ export function TaskDetailDrawer({
           </div>
         )}
       </div>
+
+      <AiConsentModal
+        open={aiConsentOpen}
+        consentText={aiStatus?.consentTextTemplate || ""}
+        consentVersion={aiStatus?.consentVersion || "v1"}
+        onAccept={async () => {
+          const ok = await acceptAiConsent()
+          if (ok) {
+            setAiConsentOpen(false)
+            handleRequestAiSuggestion()
+          }
+          return ok
+        }}
+        onClose={() => setAiConsentOpen(false)}
+      />
     </div>
   )
 }

@@ -56,6 +56,7 @@ import type {
   TagDTO,
 } from "@/lib/notes-tasks/types"
 import { FolderTreeSidebar, type NoteQuickView } from "./FolderTreeSidebar"
+import { NoteAiAssistBar } from "./NoteAiAssistBar"
 import { NoteConflictModal } from "./NoteConflictModal"
 import { NoteShareModal } from "./NoteShareModal"
 import { NoteToTaskModal } from "./NoteToTaskModal"
@@ -1455,6 +1456,26 @@ export function NotesWorkspace() {
                   })}
                 </div>
               </div>
+
+              {/* Yapay Zeka Not Özetle & Aksiyon Maddeleri (API/demo yoksa gizli) */}
+              {activeNote && !activeNote.isDeleted && !editorReadOnly && (
+                <NoteAiAssistBar
+                  noteId={activeNote.id}
+                  isConfidentialOrPrivate={Boolean(
+                    draftConfidential || activeNote.isConfidential || draftVisibility === "private" || activeNote.visibility === "private"
+                  )}
+                  candidates={candidates}
+                  onAppendSummaryToNote={(summaryHtml) => {
+                    setDraftContent((prev) => `${prev}${summaryHtml}`)
+                    setEditorRevisionKey(`${activeNote.id}:ai:${Date.now()}`)
+                    setDirty(true)
+                  }}
+                  onTasksCreated={() => {
+                    openNoteById(activeNote.id)
+                    loadNotes()
+                  }}
+                />
+              )}
 
               {/* Zengin Metin Editörü */}
               <RichNoteEditor
