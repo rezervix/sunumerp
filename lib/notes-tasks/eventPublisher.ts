@@ -155,8 +155,9 @@ export async function publishActivityEvent(input: PublishEventInput): Promise<vo
       ? `${actorName}: ${safeSummary}`
       : `${actorName} — ${safeTitle}`
 
+    const evTypeStr = String(input.eventType)
     const category: NotesTasksNotificationCategory =
-      input.eventType === "Mentioned"
+      evTypeStr.includes("Mention")
         ? "mention"
         : input.eventType === "TaskOverdue"
           ? "overdue"

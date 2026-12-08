@@ -166,7 +166,7 @@ export function NotesTasksQuickDrawer() {
       : fallbackRecord
         ? {
             recordType: fallbackRecord.recordType,
-            recordId: fallbackRecord.id,
+            recordId: fallbackRecord.recordId,
             label: `${fallbackRecord.code ? `${fallbackRecord.code} — ` : ""}${fallbackRecord.title}`,
           }
         : null

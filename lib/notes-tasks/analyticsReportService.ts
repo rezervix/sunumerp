@@ -18,7 +18,7 @@ import {
 import type { LogisticsReportPayload } from "@/lib/logistics/reports/constantsAndHelpers"
 import { safeJsonParse, toIsoString, toIsoStringOrNull } from "./constants"
 import { NotesTasksDomainError } from "./errors"
-import type { UserAccessContext } from "./accessControl"
+import { canAccess, type UserAccessContext } from "./accessControl"
 import type {
   KpiBreachDTO,
   TaskAnalyticsConfigDTO,
@@ -238,8 +238,38 @@ export async function buildTaskPerformanceReport(
   const roleMap = new Map<string, string>(allRoles.map((r: any) => [r.id, r.name]))
   const userById = new Map<string, any>(allUsers.map((u: any) => [u.id, u]))
 
+  // Rol/departman görünürlüğü: yönetici olmayan kullanıcılar için canAccess süzgeci uygula
+  let scopedTodos = allTodos
+  let scopedNotes = allNotes
+  if (ctx && !ctx.isSuperAdmin) {
+    const todoChecks = await Promise.all(
+      allTodos.map((t: any) => canAccess({ ctx, entityType: "todo", entity: t, action: "read" }))
+    )
+    scopedTodos = allTodos.filter((_: any, i: number) => todoChecks[i]?.allowed)
+
+    const allShares = await prisma.noteShare.findMany().catch(() => [])
+    const sharesByNote = new Map<string, any[]>()
+    for (const s of allShares) {
+      const arr = sharesByNote.get(s.noteId) ?? []
+      arr.push(s)
+      sharesByNote.set(s.noteId, arr)
+    }
+    const noteChecks = await Promise.all(
+      allNotes.map((n: any) =>
+        canAccess({
+          ctx,
+          entityType: "note",
+          entity: n,
+          action: "read",
+          preloadedShares: sharesByNote.get(n.id) ?? [],
+        })
+      )
+    )
+    scopedNotes = allNotes.filter((_: any, i: number) => noteChecks[i]?.allowed)
+  }
+
   // Tarih / kişi / departman filtreleri
-  const todos = allTodos.filter((t: any) => {
+  const todos = scopedTodos.filter((t: any) => {
     if (t.isArchived) return false
     const refDate = t.dueDate || t.createdAt
     const ms = refDate ? new Date(refDate).getTime() : fromMs
@@ -314,8 +344,8 @@ export async function buildTaskPerformanceReport(
   })
 
   const usageStats = {
-    totalNotes: allNotes.length,
-    notesWithRecord: allNotes.filter((n: any) => Boolean(n.recordType && n.recordId)).length,
+    totalNotes: scopedNotes.length,
+    notesWithRecord: scopedNotes.filter((n: any) => Boolean(n.recordType && n.recordId)).length,
     notesConvertedToTask: convertedNoteIds.size,
     tasksLinkedToRecord: todos.filter((t: any) => Boolean(t.recordType && t.recordId)).length,
     totalComments: allComments.length,

@@ -14,12 +14,14 @@ import { faz1NotesTasksFoundationSeedModule } from "./faz1-temel-notlar-ve-gorev
 import { faz2ComprehensiveNotesSeedModule } from "./faz2-kapsamli-notlar"
 import { faz3ComprehensiveTasksSeedModule } from "./faz3-kapsamli-gorevler"
 import { faz4GanttAutomationTimeReportSeedModule } from "./faz4-gantt-otomasyon-zaman-rapor"
+import { faz5ContextNotificationsPrefsSeedModule } from "./faz5-baglam-bildirim-tercih"
 
 export const ALL_NOTES_TASKS_SEED_MODULES: readonly LogisticsSeedModule[] = [
   faz1NotesTasksFoundationSeedModule,
   faz2ComprehensiveNotesSeedModule,
   faz3ComprehensiveTasksSeedModule,
   faz4GanttAutomationTimeReportSeedModule,
+  faz5ContextNotificationsPrefsSeedModule,
 ] as const
 
 function filterModules(onlyModuleKeys?: string[]): readonly LogisticsSeedModule[] {
@@ -55,4 +57,5 @@ export {
   faz2ComprehensiveNotesSeedModule,
   faz3ComprehensiveTasksSeedModule,
   faz4GanttAutomationTimeReportSeedModule,
+  faz5ContextNotificationsPrefsSeedModule,
 }

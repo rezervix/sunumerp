@@ -59,6 +59,14 @@
 - **Yeni API Uçları & UI (`components/tasks-workspace/`)**: `/api/todos/{gantt,automations,automations/[id],automations/test,time-entries,time-entries/[id],reports}`; `TaskGanttView.tsx`, `TaskTimeTrackerSection.tsx`, `TaskTimesheetView.tsx`, `TaskAutomationsView.tsx`, `TaskReportsView.tsx` (`/dashboard/todos` içinde 4. görünüm + sekmeler).
 - **Demo Seed**: `lib/notes-tasks/seed/faz4-gantt-otomasyon-zaman-rapor.ts` (`ntf4-*` ID, DB KPI eşiği, 8 şablon + 6 kural, 14 günlük, 6 otomasyon görevi, 10 kritik yollu Gantt görevi + 10 bağımlılık, 4 aşırı yük görevi, 3 aylık 58 zaman kaydı; idempotent & geri alınabilir).
 
+## Faz 5 Özeti (ERP Geneli Bağlama, Çekmece, Kısayollar, Bildirim & Genel Bakış — Tamamlandı)
+- **Migration & DB**: `prisma/migrations/20261208180000_notlar_gorevler_faz5_tercihler_ve_baglam/{migration,rollback}.sql`, `UserNotesTasksPrefs` (bildirim & klavye kısayol tercihleri) ve JSON DB karşılığı.
+- **Saf Yardımcılar & Sunucu**: `lib/notes-tasks/shortcutConfig.ts` (Alt tabanlı özelleştirilebilir kısayollar + 7 bildirim kategorisi), `lib/notes-tasks/pageContextBridge.ts` (sayfa bağlam köprüsü), `lib/notes-tasks/preferencesService.ts` (tercih süzmeli + 24sa tekrar-önlemeli bildirim dağıtıcı), `lib/notes-tasks/overviewService.ts` (yetki süzmeli birleşik arama + Genel Bakış hub); `canAccess` denetimi tüm rapor ve mention uçlarında sıkılaştırıldı.
+- **Yeni API Uçları**: `/api/notes-tasks/{preferences,search,overview}`.
+- **Yeniden Kullanılabilir Bileşenler & Yerinde Entegrasyon**: `components/notes-tasks/{NotesTasksQuickDrawer,ShortcutHelpModal,RecordContextPanel,NotesTasksNotificationPrefsSection}.tsx`, `components/tasks-workspace/TaskOverviewHubView.tsx`; `app/dashboard/layout.tsx` (tek çekmece), `components/notification-panel.tsx` (7 tercih + filtre), `/dashboard/todos` (Genel Bakış sekmesi) ve 11 ERP kayıt sayfası (`customers`, `orders`, `finance`, `filo`, `sevkiyat`, `satinalma`, `omnichannel`, `uretim/is-emirleri`, `arac-kiralama`, `otel`, `tur`) cerrahi olarak bağlandı.
+- **Demo Seed**: `lib/notes-tasks/seed/faz5-baglam-bildirim-tercih.ts` (`ntf5-*` ID, eksik iş emri/sipariş not+görevleri, 14 kayıt etkinlik akışı, 7 kategorili bildirimler ve kullanıcı tercihleri; idempotent & geri alınabilir).
+
+
 
 
 

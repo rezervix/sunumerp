@@ -80,7 +80,7 @@ export function RecordContextPanel({
   const resolvedRecordId = recordId || pickedId || null
   const resolvedLabel =
     recordLabel ||
-    pickerOptions.find((o) => o.id === resolvedRecordId)?.title ||
+    pickerOptions.find((o) => o.recordId === resolvedRecordId)?.title ||
     LINKABLE_RECORD_META[activeRecordType]?.label ||
     activeRecordType
 
@@ -96,7 +96,7 @@ export function RecordContextPanel({
         const items: ResolvedRecordSummary[] = Array.isArray(json?.data) ? json.data : []
         setPickerOptions(items)
         if (items.length > 0) {
-          setPickedId((prev) => (items.some((x) => x.id === prev) ? prev : items[0].id))
+          setPickedId((prev) => (items.some((x) => x.recordId === prev) ? prev : items[0].recordId))
         } else {
           setPickedId("")
         }
@@ -219,7 +219,7 @@ export function RecordContextPanel({
                 <option value="">{loadingOptions ? "Yükleniyor…" : "Kayıt bulunamadı"}</option>
               ) : (
                 pickerOptions.map((item) => (
-                  <option key={item.id} value={item.id}>
+                  <option key={item.recordId} value={item.recordId}>
                     {item.code ? `${item.code} — ` : ""}
                     {item.title}
                   </option>

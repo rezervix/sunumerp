@@ -35,8 +35,7 @@ export const ROUTE_TO_RECORD_TYPE: Array<{ prefix: string; recordType: LinkableR
   { prefix: "/dashboard/projects", recordType: "project", moduleLabel: "Projeler" },
   { prefix: "/dashboard/leads", recordType: "lead", moduleLabel: "Müşteri Adayları" },
   { prefix: "/dashboard/support-tickets", recordType: "support_ticket", moduleLabel: "Destek Talepleri" },
-  { prefix: "/dashboard/branches", recordType: "branch", moduleLabel: "Şubeler" },
-  { prefix: "/dashboard/stok", recordType: "stock_item", moduleLabel: "Stok Kartları" },
+  { prefix: "/dashboard/stok", recordType: "inventory_item", moduleLabel: "Stok Kartları" },
 ]
 
 export function inferRecordTypeFromPathname(pathname: string | null | undefined): {

@@ -9,11 +9,10 @@
 
 import { prisma } from "@/lib/db"
 import { createAuditLog } from "@/lib/audit"
-import {
-  createNotificationMany,
-  type CreateNotificationInput,
-} from "@/lib/services/notificationService"
+import { createNotificationMany } from "@/lib/services/notificationService"
 import { safeJsonParse, toIsoString } from "./constants"
+
+type NotificationPayloadItem = Parameters<typeof createNotificationMany>[0][number]
 import {
   mergeNotificationPrefs,
   mergeShortcutPrefs,
@@ -109,7 +108,7 @@ export async function updateUserNotesTasksPrefs(
  * aynı kullanıcıya mükerrer bildirim gönderilmesini engeller.
  */
 export async function dispatchFilteredNotesTasksNotifications(
-  items: CreateNotificationInput[],
+  items: NotificationPayloadItem[],
   category: NotesTasksNotificationCategory
 ): Promise<{ sent: number; skippedByPref: number; skippedDuplicate: number }> {
   if (!items || items.length === 0) {
@@ -118,7 +117,7 @@ export async function dispatchFilteredNotesTasksNotifications(
 
   let skippedByPref = 0
   let skippedDuplicate = 0
-  const eligible: CreateNotificationInput[] = []
+  const eligible: NotificationPayloadItem[] = []
 
   try {
     const userIds = Array.from(new Set(items.map((i) => i.userId).filter(Boolean)))

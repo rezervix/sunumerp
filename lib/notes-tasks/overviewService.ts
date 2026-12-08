@@ -8,10 +8,10 @@
 
 import { checkPermission } from "@/lib/auth/server-permission"
 import { prisma } from "@/lib/db"
-import type { UserAccessContext } from "./accessControl"
+import { canAccess, type UserAccessContext } from "./accessControl"
 import { buildTaskPerformanceReport } from "./analyticsReportService"
 import { listNotes } from "./noteService"
-import { listActivityEvents, listMentionsForUser } from "./sharedMetaService"
+import { listActivityEvents, listMyMentions } from "./sharedMetaService"
 import { listTodos } from "./taskService"
 import type {
   NotesTasksOverviewHubDTO,
@@ -100,7 +100,7 @@ export async function buildNotesTasksOverviewHub(
   const [todosRes, notesRes, mentionsRes, activitiesRes, reportRes] = await Promise.all([
     listTodos(ctx, { take: 300 }),
     canReadNotes ? listNotes(ctx, { take: 12 }) : Promise.resolve({ data: [], total: 0 }),
-    listMentionsForUser(ctx, { take: 15 }),
+    listMyMentions(ctx, false, 15),
     listActivityEvents(ctx, { take: 20 }),
     isManager ? buildTaskPerformanceReport(ctx, {}) : Promise.resolve(null),
   ])
@@ -133,15 +133,29 @@ export async function buildNotesTasksOverviewHub(
 
   const unreadMentions = mentionsRes.filter((m) => !m.isRead).length
 
-  // Yetkili olmayan gizli not/görevlerin mention'larını süz (ek güvenlik katmanı)
-  const accessibleNoteIds = new Set(
-    (await prisma.note.findMany({ where: { isDeleted: false } }))
-      .filter((n: any) => !n.isConfidential || n.userId === ctx.userId || ctx.isSuperAdmin)
-      .map((n: any) => n.id)
-  )
-  const safeMentions = mentionsRes.filter(
-    (m) => m.sourceType !== "note" || accessibleNoteIds.has(m.sourceId)
-  )
+  // Yetkili olmayan gizli/özel/departman dışı not ve görevlerin mention'larını tekil canAccess ile süz
+  const safeMentions = []
+  for (const m of mentionsRes) {
+    if (m.sourceType === "note") {
+      const note = await prisma.note.findUnique({ where: { id: m.sourceId } }).catch(() => null)
+      if (!note || note.isDeleted) continue
+      const shares = await prisma.noteShare.findMany({ where: { noteId: note.id } }).catch(() => [])
+      const acc = await canAccess({
+        ctx,
+        entityType: "note",
+        entity: note,
+        action: "read",
+        preloadedShares: shares,
+      })
+      if (!acc.allowed) continue
+    } else if (m.sourceType === "todo") {
+      const todo = await prisma.todo.findUnique({ where: { id: m.sourceId } }).catch(() => null)
+      if (!todo || todo.isDeleted) continue
+      const acc = await canAccess({ ctx, entityType: "todo", entity: todo, action: "read" })
+      if (!acc.allowed) continue
+    }
+    safeMentions.push(m)
+  }
 
   return {
     referenceDate: todayIso,
