@@ -42,7 +42,7 @@ export type FollowEntityType = "note" | "todo" | "record"
 
 export type MentionSourceType = "note" | "task_comment" | "todo"
 
-export type ActivityEntityType = "note" | "todo" | "folder" | "template"
+export type ActivityEntityType = "note" | "todo" | "folder" | "template" | "record"
 
 export type ActivityEventType =
   | "NoteCreated"

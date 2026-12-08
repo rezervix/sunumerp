@@ -17,7 +17,7 @@
 
 import { prisma } from "@/lib/db"
 import { createAuditLog } from "@/lib/audit"
-import { isDemoEnvironment } from "@/lib/logistics/seed/framework"
+import { isDemoEnvironment } from "@/lib/config/production-feature-flags"
 import { canAccess, type UserAccessContext } from "../accessControl"
 import { buildTaskPerformanceReport } from "../analyticsReportService"
 import { safeJsonParse, toIsoString } from "../constants"

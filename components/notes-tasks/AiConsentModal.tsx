@@ -13,7 +13,7 @@ interface AiConsentModalProps {
   open: boolean
   consentText: string
   consentVersion: string
-  onAccept: () => Promise<void>
+  onAccept: () => Promise<void | boolean>
   onClose: () => void
 }
 
