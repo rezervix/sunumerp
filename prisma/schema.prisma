@@ -820,6 +820,9 @@ model Todo {
   dailyUrgentReminder   Boolean   @default(false)
   lastUrgentRemindedAt  DateTime?
   estimatedMinutes      Int?
+  actualMinutes         Int       @default(0)
+  automationRuleId      String?
+  automationRunId       String?
   sourceNoteId     String?
   isWaiting        Boolean   @default(false)
   waitingReason    String?
@@ -842,12 +845,14 @@ model Todo {
   predecessorDeps TaskDependency[]  @relation("DependencySuccessor")
   successorDeps   TaskDependency[]  @relation("DependencyPredecessor")
   comments        TaskComment[]
+  timeEntries     TaskTimeEntry[]
 
   @@index([userId, isDeleted])
   @@index([assigneeId, status])
   @@index([recordType, recordId])
   @@index([parentId])
   @@index([status, sortOrder])
+  @@index([automationRuleId])
   @@index([dueDate])
   @@index([sourceNoteId])
   @@index([recurrenceSeriesId])
@@ -6933,7 +6938,7 @@ model TaskSavedView {
   id          String   @id @default(uuid())
   userId      String
   name        String
-  viewMode    String   @default("list") // list, kanban, calendar
+  viewMode    String   @default("list") // list, kanban, calendar, gantt
   filtersJson String   @default("{}")
   groupBy     String?
   sortBy      String?
@@ -6944,6 +6949,99 @@ model TaskSavedView {
   updatedAt   DateTime @updatedAt
 
   @@index([userId, isDefault])
+}
+
+model TaskAutomationRule {
+  id                String    @id @default(uuid())
+  branchId          String?
+  code              String?
+  name              String
+  description       String?
+  isActive          Boolean   @default(true)
+  isTemplate        Boolean   @default(false)
+  triggerType       String    // rent_handover_damage, finance_overdue, hotel_checkout_incomplete, rma_approved, po_overdue, po_created, vehicle_document_expiring, fleet_maintenance_opened, cron_schedule, task_completed, task_overdue
+  triggerConfigJson String    @default("{}")
+  conditionsJson    String    @default("[]")
+  actionsJson       String    @default("[]")
+  runCount          Int       @default(0)
+  lastRunAt         DateTime?
+  createdById       String?
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  runLogs TaskAutomationRunLog[]
+
+  @@index([triggerType, isActive])
+  @@index([isTemplate])
+  @@index([branchId])
+}
+
+model TaskAutomationRunLog {
+  id              String   @id @default(uuid())
+  ruleId          String
+  ruleName        String?
+  triggerType     String
+  idempotencyKey  String   @unique
+  eventEntityType String?
+  eventEntityId   String?
+  recordType      String?
+  recordId        String?
+  status          String   @default("success") // success, skipped_duplicate, skipped_condition, skipped_loop, dry_run, error
+  isDryRun        Boolean  @default(false)
+  createdTodoId   String?
+  createdNoteId   String?
+  resultSummary   String?
+  payloadJson     String?
+  errorMessage    String?
+  actorUserId     String?
+  executedAt      DateTime @default(now())
+
+  rule TaskAutomationRule @relation(fields: [ruleId], references: [id], onDelete: Cascade)
+
+  @@index([ruleId, executedAt])
+  @@index([triggerType, executedAt])
+  @@index([status])
+}
+
+model TaskTimeEntry {
+  id                 String    @id @default(uuid())
+  todoId             String
+  userId             String
+  branchId           String?
+  entryType          String    @default("timer") // timer, manual
+  status             String    @default("stopped") // running, paused, stopped
+  startedAt          DateTime  @default(now())
+  pausedAt           DateTime?
+  endedAt            DateTime?
+  accumulatedSeconds Int       @default(0)
+  durationMinutes    Int       @default(0)
+  note               String?
+  isBillable         Boolean   @default(false)
+  isDeleted          Boolean   @default(false)
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+
+  todo Todo @relation(fields: [todoId], references: [id], onDelete: Cascade)
+
+  @@index([todoId, isDeleted])
+  @@index([userId, status])
+  @@index([userId, startedAt])
+}
+
+model TaskAnalyticsConfig {
+  id                         String    @id @default(uuid())
+  branchId                   String?   @unique
+  minCompletionRatePct       Float     @default(75)
+  minOnTimeRatePct           Float     @default(70)
+  maxOverdueTasksCount       Int       @default(10)
+  defaultWeeklyCapacityHours Float     @default(40)
+  overloadThresholdPct       Float     @default(90)
+  userCapacitiesJson         String    @default("{}")
+  alertManagerUserIdsJson    String    @default("[]")
+  lastAlertSentAt            DateTime?
+  updatedById                String?
+  createdAt                  DateTime  @default(now())
+  updatedAt                  DateTime  @updatedAt
 }
 
 

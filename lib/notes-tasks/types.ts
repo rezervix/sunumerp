@@ -296,7 +296,9 @@ export interface MentionCandidateDTO {
   memberCount?: number
 }
 
-export type TaskViewMode = "list" | "kanban" | "calendar"
+export type TaskViewMode = "list" | "kanban" | "calendar" | "gantt"
+
+export type TaskWorkspaceTab = "tasks" | "automations" | "timesheet" | "reports"
 
 export type TaskGroupBy = "none" | "status" | "assignee" | "priority" | "record"
 
@@ -471,6 +473,9 @@ export interface ExtendedTodoDTO {
   dailyUrgentReminder?: boolean
   lastUrgentRemindedAt?: string | null
   estimatedMinutes: number | null
+  actualMinutes?: number
+  automationRuleId?: string | null
+  automationRunId?: string | null
   sourceNoteId: string | null
   isWaiting: boolean
   waitingReason: string | null
@@ -608,4 +613,289 @@ export interface ActivityFilterParams {
   actorUserId?: string
   take?: number
   skip?: number
+}
+
+// ── FAZ 4: OTOMASYON MOTORU, ZAMAN TAKİBİ, GANTT & PERFORMANS RAPORLARI ─────
+
+export type AutomationTriggerType =
+  | "rent_handover_damage"
+  | "finance_overdue"
+  | "hotel_checkout_incomplete"
+  | "rma_approved"
+  | "po_overdue"
+  | "po_created"
+  | "vehicle_document_expiring"
+  | "fleet_maintenance_opened"
+  | "cron_schedule"
+  | "task_completed"
+  | "task_overdue"
+
+export type AutomationConditionOperator =
+  | "equals"
+  | "not_equals"
+  | "contains"
+  | "gt"
+  | "gte"
+  | "lt"
+  | "lte"
+  | "exists"
+
+export interface AutomationCondition {
+  field: string
+  operator: AutomationConditionOperator
+  value?: string | number | boolean | null
+}
+
+export type AutomationActionType =
+  | "create_task"
+  | "add_note"
+  | "send_notification"
+  | "change_status"
+  | "add_tag"
+
+export type AutomationAssigneeMode = "user" | "role" | "record_owner"
+
+export interface AutomationAction {
+  type: AutomationActionType
+  /** create_task / add_note / send_notification */
+  titleTemplate?: string
+  descriptionTemplate?: string
+  priority?: TaskPriority
+  assigneeMode?: AutomationAssigneeMode
+  assigneeUserId?: string | null
+  assigneeRole?: string | null
+  dueInDays?: number
+  estimatedMinutes?: number | null
+  /** change_status */
+  targetStatus?: string
+  /** add_tag */
+  tagId?: string | null
+  tagSlug?: string | null
+  /** send_notification */
+  notifyRole?: string | null
+  notifyUserIds?: string[]
+}
+
+export interface AutomationTriggerConfig {
+  daysBeforeExpiry?: number
+  minDelayDays?: number
+  cronIntervalHours?: number
+  onlyHighPriority?: boolean
+}
+
+export interface TaskAutomationRuleDTO {
+  id: string
+  branchId: string | null
+  code: string | null
+  name: string
+  description: string | null
+  isActive: boolean
+  isTemplate: boolean
+  triggerType: AutomationTriggerType
+  triggerConfig: AutomationTriggerConfig
+  conditions: AutomationCondition[]
+  actions: AutomationAction[]
+  runCount: number
+  lastRunAt: string | null
+  createdById: string | null
+  createdAt: string
+  updatedAt: string
+}
+
+export type AutomationRunStatus =
+  | "success"
+  | "skipped_duplicate"
+  | "skipped_condition"
+  | "skipped_loop"
+  | "dry_run"
+  | "error"
+
+export interface TaskAutomationRunLogDTO {
+  id: string
+  ruleId: string
+  ruleName: string | null
+  triggerType: string
+  idempotencyKey: string
+  eventEntityType: string | null
+  eventEntityId: string | null
+  recordType: string | null
+  recordId: string | null
+  status: AutomationRunStatus | string
+  isDryRun: boolean
+  createdTodoId: string | null
+  createdNoteId: string | null
+  resultSummary: string | null
+  errorMessage: string | null
+  actorUserId: string | null
+  executedAt: string
+}
+
+export interface AutomationDryRunResultDTO {
+  matched: boolean
+  conditionResults: Array<{
+    field: string
+    operator: string
+    expected: unknown
+    actual: unknown
+    passed: boolean
+  }>
+  plannedActions: Array<{
+    type: AutomationActionType
+    summary: string
+    renderedTitle?: string
+    renderedDescription?: string
+    resolvedAssigneeId?: string | null
+    resolvedAssigneeName?: string | null
+    computedDueDate?: string | null
+  }>
+  samplePayload: Record<string, unknown>
+}
+
+export type TimeEntryType = "timer" | "manual"
+export type TimeEntryStatus = "running" | "paused" | "stopped"
+
+export interface TaskTimeEntryDTO {
+  id: string
+  todoId: string
+  todoTitle?: string | null
+  userId: string
+  user?: UserSummaryDTO | null
+  branchId: string | null
+  entryType: TimeEntryType
+  status: TimeEntryStatus
+  startedAt: string
+  pausedAt: string | null
+  endedAt: string | null
+  accumulatedSeconds: number
+  durationMinutes: number
+  liveSeconds: number
+  note: string | null
+  isBillable: boolean
+  canEdit: boolean
+  canDelete: boolean
+  createdAt: string
+  updatedAt: string
+}
+
+export interface TimesheetDayRowDTO {
+  date: string
+  dayLabel: string
+  totalMinutes: number
+  billableMinutes: number
+  entries: TaskTimeEntryDTO[]
+}
+
+export interface TimesheetSummaryDTO {
+  userId: string
+  userName: string
+  period: "daily" | "weekly"
+  dateFrom: string
+  dateTo: string
+  totalMinutes: number
+  billableMinutes: number
+  entryCount: number
+  days: TimesheetDayRowDTO[]
+  byTask: Array<{
+    todoId: string
+    todoTitle: string
+    estimatedMinutes: number | null
+    loggedMinutes: number
+    varianceMinutes: number | null
+  }>
+}
+
+export interface TaskAnalyticsConfigDTO {
+  id: string
+  branchId: string | null
+  minCompletionRatePct: number
+  minOnTimeRatePct: number
+  maxOverdueTasksCount: number
+  defaultWeeklyCapacityHours: number
+  overloadThresholdPct: number
+  userCapacities: Record<string, number>
+  alertManagerUserIds: string[]
+  lastAlertSentAt: string | null
+  updatedAt: string
+}
+
+export interface WorkloadUserRowDTO {
+  userId: string
+  fullName: string
+  department: string
+  roleName: string
+  openTaskCount: number
+  overdueTaskCount: number
+  completedTaskCount: number
+  estimatedOpenHours: number
+  loggedHoursInPeriod: number
+  weeklyCapacityHours: number
+  utilizationPct: number
+  loadStatus: "overloaded" | "balanced" | "idle"
+}
+
+export interface WorkloadDepartmentRowDTO {
+  department: string
+  memberCount: number
+  openTaskCount: number
+  overdueTaskCount: number
+  completedTaskCount: number
+  estimatedOpenHours: number
+  loggedHoursInPeriod: number
+  totalWeeklyCapacityHours: number
+  utilizationPct: number
+}
+
+export interface KpiBreachDTO {
+  metric: "completion_rate" | "on_time_rate" | "overdue_count"
+  label: string
+  currentValue: number
+  thresholdValue: number
+  unit: "%" | "adet"
+  message: string
+}
+
+export interface TaskPerformanceReportDTO {
+  generatedAt: string
+  dateFrom: string
+  dateTo: string
+  filters: {
+    userId: string | null
+    department: string | null
+  }
+  config: TaskAnalyticsConfigDTO
+  kpis: {
+    totalTasks: number
+    completedTasks: number
+    openTasks: number
+    overdueTasks: number
+    completionRatePct: number
+    onTimeCompletedTasks: number
+    onTimeRatePct: number
+    avgCompletionHours: number
+    automatedTasksCount: number
+    automatedTasksRatePct: number
+    totalLoggedHours: number
+    totalEstimatedHours: number
+  }
+  usageStats: {
+    totalNotes: number
+    notesWithRecord: number
+    notesConvertedToTask: number
+    tasksLinkedToRecord: number
+    totalComments: number
+    totalChecklistItems: number
+    completedChecklistItems: number
+    activeAutomationRules: number
+    automationRunsInPeriod: number
+  }
+  kpiBreaches: KpiBreachDTO[]
+  workloadByUser: WorkloadUserRowDTO[]
+  workloadByDepartment: WorkloadDepartmentRowDTO[]
+  monthlyTrend: Array<{
+    month: string
+    label: string
+    created: number
+    completed: number
+    loggedHours: number
+  }>
 }

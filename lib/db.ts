@@ -316,6 +316,10 @@ interface JsonDbData {
   taskComment?: any[]
   noteWorkspaceConfig?: any[]
   taskSavedView?: any[]
+  taskAutomationRule?: any[]
+  taskAutomationRunLog?: any[]
+  taskTimeEntry?: any[]
+  taskAnalyticsConfig?: any[]
 }
 
 const initialData: JsonDbData = {
@@ -544,7 +548,11 @@ const initialData: JsonDbData = {
   taskDependency: [],
   taskComment: [],
   noteWorkspaceConfig: [],
-  taskSavedView: []
+  taskSavedView: [],
+  taskAutomationRule: [],
+  taskAutomationRunLog: [],
+  taskTimeEntry: [],
+  taskAnalyticsConfig: []
 }
 
 const globalForJsonDb = globalThis as unknown as {
@@ -2328,7 +2336,11 @@ export const prisma = new Proxy(rawPrisma, {
       "taskDependency",
       "taskComment",
       "noteWorkspaceConfig",
-      "taskSavedView"
+      "taskSavedView",
+      "taskAutomationRule",
+      "taskAutomationRunLog",
+      "taskTimeEntry",
+      "taskAnalyticsConfig"
     ]
 
     // $queryRaw stats simülasyonu (yerel test için veritabanı kapalıyken istatistik grafiklerini çalıştırır)
