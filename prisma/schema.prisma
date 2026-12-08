@@ -885,6 +885,9 @@ model Note {
   @@index([recordType, recordId])
   @@index([folderId])
   @@index([isPinned])
+  @@index([updatedAt])
+  @@index([isDeleted, deletedAt])
+  @@index([visibility])
 }
 
 // Smart Pricing Engine (Hesaplama Araci)
@@ -6711,6 +6714,7 @@ model NoteAttachment {
   note Note @relation(fields: [noteId], references: [id], onDelete: Cascade)
 
   @@index([noteId])
+  @@index([fileName])
 }
 
 model NoteShare {
@@ -6906,6 +6910,15 @@ model TaskComment {
 
   @@index([todoId, createdAt])
   @@index([userId])
+}
+
+model NoteWorkspaceConfig {
+  id                 String   @id @default(uuid())
+  branchId           String?  @unique
+  trashRetentionDays Int      @default(30)
+  updatedById        String?
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
 }
 
 

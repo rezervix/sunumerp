@@ -1,7 +1,13 @@
 import { NextResponse } from "next/server"
 import { requireNotesContext } from "@/lib/notes-tasks/authHelper"
 import { handleNotesTasksError } from "@/lib/notes-tasks/errors"
-import { getNoteById, restoreNote, softDeleteNote, updateNote } from "@/lib/notes-tasks/noteService"
+import {
+  getNoteById,
+  permanentDeleteNote,
+  restoreNote,
+  softDeleteNote,
+  updateNote,
+} from "@/lib/notes-tasks/noteService"
 
 export async function GET(
   _req: Request,
@@ -53,6 +59,10 @@ export async function DELETE(
     if (searchParams.get("restore") === "true") {
       const restored = await restoreNote(auth.ctx, id)
       return NextResponse.json(restored)
+    }
+    if (searchParams.get("permanent") === "true") {
+      await permanentDeleteNote(auth.ctx, id)
+      return NextResponse.json({ success: true, permanent: true })
     }
     const deleted = await softDeleteNote(auth.ctx, id)
     return NextResponse.json(deleted)

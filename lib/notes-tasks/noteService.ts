@@ -31,6 +31,12 @@ import {
 } from "./constants"
 import { NotesTasksDomainError, parseOptionalDate } from "./errors"
 import { publishActivityEvent, syncMentionsAndNotify } from "./eventPublisher"
+import {
+  buildSearchSnippet,
+  extractHashtags,
+  htmlToPlainText,
+  sanitizeNoteHtml,
+} from "./htmlSanitizer"
 import { resolveRecordSummariesBatch, resolveRecordSummary } from "./recordLinkResolver"
 import {
   getTagsForEntity,
@@ -41,6 +47,7 @@ import {
 import type {
   ExtendedNoteDTO,
   LinkableRecordType,
+  MentionCandidateDTO,
   NoteAttachmentDTO,
   NoteContentFormat,
   NoteFilterParams,
@@ -50,9 +57,114 @@ import type {
   NoteShareTargetType,
   NoteTemplateDTO,
   NoteTemplateVariable,
+  NoteTrashConfigDTO,
   NoteVersionDTO,
   NoteVisibility,
+  SearchMatchField,
 } from "./types"
+
+/**
+ * İçerikte geçen #etiket ifadelerini mevcut Tag tablosuyla eşleştirir
+ * (yoksa yeni etiket oluşturur) ve verilen tagIds ile birleştirir.
+ */
+async function resolveHashtagIdsFromContent(
+  ctx: UserAccessContext,
+  content: string,
+  baseTagIds?: string[]
+): Promise<string[] | undefined> {
+  const hashtags = extractHashtags(content)
+  if (hashtags.length === 0) return baseTagIds
+
+  const allTags = await prisma.tag.findMany()
+  const bySlug = new Map<string, any>(allTags.map((t: any) => [String(t.slug).toLowerCase(), t]))
+  const merged = new Set<string>(baseTagIds ?? [])
+
+  for (const rawTag of hashtags) {
+    const slug = slugifyTr(rawTag)
+    if (!slug) continue
+    const existing = bySlug.get(slug)
+    if (existing) {
+      merged.add(existing.id)
+    } else {
+      try {
+        const createdTag = await prisma.tag.create({
+          data: {
+            name: rawTag.slice(0, 60),
+            slug,
+            colorToken: "primary",
+            category: "genel",
+            branchId: ctx.branchId ?? null,
+            createdById: ctx.userId,
+            isActive: true,
+          },
+        })
+        bySlug.set(slug, createdTag)
+        merged.add(createdTag.id)
+      } catch {
+        // Eş zamanlı aynı slug oluştuysa atla
+      }
+    }
+  }
+  return Array.from(merged)
+}
+
+export async function getTrashConfig(ctx: UserAccessContext): Promise<NoteTrashConfigDTO> {
+  const configs = await prisma.noteWorkspaceConfig.findMany()
+  const matched =
+    (ctx.branchId ? configs.find((c: any) => c.branchId === ctx.branchId) : null) ??
+    configs.find((c: any) => !c.branchId) ??
+    configs[0] ??
+    null
+  return {
+    trashRetentionDays: Number(matched?.trashRetentionDays ?? 30),
+    branchId: matched?.branchId ?? ctx.branchId ?? null,
+    updatedAt: matched ? toIsoString(matched.updatedAt) : null,
+  }
+}
+
+export async function updateTrashConfig(
+  ctx: UserAccessContext,
+  trashRetentionDays: number
+): Promise<NoteTrashConfigDTO> {
+  if (!ctx.isSuperAdmin && !ctx.isBranchAdmin) {
+    throw new NotesTasksDomainError(
+      "Çöp kutusu saklama süresini yalnızca yöneticiler değiştirebilir.",
+      403,
+      "FORBIDDEN"
+    )
+  }
+  const days = Math.round(Number(trashRetentionDays))
+  if (!Number.isFinite(days) || days < 1 || days > 365) {
+    throw new NotesTasksDomainError("Saklama süresi 1 ile 365 gün arasında olmalıdır.", 400)
+  }
+
+  const branchKey = ctx.branchId ?? null
+  const configs = await prisma.noteWorkspaceConfig.findMany()
+  const existing = configs.find((c: any) => (c.branchId ?? null) === branchKey) ?? null
+
+  const saved = existing
+    ? await prisma.noteWorkspaceConfig.update({
+        where: { id: existing.id },
+        data: { trashRetentionDays: days, updatedById: ctx.userId },
+      })
+    : await prisma.noteWorkspaceConfig.create({
+        data: { branchId: branchKey, trashRetentionDays: days, updatedById: ctx.userId },
+      })
+
+  await createAuditLog({
+    userId: ctx.userId,
+    action: "UPDATE",
+    resource: "note_trash_config",
+    resourceId: saved.id,
+    details: { trashRetentionDays: days, branchId: branchKey },
+  })
+
+  return {
+    trashRetentionDays: Number(saved.trashRetentionDays),
+    branchId: saved.branchId ?? null,
+    updatedAt: toIsoString(saved.updatedAt),
+  }
+}
 
 function normalizeTemplateDto(raw: any): NoteTemplateDTO {
   return {
@@ -104,7 +216,13 @@ function normalizeFolderDto(raw: any, noteCount = 0): NoteFolderDTO {
 export async function listNotes(
   ctx: UserAccessContext,
   filters: NoteFilterParams = {}
-): Promise<{ data: ExtendedNoteDTO[]; total: number }> {
+): Promise<{
+  data: ExtendedNoteDTO[]
+  total: number
+  page: number
+  pageSize: number
+  totalPages: number
+}> {
   // Belirli bir kayda bağlı notlar isteniyorsa önce kayıt erişimini kontrol et
   if (filters.recordType && filters.recordId) {
     const recAccess = await canAccess({
@@ -119,15 +237,27 @@ export async function listNotes(
     }
   }
 
-  const [allNotes, allShares, allFolders, allFollows, allVersions, allAttachments] =
-    await Promise.all([
-      prisma.note.findMany(),
-      prisma.noteShare.findMany(),
-      prisma.noteFolder.findMany({ where: { isDeleted: false } }),
-      prisma.follow.findMany({ where: { entityType: "note" } }),
-      prisma.noteVersion.findMany(),
-      prisma.noteAttachment.findMany(),
-    ])
+  const [
+    allNotes,
+    allShares,
+    allFolders,
+    allFollows,
+    allVersions,
+    allAttachments,
+    allTags,
+    allNoteTagLinks,
+    trashCfg,
+  ] = await Promise.all([
+    prisma.note.findMany(),
+    prisma.noteShare.findMany(),
+    prisma.noteFolder.findMany({ where: { isDeleted: false } }),
+    prisma.follow.findMany({ where: { entityType: "note" } }),
+    prisma.noteVersion.findMany(),
+    prisma.noteAttachment.findMany(),
+    prisma.tag.findMany(),
+    prisma.tagLink.findMany({ where: { entityType: "note" } }),
+    getTrashConfig(ctx),
+  ])
 
   const sharesByNote = new Map<string, any[]>()
   for (const s of allShares) {
@@ -137,6 +267,16 @@ export async function listNotes(
   }
 
   const folderById = new Map<string, any>(allFolders.map((f: any) => [f.id, f]))
+
+  const tagById = new Map<string, any>(allTags.map((t: any) => [t.id, t]))
+  const tagNamesByNote = new Map<string, string[]>()
+  for (const link of allNoteTagLinks) {
+    const tag = tagById.get(link.tagId)
+    if (!tag) continue
+    const list = tagNamesByNote.get(link.entityId) ?? []
+    list.push(String(tag.name || ""))
+    tagNamesByNote.set(link.entityId, list)
+  }
 
   const followersByNote = new Map<string, Set<string>>()
   for (const f of allFollows) {
@@ -166,7 +306,8 @@ export async function listNotes(
       targetTagId = tag?.id
     }
     if (!targetTagId) {
-      return { data: [], total: 0 }
+      const pageSize = filters.take ?? 50
+      return { data: [], total: 0, page: 1, pageSize, totalPages: 1 }
     }
     const links = await prisma.tagLink.findMany({
       where: { entityType: "note", tagId: targetTagId },
@@ -174,8 +315,22 @@ export async function listNotes(
     tagFilteredIds = new Set(links.map((l: any) => l.entityId))
   }
 
-  const qLower = (filters.query || "").trim().toLowerCase()
-  const accessibleNotes: any[] = []
+  const qRaw = (filters.query || "").trim()
+  const qLower = qRaw.toLowerCase()
+  const dateFromMs = filters.dateFrom ? new Date(filters.dateFrom).getTime() : null
+  const dateToMs = filters.dateTo
+    ? new Date(
+        filters.dateTo.length === 10 ? `${filters.dateTo}T23:59:59.999Z` : filters.dateTo
+      ).getTime()
+    : null
+
+  const accessibleNotes: Array<{
+    note: any
+    matchedIn: SearchMatchField[]
+    matchSnippet: string | null
+  }> = []
+
+  const nowMs = Date.now()
 
   for (const note of allNotes) {
     const isDeleted = Boolean(note.isDeleted)
@@ -205,13 +360,37 @@ export async function listNotes(
     if (filters.authorId && note.userId !== filters.authorId) continue
     if (tagFilteredIds && !tagFilteredIds.has(note.id)) continue
     if (filters.onlyFollowing && !followersByNote.get(note.id)?.has(ctx.userId)) continue
-    if (filters.onlySharedWithMe) {
-      if (note.userId === ctx.userId) continue
-      const nShares = sharesByNote.get(note.id) ?? []
-      if (nShares.length === 0) continue
-    }
+
+    const updatedMs = new Date(note.updatedAt).getTime()
+    if (dateFromMs && !Number.isNaN(dateFromMs) && updatedMs < dateFromMs) continue
+    if (dateToMs && !Number.isNaN(dateToMs) && updatedMs > dateToMs) continue
 
     const noteShares = sharesByNote.get(note.id) ?? []
+    if (filters.onlySharedWithMe) {
+      if (note.userId === ctx.userId) continue
+      const hasDirectShare = noteShares.some((s: any) => {
+        if (s.expiresAt && new Date(s.expiresAt).getTime() < nowMs) return false
+        if (s.targetType === "user" && s.targetId === ctx.userId) return true
+        if (
+          s.targetType === "role" &&
+          (ctx.roleIds.has(s.targetId) ||
+            ctx.roleNames.has(s.targetId) ||
+            ctx.roleNames.has(String(s.targetId).toLowerCase()))
+        ) {
+          return true
+        }
+        if (
+          s.targetType === "department" &&
+          ctx.department &&
+          ctx.department.trim().toLowerCase() === String(s.targetId).trim().toLowerCase()
+        ) {
+          return true
+        }
+        return false
+      })
+      if (!hasDirectShare) continue
+    }
+
     const readCheck = await canAccess({
       ctx,
       entityType: "note",
@@ -221,25 +400,56 @@ export async function listNotes(
     })
     if (!readCheck.allowed) continue
 
+    const matchedIn: SearchMatchField[] = []
+    let matchSnippet: string | null = null
+
     if (qLower) {
-      const hay = `${note.title || ""} ${(note.content || "").replace(/<[^>]+>/g, " ")}`.toLowerCase()
-      if (!hay.includes(qLower)) continue
+      const titlePlain = String(note.title || "")
+      const contentPlain = htmlToPlainText(note.content || "")
+      const folderName = note.folderId ? String(folderById.get(note.folderId)?.name || "") : "Genel"
+      const noteTagNames = tagNamesByNote.get(note.id) ?? []
+      const noteAttachmentNames = (attachmentsByNote.get(note.id) ?? []).map((a: any) =>
+        String(a.fileName || "")
+      )
+
+      if (titlePlain.toLowerCase().includes(qLower)) matchedIn.push("title")
+      if (contentPlain.toLowerCase().includes(qLower)) matchedIn.push("content")
+      if (noteTagNames.some((tn) => tn.toLowerCase().includes(qLower))) matchedIn.push("tag")
+      if (folderName.toLowerCase().includes(qLower)) matchedIn.push("folder")
+      if (noteAttachmentNames.some((fn) => fn.toLowerCase().includes(qLower))) matchedIn.push("attachment")
+
+      if (matchedIn.length === 0) continue
+
+      if (matchedIn.includes("content")) {
+        matchSnippet = buildSearchSnippet(contentPlain, qRaw, 170)
+      } else if (matchedIn.includes("attachment")) {
+        const hitFile = noteAttachmentNames.find((fn) => fn.toLowerCase().includes(qLower))
+        matchSnippet = `Ek dosya: ${hitFile}`
+      } else if (matchedIn.includes("tag")) {
+        const hitTag = noteTagNames.find((tn) => tn.toLowerCase().includes(qLower))
+        matchSnippet = `Etiket: #${hitTag}`
+      } else if (matchedIn.includes("folder")) {
+        matchSnippet = `Klasör: ${folderName}`
+      } else {
+        matchSnippet = buildSearchSnippet(contentPlain, qRaw, 150)
+      }
     }
 
-    accessibleNotes.push(note)
+    accessibleNotes.push({ note, matchedIn, matchSnippet })
   }
 
   // Sabitlenenler en üstte, ardından en son güncellenenler
   accessibleNotes.sort((a, b) => {
-    const pinDiff = Number(Boolean(b.isPinned)) - Number(Boolean(a.isPinned))
+    const pinDiff = Number(Boolean(b.note.isPinned)) - Number(Boolean(a.note.isPinned))
     if (pinDiff !== 0) return pinDiff
-    return new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime()
+    return new Date(b.note.updatedAt).getTime() - new Date(a.note.updatedAt).getTime()
   })
 
   const total = accessibleNotes.length
   const skip = filters.skip ?? 0
   const take = filters.take ?? 50
-  const pageItems = accessibleNotes.slice(skip, skip + take)
+  const pageEntries = accessibleNotes.slice(skip, skip + take)
+  const pageItems = pageEntries.map((e) => e.note)
 
   const pageIds = pageItems.map((n) => n.id)
   const [userMap, tagsMap, recordMap] = await Promise.all([
@@ -248,8 +458,10 @@ export async function listNotes(
     resolveRecordSummariesBatch(pageItems),
   ])
 
+  const retentionMs = trashCfg.trashRetentionDays * 24 * 60 * 60 * 1000
+
   const dtos: ExtendedNoteDTO[] = await Promise.all(
-    pageItems.map(async (note) => {
+    pageEntries.map(async ({ note, matchedIn, matchSnippet }) => {
       const nShares = sharesByNote.get(note.id) ?? []
       const [editRes, deleteRes, shareRes] = await Promise.all([
         canAccess({ ctx, entityType: "note", entity: note, action: "update", preloadedShares: nShares }),
@@ -259,6 +471,11 @@ export async function listNotes(
       const folder = note.folderId ? folderById.get(note.folderId) : null
       const followers = followersByNote.get(note.id)
       const recordKey = note.recordType && note.recordId ? `${note.recordType}:${note.recordId}` : null
+      let daysUntilPurge: number | null = null
+      if (note.isDeleted && note.deletedAt) {
+        const purgeAt = new Date(note.deletedAt).getTime() + retentionMs
+        daysUntilPurge = Math.max(0, Math.ceil((purgeAt - nowMs) / (24 * 60 * 60 * 1000)))
+      }
 
       return {
         id: note.id,
@@ -325,11 +542,18 @@ export async function listNotes(
         canEdit: editRes.allowed,
         canDelete: deleteRes.allowed,
         canShare: shareRes.allowed,
+        matchSnippet,
+        matchedIn,
+        daysUntilPurge,
       }
     })
   )
 
-  return { data: dtos, total }
+  const pageSize = Math.max(1, take)
+  const page = Math.floor(skip / pageSize) + 1
+  const totalPages = Math.max(1, Math.ceil(total / pageSize))
+
+  return { data: dtos, total, page, pageSize, totalPages }
 }
 
 export async function getNoteById(ctx: UserAccessContext, noteId: string): Promise<ExtendedNoteDTO> {
@@ -550,12 +774,15 @@ export async function createNote(
     }
   }
 
+  // Sunucu tarafı XSS temizleme
+  const safeContent = sanitizeNoteHtml(content, contentFormat)
+
   const created = await prisma.note.create({
     data: {
       userId: ctx.userId,
       branchId: ctx.branchId ?? null,
       title,
-      content,
+      content: safeContent,
       isDeleted: false,
       recordType,
       recordId,
@@ -587,9 +814,10 @@ export async function createNote(
     },
   })
 
-  // Etiketleri bağla
-  if (Array.isArray(input.tagIds) && input.tagIds.length > 0) {
-    await syncEntityTags(ctx, "note", created.id, input.tagIds)
+  // Etiketleri ve içerikteki #etiket ifadelerini bağla
+  const resolvedTagIds = await resolveHashtagIdsFromContent(ctx, safeContent, input.tagIds)
+  if (Array.isArray(resolvedTagIds) && resolvedTagIds.length > 0) {
+    await syncEntityTags(ctx, "note", created.id, resolvedTagIds)
   }
 
   // Başlangıç paylaşımlarını oluştur
@@ -700,6 +928,8 @@ export interface UpdateNoteInput {
   isArchived?: boolean
   tagIds?: string[]
   changeSummary?: string
+  expectedVersion?: number
+  forceOverwrite?: boolean
 }
 
 export async function updateNote(
@@ -717,6 +947,36 @@ export async function updateNote(
     throw new NotesTasksDomainError(access.reason || "Bu notu düzenleme yetkiniz yok.", 403, "FORBIDDEN")
   }
 
+  // Sürüm numarası ile iyimser çakışma koruması (optimistic concurrency)
+  const currentVersion = Number(existing.version ?? 1)
+  if (
+    typeof input.expectedVersion === "number" &&
+    !input.forceOverwrite &&
+    input.expectedVersion !== currentVersion
+  ) {
+    const editorMap = existing.lastEditedBy
+      ? await loadUserSummaryMap([existing.lastEditedBy])
+      : new Map()
+    const lastEditor = existing.lastEditedBy ? editorMap.get(existing.lastEditedBy) : null
+    throw new NotesTasksDomainError(
+      `Çakışma algılandı: Not siz düzenlerken v${currentVersion} sürümüne güncellenmiş.`,
+      409,
+      "VERSION_CONFLICT",
+      {
+        serverNote: {
+          id: existing.id,
+          version: currentVersion,
+          title: existing.title,
+          content: existing.content,
+          contentFormat: (existing.contentFormat as NoteContentFormat) || "rich_text",
+          updatedAt: toIsoString(existing.updatedAt),
+          lastEditedBy: existing.lastEditedBy ?? null,
+          lastEditedByName: lastEditor?.fullName ?? null,
+        },
+      }
+    )
+  }
+
   const updateData: Record<string, any> = { lastEditedBy: ctx.userId }
 
   if (input.title !== undefined) {
@@ -726,7 +986,13 @@ export async function updateNote(
     }
     updateData.title = trimmed
   }
-  if (input.content !== undefined) updateData.content = input.content
+  const effectiveFormat: NoteContentFormat =
+    input.contentFormat && isValidNoteContentFormat(input.contentFormat)
+      ? input.contentFormat
+      : ((existing.contentFormat as NoteContentFormat) || "rich_text")
+  if (input.content !== undefined) {
+    updateData.content = sanitizeNoteHtml(input.content, effectiveFormat)
+  }
   if (input.contentFormat !== undefined) {
     if (!isValidNoteContentFormat(input.contentFormat)) {
       throw new NotesTasksDomainError("Geçersiz içerik biçimi.", 400)
@@ -812,8 +1078,17 @@ export async function updateNote(
     })
   }
 
-  if (Array.isArray(input.tagIds)) {
-    await syncEntityTags(ctx, "note", noteId, input.tagIds)
+  if (Array.isArray(input.tagIds) || input.content !== undefined) {
+    const existingTagIds = Array.isArray(input.tagIds)
+      ? input.tagIds
+      : (await getTagsForEntity("note", noteId)).map((t) => t.id)
+    const mergedTagIds =
+      input.content !== undefined
+        ? await resolveHashtagIdsFromContent(ctx, updated.content, existingTagIds)
+        : existingTagIds
+    if (Array.isArray(mergedTagIds)) {
+      await syncEntityTags(ctx, "note", noteId, mergedTagIds)
+    }
   }
 
   const allowedRecipients =
@@ -956,6 +1231,55 @@ export async function restoreNote(ctx: UserAccessContext, noteId: string): Promi
   })
 
   return getNoteById(ctx, noteId)
+}
+
+export async function permanentDeleteNote(ctx: UserAccessContext, noteId: string): Promise<void> {
+  const existing = await prisma.note.findUnique({ where: { id: noteId } })
+  if (!existing) throw new NotesTasksDomainError("Not bulunamadı.", 404, "NOT_FOUND")
+
+  const access = await canAccess({ ctx, entityType: "note", entity: existing, action: "delete" })
+  if (!access.allowed) {
+    throw new NotesTasksDomainError("Bu notu kalıcı olarak silme yetkiniz yok.", 403, "FORBIDDEN")
+  }
+
+  await Promise.all([
+    prisma.noteVersion.deleteMany({ where: { noteId } }),
+    prisma.noteShare.deleteMany({ where: { noteId } }),
+    prisma.noteAttachment.deleteMany({ where: { noteId } }),
+    prisma.tagLink.deleteMany({ where: { entityType: "note", entityId: noteId } }),
+    prisma.follow.deleteMany({ where: { entityType: "note", entityId: noteId } }),
+  ])
+  await prisma.note.delete({ where: { id: noteId } })
+
+  await createAuditLog({
+    userId: ctx.userId,
+    action: "PURGE",
+    resource: "notes",
+    resourceId: noteId,
+    details: { mode: "permanent_delete", title: existing.title },
+  })
+}
+
+export async function purgeExpiredTrashedNotes(
+  ctx: UserAccessContext
+): Promise<{ purgedCount: number; retentionDays: number }> {
+  const cfg = await getTrashConfig(ctx)
+  const cutoffMs = Date.now() - cfg.trashRetentionDays * 24 * 60 * 60 * 1000
+  const trashed = await prisma.note.findMany({ where: { isDeleted: true } })
+
+  let purgedCount = 0
+  for (const note of trashed) {
+    const deletedAtMs = note.deletedAt
+      ? new Date(note.deletedAt).getTime()
+      : new Date(note.updatedAt).getTime()
+    if (deletedAtMs > cutoffMs) continue
+    const access = await canAccess({ ctx, entityType: "note", entity: note, action: "delete" })
+    if (!access.allowed) continue
+    await permanentDeleteNote(ctx, note.id)
+    purgedCount++
+  }
+
+  return { purgedCount, retentionDays: cfg.trashRetentionDays }
 }
 
 // ── SÜRÜM GEÇMİŞİ (NoteVersion) ──────────────────────────────────────────────
@@ -1498,17 +1822,23 @@ export async function deleteNoteFolder(ctx: UserAccessContext, folderId: string)
 
 // ── ŞABLONLAR (NoteTemplate) ─────────────────────────────────────────────────
 
-export async function listNoteTemplates(params?: {
-  category?: string
-  query?: string
-  includeInactive?: boolean
-}): Promise<NoteTemplateDTO[]> {
+export async function listNoteTemplates(
+  params?: {
+    category?: string
+    query?: string
+    includeInactive?: boolean
+  },
+  ctx?: UserAccessContext
+): Promise<NoteTemplateDTO[]> {
   const rows = await prisma.noteTemplate.findMany({ orderBy: { name: "asc" } })
   const qLower = (params?.query || "").trim().toLowerCase()
 
   return rows
     .filter((r: any) => {
       if (!params?.includeInactive && r.isActive === false) return false
+      if (ctx && r.defaultVisibility === "private" && r.createdById !== ctx.userId && !ctx.isSuperAdmin) {
+        return false
+      }
       if (params?.category && r.category !== params.category) return false
       if (qLower) {
         const hay = `${r.name || ""} ${r.description || ""} ${r.category || ""}`.toLowerCase()
@@ -1533,6 +1863,7 @@ export async function createNoteTemplate(
     defaultFolderId?: string | null
     defaultVisibility?: NoteVisibility
     defaultTags?: string[]
+    isShared?: boolean
   }
 ): Promise<NoteTemplateDTO> {
   const name = (input.name || "").trim()
@@ -1541,11 +1872,33 @@ export async function createNoteTemplate(
     throw new NotesTasksDomainError("Şablon adı, başlık şablonu ve içerik şablonu zorunludur.", 400)
   }
 
-  const code = (input.code?.trim() || slugifyTr(name) || `tpl-${Date.now()}`).toLowerCase()
+  const wantsShared =
+    input.isShared === true ||
+    (input.isShared === undefined && input.defaultVisibility !== "private")
+  if (wantsShared && !ctx.isSuperAdmin && !ctx.isBranchAdmin) {
+    throw new NotesTasksDomainError(
+      "Ortak (şirket geneli) şablon yayınlamak için yönetici yetkisi gereklidir; kişisel şablon olarak kaydedebilirsiniz.",
+      403,
+      "FORBIDDEN"
+    )
+  }
+
+  const resolvedVisibility: NoteVisibility = wantsShared
+    ? input.defaultVisibility && isValidNoteVisibility(input.defaultVisibility) && input.defaultVisibility !== "private"
+      ? input.defaultVisibility
+      : "workspace"
+    : "private"
+
+  const code = (input.code?.trim() || `${slugifyTr(name)}-${Date.now().toString(36).slice(-4)}`).toLowerCase()
   const dup = await prisma.noteTemplate.findFirst({ where: { code } })
   if (dup) {
     throw new NotesTasksDomainError(`"${code}" kodlu şablon zaten mevcut.`, 409, "DUPLICATE_TEMPLATE")
   }
+
+  const format: NoteContentFormat =
+    input.contentFormat && isValidNoteContentFormat(input.contentFormat)
+      ? input.contentFormat
+      : "rich_text"
 
   const created = await prisma.noteTemplate.create({
     data: {
@@ -1554,17 +1907,11 @@ export async function createNoteTemplate(
       description: input.description?.trim() || null,
       category: input.category?.trim() || "genel",
       titleTemplate,
-      contentTemplate: input.contentTemplate,
-      contentFormat:
-        input.contentFormat && isValidNoteContentFormat(input.contentFormat)
-          ? input.contentFormat
-          : "rich_text",
+      contentTemplate: sanitizeNoteHtml(input.contentTemplate, format),
+      contentFormat: format,
       variablesJson: JSON.stringify(input.variables ?? []),
       defaultFolderId: input.defaultFolderId ?? null,
-      defaultVisibility:
-        input.defaultVisibility && isValidNoteVisibility(input.defaultVisibility)
-          ? input.defaultVisibility
-          : "workspace",
+      defaultVisibility: resolvedVisibility,
       defaultTagsJson: JSON.stringify(input.defaultTags ?? []),
       isSystem: false,
       isActive: true,
@@ -1578,10 +1925,93 @@ export async function createNoteTemplate(
     action: "CREATE",
     resource: "note_template",
     resourceId: created.id,
-    details: { code: created.code, name: created.name },
+    details: { code: created.code, name: created.name, shared: wantsShared },
   })
 
   return normalizeTemplateDto(created)
+}
+
+export async function deleteNoteTemplate(ctx: UserAccessContext, templateId: string): Promise<void> {
+  const existing = await prisma.noteTemplate.findUnique({ where: { id: templateId } })
+  if (!existing) throw new NotesTasksDomainError("Şablon bulunamadı.", 404, "NOT_FOUND")
+  if (existing.isSystem) {
+    throw new NotesTasksDomainError("Sistem varsayılan şablonları silinemez.", 400, "SYSTEM_TEMPLATE")
+  }
+  if (existing.createdById !== ctx.userId && !ctx.isSuperAdmin && !ctx.isBranchAdmin) {
+    throw new NotesTasksDomainError("Bu şablonu silme yetkiniz yok.", 403, "FORBIDDEN")
+  }
+  await prisma.noteTemplate.delete({ where: { id: templateId } })
+  await createAuditLog({
+    userId: ctx.userId,
+    action: "DELETE",
+    resource: "note_template",
+    resourceId: templateId,
+    details: { name: existing.name },
+  })
+}
+
+export async function listMentionAndShareCandidates(
+  ctx: UserAccessContext,
+  query?: string
+): Promise<MentionCandidateDTO[]> {
+  if (ctx.isExternalPortalUser) return []
+  const qLower = (query || "").trim().toLowerCase()
+  const [users, roles] = await Promise.all([
+    prisma.user.findMany({ where: { isActive: true } }),
+    prisma.role.findMany(),
+  ])
+
+  const candidates: MentionCandidateDTO[] = []
+  const deptCounts = new Map<string, number>()
+
+  for (const u of users) {
+    if (u.supplierId || u.partnerCompanyId) continue
+    if (u.department) {
+      const dept = String(u.department).trim()
+      if (dept) deptCounts.set(dept, (deptCounts.get(dept) ?? 0) + 1)
+    }
+    const handle = String(u.username || u.id)
+    const label = String(u.fullName || u.username || "Kullanıcı")
+    const subtitle = [u.department, u.position].filter(Boolean).join(" · ") || null
+    if (
+      !qLower ||
+      label.toLowerCase().includes(qLower) ||
+      handle.toLowerCase().includes(qLower) ||
+      (subtitle || "").toLowerCase().includes(qLower)
+    ) {
+      candidates.push({ kind: "user", id: u.id, handle, label, subtitle })
+    }
+  }
+
+  for (const [dept, count] of deptCounts.entries()) {
+    const handle = `ekip-${slugifyTr(dept)}`
+    if (!qLower || dept.toLowerCase().includes(qLower) || handle.includes(qLower) || "ekip".includes(qLower)) {
+      candidates.push({
+        kind: "team",
+        id: dept,
+        handle,
+        label: `${dept} Ekibi`,
+        subtitle: `${count} kişi`,
+        memberCount: count,
+      })
+    }
+  }
+
+  for (const r of roles) {
+    const name = String(r.name || "")
+    if (!name) continue
+    if (!qLower || name.toLowerCase().includes(qLower)) {
+      candidates.push({
+        kind: "role",
+        id: name,
+        handle: slugifyTr(name),
+        label: name,
+        subtitle: r.description ?? "Rol",
+      })
+    }
+  }
+
+  return candidates.slice(0, 60)
 }
 
 export async function previewOrApplyNoteTemplate(

@@ -255,6 +255,44 @@ export interface NoteShareDTO {
   updatedAt: string
 }
 
+export type SearchMatchField = "title" | "content" | "tag" | "folder" | "attachment"
+
+export interface NotePresenceUser {
+  userId: string
+  fullName: string
+  avatarUrl: string | null
+  isEditing: boolean
+  lastSeenAt: string
+}
+
+export interface NoteVersionConflictPayload {
+  serverNote: {
+    id: string
+    version: number
+    title: string
+    content: string
+    contentFormat: NoteContentFormat
+    updatedAt: string
+    lastEditedBy: string | null
+    lastEditedByName: string | null
+  }
+}
+
+export interface NoteTrashConfigDTO {
+  trashRetentionDays: number
+  branchId: string | null
+  updatedAt: string | null
+}
+
+export interface MentionCandidateDTO {
+  kind: "user" | "team" | "role"
+  id: string
+  handle: string
+  label: string
+  subtitle: string | null
+  memberCount?: number
+}
+
 export interface ExtendedNoteDTO {
   id: string
   userId: string
@@ -293,6 +331,9 @@ export interface ExtendedNoteDTO {
   canEdit?: boolean
   canDelete?: boolean
   canShare?: boolean
+  matchSnippet?: string | null
+  matchedIn?: SearchMatchField[]
+  daysUntilPurge?: number | null
 }
 
 export interface TaskStatusConfigDTO {
@@ -488,6 +529,8 @@ export interface NoteFilterParams {
   onlyFollowing?: boolean
   onlySharedWithMe?: boolean
   authorId?: string
+  dateFrom?: string
+  dateTo?: string
   take?: number
   skip?: number
 }

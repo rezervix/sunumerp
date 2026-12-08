@@ -15,7 +15,7 @@ export async function GET(req: Request) {
     const rawFolderId = searchParams.get("folderId")
 
     const result = await listNotes(auth.ctx, {
-      query: searchParams.get("q") || undefined,
+      query: searchParams.get("q") || searchParams.get("search") || undefined,
       folderId:
         rawFolderId === null
           ? undefined
@@ -35,6 +35,8 @@ export async function GET(req: Request) {
       onlyFollowing: parseBoolParam(searchParams.get("onlyFollowing")),
       onlySharedWithMe: parseBoolParam(searchParams.get("onlySharedWithMe")),
       authorId: searchParams.get("authorId") || undefined,
+      dateFrom: searchParams.get("dateFrom") || undefined,
+      dateTo: searchParams.get("dateTo") || undefined,
       take: parseIntParam(searchParams.get("take"), 50, 1, 200),
       skip: parseIntParam(searchParams.get("skip"), 0, 0, 10000),
     })

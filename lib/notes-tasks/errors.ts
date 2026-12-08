@@ -7,19 +7,30 @@ import { NextResponse } from "next/server"
 export class NotesTasksDomainError extends Error {
   public readonly statusCode: number
   public readonly code: string
+  public readonly details?: Record<string, unknown>
 
-  constructor(message: string, statusCode = 400, code = "VALIDATION_ERROR") {
+  constructor(
+    message: string,
+    statusCode = 400,
+    code = "VALIDATION_ERROR",
+    details?: Record<string, unknown>
+  ) {
     super(message)
     this.name = "NotesTasksDomainError"
     this.statusCode = statusCode
     this.code = code
+    this.details = details
   }
 }
 
 export function handleNotesTasksError(error: unknown, fallbackMessage = "İşlem sırasında bir hata oluştu.") {
   if (error instanceof NotesTasksDomainError) {
     return NextResponse.json(
-      { error: error.message, code: error.code },
+      {
+        error: error.message,
+        code: error.code,
+        ...(error.details ?? {}),
+      },
       { status: error.statusCode }
     )
   }

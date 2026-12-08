@@ -3,6 +3,7 @@ import { requireNotesContext } from "@/lib/notes-tasks/authHelper"
 import { NotesTasksDomainError, handleNotesTasksError } from "@/lib/notes-tasks/errors"
 import {
   createNoteTemplate,
+  deleteNoteTemplate,
   listNoteTemplates,
   previewOrApplyNoteTemplate,
 } from "@/lib/notes-tasks/noteService"
@@ -13,12 +14,19 @@ export async function GET(req: Request) {
 
   try {
     const { searchParams } = new URL(req.url)
-    const data = await listNoteTemplates({
-      category: searchParams.get("category") || undefined,
-      query: searchParams.get("q") || undefined,
-      includeInactive: searchParams.get("includeInactive") === "true",
+    const data = await listNoteTemplates(
+      {
+        category: searchParams.get("category") || undefined,
+        query: searchParams.get("q") || undefined,
+        includeInactive: searchParams.get("includeInactive") === "true",
+      },
+      auth.ctx
+    )
+    return NextResponse.json({
+      data,
+      total: data.length,
+      canPublishShared: auth.ctx.isSuperAdmin || auth.ctx.isBranchAdmin,
     })
-    return NextResponse.json({ data, total: data.length })
   } catch (error) {
     return handleNotesTasksError(error, "Not şablonları listelenemedi.")
   }
@@ -52,5 +60,20 @@ export async function POST(req: Request) {
     return NextResponse.json(created, { status: 201 })
   } catch (error) {
     return handleNotesTasksError(error, "Şablon işlemi başarısız oldu.")
+  }
+}
+
+export async function DELETE(req: Request) {
+  const auth = await requireNotesContext("delete")
+  if (auth instanceof NextResponse) return auth
+
+  try {
+    const { searchParams } = new URL(req.url)
+    const id = searchParams.get("id")
+    if (!id) throw new NotesTasksDomainError("id parametresi zorunludur.", 400)
+    await deleteNoteTemplate(auth.ctx, id)
+    return NextResponse.json({ success: true })
+  } catch (error) {
+    return handleNotesTasksError(error, "Şablon silinemedi.")
   }
 }

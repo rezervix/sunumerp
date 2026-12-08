@@ -14,7 +14,7 @@
 
 import { prisma } from "@/lib/db"
 import { createNotificationMany } from "@/lib/services/notificationService"
-import { extractMentionUsernames, maskSensitiveInlineText } from "./constants"
+import { extractMentionUsernames, maskSensitiveInlineText, slugifyTr } from "./constants"
 import type {
   ActivityEntityType,
   ActivityEventType,
@@ -192,12 +192,31 @@ export async function syncMentionsAndNotify(params: {
     if (usernames.length === 0) return []
 
     const allUsers = await prisma.user.findMany({ where: { isActive: true } })
-    const matchedUsers = allUsers.filter(
-      (u: any) =>
-        u.id !== params.authorUserId &&
-        typeof u.username === "string" &&
-        usernames.includes(u.username.toLowerCase())
-    )
+    const matchedMap = new Map<string, any>()
+
+    for (const u of allUsers) {
+      if (u.id === params.authorUserId) continue
+      const uName = typeof u.username === "string" ? u.username.toLowerCase() : ""
+      if (uName && usernames.includes(uName)) {
+        matchedMap.set(u.id, u)
+        continue
+      }
+      // @ekip / @departman etiketi çözümleme (ör. @ekip-operasyon veya @operasyon)
+      if (typeof u.department === "string" && u.department.trim()) {
+        const deptSlug = slugifyTr(u.department)
+        const deptTeamSlug = `ekip-${deptSlug}`
+        if (
+          deptSlug &&
+          (usernames.includes(deptSlug) ||
+            usernames.includes(deptTeamSlug) ||
+            usernames.includes("ekip"))
+        ) {
+          matchedMap.set(u.id, u)
+        }
+      }
+    }
+
+    const matchedUsers = Array.from(matchedMap.values())
     if (matchedUsers.length === 0) return []
 
     const allowedSet = params.allowedUserIds ? new Set(params.allowedUserIds) : null
@@ -231,6 +250,33 @@ export async function syncMentionsAndNotify(params: {
         },
       })
       newlyMentionedIds.push(target.id)
+
+      // Etiketlenen kullanıcıyı ilgili not/göreve otomatik takipçi ekle (idempotent)
+      if (params.sourceType === "note" || params.sourceType === "todo") {
+        try {
+          const existingFollow = await prisma.follow.findFirst({
+            where: {
+              entityType: params.sourceType,
+              entityId: params.sourceId,
+              userId: target.id,
+            },
+          })
+          if (!existingFollow) {
+            await prisma.follow.create({
+              data: {
+                entityType: params.sourceType,
+                entityId: params.sourceId,
+                userId: target.id,
+                notifyOnUpdate: true,
+                notifyOnComment: true,
+                notifyOnStatus: true,
+              },
+            })
+          }
+        } catch {
+          // Otomatik takipçi hatası mention akışını kesmez
+        }
+      }
     }
 
     if (newlyMentionedIds.length > 0) {
