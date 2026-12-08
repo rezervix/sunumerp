@@ -255,6 +255,11 @@ model Lead {
   nextFollowUpDate   DateTime? // Takip tarihi
   referralSource     String?   // "Instagram", "Web Sitesi", vb.
   createdById        String?   // Kaydı oluşturan kullanıcı
+  // ── Hesaplama Motoru v2 Parça 2: CRM Teklif Bağlantısı (Additive) ──
+  lastQuoteId        String?
+  lastQuoteCode      String?
+  lastQuoteStatus    String?
+  lastQuoteAmount    Float?
 
   createdAt        DateTime @default(now())
   updatedAt        DateTime @updatedAt
@@ -954,6 +959,38 @@ model CalculationHistory {
   notes                    String?
   updatedAt                DateTime? @updatedAt
 
+  // ── Hesaplama Motoru v2 Parça 2: Versiyonlama, Onay, Müşteri Paylaşımı, Dönüşüm, Çevrimdışı (Additive) ──
+  quoteGroupId                    String?
+  quoteNumber                     String?
+  parentVersionId                 String?
+  revisionReason                  String?
+  createdByName                   String?
+  isLatestVersion                 Boolean   @default(true)
+  isLocked                        Boolean   @default(false)
+  isLatestApproved                Boolean   @default(false)
+  validUntil                      DateTime?
+  termsTemplateId                 String?
+  termsTextSnapshot               String?
+  sentAt                          DateTime?
+  approvedAt                      DateTime?
+  approvedById                    String?
+  rejectedAt                      DateTime?
+  rejectionReason                 String?
+  expiredAt                       DateTime?
+  convertedAt                     DateTime?
+  convertedOrderId                String?
+  convertedInvoiceDocNo           String?
+  convertedProjectId              String?
+  convertedWorkOrderId            String?
+  convertedSubscriptionScheduleId String?
+  selectedScenarioId              String?
+  clientSyncId                    String?
+  syncedFromOffline               Boolean   @default(false)
+  offlineClientTotal              Float?
+  serverRecalcDelta               Float?
+  reminderSentAt                  DateTime?
+  expiryWarningSentAt             DateTime?
+
   user  User       @relation(fields: [userId], references: [id], onDelete: Cascade)
   lines CalcLine[]
 
@@ -961,6 +998,9 @@ model CalculationHistory {
   @@index([customerId])
   @@index([templateId])
   @@index([status])
+  @@index([quoteGroupId, versionNo])
+  @@index([quoteNumber])
+  @@index([clientSyncId])
 }
 
 model Notification {
@@ -7177,6 +7217,16 @@ model CalcEngineSetting {
   defaultTaxIncluded          Boolean  @default(false)
   fxSensitivityPointsJson     String   @default("[-10,-5,0,5,10,15,20]")
   exchangeRateProvider        String   @default("manual_table")
+  // ── Parça 2: Onay, Geçerlilik, Hatırlatıcı ve PDF Ayarları (Additive) ──
+  approvalDiscountThresholdPct Float   @default(15)
+  approvalMinMarginPct         Float   @default(18)
+  approverRoleNamesJson        String  @default("[\"Super Admin\",\"Şube Müdürü\",\"Muhasebe & Finans\"]")
+  approverUserIdsJson          String  @default("[]")
+  defaultValidityDays          Int     @default(15)
+  expiryWarningDaysBefore      Int     @default(3)
+  followUpReminderDays         Int     @default(4)
+  autoCreateInvoiceOnConvert   Boolean @default(false)
+  defaultTermsTemplateId       String?
   updatedById                 String?
   createdAt                   DateTime @default(now())
   updatedAt                   DateTime @updatedAt
@@ -7627,6 +7677,198 @@ model CalcLine {
   calculation CalculationHistory @relation(fields: [calculationId], references: [id], onDelete: Cascade)
 
   @@index([calculationId, sortOrder])
+}
+
+// =====================================================
+// HESAPLAMA VE TEKLİF MOTORU v2 (PARÇA 2 — ADDITIVE)
+// =====================================================
+
+model QuoteScenario {
+  id                 String   @id @default(uuid())
+  calculationId      String
+  quoteGroupId       String?
+  scenarioKey        String   // A | B | C | ...
+  name               String   // Standart | Gold | Platinum
+  description        String?
+  deliveryDays       Int?
+  deliveryNote       String?
+  isRecommended      Boolean  @default(false)
+  isCustomerSelected Boolean  @default(false)
+  inputJson          String
+  resultJson         String
+  netRevenue         Float    @default(0)
+  taxTotal           Float    @default(0)
+  grandTotal         Float    @default(0)
+  totalCost          Float    @default(0)
+  netProfit          Float    @default(0)
+  marginPercent      Float    @default(0)
+  currency           String   @default("TRY")
+  sortOrder          Int      @default(0)
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  @@index([calculationId, sortOrder])
+  @@index([quoteGroupId])
+}
+
+model QuoteTermsTemplate {
+  id          String   @id @default(uuid())
+  code        String   @unique
+  name        String
+  category    String   @default("Genel")
+  bodyText    String
+  isDefault   Boolean  @default(false)
+  isSample    Boolean  @default(false)
+  isActive    Boolean  @default(true)
+  updatedById String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model QuoteApprovalRequest {
+  id                    String    @id @default(uuid())
+  calculationId         String
+  quoteGroupId          String?
+  quoteNumber           String?
+  versionNo             Int       @default(1)
+  requestedById         String
+  requestedByName       String?
+  reason                String?
+  triggerType           String    @default("low_margin") // low_margin | high_discount | both | manual
+  currentMarginPct      Float     @default(0)
+  currentDiscountPct    Float     @default(0)
+  thresholdSnapshotJson String?
+  status                String    @default("pending") // pending | approved | rejected | cancelled
+  decidedById           String?
+  decidedByName         String?
+  decisionNote          String?
+  decidedAt             DateTime?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  @@index([calculationId, status])
+  @@index([status, createdAt])
+}
+
+model QuoteShareToken {
+  id                  String    @id @default(uuid())
+  token               String    @unique
+  calculationId       String
+  quoteGroupId        String?
+  quoteNumber         String?
+  versionNo           Int       @default(1)
+  expiresAt           DateTime
+  isRevoked           Boolean   @default(false)
+  revokedAt           DateTime?
+  revokedById         String?
+  allowScenarioSelect Boolean   @default(true)
+  allowSignature      Boolean   @default(true)
+  viewCount           Int       @default(0)
+  lastViewedAt        DateTime?
+  usedAt              DateTime?
+  createdById         String
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+
+  @@index([calculationId, isRevoked])
+  @@index([expiresAt])
+}
+
+model QuoteCustomerResponse {
+  id                   String   @id @default(uuid())
+  shareTokenId         String
+  calculationId        String
+  quoteGroupId         String?
+  versionNo            Int      @default(1)
+  action               String   // accepted | rejected | revision_requested
+  selectedScenarioId   String?
+  selectedScenarioName String?
+  customerName         String
+  customerNote         String?
+  signatureDataUrl     String?
+  ipHashOrMasked       String?
+  userAgentSummary     String?
+  respondedAt          DateTime @default(now())
+  createdAt            DateTime @default(now())
+
+  @@index([calculationId, respondedAt])
+  @@index([shareTokenId])
+}
+
+model QuotePdfArchive {
+  id            String    @id @default(uuid())
+  calculationId String
+  quoteGroupId  String?
+  versionNo     Int       @default(1)
+  fileName      String
+  fileId        String?
+  generatedById String
+  sentToEmail   String?
+  sentAt        DateTime?
+  emailStatus   String?   // archived | demo_logged | sent | failed
+  termsSnapshot String?
+  createdAt     DateTime  @default(now())
+
+  @@index([calculationId, createdAt])
+}
+
+model QuoteConversionLog {
+  id                String   @id @default(uuid())
+  calculationId     String
+  quoteGroupId      String?
+  versionNo         Int      @default(1)
+  targetType        String   // order | invoice_draft | project | work_order | subscription_schedule
+  idempotencyKey    String   @unique
+  targetEntityId    String
+  targetReferenceNo String?
+  mappedLinesJson   String?
+  convertedById     String
+  convertedAt       DateTime @default(now())
+  createdAt         DateTime @default(now())
+
+  @@index([calculationId, targetType])
+}
+
+model SubscriptionBillingSchedule {
+  id              String   @id @default(uuid())
+  calculationId   String
+  quoteNumber     String?
+  customerId      String?
+  planName        String
+  billingPeriod   String   @default("monthly")
+  periodMonths    Int      @default(1)
+  recurringAmount Float    @default(0)
+  setupFee        Float    @default(0)
+  mrr             Float    @default(0)
+  arr             Float    @default(0)
+  currency        String   @default("TRY")
+  startDate       DateTime @default(now())
+  nextBillingDate DateTime
+  status          String   @default("active") // active | paused | cancelled
+  createdById     String
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@index([calculationId])
+  @@index([customerId, status])
+}
+
+model QuoteActivityLog {
+  id            String   @id @default(uuid())
+  calculationId String
+  quoteGroupId  String?
+  versionNo     Int      @default(1)
+  eventType     String
+  actorType     String   @default("user") // user | customer | system_cron
+  actorId       String?
+  actorName     String?
+  summary       String
+  metadataJson  String?
+  ipMasked      String?
+  createdAt     DateTime @default(now())
+
+  @@index([calculationId, createdAt])
+  @@index([quoteGroupId, createdAt])
 }
 
 

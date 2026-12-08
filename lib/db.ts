@@ -346,6 +346,16 @@ interface JsonDbData {
   questionnaireForm?: any[]
   question?: any[]
   calcLine?: any[]
+  // ── Hesaplama ve Teklif Motoru v2 (Parça 2 — Additive) ──
+  quoteScenario?: any[]
+  quoteTermsTemplate?: any[]
+  quoteApprovalRequest?: any[]
+  quoteShareToken?: any[]
+  quoteCustomerResponse?: any[]
+  quotePdfArchive?: any[]
+  quoteConversionLog?: any[]
+  subscriptionBillingSchedule?: any[]
+  quoteActivityLog?: any[]
 }
 
 const initialData: JsonDbData = {
@@ -604,7 +614,17 @@ const initialData: JsonDbData = {
   calcTemplate: [],
   questionnaireForm: [],
   question: [],
-  calcLine: []
+  calcLine: [],
+  // ── Hesaplama ve Teklif Motoru v2 (Parça 2 — Additive) ──
+  quoteScenario: [],
+  quoteTermsTemplate: [],
+  quoteApprovalRequest: [],
+  quoteShareToken: [],
+  quoteCustomerResponse: [],
+  quotePdfArchive: [],
+  quoteConversionLog: [],
+  subscriptionBillingSchedule: [],
+  quoteActivityLog: []
 }
 
 const globalForJsonDb = globalThis as unknown as {
@@ -2417,7 +2437,16 @@ export const prisma = new Proxy(rawPrisma, {
       "calcTemplate",
       "questionnaireForm",
       "question",
-      "calcLine"
+      "calcLine",
+      "quoteScenario",
+      "quoteTermsTemplate",
+      "quoteApprovalRequest",
+      "quoteShareToken",
+      "quoteCustomerResponse",
+      "quotePdfArchive",
+      "quoteConversionLog",
+      "subscriptionBillingSchedule",
+      "quoteActivityLog"
     ]
 
     // $queryRaw stats simülasyonu (yerel test için veritabanı kapalıyken istatistik grafiklerini çalıştırır)
