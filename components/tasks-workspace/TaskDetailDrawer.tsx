@@ -18,6 +18,7 @@ import {
   type RecurrenceConfig,
   type RecurrenceFrequency,
 } from "@/lib/notes-tasks/recurrenceHelper"
+import { TaskTimeTrackerSection } from "./TaskTimeTrackerSection"
 import { RecordPickerControl } from "@/components/notes/RecordPickerControl"
 import { RichNoteEditor } from "@/components/notes/RichNoteEditor"
 import { getTokenBadgeClass } from "@/components/notes/noteThemeHelpers"
@@ -43,6 +44,7 @@ import {
   Bell,
   BellOff,
   CheckCircleIcon,
+  ZapIcon,
   CheckSquare,
   Download,
   FileText,
@@ -108,7 +110,7 @@ export function TaskDetailDrawer({
   const [detail, setDetail] = useState<FullTodoDetail | null>(null)
   const [loading, setLoading] = useState(false)
   const [saving, setSaving] = useState(false)
-  const [activeTab, setActiveTab] = useState<"details" | "comments" | "activity">("details")
+  const [activeTab, setActiveTab] = useState<"details" | "time" | "comments" | "activity">("details")
 
   // Form alanları
   const [title, setTitle] = useState("")
@@ -646,27 +648,38 @@ export function TaskDetailDrawer({
           </div>
         </div>
 
-        {/* Sekmeler (Detay / Yorumlar / Aktivite) */}
+        {/* Sekmeler (Detay / Zaman Takibi / Yorumlar / Aktivite) */}
         {detail && (
-          <div className="flex items-center gap-1 border-b border-[var(--line-soft)] px-5 pt-2 text-xs">
-            {[
-              { k: "details" as const, label: "Detaylar & Alt İşler" },
-              { k: "comments" as const, label: `Yorumlar (${detail.comments?.length ?? 0})` },
-              { k: "activity" as const, label: `Aktivite (${activities.length})` },
-            ].map((tb) => (
-              <button
-                key={tb.k}
-                type="button"
-                onClick={() => setActiveTab(tb.k)}
-                className={`border-b-2 px-3 py-2 font-semibold transition-colors ${
-                  activeTab === tb.k
-                    ? "border-[var(--brand)] text-[var(--brand)]"
-                    : "border-transparent text-[var(--text-muted)] hover:text-[var(--text)]"
-                }`}
-              >
-                {tb.label}
-              </button>
-            ))}
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--line-soft)] px-5 pt-2 text-xs">
+            <div className="flex items-center gap-1">
+              {[
+                { k: "details" as const, label: "Detaylar & Alt İşler" },
+                {
+                  k: "time" as const,
+                  label: `Zaman Takibi${detail.actualMinutes ? ` (${detail.actualMinutes} dk)` : ""}`,
+                },
+                { k: "comments" as const, label: `Yorumlar (${detail.comments?.length ?? 0})` },
+                { k: "activity" as const, label: `Aktivite (${activities.length})` },
+              ].map((tb) => (
+                <button
+                  key={tb.k}
+                  type="button"
+                  onClick={() => setActiveTab(tb.k)}
+                  className={`border-b-2 px-3 py-2 font-semibold transition-colors ${
+                    activeTab === tb.k
+                      ? "border-[var(--brand)] text-[var(--brand)]"
+                      : "border-transparent text-[var(--text-muted)] hover:text-[var(--text)]"
+                  }`}
+                >
+                  {tb.label}
+                </button>
+              ))}
+            </div>
+            {detail.automationRuleId && (
+              <span className="mb-1 inline-flex items-center gap-1 rounded-full bg-[var(--brand-soft)] px-2 py-0.5 text-[10px] font-semibold text-[var(--brand)]">
+                <ZapIcon className="h-3 w-3" /> Otomatik Üretildi
+              </span>
+            )}
           </div>
         )}
 
@@ -674,6 +687,16 @@ export function TaskDetailDrawer({
         <div className="flex-1 overflow-y-auto p-5 space-y-5 text-xs">
           {loading ? (
             <div className="py-12 text-center text-[var(--text-muted)]">Görev yükleniyor…</div>
+          ) : activeTab === "time" && detail ? (
+            <TaskTimeTrackerSection
+              todoId={detail.id}
+              estimatedMinutes={detail.estimatedMinutes}
+              readOnly={readOnly}
+              onTimerChanged={() => {
+                loadDetail(detail.id)
+                onSaved()
+              }}
+            />
           ) : activeTab === "comments" && detail ? (
             <div className="space-y-4">
               <form onSubmit={handleAddComment} className="space-y-2">

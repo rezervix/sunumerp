@@ -17,24 +17,37 @@ import type {
   TaskGroupBy,
   TaskSavedViewDTO,
   TaskStatusConfigDTO,
+  TaskTimeEntryDTO,
   TaskViewMode,
+  TaskWorkspaceTab,
 } from "@/lib/notes-tasks/types"
+import { TaskAutomationsView } from "./TaskAutomationsView"
 import { TaskCalendarView } from "./TaskCalendarView"
 import { TaskDetailDrawer } from "./TaskDetailDrawer"
+import { TaskGanttView } from "./TaskGanttView"
 import {
   AlertTriangle,
+  BarChartIcon,
   BookmarkIcon,
   CalendarIcon,
   Filter,
+  GanttIcon,
   KanbanIcon,
   List,
+  PauseIcon,
+  PlayIcon,
   Plus,
   Search,
+  StopIcon,
+  TimerIcon,
   Trash2,
   X,
+  ZapIcon,
 } from "./TaskIcons"
 import { TaskKanbanView } from "./TaskKanbanView"
 import { TaskListView } from "./TaskListView"
+import { TaskReportsView } from "./TaskReportsView"
+import { TaskTimesheetView } from "./TaskTimesheetView"
 
 const VIEW_STORAGE_KEY = "sunum_erp_todos_view_mode_v1"
 
@@ -43,7 +56,15 @@ export function TasksWorkspace() {
   const { session, hasPermission, isSuperAdmin } = useAuth()
 
   const canCreate = isSuperAdmin || hasPermission("todos", "create")
+  const canAssign = isSuperAdmin || hasPermission("todos", "assign")
   const canManageColumns = isSuperAdmin || hasPermission("todos", "manage_automation")
+
+  // Ana Sekme (Görevler / Zaman Çizelgesi / Performans & İş Yükü / Otomasyonlar)
+  const [workspaceTab, setWorkspaceTab] = useState<TaskWorkspaceTab>("tasks")
+
+  // Aktif Zamanlayıcı Çubuğu
+  const [activeTimer, setActiveTimer] = useState<TaskTimeEntryDTO | null>(null)
+  const [activeTimerSec, setActiveTimerSec] = useState(0)
 
   // Görünüm, Gruplama, Sıralama
   const [viewMode, setViewMode] = useState<TaskViewMode>("list")
@@ -115,7 +136,7 @@ export function TasksWorkspace() {
           if (vj.defaultView.groupBy) setGroupBy(vj.defaultView.groupBy)
         } else if (typeof window !== "undefined") {
           const cached = window.localStorage.getItem(VIEW_STORAGE_KEY)
-          if (cached === "list" || cached === "kanban" || cached === "calendar") {
+          if (cached === "list" || cached === "kanban" || cached === "calendar" || cached === "gantt") {
             setViewMode(cached)
           }
         }
@@ -169,9 +190,47 @@ export function TasksWorkspace() {
     onlyWaiting,
   ])
 
+  const loadActiveTimer = useCallback(async () => {
+    try {
+      const res = await fetch("/api/todos/time-entries?active=true")
+      if (res.ok) {
+        const json = await res.json()
+        setActiveTimer(json?.activeTimer ?? null)
+        setActiveTimerSec(Number(json?.activeTimer?.liveSeconds ?? 0))
+      }
+    } catch {
+      // ignore
+    }
+  }, [])
+
   useEffect(() => {
-    if (session) loadMetaAndViews()
-  }, [session, loadMetaAndViews])
+    if (session) {
+      loadMetaAndViews()
+      loadActiveTimer()
+    }
+  }, [session, loadMetaAndViews, loadActiveTimer])
+
+  useEffect(() => {
+    if (!activeTimer || activeTimer.status !== "running") return
+    const interval = setInterval(() => setActiveTimerSec((s) => s + 1), 1000)
+    return () => clearInterval(interval)
+  }, [activeTimer])
+
+  const handleGlobalTimerControl = async (action: "pause" | "resume" | "stop") => {
+    if (!activeTimer) return
+    const res = await fetch(`/api/todos/time-entries/${encodeURIComponent(activeTimer.id)}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ action }),
+    })
+    if (res.ok) {
+      await loadActiveTimer()
+      if (action === "stop") {
+        toast.success("Zamanlayıcı durduruldu ve süre kaydedildi.")
+        loadTodos()
+      }
+    }
+  }
 
   useEffect(() => {
     if (!session) return
@@ -179,7 +238,7 @@ export function TasksWorkspace() {
     return () => clearTimeout(timer)
   }, [session, loadTodos])
 
-  // Deep-link `?id=...` desteği (Notlardan / Bildirimlerden / RecordTasksPanel'den)
+  // Deep-link `?id=...` ve `?tab=...` desteği
   useEffect(() => {
     const deepId = searchParams?.get("id")
     if (deepId && session) {
@@ -187,7 +246,11 @@ export function TasksWorkspace() {
       setDrawerIsNew(false)
       setDrawerOpen(true)
     }
-  }, [searchParams, session])
+    const tabParam = searchParams?.get("tab")
+    if (tabParam === "automations" && canManageColumns) setWorkspaceTab("automations")
+    else if (tabParam === "timesheet") setWorkspaceTab("timesheet")
+    else if (tabParam === "reports") setWorkspaceTab("reports")
+  }, [searchParams, session, canManageColumns])
 
   const handleChangeViewMode = async (next: TaskViewMode) => {
     setViewMode(next)
@@ -435,33 +498,87 @@ export function TasksWorkspace() {
         <div>
           <h1 className="text-2xl font-bold text-[var(--text)]">Yapılacaklar & Görev Yönetimi</h1>
           <p className="text-xs text-[var(--text-muted)]">
-            Liste, Kanban ve Takvim görünümleriyle ERP kayıt bağlantılı görev, alt görev, bağımlılık ve tekrar takibi.
+            Liste, Kanban, Takvim ve Gantt görünümleri; kural tabanlı otomasyon, zaman takibi ve iş yükü raporları.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          {/* Görünüm Seçici (kullanıcı başına hatırlanır) */}
-          <div className="inline-flex items-center rounded-[var(--radius-control)] border border-[var(--line)] bg-[var(--bg)] p-1 text-xs shadow-xs">
-            {[
-              { k: "list" as const, label: "Liste", Icon: List },
-              { k: "kanban" as const, label: "Kanban", Icon: KanbanIcon },
-              { k: "calendar" as const, label: "Takvim", Icon: CalendarIcon },
-            ].map(({ k, label, Icon }) => (
+          {/* Canlı Aktif Zamanlayıcı Göstergesi */}
+          {activeTimer && (
+            <div className="inline-flex items-center gap-1.5 rounded-[var(--radius-control)] border border-[var(--ok)] bg-[var(--ok-soft)] px-2.5 py-1.5 text-xs text-[var(--ok)]">
+              <TimerIcon className="h-3.5 w-3.5 shrink-0" />
               <button
-                key={k}
                 type="button"
-                onClick={() => handleChangeViewMode(k)}
-                className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-semibold transition-colors ${
-                  viewMode === k
-                    ? "bg-[var(--brand)] text-white"
-                    : "text-[var(--text-2)] hover:bg-[var(--muted-bg)]"
-                }`}
+                onClick={() => {
+                  setDrawerTodoId(activeTimer.todoId)
+                  setDrawerIsNew(false)
+                  setDrawerOpen(true)
+                }}
+                className="max-w-36 truncate font-semibold hover:underline"
+                title={activeTimer.todoTitle || "Aktif görev"}
               >
-                <Icon className="h-3.5 w-3.5" />
-                {label}
+                {activeTimer.todoTitle || "Zamanlayıcı"}
               </button>
-            ))}
-          </div>
+              <span className="font-mono font-bold">
+                {String(Math.floor(activeTimerSec / 3600)).padStart(2, "0")}:
+                {String(Math.floor((activeTimerSec % 3600) / 60)).padStart(2, "0")}:
+                {String(activeTimerSec % 60).padStart(2, "0")}
+              </span>
+              {activeTimer.status === "running" ? (
+                <button
+                  type="button"
+                  onClick={() => handleGlobalTimerControl("pause")}
+                  className="rounded p-0.5 hover:bg-[var(--bg)]"
+                  title="Duraklat"
+                >
+                  <PauseIcon className="h-3 w-3" />
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => handleGlobalTimerControl("resume")}
+                  className="rounded p-0.5 hover:bg-[var(--bg)]"
+                  title="Devam Et"
+                >
+                  <PlayIcon className="h-3 w-3" />
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() => handleGlobalTimerControl("stop")}
+                className="rounded p-0.5 text-[var(--bad)] hover:bg-[var(--bg)]"
+                title="Durdur ve Kaydet"
+              >
+                <StopIcon className="h-3 w-3" />
+              </button>
+            </div>
+          )}
+
+          {/* Görünüm Seçici (yalnızca Görevler sekmesinde) */}
+          {workspaceTab === "tasks" && (
+            <div className="inline-flex items-center rounded-[var(--radius-control)] border border-[var(--line)] bg-[var(--bg)] p-1 text-xs shadow-xs">
+              {[
+                { k: "list" as const, label: "Liste", Icon: List },
+                { k: "kanban" as const, label: "Kanban", Icon: KanbanIcon },
+                { k: "calendar" as const, label: "Takvim", Icon: CalendarIcon },
+                { k: "gantt" as const, label: "Gantt", Icon: GanttIcon },
+              ].map(({ k, label, Icon }) => (
+                <button
+                  key={k}
+                  type="button"
+                  onClick={() => handleChangeViewMode(k)}
+                  className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-semibold transition-colors ${
+                    viewMode === k
+                      ? "bg-[var(--brand)] text-white"
+                      : "text-[var(--text-2)] hover:bg-[var(--muted-bg)]"
+                  }`}
+                >
+                  <Icon className="h-3.5 w-3.5" />
+                  {label}
+                </button>
+              ))}
+            </div>
+          )}
 
           {canCreate && (
             <button
@@ -481,6 +598,67 @@ export function TasksWorkspace() {
           )}
         </div>
       </div>
+
+      {/* Üst Çalışma Alanı Sekmeleri (Görevler / Zaman Çizelgesi / Raporlar / Otomasyonlar) */}
+      <div className="flex flex-wrap items-center gap-1.5 border-b border-[var(--line)] pb-2 text-xs">
+        {[
+          { k: "tasks" as const, label: "Görevler", Icon: List, visible: true },
+          { k: "timesheet" as const, label: "Zaman Çizelgesi", Icon: TimerIcon, visible: true },
+          { k: "reports" as const, label: "Performans & İş Yükü", Icon: BarChartIcon, visible: true },
+          { k: "automations" as const, label: "Otomasyonlar", Icon: ZapIcon, visible: canManageColumns },
+        ]
+          .filter((t) => t.visible)
+          .map(({ k, label, Icon }) => (
+            <button
+              key={k}
+              type="button"
+              onClick={() => setWorkspaceTab(k)}
+              className={`inline-flex items-center gap-1.5 rounded-[var(--radius-control)] px-3.5 py-2 font-semibold transition-colors ${
+                workspaceTab === k
+                  ? "bg-[var(--brand-soft)] text-[var(--brand)] border border-[var(--brand-line)]"
+                  : "text-[var(--text-2)] hover:bg-[var(--muted-bg)] border border-transparent"
+              }`}
+            >
+              <Icon className="h-3.5 w-3.5" />
+              {label}
+            </button>
+          ))}
+      </div>
+
+      {workspaceTab === "automations" ? (
+        <TaskAutomationsView
+          statuses={statuses}
+          tags={tags}
+          candidates={candidates}
+          onOpenTask={(id) => {
+            setDrawerTodoId(id)
+            setDrawerIsNew(false)
+            setDrawerOpen(true)
+          }}
+          onChanged={() => loadTodos()}
+        />
+      ) : workspaceTab === "timesheet" ? (
+        <TaskTimesheetView
+          todos={todos}
+          candidates={candidates}
+          canViewOthers={canAssign || canManageColumns}
+          onOpenTask={(id) => {
+            setDrawerTodoId(id)
+            setDrawerIsNew(false)
+            setDrawerOpen(true)
+          }}
+          onChanged={() => {
+            loadTodos()
+            loadActiveTimer()
+          }}
+        />
+      ) : workspaceTab === "reports" ? (
+        <TaskReportsView
+          candidates={candidates}
+          canManageConfig={canManageColumns}
+        />
+      ) : (
+        <>
 
       {/* Özet Sayaç Kartları */}
       <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-5">
@@ -755,6 +933,17 @@ export function TasksWorkspace() {
           }
           onCreateColumn={handleCreateColumn}
         />
+      ) : viewMode === "gantt" ? (
+        <TaskGanttView
+          todos={todos}
+          isManager={canManageColumns}
+          onSelectTask={(t) => {
+            setDrawerTodoId(t.id)
+            setDrawerIsNew(false)
+            setDrawerOpen(true)
+          }}
+          onDatesUpdated={() => loadTodos()}
+        />
       ) : viewMode === "calendar" ? (
         <TaskCalendarView
           todos={todos}
@@ -792,6 +981,8 @@ export function TasksWorkspace() {
           onBulkAction={handleBulkAction}
         />
       )}
+        </>
+      )}
 
       {/* Zengin Görev Detay / Oluşturma Paneli */}
       <TaskDetailDrawer
@@ -805,8 +996,14 @@ export function TasksWorkspace() {
         tags={tags}
         candidates={candidates}
         isManager={canManageColumns}
-        onSaved={() => loadTodos()}
-        onDeleted={() => loadTodos()}
+        onSaved={() => {
+          loadTodos()
+          loadActiveTimer()
+        }}
+        onDeleted={() => {
+          loadTodos()
+          loadActiveTimer()
+        }}
         onOpenOtherTask={(id) => {
           setDrawerTodoId(id)
           setDrawerIsNew(false)
