@@ -11,9 +11,11 @@ import {
   type LogisticsSeedModule,
 } from "@/lib/logistics/seed/framework"
 import { faz1HesaplamaMotoruSeedModule } from "./faz1-hesaplama-motoru"
+import { faz2TeklifYasamDongusuSeedModule } from "./faz2-teklif-yasam-dongusu"
 
 export const ALL_HESAPLAMA_SEED_MODULES: readonly LogisticsSeedModule[] = [
   faz1HesaplamaMotoruSeedModule,
+  faz2TeklifYasamDongusuSeedModule,
 ] as const
 
 export async function runAllHesaplamaDemoSeeds(options?: {
