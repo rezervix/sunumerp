@@ -354,7 +354,7 @@ export function validateGanttDateChange(params: {
 
   for (const dep of dependencies) {
     const lagMs = Number(dep.lagMinutes ?? 0) * 60_000
-    const dtype = dep.dependencyType as DependencyType
+    const dtype = dep.dependencyType as TaskDependencyType
 
     // Bu görev ardıl ise: öncüle göre kısıt kontrolü (FS/SS ihlali "block", FF/SF "warning")
     if (dep.successorTaskId === todoId) {

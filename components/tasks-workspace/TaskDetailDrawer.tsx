@@ -694,7 +694,7 @@ export function TaskDetailDrawer({
               readOnly={readOnly}
               onTimerChanged={() => {
                 loadDetail(detail.id)
-                onSaved()
+                onSaved(detail)
               }}
             />
           ) : activeTab === "comments" && detail ? (

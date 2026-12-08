@@ -30,7 +30,7 @@ import {
 } from "@/lib/notes-tasks/ganttHelper"
 import type { ExtendedTodoDTO, TaskDependencyType } from "@/lib/notes-tasks/types"
 import { AlertTriangle, ChevronLeft, ChevronRight, GitBranchIcon, X } from "./TaskIcons"
-import { getPriorityClasses } from "./taskUiHelpers"
+import { getPriorityBadgeClass } from "./taskUiHelpers"
 
 interface GanttDepRow {
   id: string
@@ -872,7 +872,7 @@ export function TaskGanttView({
                     setPendingOverride(null)
                     commitDateChange(p.todoId, startOfDayUtc(p.startDate), startOfDayUtc(p.dueDate), true)
                   }}
-                  className={`rounded-lg px-3 py-1.5 text-xs font-semibold ${getPriorityClasses("urgent")}`}
+                  className={`rounded-lg px-3 py-1.5 text-xs font-semibold ${getPriorityBadgeClass("urgent")}`}
                 >
                   Yönetici Olarak Yine de Kaydet
                 </button>

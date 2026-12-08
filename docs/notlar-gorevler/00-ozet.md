@@ -52,5 +52,13 @@
 - **UI & Yeniden Kullanılabilir Bileşenler (`components/tasks-workspace/`, `components/notes/NoteToTaskModal.tsx`)**: Liste (sıralama/gruplama/toplu işlem), Kanban (dinamik sütun + WIP + sürükle-bırak + buton alternatifi), Takvim (ay/hafta + sürükle-taşı + hızlı ekleme), zengin `TaskDetailDrawer`, çift yönlü Nottan Görev akışı ve Faz 5 için `RecordTasksPanel.tsx`; `/dashboard/todos` yerinde genişletildi.
 - **Demo Seed**: `lib/notes-tasks/seed/faz3-kapsamli-gorevler.ts` (`ntf3-*` ID, 78 görev / toplam 86 demo görev, 14 alt görev, 16 kontrol listesi, 51 madde, 10 bağımlılık, 10 tekrarlayan seri, 25 yorum, 6 kayıtlı görünüm; idempotent & geri alınabilir).
 
+## Faz 4 Özeti (Gantt, Otomasyon, Zaman Takibi & Raporlar — Tamamlandı)
+- **Migration & DB**: `prisma/migrations/20261208160000_gorevler_faz4_gantt_otomasyon_zaman_rapor/{migration,rollback}.sql`, `Todo` (`actualMinutes`, `automationRuleId`, `automationRunId`) + `TaskAutomationRule`, `TaskAutomationRunLog`, `TaskTimeEntry`, `TaskAnalyticsConfig` ve JSON DB karşılığı.
+- **Saf Yardımcılar**: `lib/notes-tasks/ganttHelper.ts` (kütüphanesiz CPM kritik yol + bağımlılık kısıt doğrulayıcı), `lib/notes-tasks/automationCatalog.ts` (11 tetikleyici, koşul, aksiyon, `{değişken}` şablonları).
+- **Sunucu Servisleri & Olay Kancaları**: `automationEngine.ts` (idempotency kilidi, sonsuz döngü koruması, kuru test, cron taramaları), `timeTrackingService.ts` (kişi başına tek aktif zamanlayıcı, timesheet + Excel/PDF), `analyticsReportService.ts` (DB KPI eşiği, yönetici uyarısı, iş yükü + Excel/PDF). Kancalar (`try/catch` yalıtımlı): `rentACarOpsFinanceAndReportsService.ts`, `hotelOpsAndReportsService.ts`, `rmaService.ts`, `fleetOpsAndFinanceService.ts`, `rfqAndPoService.ts`, `taskService.ts`, `eventPublisher.ts`, `taskCronEngine.ts`.
+- **Yeni API Uçları & UI (`components/tasks-workspace/`)**: `/api/todos/{gantt,automations,automations/[id],automations/test,time-entries,time-entries/[id],reports}`; `TaskGanttView.tsx`, `TaskTimeTrackerSection.tsx`, `TaskTimesheetView.tsx`, `TaskAutomationsView.tsx`, `TaskReportsView.tsx` (`/dashboard/todos` içinde 4. görünüm + sekmeler).
+- **Demo Seed**: `lib/notes-tasks/seed/faz4-gantt-otomasyon-zaman-rapor.ts` (`ntf4-*` ID, DB KPI eşiği, 8 şablon + 6 kural, 14 günlük, 6 otomasyon görevi, 10 kritik yollu Gantt görevi + 10 bağımlılık, 4 aşırı yük görevi, 3 aylık 58 zaman kaydı; idempotent & geri alınabilir).
+
+
 
 

@@ -625,9 +625,12 @@ export async function exportTimesheetBuffer(
   }
 
   const payload: LogisticsReportPayload = {
-    moduleKey: "tasks_timesheet",
+    moduleKey: "tasks_timesheet" as LogisticsReportPayload["moduleKey"],
     title: `Zaman Çizelgesi (${sheet.userName} · ${sheet.dateFrom} - ${sheet.dateTo})`,
+    subtitle: `${sheet.period === "weekly" ? "Haftalık" : "Günlük"} · ${sheet.userName}`,
     generatedAt: new Date().toISOString(),
+    filtersApplied: { dateFrom: sheet.dateFrom, dateTo: sheet.dateTo },
+    filterOptions: {},
     summaryCards: [
       { label: "Kullanıcı", value: sheet.userName, hint: sheet.period === "weekly" ? "Haftalık" : "Günlük" },
       { label: "Toplam Süre", value: `${(sheet.totalMinutes / 60).toFixed(1)} saat`, hint: `${sheet.totalMinutes} dk` },

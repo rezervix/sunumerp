@@ -538,9 +538,12 @@ export async function exportTaskReportBuffer(
   const report = await buildTaskPerformanceReport(ctx, filters)
 
   const payload: LogisticsReportPayload = {
-    moduleKey: "tasks_performance_workload",
+    moduleKey: "tasks_performance_workload" as LogisticsReportPayload["moduleKey"],
     title: `Görev Performans ve İş Yükü Raporu (${report.dateFrom} - ${report.dateTo})`,
+    subtitle: `Dönem: ${report.dateFrom} — ${report.dateTo}`,
     generatedAt: report.generatedAt,
+    filtersApplied: { dateFrom: report.dateFrom, dateTo: report.dateTo },
+    filterOptions: {},
     summaryCards: [
       { label: "Tamamlanma Oranı", value: `%${report.kpis.completionRatePct}`, hint: `Eşik: %${report.config.minCompletionRatePct}` },
       { label: "Zamanında Tamamlama", value: `%${report.kpis.onTimeRatePct}`, hint: `Eşik: %${report.config.minOnTimeRatePct}` },
