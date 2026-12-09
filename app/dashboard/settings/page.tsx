@@ -11,8 +11,10 @@ import { extractBrandColorsFromImage, removeLogoBackground, getReadableForegroun
 import type { SystemConfig } from "@/lib/system-config"
 import { LogisticsNotificationPrefsPanel } from "@/components/shared/logistics-notification-prefs-panel"
 import { AiAdminSettingsSection } from "@/components/notes-tasks/AiAdminSettingsSection"
+import { CalendarAdminSettingsSection } from "@/components/calendar/CalendarAdminSettingsSection"
 import {
   Building2,
+  Calendar,
   User,
   ShieldCheck,
   Users,
@@ -492,6 +494,12 @@ export default function SettingsPage() {
       label: "Yapay Zeka (Not & Görev)",
       description: "AI aç/kapat, kota, rıza metni ve kullanım günlüğü",
       icon: ShieldCheck,
+    },
+    {
+      id: "calendar_admin",
+      label: "Takvim Yönetimi",
+      description: "Kategoriler, kaynaklar, tatil günleri, çalışma saatleri ve zaman dilimi",
+      icon: Calendar,
     }
   ], [t])
 
@@ -1573,6 +1581,13 @@ export default function SettingsPage() {
               {activeTab === "ai_assistant" && (
                 <div id="panel-ai_assistant" role="tabpanel" aria-labelledby="tab-ai_assistant" className="space-y-6">
                   <AiAdminSettingsSection />
+                </div>
+              )}
+
+              {/* TAB 12C: Takvim Yönetici Ayarları */}
+              {activeTab === "calendar_admin" && (
+                <div id="panel-calendar_admin" role="tabpanel" aria-labelledby="tab-calendar_admin" className="space-y-6">
+                  <CalendarAdminSettingsSection />
                 </div>
               )}
 
