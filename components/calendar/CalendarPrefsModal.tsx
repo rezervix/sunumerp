@@ -1,7 +1,7 @@
 "use client"
 
 import React, { useState } from "react"
-import { Globe, Keyboard, Loader2, Palette, Plus, Trash2, X } from "lucide-react"
+import { Bell, Globe, Keyboard, Loader2, Palette, Plus, Trash2, X } from "lucide-react"
 import { toast } from "sonner"
 import type {
   CalendarCategoryDTO,
@@ -48,6 +48,18 @@ export function CalendarPrefsModal({
   const [weekStartDay, setWeekStartDay] = useState<0 | 1>(workingHours.weekStartDay ?? 1)
   const [defaultView, setDefaultView] = useState<CalendarViewMode>(workingHours.defaultView || "week")
   const [shortcutKey, setShortcutKey] = useState(workingHours.shortcutKey || "e")
+  const [defaultReminderMinutes, setDefaultReminderMinutes] = useState<number>(
+    (workingHours as any).defaultReminderMinutes ?? 15
+  )
+  const [dailyDigestEnabled, setDailyDigestEnabled] = useState<boolean>(
+    (workingHours as any).dailyDigestEnabled !== false
+  )
+  const [dailyDigestTime, setDailyDigestTime] = useState<string>(
+    (workingHours as any).dailyDigestTime || "18:00"
+  )
+  const [pushStatus, setPushStatus] = useState<string>(() =>
+    typeof window !== "undefined" && "Notification" in window ? Notification.permission : "unsupported"
+  )
   const [schedule, setSchedule] = useState<WeeklySchedule>(
     workingHours.schedule || DEFAULT_WEEKLY_SCHEDULE
   )
@@ -76,6 +88,9 @@ export function CalendarPrefsModal({
           weekStartDay,
           defaultView,
           shortcutKey: shortcutKey.trim().toLowerCase().slice(0, 1) || "e",
+          defaultReminderMinutes,
+          dailyDigestEnabled,
+          dailyDigestTime,
           schedule,
         }),
       })
@@ -239,6 +254,72 @@ export function CalendarPrefsModal({
                       value={shortcutKey}
                       onChange={(e) => setShortcutKey(e.target.value.replace(/[^a-zA-Z0-9]/g, ""))}
                       className="w-16 rounded-xl border border-[var(--line)] bg-[var(--page)] px-3 py-2 text-center font-mono uppercase text-[var(--text)]"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              {/* Bildirim, Önceki Gün Özeti ve Web Push İzni */}
+              <div className="space-y-2.5 rounded-xl border border-[var(--line)] bg-[var(--page)]/50 p-3">
+                <div className="flex items-center justify-between">
+                  <span className="flex items-center gap-1.5 font-semibold text-[var(--text)]">
+                    <Bell className="h-3.5 w-3.5 text-[var(--brand)]" />
+                    Hatırlatıcılar, Günlük Özet ve Web Push
+                  </span>
+                  {pushStatus !== "unsupported" && (
+                    <button
+                      type="button"
+                      onClick={async () => {
+                        try {
+                          const perm = await Notification.requestPermission()
+                          setPushStatus(perm)
+                          if (perm === "granted") toast.success("Tarayıcı bildirim (Web Push) izni verildi.")
+                          else toast.warning("Tarayıcı bildirim izni verilmedi.")
+                        } catch {
+                          toast.error("Bildirim izni alınamadı.")
+                        }
+                      }}
+                      className="rounded-lg border border-[var(--line)] bg-[var(--bg)] px-2.5 py-1 text-[11px] font-semibold text-[var(--brand)]"
+                    >
+                      {pushStatus === "granted" ? "Web Push Açık" : "Web Push İzni İste"}
+                    </button>
+                  )}
+                </div>
+
+                <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+                  <div>
+                    <label className="mb-1 block text-[11px] text-[var(--text-muted)]">
+                      Varsayılan Hatırlatma
+                    </label>
+                    <select
+                      value={defaultReminderMinutes}
+                      onChange={(e) => setDefaultReminderMinutes(parseInt(e.target.value, 10))}
+                      className="w-full rounded-lg border border-[var(--line)] bg-[var(--bg)] px-2 py-1 text-xs"
+                    >
+                      <option value={5}>5 dk önce</option>
+                      <option value={15}>15 dk önce</option>
+                      <option value={30}>30 dk önce</option>
+                      <option value={60}>1 saat önce</option>
+                      <option value={1440}>1 gün önce</option>
+                    </select>
+                  </div>
+                  <label className="flex cursor-pointer items-center gap-2 pt-4 text-[var(--text-2)]">
+                    <input
+                      type="checkbox"
+                      checked={dailyDigestEnabled}
+                      onChange={(e) => setDailyDigestEnabled(e.target.checked)}
+                      className="h-3.5 w-3.5 rounded accent-[var(--brand)]"
+                    />
+                    Yarın programın özeti
+                  </label>
+                  <div>
+                    <label className="mb-1 block text-[11px] text-[var(--text-muted)]">Özet Saati</label>
+                    <input
+                      type="time"
+                      disabled={!dailyDigestEnabled}
+                      value={dailyDigestTime}
+                      onChange={(e) => setDailyDigestTime(e.target.value)}
+                      className="w-full rounded-lg border border-[var(--line)] bg-[var(--bg)] px-2 py-1 text-xs disabled:opacity-40"
                     />
                   </div>
                 </div>

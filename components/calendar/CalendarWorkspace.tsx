@@ -2,6 +2,7 @@
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import {
+  BarChart3,
   Calendar,
   ChevronLeft,
   ChevronRight,
@@ -10,8 +11,12 @@ import {
   Globe,
   Loader2,
   Plus,
+  RefreshCw,
   Settings,
   Sliders,
+  Sparkles,
+  UserCheck,
+  WifiOff,
   X,
 } from "lucide-react"
 import { toast } from "sonner"
@@ -31,6 +36,23 @@ import type {
   CalendarWorkingHoursDTO,
   RecurrenceEditScope,
 } from "@/lib/calendar/pure/types"
+import type {
+  CalendarMeetingTemplateDTO,
+  CalendarOfflineQueueItem,
+  CalendarReminderDTO,
+  CalendarShareDTO,
+} from "@/lib/calendar/pure/part2Types"
+import {
+  listCalendarOfflineQueue,
+  loadCalendarOfflineCache,
+  mergeCachedEventsWithOfflineDrafts,
+  removeCalendarOfflineQueueItem,
+  saveCalendarOfflineCache,
+  syncCalendarOfflineQueue,
+} from "@/lib/calendar/pure/offlineSync"
+import { CalendarSharingAndApprovalsModal } from "./CalendarSharingAndApprovalsModal"
+import { CalendarTemplatesModal } from "./CalendarTemplatesModal"
+import { CalendarAnalyticsView } from "./CalendarAnalyticsView"
 import type { CalendarExternalCapabilities } from "@/lib/calendar/providers/adapters"
 import {
   CALENDAR_SHORTCUT_DEFAULT,
@@ -148,6 +170,29 @@ export function CalendarWorkspace() {
   const [adminDrawerOpen, setAdminDrawerOpen] = useState(false)
   const [pendingRecurringMove, setPendingRecurringMove] = useState<DragMovePayload | null>(null)
 
+  // Parça 2 durumları
+  const [workspaceTab, setWorkspaceTab] = useState<"calendar" | "analytics">("calendar")
+  const [shares, setShares] = useState<CalendarShareDTO[]>([])
+  const [pendingApprovalsCount, setPendingApprovalsCount] = useState(0)
+  const [templates, setTemplates] = useState<CalendarMeetingTemplateDTO[]>([])
+  const [noteTemplates, setNoteTemplates] = useState<Array<{ id: string; name: string }>>([])
+  const [reminders, setReminders] = useState<CalendarReminderDTO[]>([])
+  const [emailConfigured, setEmailConfigured] = useState(false)
+  const [sharingModal, setSharingModal] = useState<{ open: boolean; tab: "shares" | "approvals" | "rules" }>({
+    open: false,
+    tab: "shares",
+  })
+  const [templatesModalOpen, setTemplatesModalOpen] = useState(false)
+  const [activeTemplateForForm, setActiveTemplateForForm] = useState<CalendarMeetingTemplateDTO | null>(null)
+  const [isOnline, setIsOnline] = useState(true)
+  const [offlineQueue, setOfflineQueue] = useState<CalendarOfflineQueueItem[]>([])
+  const [syncingOffline, setSyncingOffline] = useState(false)
+  const [pendingWriteBackConfirm, setPendingWriteBackConfirm] = useState<{
+    payload: DragMovePayload
+    scope: RecurrenceEditScope
+    message: string
+  } | null>(null)
+
   // Mobil kaydırarak (swipe) gün/periyot değiştirme
   const touchStartX = useRef<number | null>(null)
 
@@ -196,6 +241,12 @@ export function CalendarWorkspace() {
       if (Array.isArray(data.users)) setUsers(data.users)
       if (data.externalCapabilities) setExternalCapabilities(data.externalCapabilities)
       if (data.workingHours) setWorkingHours(data.workingHours)
+      if (Array.isArray(data.shares)) setShares(data.shares)
+      if (typeof data.pendingApprovalsCount === "number") setPendingApprovalsCount(data.pendingApprovalsCount)
+      if (Array.isArray(data.templates)) setTemplates(data.templates)
+      if (Array.isArray(data.noteTemplates)) setNoteTemplates(data.noteTemplates)
+      if (Array.isArray(data.reminders)) setReminders(data.reminders)
+      setEmailConfigured(Boolean(data.emailConfigured))
     } catch {
       // Sessiz düşüş
     }
@@ -227,10 +278,28 @@ export function CalendarWorkspace() {
       const res = await fetch(`/api/calendar/events?${qs.toString()}`)
       if (res.ok) {
         const list = await res.json()
-        setEvents(Array.isArray(list) ? list : [])
+        const normalized = Array.isArray(list) ? list : []
+        saveCalendarOfflineCache({
+          cachedAt: new Date().toISOString(),
+          branchId,
+          fromYmd: visibleRange.fromYmd,
+          toYmd: visibleRange.toYmd,
+          events: normalized,
+        })
+        const q = listCalendarOfflineQueue()
+        setOfflineQueue(q)
+        setEvents(mergeCachedEventsWithOfflineDrafts(normalized, q))
       }
     } catch {
-      toast.error("Takvim etkinlikleri yüklenemedi.")
+      const cached = loadCalendarOfflineCache(branchId)
+      const q = listCalendarOfflineQueue()
+      setOfflineQueue(q)
+      if (cached) {
+        setEvents(mergeCachedEventsWithOfflineDrafts(cached.events, q))
+        toast.info("Çevrimdışı yerel önbellek gösteriliyor.")
+      } else {
+        toast.error("Takvim etkinlikleri yüklenemedi.")
+      }
     } finally {
       setLoadingEvents(false)
     }
@@ -280,9 +349,53 @@ export function CalendarWorkspace() {
     }
   }
 
-  // Sürükle-bırak & yeniden boyutlandırma sunucu kaydı
+  // Çevrimiçi / Çevrimdışı dinleyici ve otomatik kuyruk eşitleme
+  const runOfflineSync = useCallback(
+    async (forceId?: string) => {
+      setSyncingOffline(true)
+      try {
+        const res = await syncCalendarOfflineQueue(
+          forceId ? { forceOverwriteClientSyncId: forceId } : undefined
+        )
+        setOfflineQueue(listCalendarOfflineQueue())
+        if (res.synced > 0) {
+          toast.success(`${res.synced} çevrimdışı değişiklik sunucuyla eşitlendi.`)
+          loadEvents()
+        }
+        if (res.conflicts > 0) {
+          toast.warning(`${res.conflicts} öğede çakışma tespit edildi — aşağıdan çözüm seçin.`)
+        }
+      } finally {
+        setSyncingOffline(false)
+      }
+    },
+    [loadEvents]
+  )
+
+  useEffect(() => {
+    if (typeof window === "undefined") return
+    setIsOnline(navigator.onLine)
+    setOfflineQueue(listCalendarOfflineQueue())
+    const onOnline = () => {
+      setIsOnline(true)
+      void runOfflineSync()
+    }
+    const onOffline = () => setIsOnline(false)
+    window.addEventListener("online", onOnline)
+    window.addEventListener("offline", onOffline)
+    return () => {
+      window.removeEventListener("online", onOnline)
+      window.removeEventListener("offline", onOffline)
+    }
+  }, [runOfflineSync])
+
+  // Sürükle-bırak & yeniden boyutlandırma sunucu kaydı (otomatik modül geri-yazma onaylı)
   const commitMoveOrResize = useCallback(
-    async (payload: DragMovePayload, scope: RecurrenceEditScope = "all") => {
+    async (
+      payload: DragMovePayload,
+      scope: RecurrenceEditScope = "all",
+      confirmedWriteBack = false
+    ) => {
       const ev = payload.event
       const masterId = ev.masterEventId || ev.id.replace(/^appointment-/, "")
 
@@ -305,12 +418,21 @@ export function CalendarWorkspace() {
           allDay: payload.newAllDay ?? ev.allDay,
           allDayStartDate: payload.newAllDayStartDate ?? undefined,
           allDayEndDate: payload.newAllDayEndDate ?? undefined,
+          confirmedWriteBack,
           ...(nextResourceIds !== undefined ? { resourceIds: nextResourceIds } : {}),
           ...(payload.newOwnerId ? { ownerId: payload.newOwnerId } : {}),
           ...(ev.isRecurring ? { scope, occurrenceDate: ev.occurrenceDate } : {}),
         }),
       })
       const json = await res.json().catch(() => ({}))
+      if (res.status === 428 && json.requiresConfirmation) {
+        setPendingWriteBackConfirm({
+          payload,
+          scope,
+          message: json.confirmMessage || "Kaynak modüldeki tarih değişecek, onaylıyor musunuz?",
+        })
+        return
+      }
       if (!res.ok) {
         const sugLabel = json.conflictResult?.suggestions?.[0]?.label
         toast.error(
@@ -462,6 +584,61 @@ export function CalendarWorkspace() {
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
+            {/* Ana Sekme: Takvim / Analiz */}
+            <div className="flex items-center rounded-xl border border-[var(--line)] bg-[var(--page)] p-0.5 text-xs">
+              <button
+                type="button"
+                onClick={() => setWorkspaceTab("calendar")}
+                className={`rounded-lg px-2.5 py-1 font-semibold ${
+                  workspaceTab === "calendar"
+                    ? "bg-[var(--brand)] text-white"
+                    : "text-[var(--text-2)] hover:bg-[var(--muted-bg)]"
+                }`}
+              >
+                Takvim
+              </button>
+              <button
+                type="button"
+                onClick={() => setWorkspaceTab("analytics")}
+                className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1 font-semibold ${
+                  workspaceTab === "analytics"
+                    ? "bg-[var(--brand)] text-white"
+                    : "text-[var(--text-2)] hover:bg-[var(--muted-bg)]"
+                }`}
+              >
+                <BarChart3 className="h-3.5 w-3.5" />
+                Analiz
+              </button>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setTemplatesModalOpen(true)}
+              className="inline-flex min-h-9 items-center gap-1.5 rounded-xl border border-[var(--line)] bg-[var(--bg)] px-3 py-1.5 text-xs font-semibold text-[var(--text-2)] hover:bg-[var(--muted-bg)]"
+            >
+              <Sparkles className="h-3.5 w-3.5 text-[var(--brand)]" />
+              <span className="hidden sm:inline">Şablonlar</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() =>
+                setSharingModal({
+                  open: true,
+                  tab: pendingApprovalsCount > 0 ? "approvals" : "shares",
+                })
+              }
+              className="inline-flex min-h-9 items-center gap-1.5 rounded-xl border border-[var(--line)] bg-[var(--bg)] px-3 py-1.5 text-xs font-semibold text-[var(--text-2)] hover:bg-[var(--muted-bg)]"
+            >
+              <UserCheck className="h-3.5 w-3.5 text-[var(--brand)]" />
+              <span className="hidden sm:inline">Paylaşım & Onay</span>
+              {pendingApprovalsCount > 0 && (
+                <span className="rounded-full bg-[var(--warn-fill)] px-1.5 py-0.5 text-[10px] font-bold text-white">
+                  {pendingApprovalsCount}
+                </span>
+              )}
+            </button>
+
             <button
               type="button"
               onClick={() => setMobileFiltersOpen(true)}
@@ -601,7 +778,70 @@ export function CalendarWorkspace() {
         </div>
       )}
 
-      {/* Ana Yerleşim: Sol Kenar Çubuğu + Sağ Takvim Görünümü */}
+      {/* Çevrimdışı / Eşitleme Kuyruğu & Çakışma Çözüm Şeridi */}
+      {(!isOnline || offlineQueue.length > 0) && (
+        <div className="space-y-2 rounded-2xl border border-[var(--warn-fill)] bg-[var(--warn-soft)] p-3 text-xs">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2 font-semibold text-[var(--warn)]">
+              <WifiOff className="h-4 w-4" />
+              {!isOnline
+                ? "Çevrimdışı moddasınız — değişiklikler yerel kuyruğa kaydedilir."
+                : `${offlineQueue.length} adet çevrimdışı değişiklik eşitleme bekliyor.`}
+            </div>
+            {isOnline && offlineQueue.length > 0 && (
+              <button
+                type="button"
+                disabled={syncingOffline}
+                onClick={() => runOfflineSync()}
+                className="inline-flex items-center gap-1 rounded-lg bg-[var(--brand)] px-3 py-1 font-semibold text-white"
+              >
+                <RefreshCw className={`h-3 w-3 ${syncingOffline ? "animate-spin" : ""}`} />
+                Şimdi Eşitle
+              </button>
+            )}
+          </div>
+          {offlineQueue
+            .filter((q) => q.status === "CONFLICT")
+            .map((q) => (
+              <div
+                key={q.clientSyncId}
+                className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--bad)] bg-[var(--bg)] p-2.5 text-[11px]"
+              >
+                <div>
+                  <div className="font-bold text-[var(--bad)]">{q.payload.title || "Çakışan Taslak"}</div>
+                  <div className="text-[var(--text-2)]">{q.conflictDetail?.message || q.errorMessage}</div>
+                </div>
+                <div className="flex items-center gap-1.5">
+                  {q.conflictDetail?.kind === "version" && (
+                    <button
+                      type="button"
+                      onClick={() => runOfflineSync(q.clientSyncId)}
+                      className="rounded-lg bg-[var(--brand)] px-2.5 py-1 font-semibold text-white"
+                    >
+                      Üzerine Yaz
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      removeCalendarOfflineQueueItem(q.clientSyncId)
+                      setOfflineQueue(listCalendarOfflineQueue())
+                      loadEvents()
+                    }}
+                    className="rounded-lg border border-[var(--line)] bg-[var(--page)] px-2.5 py-1 font-semibold text-[var(--text-2)]"
+                  >
+                    Sunucu Sürümünü Koru (İptal Et)
+                  </button>
+                </div>
+              </div>
+            ))}
+        </div>
+      )}
+
+      {/* Analiz Sekmesi veya Ana Takvim Yerleşimi */}
+      {workspaceTab === "analytics" ? (
+        <CalendarAnalyticsView branchId={branchId} users={users} categories={categories} />
+      ) : (
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-[17.5rem_minmax(0,1fr)]">
         {/* Masaüstü Sol Panel */}
         <div className="hidden lg:block">
@@ -622,6 +862,28 @@ export function CalendarWorkspace() {
             onDeleteSavedFilter={handleDeleteSavedFilter}
             onApplySavedFilter={handleApplySavedFilter}
             onOpenManageCategories={() => setPrefsModal({ open: true, tab: "categories" })}
+            shares={shares}
+            actorUserId={actorId}
+            onOpenSharingModal={() => setSharingModal({ open: true, tab: "shares" })}
+            reminders={reminders}
+            onSnoozeReminder={async (id, action, mins) => {
+              const r = await fetch("/api/calendar/reminders", {
+                method: "PATCH",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ id, action, snoozeMinutes: mins }),
+              })
+              if (r.ok) {
+                toast.success(action === "snooze" ? "Hatırlatıcı ertelendi." : "Hatırlatıcı kapatıldı.")
+                loadBootstrap()
+              }
+            }}
+            todayFieldEvents={events.filter(
+              (ev) =>
+                (ev.allDayStartDate || getYmdInTimezone(ev.date, userTimezone)) === todayYmd &&
+                ev.status !== "cancelled"
+            )}
+            userTimezone={userTimezone}
+            onSelectEvent={(ev) => setSelectedEvent(ev)}
           />
         </div>
 
@@ -699,6 +961,7 @@ export function CalendarWorkspace() {
           />
         </div>
       </div>
+      )}
 
       {/* Etkinlik Oluştur / Düzenle Modalı (Hızlı & Ayrıntılı) */}
       {formState.open && (
@@ -713,8 +976,18 @@ export function CalendarWorkspace() {
           categories={categories}
           resources={resources}
           users={users}
-          onClose={() => setFormState({ open: false, mode: "full" })}
-          onSaved={loadEvents}
+          templates={templates}
+          initialTemplate={activeTemplateForForm}
+          emailConfigured={emailConfigured}
+          smsConfigured={externalCapabilities.sms.configured}
+          onClose={() => {
+            setFormState({ open: false, mode: "full" })
+            setActiveTemplateForForm(null)
+          }}
+          onSaved={() => {
+            loadEvents()
+            loadBootstrap()
+          }}
           onSwitchToFull={() => setFormState((prev) => ({ ...prev, mode: "full" }))}
         />
       )}
@@ -723,12 +996,99 @@ export function CalendarWorkspace() {
       <CalendarEventDetailModal
         event={selectedEvent}
         userTimezone={userTimezone}
+        actorUserId={actorId}
+        users={users}
+        shares={shares}
         onClose={() => setSelectedEvent(null)}
         onEdit={(ev) => setFormState({ open: true, mode: "full", editingEvent: ev, draft: null })}
         onOpenMeetingNote={(ev) => setMeetingNoteEvent(ev)}
         onQuickShift={handleQuickShiftFromDetail}
-        onDeleted={loadEvents}
+        onDeleted={() => {
+          loadEvents()
+          loadBootstrap()
+        }}
       />
+
+      {/* Paylaşım, Delegasyon & Onay Yönetimi Modalı */}
+      <CalendarSharingAndApprovalsModal
+        open={sharingModal.open}
+        initialTab={sharingModal.tab}
+        branchId={branchId}
+        actorUserId={actorId}
+        isAdmin={actorIsAdmin}
+        users={users}
+        resources={resources}
+        categories={categories}
+        onClose={() => setSharingModal((p) => ({ ...p, open: false }))}
+        onChanged={() => {
+          loadBootstrap()
+          loadEvents()
+        }}
+      />
+
+      {/* Toplantı Şablonları Modalı */}
+      <CalendarTemplatesModal
+        open={templatesModalOpen}
+        branchId={branchId}
+        isAdmin={actorIsAdmin}
+        templates={templates}
+        noteTemplates={noteTemplates}
+        categories={categories}
+        resources={resources}
+        onClose={() => setTemplatesModalOpen(false)}
+        onUseTemplate={(tpl) => {
+          const dp = parseYmd(cursorYmd) ?? { year: 2026, month: 12, day: 9 }
+          const sUtc = zonedLocalToUtc(
+            { year: dp.year, month: dp.month, day: dp.day, hour: 10, minute: 0 },
+            userTimezone
+          )
+          setActiveTemplateForForm(tpl)
+          setFormState({
+            open: true,
+            mode: "full",
+            editingEvent: null,
+            draft: {
+              startIso: sUtc.toISOString(),
+              endIso: new Date(sUtc.getTime() + tpl.durationMinutes * 60000).toISOString(),
+            },
+          })
+        }}
+        onChanged={loadBootstrap}
+      />
+
+      {/* Takvimden Kaynağa Geri-Yazma Onay Penceresi */}
+      {pendingWriteBackConfirm && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+          <div
+            className="absolute inset-0 bg-[var(--navy)]/40 backdrop-blur-xs"
+            onClick={() => setPendingWriteBackConfirm(null)}
+          />
+          <div className="relative z-10 w-full max-w-sm rounded-2xl border border-[var(--line)] bg-[var(--bg)] p-5 shadow-[var(--shadow-modal)] text-xs">
+            <h3 className="text-sm font-bold text-[var(--text)]">Kaynak Kayıt Güncelleme Onayı</h3>
+            <p className="mt-2 text-[var(--text-2)]">{pendingWriteBackConfirm.message}</p>
+            <div className="mt-4 flex justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => setPendingWriteBackConfirm(null)}
+                className="rounded-xl border border-[var(--line)] px-3.5 py-2 font-semibold text-[var(--text-2)]"
+              >
+                Vazgeç
+              </button>
+              <button
+                type="button"
+                onClick={async () => {
+                  const p = pendingWriteBackConfirm
+                  setPendingWriteBackConfirm(null)
+                  await commitMoveOrResize(p.payload, p.scope, true)
+                }}
+                className="rounded-xl bg-[var(--brand)] px-3.5 py-2 font-semibold text-white"
+              >
+                Onayla ve Güncelle
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Tekrarlı Etkinlik Taşıma Kapsam Seçici */}
       <RecurrenceScopePromptModal

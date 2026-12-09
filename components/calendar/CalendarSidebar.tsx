@@ -2,17 +2,22 @@
 
 import React, { useState } from "react"
 import {
+  Bell,
   Bookmark,
+  ExternalLink,
   Filter,
+  MapPin,
   Plus,
   RotateCcw,
   Search,
   SlidersHorizontal,
   Trash2,
+  Users,
   X,
 } from "lucide-react"
 import type {
   CalendarCategoryDTO,
+  CalendarEventOccurrence,
   CalendarEventPriority,
   CalendarEventStatus,
   CalendarResourceDTO,
@@ -20,6 +25,8 @@ import type {
   CalendarSavedFilterPayload,
   CalendarUserSummary,
 } from "@/lib/calendar/pure/types"
+import type { CalendarReminderDTO, CalendarShareDTO } from "@/lib/calendar/pure/part2Types"
+import { formatTimeRangeInTimezone } from "@/lib/calendar/pure/timezone"
 import {
   CALENDAR_PRIORITY_META,
   CALENDAR_RESOURCE_TYPE_META,
@@ -68,6 +75,15 @@ interface CalendarSidebarProps {
   onApplySavedFilter: (payload: CalendarSavedFilterPayload) => void
   onOpenManageCategories: () => void
   onCloseMobile?: () => void
+  // Parça 2 eklemeleri
+  shares?: CalendarShareDTO[]
+  actorUserId?: string
+  onOpenSharingModal?: () => void
+  reminders?: CalendarReminderDTO[]
+  onSnoozeReminder?: (id: string, action: "snooze" | "dismiss", mins?: number) => Promise<void>
+  todayFieldEvents?: CalendarEventOccurrence[]
+  userTimezone?: string
+  onSelectEvent?: (ev: CalendarEventOccurrence) => void
 }
 
 const RELATED_MODULE_OPTIONS = [
@@ -101,6 +117,14 @@ export function CalendarSidebar({
   onApplySavedFilter,
   onOpenManageCategories,
   onCloseMobile,
+  shares = [],
+  actorUserId,
+  onOpenSharingModal,
+  reminders = [],
+  onSnoozeReminder,
+  todayFieldEvents = [],
+  userTimezone = "Europe/Istanbul",
+  onSelectEvent,
 }: CalendarSidebarProps) {
   const [newFilterName, setNewFilterName] = useState("")
   const [savingFilter, setSavingFilter] = useState(false)
@@ -178,6 +202,139 @@ export function CalendarSidebar({
           </button>
         )}
       </div>
+
+      {/* Bugünkü Program — Saha Kartı (Harita Bağlantılı) */}
+      {todayFieldEvents.length > 0 && (
+        <div className="rounded-xl border border-[var(--brand-line)] bg-[var(--brand-soft)]/40 p-3">
+          <div className="mb-2 flex items-center justify-between text-xs font-bold text-[var(--brand)]">
+            <span>Bugünkü Programım ({todayFieldEvents.length})</span>
+          </div>
+          <div className="space-y-1.5">
+            {todayFieldEvents.slice(0, 4).map((ev) => (
+              <div
+                key={ev.id}
+                className="rounded-lg border border-[var(--line)] bg-[var(--bg)] p-2 text-[11px]"
+              >
+                <button
+                  type="button"
+                  onClick={() => onSelectEvent?.(ev)}
+                  className="block w-full truncate text-left font-semibold text-[var(--text)] hover:text-[var(--brand)]"
+                >
+                  {ev.title}
+                </button>
+                <div className="mt-0.5 flex items-center justify-between gap-1 text-[10px] text-[var(--text-muted)]">
+                  <span>{formatTimeRangeInTimezone(ev.date, ev.endDate, userTimezone, ev.allDay)}</span>
+                  {ev.location && !ev.isMaskedPrivate && (
+                    <a
+                      href={`https://maps.google.com/?q=${encodeURIComponent(ev.location)}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-0.5 font-semibold text-[var(--brand)] hover:underline"
+                    >
+                      <MapPin className="h-2.5 w-2.5" />
+                      Harita
+                      <ExternalLink className="h-2.5 w-2.5" />
+                    </a>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* Paylaşılan & Ekip Takvimleri */}
+      <div className="rounded-xl border border-[var(--line)] bg-[var(--bg)] p-3">
+        <div className="mb-2 flex items-center justify-between">
+          <span className="flex items-center gap-1.5 text-xs font-semibold text-[var(--text)]">
+            <Users className="h-3.5 w-3.5 text-[var(--brand)]" />
+            Paylaşılan & Ekip Takvimleri
+          </span>
+          {onOpenSharingModal && (
+            <button
+              type="button"
+              onClick={onOpenSharingModal}
+              className="text-[11px] font-medium text-[var(--brand)] hover:underline"
+            >
+              Yönet
+            </button>
+          )}
+        </div>
+        <div className="space-y-1">
+          {shares
+            .filter((s) => !actorUserId || s.ownerUserId !== actorUserId)
+            .slice(0, 6)
+            .map((s) => {
+              const checked = filters.ownerIds.includes(s.ownerUserId)
+              return (
+                <label
+                  key={s.id}
+                  className="flex cursor-pointer items-center gap-2 rounded-lg px-2 py-1 text-xs hover:bg-[var(--muted-bg)]"
+                >
+                  <input
+                    type="checkbox"
+                    checked={checked}
+                    onChange={() =>
+                      onChangeFilters({
+                        ...filters,
+                        ownerIds: toggleArr(filters.ownerIds, s.ownerUserId),
+                      })
+                    }
+                    className="h-3.5 w-3.5 rounded accent-[var(--brand)]"
+                  />
+                  <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={getDotStyle(s.displayColorKey)} />
+                  <span className="flex-1 truncate text-[var(--text-2)]">{s.ownerName}</span>
+                  {(s.level === "delegate" || s.level === "edit") && (
+                    <span className="rounded bg-[var(--brand-soft)] px-1 py-0.5 text-[9px] font-semibold text-[var(--brand)]">
+                      {s.isAssistant ? "Asistan" : s.level === "delegate" ? "Delege" : "Editör"}
+                    </span>
+                  )}
+                </label>
+              )
+            })}
+          {shares.filter((s) => !actorUserId || s.ownerUserId !== actorUserId).length === 0 && (
+            <p className="text-[11px] text-[var(--text-muted)]">
+              Ekip veya yönetici takvimi paylaşımı ekleyebilirsiniz.
+            </p>
+          )}
+        </div>
+      </div>
+
+      {/* Yaklaşan Hatırlatıcılar (Snooze / Kapat) */}
+      {reminders.length > 0 && onSnoozeReminder && (
+        <div className="rounded-xl border border-[var(--line)] bg-[var(--bg)] p-3">
+          <div className="mb-2 flex items-center gap-1.5 text-xs font-semibold text-[var(--text)]">
+            <Bell className="h-3.5 w-3.5 text-[var(--warn)]" />
+            Hatırlatıcılar ({reminders.length})
+          </div>
+          <div className="space-y-1.5">
+            {reminders.slice(0, 4).map((r) => (
+              <div key={r.id} className="rounded-lg border border-[var(--line-soft)] bg-[var(--page)] p-2 text-[11px]">
+                <div className="truncate font-semibold text-[var(--text)]">{r.eventTitle}</div>
+                <div className="mt-0.5 flex items-center justify-between gap-1 text-[10px] text-[var(--text-muted)]">
+                  <span>{r.minutesBefore} dk önce</span>
+                  <div className="flex items-center gap-1">
+                    <button
+                      type="button"
+                      onClick={() => onSnoozeReminder(r.id, "snooze", 15)}
+                      className="rounded bg-[var(--brand-soft)] px-1.5 py-0.5 font-semibold text-[var(--brand)]"
+                    >
+                      +15dk Ertele
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => onSnoozeReminder(r.id, "dismiss")}
+                      className="rounded bg-[var(--muted-bg)] px-1.5 py-0.5 text-[var(--text-2)]"
+                    >
+                      Kapat
+                    </button>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
 
       {/* Kayıtlı Filtre Görünümleri */}
       <div className="rounded-xl border border-[var(--line)] bg-[var(--bg)] p-3">

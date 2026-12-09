@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react"
 import {
   AlertTriangle,
+  Bell,
   Building2,
   Calendar,
   Check,
@@ -16,6 +17,7 @@ import {
   Plus,
   Repeat,
   Search,
+  Sparkles,
   Trash2,
   Upload,
   Users,
@@ -39,6 +41,14 @@ import type {
   RecurrenceFreq,
   WeekdayCode,
 } from "@/lib/calendar/pure/types"
+import {
+  REMINDER_PRESET_MINUTES,
+  renderMeetingTemplateVariables,
+  type CalendarMeetingTemplateDTO,
+  type CalendarReminderChannel,
+} from "@/lib/calendar/pure/part2Types"
+import { enqueueCalendarOfflineMutation } from "@/lib/calendar/pure/offlineSync"
+import { CalendarAvailabilityPanel } from "./CalendarAvailabilityPanel"
 import {
   CALENDAR_BUSY_META,
   CALENDAR_PRIORITY_META,
@@ -75,6 +85,10 @@ interface CalendarEventFormModalProps {
   categories: CalendarCategoryDTO[]
   resources: CalendarResourceDTO[]
   users: CalendarUserSummary[]
+  templates?: CalendarMeetingTemplateDTO[]
+  initialTemplate?: CalendarMeetingTemplateDTO | null
+  emailConfigured?: boolean
+  smsConfigured?: boolean
   onClose: () => void
   onSaved: () => void
   onSwitchToFull?: () => void
@@ -101,6 +115,10 @@ export function CalendarEventFormModal({
   categories,
   resources,
   users,
+  templates = [],
+  initialTemplate = null,
+  emailConfigured = false,
+  smsConfigured = false,
   onClose,
   onSaved,
   onSwitchToFull,
@@ -211,6 +229,43 @@ export function CalendarEventFormModal({
   const [conflictResult, setConflictResult] = useState<ConflictCheckResult | null>(null)
   const [checkingConflicts, setCheckingConflicts] = useState(false)
   const [saving, setSaving] = useState(false)
+
+  // Parça 2: Şablon, Müsaitlik Asistanı, Çoklu Hatırlatıcı, Hazırlık Notu
+  const [selectedTemplateId, setSelectedTemplateId] = useState<string>(initialTemplate?.id || "")
+  const [showAvailability, setShowAvailability] = useState(false)
+  const [prepNote, setPrepNote] = useState(editingEvent?.prepNote || "")
+  const [reminders, setReminders] = useState<Array<{ minutesBefore: number; channels: CalendarReminderChannel[] }>>([
+    { minutesBefore: 15, channels: ["in_app"] },
+  ])
+  const [templateAgendaItems, setTemplateAgendaItems] = useState<Array<{ title: string; durationMinutes: number }>>([])
+
+  const applyTemplate = (tpl: CalendarMeetingTemplateDTO) => {
+    const vars = {
+      "müşteri": relatedRecord?.title || "Müşteri",
+      tarih: startDateYmd,
+    }
+    setSelectedTemplateId(tpl.id)
+    setTitle(renderMeetingTemplateVariables(tpl.defaultTitle, vars))
+    if (tpl.categoryId) setCategoryId(tpl.categoryId)
+    if (tpl.defaultResourceIds.length > 0) setSelectedResourceIds(tpl.defaultResourceIds)
+    if (tpl.descriptionTemplate) {
+      setDescription(renderMeetingTemplateVariables(tpl.descriptionTemplate, vars))
+    }
+    if (tpl.defaultReminders.length > 0) setReminders(tpl.defaultReminders)
+    if (tpl.agendaItems.length > 0) setTemplateAgendaItems(tpl.agendaItems)
+    // Bitiş saatini şablon süresine göre ayarla
+    const r = computeIsoRange()
+    const nextEnd = new Date(new Date(r.startDate).getTime() + tpl.durationMinutes * 60000)
+    setEndHm(getTimeHmInTimezone(nextEnd, timezone))
+    setEndDateYmd(getYmdInTimezone(nextEnd, timezone))
+    toast.success(`"${tpl.name}" şablonu uygulandı.`)
+  }
+
+  useEffect(() => {
+    if (initialTemplate && !isEdit) {
+      applyTemplate(initialTemplate)
+    }
+  }, [initialTemplate?.id])
 
   const computeIsoRange = () => {
     if (allDay) {
@@ -422,12 +477,31 @@ export function CalendarEventFormModal({
           role: a.role,
         })),
         resourceIds: selectedResourceIds,
+        prepNote: prepNote.trim() || null,
+        templateId: selectedTemplateId || null,
+        reminders,
+        ...(templateAgendaItems.length > 0 && !isEdit ? { agendaItems: templateAgendaItems } : {}),
         ...(isEdit && editingEvent?.isRecurring
           ? { scope: editScope, occurrenceDate: editingEvent.occurrenceDate }
           : {}),
       }
 
       const masterId = editingEvent?.masterEventId || editingEvent?.id?.replace(/^appointment-/, "")
+
+      // Çevrimdışıysa yerel taslak kuyruğuna al (clientSyncId ile çift kayıt engelli)
+      if (typeof navigator !== "undefined" && !navigator.onLine) {
+        enqueueCalendarOfflineMutation({
+          action: isEdit ? "update" : "create",
+          targetEventId: isEdit ? masterId : null,
+          baseVersion: editingEvent?.version ?? null,
+          payload,
+        })
+        toast.info("Çevrimdışı mod: değişiklik yerel kuyruğa kaydedildi, bağlantı gelince eşitlenecek.")
+        onSaved()
+        onClose()
+        return
+      }
+
       const url = isEdit ? `/api/calendar/events/${encodeURIComponent(masterId!)}` : "/api/calendar/events"
       const res = await fetch(url, {
         method: isEdit ? "PATCH" : "POST",
@@ -440,11 +514,37 @@ export function CalendarEventFormModal({
         toast.error(json.error || "Etkinlik kaydedilemedi.")
         return
       }
-      toast.success(isEdit ? "Etkinlik güncellendi." : "Etkinlik oluşturuldu.")
+      toast.success(
+        json.event?.approvalStatus === "pending_approval"
+          ? "Etkinlik oluşturuldu ve yönetici/kaynak onayına gönderildi."
+          : isEdit
+            ? "Etkinlik güncellendi."
+            : "Etkinlik oluşturuldu."
+      )
       onSaved()
       onClose()
     } catch {
-      toast.error("Bağlantı hatası nedeniyle etkinlik kaydedilemedi.")
+      const masterId = editingEvent?.masterEventId || editingEvent?.id?.replace(/^appointment-/, "")
+      enqueueCalendarOfflineMutation({
+        action: isEdit ? "update" : "create",
+        targetEventId: isEdit ? masterId : null,
+        baseVersion: editingEvent?.version ?? null,
+        payload: {
+          branchId,
+          title: title.trim(),
+          startDate: computeIsoRange().startDate,
+          endDate: computeIsoRange().endDate,
+          allDay,
+          timezone,
+          categoryId: categoryId || null,
+          location: location.trim() || null,
+          description: description.trim() || null,
+          resourceIds: selectedResourceIds,
+        },
+      })
+      toast.warning("Sunucuya ulaşılamadı — taslak çevrimdışı kuyruğa alındı.")
+      onSaved()
+      onClose()
     } finally {
       setSaving(false)
     }
@@ -498,6 +598,31 @@ export function CalendarEventFormModal({
 
         {/* Gövde */}
         <div className="flex-1 space-y-4 overflow-y-auto p-5">
+          {/* Toplantı Şablonundan Tek Tıkla Doldur */}
+          {!isEdit && templates.length > 0 && (
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--line)] bg-[var(--page)] px-3 py-2 text-xs">
+              <span className="flex items-center gap-1.5 font-semibold text-[var(--text-2)]">
+                <Sparkles className="h-3.5 w-3.5 text-[var(--brand)]" />
+                Şablon Uygula:
+              </span>
+              <select
+                value={selectedTemplateId}
+                onChange={(e) => {
+                  const found = templates.find((t) => t.id === e.target.value)
+                  if (found) applyTemplate(found)
+                }}
+                className="flex-1 rounded-lg border border-[var(--line)] bg-[var(--bg)] px-2.5 py-1 text-xs"
+              >
+                <option value="">Şablon seçin (opsiyonel)...</option>
+                {templates.map((t) => (
+                  <option key={t.id} value={t.id}>
+                    {t.name} ({t.durationMinutes} dk)
+                  </option>
+                ))}
+              </select>
+            </div>
+          )}
+
           {/* Başlık Alanı */}
           <div>
             <label className="mb-1 block text-xs font-semibold text-[var(--text)]">Başlık *</label>
@@ -570,7 +695,39 @@ export function CalendarEventFormModal({
                   </select>
                 </div>
               )}
+              {!allDay && (
+                <button
+                  type="button"
+                  onClick={() => setShowAvailability((v) => !v)}
+                  className="inline-flex items-center gap-1 rounded-lg border border-[var(--brand-line)] bg-[var(--brand-soft)] px-2.5 py-1 text-[11px] font-semibold text-[var(--brand)]"
+                >
+                  <Sparkles className="h-3 w-3" />
+                  {showAvailability ? "Müsaitlik Asistanını Gizle" : "Müsait Zaman Bul"}
+                </button>
+              )}
             </div>
+
+            {showAvailability && !allDay && (
+              <CalendarAvailabilityPanel
+                branchId={branchId}
+                startYmd={startDateYmd}
+                durationMinutes={Math.max(
+                  15,
+                  Math.round(
+                    (new Date(computeIsoRange().endDate).getTime() -
+                      new Date(computeIsoRange().startDate).getTime()) /
+                      60000
+                  )
+                )}
+                viewerTimezone={timezone}
+                participantUserIds={Array.from(
+                  new Set([ownerId, ...attendees.map((a) => a.userId)].filter((x): x is string => Boolean(x)))
+                )}
+                resourceIds={selectedResourceIds}
+                excludeEventId={editingEvent?.masterEventId}
+                onApplySlot={applySuggestedSlot}
+              />
+            )}
 
             <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
               <div>
@@ -1209,6 +1366,100 @@ export function CalendarEventFormModal({
                     </div>
                   </div>
                 )}
+              </div>
+
+              {/* Çoklu Hatırlatıcılar & Hazırlık Notu */}
+              <div className="space-y-2 rounded-xl border border-[var(--line)] bg-[var(--page)]/50 p-3">
+                <div className="flex items-center justify-between">
+                  <span className="flex items-center gap-1.5 text-xs font-semibold text-[var(--text)]">
+                    <Bell className="h-3.5 w-3.5 text-[var(--brand)]" />
+                    Hatırlatıcılar ({reminders.length})
+                  </span>
+                  {reminders.length < 5 && (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setReminders((prev) => [...prev, { minutesBefore: 30, channels: ["in_app"] }])
+                      }
+                      className="inline-flex items-center gap-1 text-[11px] font-semibold text-[var(--brand)] hover:underline"
+                    >
+                      <Plus className="h-3 w-3" /> Hatırlatıcı Ekle
+                    </button>
+                  )}
+                </div>
+                <div className="space-y-1.5">
+                  {reminders.map((rem, idx) => (
+                    <div key={idx} className="flex flex-wrap items-center gap-2 rounded-lg bg-[var(--bg)] p-2 text-xs">
+                      <select
+                        value={rem.minutesBefore}
+                        onChange={(e) =>
+                          setReminders((prev) =>
+                            prev.map((r, i) =>
+                              i === idx ? { ...r, minutesBefore: parseInt(e.target.value, 10) } : r
+                            )
+                          )
+                        }
+                        className="rounded border border-[var(--line)] bg-[var(--page)] px-2 py-1 text-xs"
+                      >
+                        {REMINDER_PRESET_MINUTES.map((pm) => (
+                          <option key={pm.minutes} value={pm.minutes}>
+                            {pm.label}
+                          </option>
+                        ))}
+                      </select>
+                      {(
+                        [
+                          { id: "in_app" as const, label: "Uygulama İçi", show: true },
+                          { id: "web_push" as const, label: "Web Push", show: true },
+                          { id: "email" as const, label: "E-posta", show: emailConfigured },
+                          { id: "sms" as const, label: "SMS", show: smsConfigured },
+                        ].filter((c) => c.show)
+                      ).map((ch) => {
+                        const active = rem.channels.includes(ch.id)
+                        return (
+                          <button
+                            key={ch.id}
+                            type="button"
+                            onClick={() =>
+                              setReminders((prev) =>
+                                prev.map((r, i) => {
+                                  if (i !== idx) return r
+                                  const nextCh = active
+                                    ? r.channels.length > 1
+                                      ? r.channels.filter((x) => x !== ch.id)
+                                      : r.channels
+                                    : [...r.channels, ch.id]
+                                  return { ...r, channels: nextCh }
+                                })
+                              )
+                            }
+                            className={`rounded-full border px-2 py-0.5 text-[10px] font-medium ${
+                              active
+                                ? "border-[var(--brand)] bg-[var(--brand-soft)] text-[var(--brand)]"
+                                : "border-[var(--line)] text-[var(--text-muted)]"
+                            }`}
+                          >
+                            {ch.label}
+                          </button>
+                        )
+                      })}
+                      <button
+                        type="button"
+                        onClick={() => setReminders((prev) => prev.filter((_, i) => i !== idx))}
+                        className="ml-auto text-[var(--text-muted)] hover:text-[var(--bad)]"
+                      >
+                        <Trash2 className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
+                  ))}
+                </div>
+                <input
+                  type="text"
+                  value={prepNote}
+                  onChange={(e) => setPrepNote(e.target.value)}
+                  placeholder="Toplantı öncesi hazırlık notu (opsiyonel)..."
+                  className="w-full rounded-lg border border-[var(--line)] bg-[var(--bg)] px-2.5 py-1.5 text-xs"
+                />
               </div>
 
               {/* Açıklama */}

@@ -5,12 +5,21 @@ import {
   Building2,
   Calendar,
   Clock,
+  Globe,
   Loader2,
   Palette,
   Plus,
+  RefreshCw,
   Sparkles,
   Trash2,
+  Webhook,
 } from "lucide-react"
+import type { CalendarExternalCapabilities } from "@/lib/calendar/providers/adapters"
+import {
+  CalendarAutoSyncAdminTab,
+  CalendarExternalProvidersAdminTab,
+  CalendarWebhooksAdminTab,
+} from "./CalendarPart2AdminTabs"
 import { toast } from "sonner"
 import type {
   CalendarCategoryDTO,
@@ -34,8 +43,16 @@ import { CalendarCategoryIcon, getDotStyle } from "./CalendarIcon"
 const DAY_ORDER = ["1", "2", "3", "4", "5", "6", "0"]
 
 export function CalendarAdminSettingsSection({ branchId = "local-debug-branch" }: { branchId?: string }) {
-  const [subTab, setSubTab] = useState<"categories" | "resources" | "holidays" | "defaults">("categories")
+  const [subTab, setSubTab] = useState<
+    "categories" | "resources" | "holidays" | "defaults" | "autosync" | "webhooks" | "providers"
+  >("categories")
   const [loading, setLoading] = useState(true)
+  const [extCapabilities, setExtCapabilities] = useState<CalendarExternalCapabilities>({
+    calendarSync: [],
+    videoProviders: [],
+    sms: { id: "sms_gateway", displayName: "SMS", configured: false },
+  })
+  const [emailConfigured, setEmailConfigured] = useState(false)
 
   const [categories, setCategories] = useState<CalendarCategoryDTO[]>([])
   const [resources, setResources] = useState<CalendarResourceDTO[]>([])
@@ -72,12 +89,18 @@ export function CalendarAdminSettingsSection({ branchId = "local-debug-branch" }
   const loadAll = useCallback(async () => {
     setLoading(true)
     try {
-      const [cRes, rRes, hRes, wRes] = await Promise.all([
+      const [cRes, rRes, hRes, wRes, bRes] = await Promise.all([
         fetch(`/api/calendar/categories?branchId=${encodeURIComponent(branchId)}`),
         fetch(`/api/calendar/resources?branchId=${encodeURIComponent(branchId)}&includeCandidates=1`),
         fetch(`/api/calendar/holidays?branchId=${encodeURIComponent(branchId)}`),
         fetch(`/api/calendar/working-hours?branchId=${encodeURIComponent(branchId)}`),
+        fetch(`/api/calendar/bootstrap?branchId=${encodeURIComponent(branchId)}`),
       ])
+      if (bRes.ok) {
+        const bj = await bRes.json()
+        if (bj.externalCapabilities) setExtCapabilities(bj.externalCapabilities)
+        setEmailConfigured(Boolean(bj.emailConfigured))
+      }
       if (cRes.ok) setCategories((await cRes.json()).items || [])
       if (rRes.ok) {
         const rj = await rRes.json()
@@ -246,6 +269,9 @@ export function CalendarAdminSettingsSection({ branchId = "local-debug-branch" }
           { id: "resources" as const, label: `Kaynaklar (${resources.length})`, Icon: Building2 },
           { id: "holidays" as const, label: `Tatil Günleri (${holidays.length})`, Icon: Calendar },
           { id: "defaults" as const, label: "Varsayılan Çalışma Saatleri & Dilim", Icon: Clock },
+          { id: "autosync" as const, label: "Otomatik Modül Senkronu", Icon: RefreshCw },
+          { id: "webhooks" as const, label: "Webhook & Olaylar", Icon: Webhook },
+          { id: "providers" as const, label: "Harici Takvim & Video", Icon: Globe },
         ].map((t) => (
           <button
             key={t.id}
@@ -638,6 +664,19 @@ export function CalendarAdminSettingsSection({ branchId = "local-debug-branch" }
                 Varsayılanları Kaydet
               </button>
             </form>
+          )}
+
+          {subTab === "autosync" && (
+            <CalendarAutoSyncAdminTab branchId={branchId} categories={categories} />
+          )}
+
+          {subTab === "webhooks" && <CalendarWebhooksAdminTab branchId={branchId} />}
+
+          {subTab === "providers" && (
+            <CalendarExternalProvidersAdminTab
+              capabilities={extCapabilities}
+              emailConfigured={emailConfigured}
+            />
           )}
         </div>
       )}

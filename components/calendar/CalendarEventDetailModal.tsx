@@ -29,8 +29,11 @@ import { RecordNotesPanel } from "@/components/notes/RecordNotesPanel"
 import { RecordTasksPanel } from "@/components/tasks-workspace/RecordTasksPanel"
 import type {
   CalendarEventOccurrence,
+  CalendarUserSummary,
   RecurrenceEditScope,
 } from "@/lib/calendar/pure/types"
+import type { CalendarShareDTO } from "@/lib/calendar/pure/part2Types"
+import { CalendarEventPart2Sections } from "./CalendarEventPart2Sections"
 import {
   CALENDAR_BUSY_META,
   CALENDAR_PRIORITY_META,
@@ -49,6 +52,9 @@ import { CalendarCategoryIcon, getEventCardStyles } from "./CalendarIcon"
 interface CalendarEventDetailModalProps {
   event: CalendarEventOccurrence | null
   userTimezone: string
+  actorUserId?: string
+  users?: CalendarUserSummary[]
+  shares?: CalendarShareDTO[]
   onClose: () => void
   onEdit: (ev: CalendarEventOccurrence) => void
   onOpenMeetingNote: (ev: CalendarEventOccurrence) => void
@@ -59,6 +65,9 @@ interface CalendarEventDetailModalProps {
 export function CalendarEventDetailModal({
   event,
   userTimezone,
+  actorUserId = "user-admin",
+  users = [],
+  shares = [],
   onClose,
   onEdit,
   onOpenMeetingNote,
@@ -170,6 +179,21 @@ export function CalendarEventDetailModal({
                 {ev.status && !ev.isMaskedPrivate && (
                   <span className="rounded-full bg-[var(--bg)]/80 px-2 py-0.5 text-[10px]">
                     {CALENDAR_STATUS_META[ev.status as keyof typeof CALENDAR_STATUS_META]?.label || ev.status}
+                  </span>
+                )}
+                {ev.approvalStatus === "pending_approval" && (
+                  <span className="rounded-full bg-[var(--warn-soft)] px-2 py-0.5 text-[10px] font-bold text-[var(--warn)]">
+                    Onay Bekliyor
+                  </span>
+                )}
+                {ev.approvalStatus === "rejected" && (
+                  <span className="rounded-full bg-[var(--bad-soft)] px-2 py-0.5 text-[10px] font-bold text-[var(--bad)]">
+                    Reddedildi
+                  </span>
+                )}
+                {ev.isAutoSynced && (
+                  <span className="rounded-full bg-[var(--muted-bg)] px-2 py-0.5 text-[10px] font-semibold text-[var(--text-2)]">
+                    Otomatik Modül Kaydı
                   </span>
                 )}
               </div>
@@ -407,6 +431,17 @@ export function CalendarEventDetailModal({
                     </a>
                   ))}
                 </div>
+              )}
+
+              {/* Parça 2: RSVP, Gündem/Aksiyonlar, Tutanak, Zaman Kaydı ve İş Üretimi */}
+              {isAppointment && (
+                <CalendarEventPart2Sections
+                  event={ev}
+                  actorUserId={actorUserId}
+                  users={users}
+                  shares={shares}
+                  onUpdated={onDeleted}
+                />
               )}
 
               {/* Klavye / Buton İle Hızlı Taşıma ve Süre Değiştirme Alternatifi */}
