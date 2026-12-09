@@ -180,7 +180,7 @@ export async function syncAutoModuleEvents(
       }
     }
 
-    // 3. Fatura / Finans Vadeleri (Finance)
+    // 3. Fatura / Finans Vadeleri (Finance + Kurumsal Fatura, Çek/Senet, Kredi Taksitleri)
     if (activeModules.includes("finance")) {
       const finances = await prisma.finance.findMany({ where: { branchId }, take: 60 }).catch(() => [])
       for (const f of finances as any[]) {
@@ -195,6 +195,51 @@ export async function syncAutoModuleEvents(
           relatedType: "finance",
           relatedId: f.id,
           priority: f.type === "DEBT" || f.type === "EXPENSE" ? "high" : "normal",
+        }))
+      }
+
+      const finInvoices = await (prisma as any).finInvoice?.findMany({ take: 60 }).catch(() => []) || []
+      for (const inv of finInvoices as any[]) {
+        if (["PAID", "CANCELLED"].includes(String(inv.status || ""))) continue
+        pushIfValidDate(inv.dueDate, (ymd) => ({
+          sourceModule: "finance",
+          sourceId: `fin_inv:${inv.id}`,
+          title: `[Fatura Vadesi] ${inv.invoiceNo} (${Number(inv.remainingAmount || 0).toLocaleString("tr-TR")} ${inv.currency || "TRY"})`,
+          description: inv.notes ?? `${inv.invoiceType} Fatura Vadesi`,
+          ymd,
+          relatedType: "finance",
+          relatedId: inv.id,
+          priority: inv.invoiceType === "PURCHASE" ? "high" : "normal",
+        }))
+      }
+
+      const finChecks = await (prisma as any).finCheckNote?.findMany({ take: 60 }).catch(() => []) || []
+      for (const chk of finChecks as any[]) {
+        if (["COLLECTED", "PAID", "CANCELLED", "RETURNED"].includes(String(chk.status || ""))) continue
+        pushIfValidDate(chk.dueDate, (ymd) => ({
+          sourceModule: "finance",
+          sourceId: `fin_chk:${chk.id}`,
+          title: `[Çek/Senet] ${chk.instrumentNo} (${Number(chk.amount || 0).toLocaleString("tr-TR")} ${chk.currency || "TRY"})`,
+          description: `${chk.drawerName || ""} · ${chk.status}`,
+          ymd,
+          relatedType: "finance",
+          relatedId: chk.id,
+          priority: "high",
+        }))
+      }
+
+      const finInstallments = await (prisma as any).finLoanInstallment?.findMany({ take: 60 }).catch(() => []) || []
+      for (const inst of finInstallments as any[]) {
+        if (["PAID", "EARLY_SETTLED"].includes(String(inst.status || ""))) continue
+        pushIfValidDate(inst.dueDate, (ymd) => ({
+          sourceModule: "finance",
+          sourceId: `fin_loan_inst:${inst.id}`,
+          title: `[Kredi Taksiti] #${inst.installmentNo} (${Number(inst.totalAmount || 0).toLocaleString("tr-TR")} TL)`,
+          description: `Anapara: ${inst.principalAmount} · Faiz: ${inst.interestAmount}`,
+          ymd,
+          relatedType: "finance",
+          relatedId: inst.loanId || inst.id,
+          priority: "high",
         }))
       }
     }

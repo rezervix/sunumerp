@@ -8271,6 +8271,781 @@ model CalendarWebhookDeliveryLog {
   @@index([status])
 }
 
+// =========================================================================
+// KURUMSAL FİNANS & MUHASEBE PAKETİ (ADDITIVE ENTERPRISE FINANCE MODELS)
+// =========================================================================
+
+model FinCompany {
+  id                 String   @id @default(uuid())
+  code               String   @unique
+  name               String
+  legalName          String
+  taxNumber          String?
+  taxOffice          String?
+  baseCurrency       String   @default("TRY")
+  consolidationGroup String?
+  branchIdsJson      String?
+  isDefault          Boolean  @default(false)
+  isActive           Boolean  @default(true)
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+}
+
+model FinFiscalPeriod {
+  id                  String    @id @default(uuid())
+  companyId           String
+  code                String
+  name                String
+  fiscalYear          Int
+  month               Int
+  startDate           DateTime
+  endDate             DateTime
+  status              String    @default("OPEN") // OPEN | CLOSED | LOCKED
+  closingEntryId      String?
+  openingCarryForward Boolean   @default(false)
+  closedBy            String?
+  closedAt            DateTime?
+  notes               String?
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+
+  @@index([companyId, fiscalYear, month])
+}
+
+model FinAccount {
+  id               String   @id @default(uuid())
+  companyId        String
+  code             String
+  name             String
+  parentId         String?
+  level            Int      @default(1)
+  accountType      String   // ASSET | LIABILITY | EQUITY | REVENUE | EXPENSE
+  accountGroup     String
+  normalBalance    String   @default("DEBIT") // DEBIT | CREDIT
+  currency         String   @default("TRY")
+  isControlAccount Boolean  @default(false)
+  allowPosting     Boolean  @default(true)
+  isIntercompany   Boolean  @default(false)
+  openingBalance   Float    @default(0)
+  isActive         Boolean  @default(true)
+  description      String?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  @@index([companyId, code])
+  @@index([parentId])
+}
+
+model FinJournalEntry {
+  id               String    @id @default(uuid())
+  entryNo          String
+  companyId        String
+  branchId         String
+  fiscalPeriodId   String?
+  entryType        String    @default("MAHSUP") // MAHSUP | TAHSILAT | TEDIYE | ACILIS | KAPANIS | OTOMATIK | TAHAKKUK | KUR_FARKI | AMORTISMAN | TERS_KAYIT | GELECEK_DONEM
+  entryDate        DateTime
+  description      String
+  sourceModule     String?
+  sourceRecordId   String?
+  idempotencyKey   String?
+  currency         String    @default("TRY")
+  exchangeRate     Float     @default(1)
+  totalDebit       Float     @default(0)
+  totalCredit      Float     @default(0)
+  status           String    @default("DRAFT") // DRAFT | PENDING_APPROVAL | POSTED | REVERSED
+  reversedEntryId  String?
+  reversingEntryId String?
+  isRecurring      Boolean   @default(false)
+  recurrenceRule   String?
+  nextRunDate      DateTime?
+  createdBy        String?
+  approvedBy       String?
+  approvedAt       DateTime?
+  postedBy         String?
+  postedAt         DateTime?
+  hashPrev         String?
+  hashCurr         String?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  @@index([companyId, entryDate])
+  @@index([branchId, status])
+  @@index([idempotencyKey])
+}
+
+model FinJournalLine {
+  id               String   @id @default(uuid())
+  entryId          String
+  lineNo           Int
+  accountId        String
+  accountCode      String
+  accountName      String
+  description      String?
+  debit            Float    @default(0)
+  credit           Float    @default(0)
+  currency         String   @default("TRY")
+  foreignDebit     Float    @default(0)
+  foreignCredit    Float    @default(0)
+  exchangeRate     Float    @default(1)
+  currentAccountId String?
+  costCenterId     String?
+  department       String?
+  projectId        String?
+  branchId         String?
+  vehicleId        String?
+  createdAt        DateTime @default(now())
+
+  @@index([entryId])
+  @@index([accountId])
+  @@index([costCenterId])
+}
+
+model FinCurrentAccount {
+  id                      String    @id @default(uuid())
+  code                    String
+  partyType               String    // CUSTOMER | SUPPLIER | BOTH | EMPLOYEE | PARTNER
+  customerId              String?
+  supplierId              String?
+  userId                  String?
+  companyId               String
+  branchId                String
+  title                   String
+  taxNumber               String?
+  taxOffice               String?
+  email                   String?
+  phone                   String?
+  currency                String    @default("TRY")
+  creditLimit             Float     @default(0)
+  riskLimit               Float     @default(0)
+  paymentTermDays         Int       @default(30)
+  paymentTermsLabel       String?
+  riskScore               Int       @default(80)
+  riskSegment             String    @default("LOW") // LOW | MEDIUM | HIGH | CRITICAL
+  isDoubtful              Boolean   @default(false)
+  doubtfulProvisionAmount Float     @default(0)
+  assignedCollectorId     String?
+  lastReconciledAt        DateTime?
+  notes                   String?
+  isActive                Boolean   @default(true)
+  createdAt               DateTime  @default(now())
+  updatedAt               DateTime  @updatedAt
+
+  @@index([companyId, partyType])
+  @@index([customerId])
+  @@index([supplierId])
+}
+
+model FinCurrentAccountMovement {
+  id               String    @id @default(uuid())
+  currentAccountId String
+  companyId        String
+  branchId         String
+  movementDate     DateTime
+  dueDate          DateTime?
+  documentNo       String
+  documentType     String    // SALES_INVOICE | PURCHASE_INVOICE | RETURN_INVOICE | COLLECTION | PAYMENT | ADVANCE | OFFSET | CHECK | NOTE | FX_DIFF | OPENING
+  direction        String    // DEBIT | CREDIT
+  originalCurrency String    @default("TRY")
+  originalAmount   Float
+  exchangeRate     Float     @default(1)
+  baseAmount       Float
+  paidAmount       Float     @default(0)
+  remainingAmount  Float     @default(0)
+  isClosed         Boolean   @default(false)
+  sourceModule     String?
+  sourceRecordId   String?
+  journalEntryId   String?
+  invoiceId        String?
+  notes            String?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  @@index([currentAccountId, movementDate])
+  @@index([dueDate, isClosed])
+}
+
+model FinCashBankAccount {
+  id                String   @id @default(uuid())
+  code              String
+  accountKind       String   // CASH | BANK | CREDIT_CARD | VIRTUAL_POS
+  companyId         String
+  branchId          String
+  name              String
+  bankName          String?
+  bankBranch        String?
+  iban              String?
+  accountNumber     String?
+  currency          String   @default("TRY")
+  glAccountId       String?
+  openingBalance    Float    @default(0)
+  currentBalance    Float    @default(0)
+  creditLimit       Float    @default(0)
+  commissionRatePct Float    @default(0)
+  posProvider       String?
+  isActive          Boolean  @default(true)
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  @@index([companyId, accountKind])
+}
+
+model FinCashBankTransaction {
+  id                     String   @id @default(uuid())
+  txNo                   String
+  cashBankAccountId      String
+  counterAccountId       String?
+  companyId              String
+  branchId               String
+  txType                 String   // CASH_IN | CASH_OUT | EFT_IN | EFT_OUT | HAVALE_IN | HAVALE_OUT | FAST_IN | FAST_OUT | POS_SETTLEMENT | CC_CHARGE | TRANSFER_OUT | TRANSFER_IN | BANK_FEE | FX_EXCHANGE | CASH_COUNT_DIFF
+  direction              String   // IN | OUT
+  txDate                 DateTime
+  valueDate              DateTime?
+  amount                 Float
+  currency               String   @default("TRY")
+  exchangeRate           Float    @default(1)
+  baseAmount             Float
+  feeAmount              Float    @default(0)
+  description            String
+  referenceNo            String?
+  currentAccountId       String?
+  invoiceId              String?
+  paymentOrderId         String?
+  journalEntryId         String?
+  reconciliationStatus   String   @default("UNMATCHED") // UNMATCHED | SUGGESTED | MATCHED | RECONCILED
+  matchedStatementLineId String?
+  status                 String   @default("POSTED") // PENDING | APPROVED | POSTED | CANCELLED
+  idempotencyKey         String?
+  createdBy              String?
+  approvedBy             String?
+  createdAt              DateTime @default(now())
+  updatedAt              DateTime @updatedAt
+
+  @@index([cashBankAccountId, txDate])
+  @@index([idempotencyKey])
+}
+
+model FinBankStatementLine {
+  id                String   @id @default(uuid())
+  batchId           String
+  cashBankAccountId String
+  statementDate     DateTime
+  valueDate         DateTime?
+  amount            Float
+  currency          String   @default("TRY")
+  direction         String   // IN | OUT
+  description       String
+  referenceNo       String?
+  counterpartyName  String?
+  counterpartyIban  String?
+  matchStatus       String   @default("UNMATCHED") // UNMATCHED | SUGGESTED | MATCHED | IGNORED
+  matchedTxId       String?
+  matchedInvoiceId  String?
+  matchConfidence   Int      @default(0)
+  matchRuleApplied  String?
+  importedAt        DateTime @default(now())
+
+  @@index([cashBankAccountId, matchStatus])
+}
+
+model FinBankMatchingRule {
+  id                     String   @id @default(uuid())
+  name                   String
+  cashBankAccountId      String?
+  keywordPattern         String?
+  counterpartyIban       String?
+  direction              String?
+  targetGlAccountId      String?
+  targetCurrentAccountId String?
+  targetCostCenterId     String?
+  autoPost               Boolean  @default(false)
+  priority               Int      @default(10)
+  isActive               Boolean  @default(true)
+  createdAt              DateTime @default(now())
+  updatedAt              DateTime @updatedAt
+}
+
+model FinPaymentOrder {
+  id                String    @id @default(uuid())
+  orderNo           String
+  companyId         String
+  branchId          String
+  cashBankAccountId String
+  title             String
+  scheduledDate     DateTime
+  totalAmount       Float
+  currency          String    @default("TRY")
+  itemCount         Int       @default(0)
+  itemsJson         String
+  status            String    @default("DRAFT") // DRAFT | PENDING_APPROVAL | APPROVED | EXECUTED | REJECTED
+  requestedBy       String?
+  approvedBy        String?
+  executedAt        DateTime?
+  notes             String?
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+}
+
+model FinCashCount {
+  id                String   @id @default(uuid())
+  countNo           String
+  cashBankAccountId String
+  countDate         DateTime
+  systemBalance     Float
+  countedBalance    Float
+  differenceAmount  Float
+  denominationsJson String?
+  status            String   @default("POSTED") // DRAFT | POSTED
+  journalEntryId    String?
+  countedBy         String?
+  notes             String?
+  createdAt         DateTime @default(now())
+}
+
+model FinCheckNote {
+  id                         String   @id @default(uuid())
+  instrumentNo               String
+  instrumentType             String   // RECEIVED_CHECK | GIVEN_CHECK | RECEIVED_NOTE | GIVEN_NOTE
+  companyId                  String
+  branchId                   String
+  currentAccountId           String
+  bankAccountId              String?
+  drawerName                 String
+  beneficiaryName            String
+  bankName                   String?
+  bankBranch                 String?
+  iban                       String?
+  amount                     Float
+  currency                   String   @default("TRY")
+  exchangeRate               Float    @default(1)
+  baseAmount                 Float
+  issueDate                  DateTime
+  dueDate                    DateTime
+  status                     String   @default("PORTFOLIO") // PORTFOLIO | SENT_TO_COLLECTION | DELIVERED_TO_BANK | ENDORSED | COLLECTED | PAID | BOUNCED | RETURNED | CANCELLED
+  endorsedToCurrentAccountId String?
+  journalEntryId             String?
+  historyJson                String?
+  notes                      String?
+  createdAt                  DateTime @default(now())
+  updatedAt                  DateTime @updatedAt
+
+  @@index([companyId, status, dueDate])
+}
+
+model FinLoan {
+  id                   String   @id @default(uuid())
+  loanNo               String
+  loanType             String   // BANK_LOAN | COMMERCIAL_LOAN | CREDIT_CARD_INSTALLMENT | CUSTOMER_INSTALLMENT | SUPPLIER_INSTALLMENT
+  companyId            String
+  branchId             String
+  lenderOrPartyName    String
+  currentAccountId     String?
+  bankAccountId        String?
+  principalAmount      Float
+  currency             String   @default("TRY")
+  exchangeRate         Float    @default(1)
+  interestType         String   @default("FIXED") // FIXED | VARIABLE
+  annualInterestRatePct Float   @default(0)
+  commissionAmount     Float    @default(0)
+  taxBsmvKkdfPct       Float    @default(0)
+  termMonths           Int
+  startDate            DateTime
+  firstPaymentDate     DateTime
+  remainingPrincipal   Float
+  totalInterestPlanned Float    @default(0)
+  status               String   @default("ACTIVE") // ACTIVE | PAID_OFF | EARLY_CLOSED | DEFAULTED
+  notes                String?
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+
+  @@index([companyId, status])
+}
+
+model FinLoanInstallment {
+  id                      String    @id @default(uuid())
+  loanId                  String
+  installmentNo           Int
+  dueDate                 DateTime
+  principalAmount         Float
+  interestAmount          Float
+  taxAndFeeAmount         Float     @default(0)
+  totalAmount             Float
+  paidAmount              Float     @default(0)
+  remainingPrincipalAfter Float
+  status                  String    @default("PENDING") // PENDING | PARTIAL | PAID | OVERDUE | EARLY_SETTLED
+  paidAt                  DateTime?
+  bankTransactionId       String?
+  journalEntryId          String?
+  createdAt               DateTime  @default(now())
+  updatedAt               DateTime  @updatedAt
+
+  @@index([loanId, installmentNo])
+  @@index([dueDate, status])
+}
+
+model FinInvoice {
+  id                  String   @id @default(uuid())
+  invoiceNo           String
+  invoiceType         String   // SALES | PURCHASE | SALES_RETURN | PURCHASE_RETURN
+  eDocProfile         String   @default("E_FATURA") // E_FATURA | E_ARSIV | E_IRSALIYE | PAPER
+  direction           String   @default("OUTGOING") // OUTGOING | INCOMING
+  companyId           String
+  branchId            String
+  currentAccountId    String
+  customerId          String?
+  supplierId          String?
+  orderId             String?
+  purchaseOrderId     String?
+  projectId           String?
+  costCenterId        String?
+  invoiceDate         DateTime
+  dueDate             DateTime
+  currency            String   @default("TRY")
+  exchangeRate        Float    @default(1)
+  subtotal            Float
+  discountTotal       Float    @default(0)
+  extraChargesTotal   Float    @default(0)
+  vatTotal            Float    @default(0)
+  withholdingTotal    Float    @default(0)
+  grandTotal          Float
+  baseGrandTotal      Float
+  paidAmount          Float    @default(0)
+  remainingAmount     Float
+  status              String   @default("DRAFT") // DRAFT | PENDING_APPROVAL | APPROVED | PARTIAL_PAID | PAID | OVERDUE | CANCELLED
+  eDocumentId         String?
+  ettnUuid            String?
+  gibStatusCode       String?
+  gibStatusText       String?
+  providerMode        String   @default("DEMO_SIMULATOR") // DEMO_SIMULATOR | EXTERNAL_INTEGRATOR
+  threeWayMatchStatus String   @default("NOT_APPLICABLE") // NOT_APPLICABLE | PENDING | MATCHED | VARIANCE
+  threeWayMatchJson   String?
+  xmlArchive          String?
+  linesJson           String
+  paymentPlanJson     String?
+  historyJson         String?
+  journalEntryId      String?
+  sourceModule        String?
+  sourceRecordId      String?
+  idempotencyKey      String?
+  notes               String?
+  createdBy           String?
+  approvedBy          String?
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  @@index([companyId, invoiceType, status])
+  @@index([currentAccountId, dueDate])
+}
+
+model FinBudget {
+  id                   String    @id @default(uuid())
+  code                 String
+  name                 String
+  companyId            String
+  branchId             String
+  periodType           String    @default("ANNUAL") // ANNUAL | QUARTERLY | MONTHLY
+  fiscalYear           Int
+  versionNo            Int       @default(1)
+  isRevision           Boolean   @default(false)
+  parentBudgetId       String?
+  budgetScope          String    @default("COMPANY") // COMPANY | BRANCH | DEPARTMENT | PROJECT | COST_CENTER | HR | OPERATIONS | PROCUREMENT
+  scopeRefId           String?
+  scopeRefLabel        String?
+  status               String    @default("DRAFT") // DRAFT | PENDING_APPROVAL | APPROVED | LOCKED | ARCHIVED
+  totalPlannedIncome   Float     @default(0)
+  totalPlannedExpense  Float     @default(0)
+  spendLimitWarningPct Float     @default(85)
+  spendLimitBlockPct   Float     @default(100)
+  linesJson            String
+  createdBy            String?
+  approvedBy           String?
+  approvedAt           DateTime?
+  notes                String?
+  createdAt            DateTime  @default(now())
+  updatedAt            DateTime  @updatedAt
+
+  @@index([companyId, fiscalYear])
+}
+
+model FinCostCenter {
+  id                  String   @id @default(uuid())
+  code                String
+  name                String
+  companyId           String
+  branchId            String
+  centerType          String   // DEPARTMENT | BRANCH | PROJECT | PRODUCT | CUSTOMER | VEHICLE | TOUR | OPERATION
+  parentId            String?
+  linkedEntityType    String?
+  linkedEntityId      String?
+  managerUserId       String?
+  allocationMethod    String   @default("DIRECT") // DIRECT | EQUAL | PROPORTIONAL | CUSTOM_KEY
+  allocationRulesJson String?
+  isActive            Boolean  @default(true)
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  @@index([companyId, centerType])
+}
+
+model FinCostAllocation {
+  id                   String   @id @default(uuid())
+  allocationNo         String
+  companyId            String
+  branchId             String
+  sourceJournalEntryId String?
+  sourceFinanceId      String?
+  sourceDescription    String
+  totalAmount          Float
+  allocationDate       DateTime
+  method               String   // EQUAL | PROPORTIONAL | CUSTOM_KEY
+  targetsJson          String
+  status               String   @default("POSTED")
+  createdBy            String?
+  createdAt            DateTime @default(now())
+}
+
+model FinFixedAsset {
+  id                      String    @id @default(uuid())
+  assetCode               String
+  name                    String
+  assetCategory           String    // FIXTURE | MACHINERY | IT_ELECTRONICS | VEHICLE | BUILDING | INTANGIBLE
+  companyId               String
+  branchId                String
+  location                String?
+  responsibleUserId       String?
+  linkedVehicleId         String?
+  costCenterId            String?
+  acquisitionDate         DateTime
+  acquisitionCost         Float
+  salvageValue            Float     @default(0)
+  usefulLifeYears         Int       @default(5)
+  depreciationMethod      String    @default("STRAIGHT_LINE") // STRAIGHT_LINE | DECLINING_BALANCE
+  accumulatedDepreciation Float     @default(0)
+  impairmentLoss          Float     @default(0)
+  netBookValue            Float
+  assetGlAccountId        String?
+  deprExpenseGlAccountId  String?
+  accumDeprGlAccountId    String?
+  status                  String    @default("ACTIVE") // ACTIVE | FULLY_DEPRECIATED | SOLD | DISPOSED
+  disposalDate            DateTime?
+  disposalProceeds        Float?
+  disposalGainLoss        Float?
+  scheduleJson            String?
+  notes                   String?
+  createdAt               DateTime  @default(now())
+  updatedAt               DateTime  @updatedAt
+
+  @@index([companyId, status])
+}
+
+model FinReconciliation {
+  id                  String    @id @default(uuid())
+  reconciliationNo    String
+  reconciliationType  String    // BANK | CASH | CUSTOMER | SUPPLIER | INTERCOMPANY
+  companyId           String
+  branchId            String
+  targetId            String
+  targetName          String
+  periodStart         DateTime
+  periodEnd           DateTime
+  ourBalance          Float
+  counterpartyBalance Float
+  differenceAmount    Float
+  currency            String    @default("TRY")
+  status              String    @default("DRAFT") // DRAFT | SENT | DISPUTED | CONFIRMED | RESOLVED
+  discrepanciesJson   String?
+  notes               String?
+  confirmedBy         String?
+  confirmedAt         DateTime?
+  createdBy           String?
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+}
+
+model FinApprovalRule {
+  id                String   @id @default(uuid())
+  name              String
+  entityType        String   // JOURNAL | INVOICE | PAYMENT_ORDER | BUDGET | PERSONNEL_EXPENSE | CHECK_NOTE
+  minAmount         Float    @default(0)
+  maxAmount         Float?
+  requiredSteps     Int      @default(1)
+  approverRolesJson String
+  enforceMakerCheck Boolean  @default(true)
+  isActive          Boolean  @default(true)
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+}
+
+model FinApprovalRequest {
+  id              String   @id @default(uuid())
+  entityType      String
+  entityId        String
+  entityRefNo     String
+  amount          Float
+  currency        String   @default("TRY")
+  companyId       String
+  branchId        String
+  requestedBy     String
+  requestedByName String?
+  currentStep     Int      @default(1)
+  requiredSteps   Int      @default(1)
+  status          String   @default("PENDING") // PENDING | APPROVED | REJECTED
+  historyJson     String?
+  reason          String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@index([status, entityType])
+}
+
+model FinAnomalyAlert {
+  id                String   @id @default(uuid())
+  alertCode         String
+  companyId         String
+  branchId          String
+  anomalyType       String   // HIGH_EXPENSE | DUPLICATE_PAYMENT | DUPLICATE_INVOICE | UNUSUAL_BANK_TX | CURRENT_ACCOUNT_SPIKE | COST_SURGE | SUSPICIOUS_PAYMENT_BEHAVIOR | OFF_BUDGET_SPEND | PROFIT_DROP
+  severity          String   // LOW | MEDIUM | HIGH | CRITICAL
+  title             String
+  reason            String
+  sourceEntityType  String
+  sourceEntityId    String
+  sourceRefNo       String?
+  amount            Float    @default(0)
+  detectedAt        DateTime @default(now())
+  recommendedAction String
+  providerMode      String   @default("DETERMINISTIC_RULES") // DETERMINISTIC_RULES | AI_PROVIDER
+  reviewStatus      String   @default("OPEN") // OPEN | INVESTIGATING | RESOLVED | FALSE_POSITIVE
+  reviewedBy        String?
+  reviewNote        String?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  @@index([companyId, reviewStatus, severity])
+}
+
+model FinSimulationScenario {
+  id                   String   @id @default(uuid())
+  name                 String
+  companyId            String
+  branchId             String
+  horizonMonths        Int      @default(6)
+  assumptionsJson      String
+  baselineSnapshotJson String
+  projectedResultJson  String
+  riskFlagsJson        String?
+  createdBy            String?
+  notes                String?
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+}
+
+model FinSmartDocument {
+  id                        String   @id @default(uuid())
+  docNo                     String
+  fileName                  String
+  fileUrl                   String?
+  docType                   String   @default("INVOICE") // INVOICE | RECEIPT | EXPENSE_SLIP
+  companyId                 String
+  branchId                  String
+  providerMode              String   @default("DEMO_OCR") // DEMO_OCR | EXTERNAL_OCR
+  extractedJson             String
+  suggestedGlAccountCode    String?
+  suggestedCategory         String?
+  suggestedCurrentAccountId String?
+  isDuplicateWarning        Boolean  @default(false)
+  duplicateOfId             String?
+  confidenceScore           Int      @default(90)
+  status                    String   @default("PARSED") // PARSED | APPROVED | CONVERTED | REJECTED
+  convertedInvoiceId        String?
+  convertedFinanceId        String?
+  uploadedBy                String?
+  createdAt                 DateTime @default(now())
+  updatedAt                 DateTime @updatedAt
+}
+
+model FinPersonnelExpense {
+  id                String   @id @default(uuid())
+  docNo             String
+  expenseKind       String   // PAYROLL | ADVANCE | EXPENSE_CLAIM | PER_DIEM | BONUS_COMMISSION
+  companyId         String
+  branchId          String
+  userId            String
+  employeeName      String
+  department        String?
+  costCenterId      String?
+  periodMonth       String
+  grossAmount       Float
+  deductionsAmount  Float    @default(0)
+  netAmount         Float
+  currency          String   @default("TRY")
+  status            String   @default("DRAFT") // DRAFT | PENDING_APPROVAL | APPROVED | PAID | REJECTED
+  journalEntryId    String?
+  bankTransactionId String?
+  receiptUrl        String?
+  notes             String?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  @@index([companyId, periodMonth, status])
+}
+
+model FinAuditChain {
+  id           String   @id @default(uuid())
+  seqNo        Int
+  companyId    String
+  branchId     String
+  entityType   String
+  entityId     String
+  action       String
+  actorUserId  String
+  actorName    String?
+  beforeJson   String?
+  afterJson    String?
+  metadataJson String?
+  prevHash     String
+  currHash     String
+  createdAt    DateTime @default(now())
+
+  @@index([seqNo])
+  @@index([entityType, entityId])
+}
+
+model FinTeamMetric {
+  id                   String   @id @default(uuid())
+  userId               String
+  userName             String
+  periodKey            String
+  onTimeTasks          Int      @default(0)
+  reconciliationsDone  Int      @default(0)
+  pendingClosures      Int      @default(0)
+  periodCloseStreak    Int      @default(0)
+  collectionsCompleted Int      @default(0)
+  points               Int      @default(0)
+  badgesJson           String?
+  updatedAt            DateTime @updatedAt
+
+  @@index([periodKey])
+}
+
+model FinRecurringSchedule {
+  id                  String    @id @default(uuid())
+  code                String
+  scheduleKind        String    // JOURNAL | INVOICE | COLLECTION | PAYMENT
+  title               String
+  companyId           String
+  branchId            String
+  frequency           String    @default("MONTHLY") // WEEKLY | MONTHLY | QUARTERLY | YEARLY
+  amount              Float
+  currency            String    @default("TRY")
+  templatePayloadJson String
+  nextRunDate         DateTime
+  lastRunDate         DateTime?
+  runCount            Int       @default(0)
+  isActive            Boolean   @default(true)
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+}
+
+
 
 
 

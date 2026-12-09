@@ -108,24 +108,85 @@ const RECORD_ADAPTERS: Record<LinkableRecordType, RecordResolverAdapter> = {
 
   finance: {
     meta: LINKABLE_RECORD_META.finance,
-    fetchById: (id) => prisma.finance.findUnique({ where: { id } }),
-    fetchList: () => prisma.finance.findMany({ take: 200 }),
-    toSummary: (r) => ({
-      recordId: r.id,
-      title: `${r.category || "Finans"} (${r.type || "KAYIT"})`,
-      subtitle: [
-        typeof r.amount === "number" ? `${r.amount.toLocaleString("tr-TR")} TL` : null,
-        r.description ? String(r.description).slice(0, 60) : null,
+    fetchById: async (id) => {
+      const legacy = await prisma.finance.findUnique({ where: { id } }).catch(() => null)
+      if (legacy) return legacy
+      const inv = await (prisma as any).finInvoice?.findUnique({ where: { id } }).catch(() => null)
+      if (inv) return { ...inv, _finKind: "invoice" }
+      const ca = await (prisma as any).finCurrentAccount?.findUnique({ where: { id } }).catch(() => null)
+      if (ca) return { ...ca, _finKind: "current_account" }
+      const chk = await (prisma as any).finCheckNote?.findUnique({ where: { id } }).catch(() => null)
+      if (chk) return { ...chk, _finKind: "check_note" }
+      return null
+    },
+    fetchList: async () => {
+      const [legacy, invs, cas] = await Promise.all([
+        prisma.finance.findMany({ take: 100 }).catch(() => []),
+        (prisma as any).finInvoice?.findMany({ take: 50 }).catch(() => []) || [],
+        (prisma as any).finCurrentAccount?.findMany({ take: 50 }).catch(() => []) || [],
+      ])
+      return [
+        ...(legacy as any[]),
+        ...(invs as any[]).map((x) => ({ ...x, _finKind: "invoice" })),
+        ...(cas as any[]).map((x) => ({ ...x, _finKind: "current_account" })),
       ]
-        .filter(Boolean)
-        .join(" · ") || null,
-      code: null,
-      status: r.status ?? null,
-      url: `/dashboard/financial?id=${encodeURIComponent(r.id)}`,
-      branchId: r.branchId ?? null,
-    }),
+    },
+    toSummary: (r) => {
+      if (r._finKind === "invoice") {
+        return {
+          recordId: r.id,
+          title: `Fatura ${r.invoiceNo} (${r.invoiceType})`,
+          subtitle: `${Number(r.grandTotal || 0).toLocaleString("tr-TR")} ${r.currency || "TRY"} · Kalan: ${Number(r.remainingAmount || 0).toLocaleString("tr-TR")}`,
+          code: r.invoiceNo ?? null,
+          status: r.status ?? null,
+          url: `/dashboard/finance/faturalar?id=${encodeURIComponent(r.id)}`,
+          branchId: r.branchId ?? null,
+        }
+      }
+      if (r._finKind === "current_account") {
+        return {
+          recordId: r.id,
+          title: `Cari: ${r.title}`,
+          subtitle: `${r.code} · Risk Skoru: ${r.riskScore ?? "-"}/100`,
+          code: r.code ?? null,
+          status: r.riskSegment ?? null,
+          url: `/dashboard/finance/cari-hesaplar?id=${encodeURIComponent(r.id)}`,
+          branchId: r.branchId ?? null,
+        }
+      }
+      if (r._finKind === "check_note") {
+        return {
+          recordId: r.id,
+          title: `Çek/Senet ${r.instrumentNo}`,
+          subtitle: `${Number(r.amount || 0).toLocaleString("tr-TR")} ${r.currency || "TRY"}`,
+          code: r.instrumentNo ?? null,
+          status: r.status ?? null,
+          url: `/dashboard/finance/cek-senet-kredi?id=${encodeURIComponent(r.id)}`,
+          branchId: r.branchId ?? null,
+        }
+      }
+      return {
+        recordId: r.id,
+        title: `${r.category || "Finans"} (${r.type || "KAYIT"})`,
+        subtitle: [
+          typeof r.amount === "number" ? `${r.amount.toLocaleString("tr-TR")} TL` : null,
+          r.description ? String(r.description).slice(0, 60) : null,
+        ]
+          .filter(Boolean)
+          .join(" · ") || null,
+        code: null,
+        status: r.status ?? null,
+        url: `/dashboard/finance?id=${encodeURIComponent(r.id)}`,
+        branchId: r.branchId ?? null,
+      }
+    },
     matchesQuery: (r, q) =>
-      includesLower(r.category, q) || includesLower(r.description, q) || includesLower(r.type, q),
+      includesLower(r.category, q) ||
+      includesLower(r.description, q) ||
+      includesLower(r.type, q) ||
+      includesLower(r.invoiceNo, q) ||
+      includesLower(r.title, q) ||
+      includesLower(r.code, q),
   },
 
   product: {

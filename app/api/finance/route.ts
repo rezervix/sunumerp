@@ -11,36 +11,31 @@ export async function GET(req: Request) {
     const startDate = searchParams.get("startDate");
     const endDate = searchParams.get("endDate");
 
-    if (isDemoModeActive()) {
-        return NextResponse.json(mockDatabase.getFinances());
-    }
     const auth = await requirePermission("finance", "view", branchId || undefined);
     if (auth instanceof NextResponse) return auth;
 
     try {
-        let whereClause: any = {};
-
-        if (branchId) {
-            whereClause.branchId = branchId;
-        }
-
-        if (startDate || endDate) {
-            whereClause.date = {};
-            if (startDate) whereClause.date.gte = new Date(startDate);
-            if (endDate) {
-                const end = new Date(endDate);
-                end.setHours(23, 59, 59, 999);
-                whereClause.date.lte = end;
-            }
-        }
-
-        const finances = await prisma.finance.findMany({
-            where: whereClause,
+        const allFinances: any[] = await prisma.finance.findMany({
+            where: branchId && branchId !== "ALL" ? { branchId } : undefined,
             orderBy: { date: 'desc' },
             include: { branch: true }
         });
 
-        return NextResponse.json(finances);
+        const startMs = startDate ? new Date(startDate).getTime() : null;
+        const endMs = endDate ? new Date(endDate).setHours(23, 59, 59, 999) : null;
+
+        const filtered = allFinances.filter((f) => {
+            const ms = new Date(f.date).getTime();
+            if (startMs !== null && !Number.isNaN(startMs) && ms < startMs) return false;
+            if (endMs !== null && !Number.isNaN(endMs) && ms > endMs) return false;
+            return true;
+        });
+
+        if (filtered.length === 0 && allFinances.length === 0 && isDemoModeActive()) {
+            return NextResponse.json(mockDatabase.getFinances());
+        }
+
+        return NextResponse.json(filtered);
     } catch (error) {
         console.error("Error fetching finances:", error);
         return NextResponse.json({ error: "Internal Server Error" }, { status: 500 });

@@ -470,3 +470,116 @@ export function ContactsTab({ customerId }: { customerId: string }) {
         </div>
     )
 }
+
+export function CustomerFinanceTab({ customerId, customerTitle }: { customerId: string; customerTitle?: string }) {
+    const [loading, setLoading] = useState(true)
+    const [account, setAccount] = useState<any>(null)
+    const [statement, setStatement] = useState<any>(null)
+
+    useEffect(() => {
+        let active = true
+        async function load() {
+            setLoading(true)
+            try {
+                const res = await fetch(`/api/finance/current-accounts?customerId=${encodeURIComponent(customerId)}`)
+                if (res.ok && active) {
+                    const json = await res.json()
+                    const found = (json.accounts || [])[0] || null
+                    setAccount(found)
+                    if (found) {
+                        const stRes = await fetch(`/api/finance/current-accounts?statementId=${encodeURIComponent(found.id)}`)
+                        if (stRes.ok && active) {
+                            const stJson = await stRes.json()
+                            setStatement(stJson.statement)
+                        }
+                    } else {
+                        setStatement(null)
+                    }
+                }
+            } catch {
+                // ignore
+            } finally {
+                if (active) setLoading(false)
+            }
+        }
+        load()
+        return () => { active = false }
+    }, [customerId])
+
+    if (loading) return <div className="p-6 text-center text-xs text-[--text-muted]">Cari ve finans verileri yükleniyor...</div>
+
+    if (!account) {
+        return (
+            <div className="bg-white border border-[--line] rounded-[20px] p-6 text-center space-y-3">
+                <p className="text-sm text-[--text-2]">{customerTitle || "Bu müşteri"} için henüz eşleşmiş bir kurumsal cari hesap kartı yok.</p>
+                <a
+                    href="/dashboard/finance/cari-hesaplar"
+                    className="inline-flex px-4 py-2 rounded-full bg-gradient-to-r from-[--brand] to-[--blue] text-white text-xs font-medium"
+                >
+                    Finans Modülünde Cari Hesap Oluştur →
+                </a>
+            </div>
+        )
+    }
+
+    return (
+        <div className="space-y-4">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+                <div className="bg-white border border-[--line] rounded-2xl p-4">
+                    <div className="text-[11px] text-[--text-muted]">Net Bakiye ({account.currency})</div>
+                    <div className={`text-lg font-semibold font-mono mt-1 ${account.netBalance >= 0 ? "text-[--ok]" : "text-[--bad]"}`}>
+                        ₺{Number(account.netBalance || 0).toLocaleString("tr-TR")}
+                    </div>
+                </div>
+                <div className="bg-white border border-[--line] rounded-2xl p-4">
+                    <div className="text-[11px] text-[--text-muted]">Gecikmiş Tutar</div>
+                    <div className="text-lg font-semibold font-mono text-[--bad] mt-1">
+                        ₺{Number(account.overdueAmount || 0).toLocaleString("tr-TR")}
+                    </div>
+                </div>
+                <div className="bg-white border border-[--line] rounded-2xl p-4">
+                    <div className="text-[11px] text-[--text-muted]">Kredi Limiti</div>
+                    <div className="text-lg font-semibold font-mono text-[--navy] mt-1">
+                        ₺{Number(account.creditLimit || 0).toLocaleString("tr-TR")}
+                    </div>
+                </div>
+                <div className="bg-white border border-[--line] rounded-2xl p-4">
+                    <div className="text-[11px] text-[--text-muted]">Risk Skoru</div>
+                    <div className="text-lg font-semibold font-mono text-[--brand] mt-1">
+                        {account.computedRisk?.riskScore ?? account.riskScore}/100 ({account.computedRisk?.riskSegment || account.riskSegment})
+                    </div>
+                </div>
+            </div>
+
+            <div className="bg-white border border-[--line] rounded-[20px] overflow-hidden">
+                <div className="p-4 border-b border-[--line] flex items-center justify-between">
+                    <h4 className="text-sm font-semibold text-[--navy]">Cari Hareketler & Faturalar ({account.code})</h4>
+                    <a href="/dashboard/finance/cari-hesaplar" className="text-xs font-medium text-[--brand] hover:underline">
+                        Tam Finans Ekranına Git →
+                    </a>
+                </div>
+                <div className="overflow-x-auto">
+                    <table className="w-full text-xs text-left">
+                        <thead className="bg-[--page] text-[--text-muted] border-b border-[--line] uppercase text-[10px]">
+                            <tr><th className="px-4 py-2.5">Tarih</th><th className="px-4 py-2.5">Belge</th><th className="px-4 py-2.5">Tür</th><th className="px-4 py-2.5 text-right">Tutar</th><th className="px-4 py-2.5 text-right">Bakiye</th></tr>
+                        </thead>
+                        <tbody className="divide-y divide-[--line-soft]">
+                            {(statement?.movements || []).map((m: any) => (
+                                <tr key={m.id}>
+                                    <td className="px-4 py-2 font-mono text-[--text-muted]">{new Date(m.movementDate).toLocaleDateString("tr-TR")}</td>
+                                    <td className="px-4 py-2 font-mono font-medium">{m.documentNo}</td>
+                                    <td className="px-4 py-2">{m.documentType}</td>
+                                    <td className="px-4 py-2 text-right font-mono">{m.direction === "DEBIT" ? "+" : "-"}₺{Number(m.baseAmount || 0).toLocaleString("tr-TR")}</td>
+                                    <td className="px-4 py-2 text-right font-mono font-semibold">₺{Number(m.runningBalance || 0).toLocaleString("tr-TR")}</td>
+                                </tr>
+                            ))}
+                            {(statement?.movements || []).length === 0 && (
+                                <tr><td colSpan={5} className="px-4 py-6 text-center text-[--text-muted]">Cari hareket bulunmuyor.</td></tr>
+                            )}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    )
+}

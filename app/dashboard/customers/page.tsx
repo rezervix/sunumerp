@@ -6,7 +6,7 @@ import { useState, useEffect, useRef } from "react"
 import { motion } from "framer-motion"
 import { useAuth } from "@/lib/auth/context"
 import { toast } from "sonner"
-import { NotesTab, TasksTab, ChatsTab, DocumentsTab, ContactsTab } from "./relation-tabs"
+import { NotesTab, TasksTab, ChatsTab, DocumentsTab, ContactsTab, CustomerFinanceTab } from "./relation-tabs"
 import { RecordContextPanel } from "@/components/notes-tasks/RecordContextPanel"
 import { RecordEventsPanel } from "@/components/calendar/RecordEventsPanel"
 import { ContextualHelp } from "@/components/shared/contextual-help"
@@ -269,6 +269,7 @@ export default function CustomersPage() {
       { id: "notlar", label: "Notlar & Aktivite", icon: "edit_note" },
       { id: "sohbet", label: "Sohbet", icon: "forum" },
       { id: "satis", label: "Satış & Siparişler", icon: "shopping_cart" },
+      { id: "finans_cari", label: "Finans & Cari", icon: "account_balance_wallet" },
       { id: "belgeler", label: "Belgeler", icon: "folder" },
       { id: "gorevler", label: "Görevler", icon: "checklist" },
       { id: "notlar_gorevler_erp", label: "ERP Not & Görev", icon: "fact_check" },
@@ -540,6 +541,7 @@ export default function CustomersPage() {
                )}
                {activeTab === "sohbet" && <ChatsTab customerId={selectedCustomer.id} />}
                {activeTab === "belgeler" && <DocumentsTab customerId={selectedCustomer.id} />}
+               {activeTab === "finans_cari" && <CustomerFinanceTab customerId={selectedCustomer.id} customerTitle={selectedCustomer.company || selectedCustomer.name} />}
                {activeTab === "kisiler" && <ContactsTab customerId={selectedCustomer.id} />}
 
                {activeTab === "satis" && (

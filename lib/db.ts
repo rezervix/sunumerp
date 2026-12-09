@@ -376,6 +376,38 @@ interface JsonDbData {
   calendarSyncConfig?: any[]
   calendarWebhookSubscription?: any[]
   calendarWebhookDeliveryLog?: any[]
+  // ── Kurumsal Finans & Muhasebe Paketi (Additive) ──
+  finCompany?: any[]
+  finFiscalPeriod?: any[]
+  finAccount?: any[]
+  finJournalEntry?: any[]
+  finJournalLine?: any[]
+  finCurrentAccount?: any[]
+  finCurrentAccountMovement?: any[]
+  finCashBankAccount?: any[]
+  finCashBankTransaction?: any[]
+  finBankStatementLine?: any[]
+  finBankMatchingRule?: any[]
+  finPaymentOrder?: any[]
+  finCashCount?: any[]
+  finCheckNote?: any[]
+  finLoan?: any[]
+  finLoanInstallment?: any[]
+  finInvoice?: any[]
+  finBudget?: any[]
+  finCostCenter?: any[]
+  finCostAllocation?: any[]
+  finFixedAsset?: any[]
+  finReconciliation?: any[]
+  finApprovalRule?: any[]
+  finApprovalRequest?: any[]
+  finAnomalyAlert?: any[]
+  finSimulationScenario?: any[]
+  finSmartDocument?: any[]
+  finPersonnelExpense?: any[]
+  finAuditChain?: any[]
+  finTeamMetric?: any[]
+  finRecurringSchedule?: any[]
 }
 
 const initialData: JsonDbData = {
@@ -664,7 +696,39 @@ const initialData: JsonDbData = {
   calendarAgendaItem: [],
   calendarSyncConfig: [],
   calendarWebhookSubscription: [],
-  calendarWebhookDeliveryLog: []
+  calendarWebhookDeliveryLog: [],
+  // ── Kurumsal Finans & Muhasebe Paketi (Additive) ──
+  finCompany: [],
+  finFiscalPeriod: [],
+  finAccount: [],
+  finJournalEntry: [],
+  finJournalLine: [],
+  finCurrentAccount: [],
+  finCurrentAccountMovement: [],
+  finCashBankAccount: [],
+  finCashBankTransaction: [],
+  finBankStatementLine: [],
+  finBankMatchingRule: [],
+  finPaymentOrder: [],
+  finCashCount: [],
+  finCheckNote: [],
+  finLoan: [],
+  finLoanInstallment: [],
+  finInvoice: [],
+  finBudget: [],
+  finCostCenter: [],
+  finCostAllocation: [],
+  finFixedAsset: [],
+  finReconciliation: [],
+  finApprovalRule: [],
+  finApprovalRequest: [],
+  finAnomalyAlert: [],
+  finSimulationScenario: [],
+  finSmartDocument: [],
+  finPersonnelExpense: [],
+  finAuditChain: [],
+  finTeamMetric: [],
+  finRecurringSchedule: []
 }
 
 const globalForJsonDb = globalThis as unknown as {
@@ -1800,6 +1864,22 @@ class ModelSimulate {
       }
     }
 
+    if (this.modelName === "finJournalEntry" && include) {
+      if (include.lines) {
+        enriched.lines = (db.finJournalLine || [])
+          .filter((l: any) => l.entryId === item.id)
+          .sort((a: any, b: any) => Number(a.lineNo || 0) - Number(b.lineNo || 0))
+      }
+    }
+
+    if (this.modelName === "finLoan" && include) {
+      if (include.installments) {
+        enriched.installments = (db.finLoanInstallment || [])
+          .filter((i: any) => i.loanId === item.id)
+          .sort((a: any, b: any) => Number(a.installmentNo || 0) - Number(b.installmentNo || 0))
+      }
+    }
+
     return enriched
   }
 
@@ -2504,7 +2584,38 @@ export const prisma = new Proxy(rawPrisma, {
       "calendarAgendaItem",
       "calendarSyncConfig",
       "calendarWebhookSubscription",
-      "calendarWebhookDeliveryLog"
+      "calendarWebhookDeliveryLog",
+      "finCompany",
+      "finFiscalPeriod",
+      "finAccount",
+      "finJournalEntry",
+      "finJournalLine",
+      "finCurrentAccount",
+      "finCurrentAccountMovement",
+      "finCashBankAccount",
+      "finCashBankTransaction",
+      "finBankStatementLine",
+      "finBankMatchingRule",
+      "finPaymentOrder",
+      "finCashCount",
+      "finCheckNote",
+      "finLoan",
+      "finLoanInstallment",
+      "finInvoice",
+      "finBudget",
+      "finCostCenter",
+      "finCostAllocation",
+      "finFixedAsset",
+      "finReconciliation",
+      "finApprovalRule",
+      "finApprovalRequest",
+      "finAnomalyAlert",
+      "finSimulationScenario",
+      "finSmartDocument",
+      "finPersonnelExpense",
+      "finAuditChain",
+      "finTeamMetric",
+      "finRecurringSchedule"
     ]
 
     // $queryRaw stats simülasyonu (yerel test için veritabanı kapalıyken istatistik grafiklerini çalıştırır)
