@@ -11,9 +11,11 @@ import {
   type LogisticsSeedModule,
 } from "@/lib/logistics/seed/framework"
 import { parca1TakvimDemoSeedModule } from "./parca1-takvim-demo"
+import { parca2TakvimIsbirligiSeedModule } from "./parca2-takvim-isbirligi"
 
 export const ALL_CALENDAR_SEED_MODULES: readonly LogisticsSeedModule[] = [
   parca1TakvimDemoSeedModule,
+  parca2TakvimIsbirligiSeedModule,
 ] as const
 
 export async function runCalendarDemoSeeds(options?: {
@@ -22,7 +24,7 @@ export async function runCalendarDemoSeeds(options?: {
 }) {
   return await executeLogisticsDemoSeed(ALL_CALENDAR_SEED_MODULES, {
     createBackup: options?.createBackup ?? true,
-    backupLabel: options?.backupLabel ?? "pre-calendar-parca1-seed",
+    backupLabel: options?.backupLabel ?? "pre-calendar-parca2-seed",
   })
 }
 
@@ -32,8 +34,8 @@ export function rollbackCalendarDemoSeeds(options?: {
 }) {
   return executeLogisticsDemoRollback(ALL_CALENDAR_SEED_MODULES, {
     createSafetyBackup: options?.createSafetyBackup ?? true,
-    backupLabel: options?.backupLabel ?? "pre-calendar-parca1-rollback",
+    backupLabel: options?.backupLabel ?? "pre-calendar-parca2-rollback",
   })
 }
 
-export { parca1TakvimDemoSeedModule }
+export { parca1TakvimDemoSeedModule, parca2TakvimIsbirligiSeedModule }

@@ -21,9 +21,9 @@ async function main() {
   if (command === "seed") {
     const report = await runCalendarDemoSeeds({
       createBackup: !noBackup,
-      backupLabel: "cli-calendar-parca1-seed",
+      backupLabel: "cli-calendar-seed",
     })
-    console.log("✅ Takvim Parça 1 demo seed işlemi tamamlandı.")
+    console.log("✅ Takvim Parça 1 + Parça 2 demo seed işlemi tamamlandı.")
     console.log(`   Ortam                : ${report.environment}`)
     console.log(`   Alınan Yedek ID      : ${report.backupId ?? "YOK"}`)
     console.log(
@@ -41,9 +41,9 @@ async function main() {
   if (command === "rollback") {
     const res = rollbackCalendarDemoSeeds({
       createSafetyBackup: !noBackup,
-      backupLabel: "cli-calendar-parca1-rollback",
+      backupLabel: "cli-calendar-rollback",
     })
-    console.log("↩️  Takvim Parça 1 demo seed kayıtları geri alındı.")
+    console.log("↩️  Takvim Parça 1 + Parça 2 demo seed kayıtları geri alındı.")
     console.log(`   Güvenlik Yedeği      : ${res.backupId ?? "YOK"}`)
     console.log(`   Kaldırılan Kayıtlar  : ${JSON.stringify(res.removedByCollection)}`)
     console.log(
