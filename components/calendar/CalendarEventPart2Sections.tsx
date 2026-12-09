@@ -616,7 +616,7 @@ export function CalendarEventPart2Sections({
             </Link>
           )}
           <Link
-            href={`/dashboard/hesaplama${event.customerId ? `?customerId=${encodeURIComponent(event.customerId)}` : ""}`}
+            href={`/dashboard/hesaplama-araci${event.customerId ? `?customerId=${encodeURIComponent(event.customerId)}` : ""}`}
             className="inline-flex items-center gap-1 rounded-lg border border-[var(--brand-line)] bg-[var(--brand-soft)] px-2 py-1 font-semibold text-[var(--brand)]"
           >
             <Briefcase className="h-3 w-3" />

@@ -13,6 +13,7 @@ import {
 import { toast } from 'sonner';
 import { AnimatedNumber, StaggerContainer, StaggerItem } from '@/components/ui/motion-primitives';
 import { RecordContextPanel } from '@/components/notes-tasks/RecordContextPanel';
+import { RecordEventsPanel } from '@/components/calendar/RecordEventsPanel';
 import { DispatchPlanningAndTripsTab } from './components/DispatchPlanningAndTripsTab';
 import { DispatchPodsAndAnalyticsTab } from './components/DispatchPodsAndAnalyticsTab';
 
@@ -269,7 +270,10 @@ export default function SevkiyatVeRotaPage() {
           onAction={handleAction}
         />
       ) : activeTab === 'notes_tasks' ? (
-        <RecordContextPanel recordType="shipment" recordId={preselectedTripId} />
+        <div className="space-y-4">
+          <RecordContextPanel recordType="shipment" recordId={preselectedTripId} />
+          <RecordEventsPanel recordType="shipment" recordId={preselectedTripId} compact />
+        </div>
       ) : (
         <DispatchPodsAndAnalyticsTab
           mode="analytics"

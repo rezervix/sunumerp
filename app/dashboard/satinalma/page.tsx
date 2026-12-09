@@ -17,6 +17,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { toast } from 'sonner';
 
 import { RecordContextPanel } from '@/components/notes-tasks/RecordContextPanel';
+import { RecordEventsPanel } from '@/components/calendar/RecordEventsPanel';
 import { ProcurementSummaryCards } from './components/ProcurementSummaryCards';
 import { CriticalStockRopTable } from './components/CriticalStockRopTable';
 import { PurchaseRequisitionsList } from './components/PurchaseRequisitionsList';
@@ -453,7 +454,10 @@ export default function SmartProcurementAndConsignmentPage() {
 
         {/* SEKME 9: NOTLAR, GÖREVLER & ETKİNLİK */}
         <TabsContent value="notes_tasks" className="focus-visible:outline-none">
-          <RecordContextPanel recordType="purchase_order" secondaryRecordType="supplier" />
+          <div className="space-y-4">
+            <RecordContextPanel recordType="purchase_order" secondaryRecordType="supplier" />
+            <RecordEventsPanel recordType="supplier" compact />
+          </div>
         </TabsContent>
       </Tabs>
 

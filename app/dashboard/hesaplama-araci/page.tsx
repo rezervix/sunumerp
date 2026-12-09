@@ -4,6 +4,7 @@ import React, { useCallback, useEffect, useMemo, useState } from "react"
 import { useRouter } from "next/navigation"
 import { useAuth } from "@/lib/auth/context"
 import { toast } from "sonner"
+import { RecordEventsPanel } from "@/components/calendar/RecordEventsPanel"
 import {
   Calculator,
   Layers,
@@ -3001,6 +3002,16 @@ export default function HesaplamaAraciPage() {
           refreshTrigger={historyRefreshKey}
         />
       )}
+
+      {/* ── BAĞLI TAKVİM ETKİNLİKLERİ ── */}
+      <div className="mt-4">
+        <RecordEventsPanel
+          recordType="calculation"
+          recordId={editingId || undefined}
+          recordTitle={title}
+          compact
+        />
+      </div>
     </div>
   )
 }

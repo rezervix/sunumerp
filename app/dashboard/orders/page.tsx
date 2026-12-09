@@ -11,6 +11,7 @@ import { mockDatabase } from "@/lib/data/mockDatabase"
 import { AnimatedNumber, StaggerContainer, StaggerItem } from "@/components/ui/motion-primitives"
 import { RmaCreateModal, type EligibleOrder } from "@/app/dashboard/omnichannel/components/RmaCreateModal"
 import { RecordContextPanel } from "@/components/notes-tasks/RecordContextPanel"
+import { RecordEventsPanel } from "@/components/calendar/RecordEventsPanel"
 import { safeNumber, safeText, safeCurrency, safeDate } from "@/lib/utils/safe-display"
 
 const statusColors = {
@@ -1049,12 +1050,15 @@ export default function OrdersPage() {
               </div>
 
               {selectedOrder && (
-                <RecordContextPanel
-                  recordType="order"
-                  recordId={selectedOrder.id}
-                  recordLabel={`${selectedOrder.orderNumber} — ${selectedOrder.title}`}
-                  compact
-                />
+                <div className="space-y-4">
+                  <RecordContextPanel
+                    recordType="order"
+                    recordId={selectedOrder.id}
+                    recordLabel={`${selectedOrder.orderNumber} — ${selectedOrder.title}`}
+                    compact
+                  />
+                  <RecordEventsPanel recordType="order" recordId={selectedOrder.id} recordTitle={selectedOrder.title} compact />
+                </div>
               )}
             </div>
 

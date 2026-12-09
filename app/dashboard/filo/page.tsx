@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { RecordContextPanel } from '@/components/notes-tasks/RecordContextPanel';
+import { RecordEventsPanel } from '@/components/calendar/RecordEventsPanel';
 import { FleetLiveMap } from './components/FleetLiveMap';
 import {
   FleetDocsAndPenaltiesTab,
@@ -281,7 +282,10 @@ export default function FleetDashboardPage() {
           )}
 
           {activeTab === 'notes_tasks' && (
-            <RecordContextPanel recordType="vehicle" />
+            <div className="space-y-4">
+              <RecordContextPanel recordType="vehicle" />
+              <RecordEventsPanel recordType="vehicle" compact />
+            </div>
           )}
         </>
       )}

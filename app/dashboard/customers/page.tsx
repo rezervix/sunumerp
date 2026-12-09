@@ -8,6 +8,7 @@ import { useAuth } from "@/lib/auth/context"
 import { toast } from "sonner"
 import { NotesTab, TasksTab, ChatsTab, DocumentsTab, ContactsTab } from "./relation-tabs"
 import { RecordContextPanel } from "@/components/notes-tasks/RecordContextPanel"
+import { RecordEventsPanel } from "@/components/calendar/RecordEventsPanel"
 import { ContextualHelp } from "@/components/shared/contextual-help"
 import { mockDatabase } from "@/lib/data/mockDatabase"
 import { AnimatedNumber } from "@/components/ui/motion-primitives"
@@ -528,11 +529,14 @@ export default function CustomersPage() {
                {activeTab === "notlar" && <NotesTab customerId={selectedCustomer.id} />}
                {activeTab === "gorevler" && <TasksTab customerId={selectedCustomer.id} />}
                {activeTab === "notlar_gorevler_erp" && (
-                 <RecordContextPanel
-                   recordType="customer"
-                   recordId={selectedCustomer.id}
-                   recordLabel={selectedCustomer.name}
-                 />
+                 <div className="space-y-4">
+                   <RecordContextPanel
+                     recordType="customer"
+                     recordId={selectedCustomer.id}
+                     recordLabel={selectedCustomer.name}
+                   />
+                   <RecordEventsPanel recordType="customer" recordId={selectedCustomer.id} recordTitle={selectedCustomer.name} compact />
+                 </div>
                )}
                {activeTab === "sohbet" && <ChatsTab customerId={selectedCustomer.id} />}
                {activeTab === "belgeler" && <DocumentsTab customerId={selectedCustomer.id} />}

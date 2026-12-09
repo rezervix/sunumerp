@@ -4,6 +4,7 @@ import React, { Suspense, useEffect } from "react"
 import { useRouter } from "next/navigation"
 import { useAuth } from "@/lib/auth/context"
 import { TasksWorkspace } from "@/components/tasks-workspace/TasksWorkspace"
+import { RecordEventsPanel } from "@/components/calendar/RecordEventsPanel"
 
 export default function TodosPage() {
   const { hasPermission, isSuperAdmin, loading: authLoading } = useAuth()
@@ -32,6 +33,7 @@ export default function TodosPage() {
       }
     >
       <TasksWorkspace />
+      <div className="mt-4"><RecordEventsPanel recordType="todo" compact /></div>
     </Suspense>
   )
 }

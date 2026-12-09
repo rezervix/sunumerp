@@ -21,7 +21,7 @@ export interface CalendarLinkableTypeOption {
 }
 
 export const CALENDAR_EXTRA_RECORD_TYPES: CalendarLinkableTypeOption[] = [
-  { type: "calculation", label: "Teklif / Hesaplama", baseUrl: "/dashboard/hesaplama" },
+  { type: "calculation", label: "Teklif / Hesaplama", baseUrl: "/dashboard/hesaplama-araci" },
   { type: "todo", label: "Görev / Yapılacak", baseUrl: "/dashboard/todos" },
 ]
 
@@ -49,7 +49,7 @@ export async function resolveCalendarRelatedRecord(
         recordId,
         typeLabel: "Teklif / Hesaplama",
         title: "Kayıt bulunamadı",
-        url: "/dashboard/hesaplama",
+        url: "/dashboard/hesaplama-araci",
         exists: false,
       }
     }
@@ -62,7 +62,7 @@ export async function resolveCalendarRelatedRecord(
       subtitle: typeof c.grandTotal === "number" ? `${c.grandTotal.toLocaleString("tr-TR")} TL` : null,
       code: c.quoteNumber || null,
       status: c.status || null,
-      url: `/dashboard/hesaplama?id=${encodeURIComponent(c.id)}`,
+      url: `/dashboard/hesaplama-araci?calcId=${encodeURIComponent(c.id)}`,
       exists: true,
     }
   }
@@ -181,7 +181,7 @@ export async function searchCalendarLinkableRecords(params: {
         subtitle: raw.customerName || (typeof raw.grandTotal === "number" ? `${raw.grandTotal.toLocaleString("tr-TR")} TL` : null),
         code: raw.quoteNumber || null,
         status: raw.status || null,
-        url: `/dashboard/hesaplama?id=${encodeURIComponent(raw.id)}`,
+        url: `/dashboard/hesaplama-araci?calcId=${encodeURIComponent(raw.id)}`,
       })
       if (items.length >= limit) break
     }
