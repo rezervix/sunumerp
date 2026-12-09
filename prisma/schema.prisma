@@ -1420,6 +1420,22 @@ model Appointment {
   icsUid             String?
   attachmentsJson    String?
   version            Int       @default(1)
+  // ── Takvim Parça 2 (Additive) ──
+  approvalStatus     String    @default("approved") // approved | pending_approval | rejected
+  approvalRequestedAt DateTime?
+  approvedById       String?
+  approvedAt         DateTime?
+  approvalNote       String?
+  prepNote           String?
+  minutesNoteId      String?
+  minutesText        String?
+  templateId         String?
+  clientSyncId       String?
+  actualMinutes      Int?
+  loggedTimeEntryId  String?
+  rescheduleCount    Int       @default(0)
+  cancelledAt        DateTime?
+  cancelReason       String?
   createdAt          DateTime  @default(now())
   updatedAt          DateTime  @updatedAt
 
@@ -1432,6 +1448,8 @@ model Appointment {
   @@index([recurrenceParentId])
   @@index([sourceType, sourceId])
   @@index([icsUid])
+  @@index([approvalStatus])
+  @@index([clientSyncId])
 }
 
 model PushSubscription {
@@ -7922,21 +7940,30 @@ model CalendarCategory {
 }
 
 model CalendarAttendee {
-  id             String    @id @default(uuid())
-  eventId        String
-  userId         String?
-  email          String?
-  displayName    String?
-  role           String    @default("required")     // required | optional
-  responseStatus String    @default("needs_action") // needs_action | accepted | declined | tentative
-  comment        String?
-  respondedAt    DateTime?
-  createdAt      DateTime  @default(now())
-  updatedAt      DateTime  @updatedAt
+  id                  String    @id @default(uuid())
+  eventId             String
+  userId              String?
+  email               String?
+  displayName         String?
+  role                String    @default("required")     // required | optional
+  responseStatus      String    @default("needs_action") // needs_action | accepted | declined | tentative
+  comment             String?
+  respondedAt         DateTime?
+  // ── Takvim Parça 2 (Additive) ──
+  rsvpToken           String?
+  rsvpTokenExpiresAt  DateTime?
+  proposedStartDate   DateTime?
+  proposedEndDate     DateTime?
+  proposedNote        String?
+  invitedAt           DateTime?
+  lastNotifiedVersion Int       @default(0)
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
 
   @@index([eventId])
   @@index([userId])
   @@index([email])
+  @@index([rsvpToken])
 }
 
 model CalendarResource {
@@ -8000,18 +8027,23 @@ model CalendarRecurrenceException {
 }
 
 model CalendarWorkingHours {
-  id           String   @id @default(uuid())
-  branchId     String
-  scopeType    String   @default("user") // default | team | user
-  userId       String?
-  department   String?
-  timezone     String   @default("Europe/Istanbul")
-  weekStartDay Int      @default(1) // 1=Pazartesi, 0=Pazar
-  scheduleJson String   // Haftalık gün->saat JSON
-  defaultView  String?  // day | week | month | agenda | resource
-  shortcutKey  String?  // Alt+<key> hızlı oluşturma kısayolu
-  createdAt    DateTime @default(now())
-  updatedAt    DateTime @updatedAt
+  id                     String   @id @default(uuid())
+  branchId               String
+  scopeType              String   @default("user") // default | team | user
+  userId                 String?
+  department             String?
+  timezone               String   @default("Europe/Istanbul")
+  weekStartDay           Int      @default(1) // 1=Pazartesi, 0=Pazar
+  scheduleJson           String   // Haftalık gün->saat JSON
+  defaultView            String?  // day | week | month | agenda | resource
+  shortcutKey            String?  // Alt+<key> hızlı oluşturma kısayolu
+  // ── Takvim Parça 2 (Additive) ──
+  defaultReminderMinutes Int      @default(15)
+  dailyDigestEnabled     Boolean  @default(true)
+  dailyDigestTime        String   @default("18:00")
+  lastDailyDigestDate    String?
+  createdAt              DateTime @default(now())
+  updatedAt              DateTime @updatedAt
 
   @@index([branchId, scopeType])
   @@index([userId])
@@ -8067,6 +8099,176 @@ model CalendarSavedFilter {
   updatedAt  DateTime @updatedAt
 
   @@index([branchId, userId])
+}
+
+// =========================================
+// TAKVIM MODULU — PARCA 2 (ADDITIVE)
+// =========================================
+
+model CalendarShare {
+  id                 String   @id @default(uuid())
+  branchId           String
+  ownerUserId        String
+  targetType         String   @default("user") // user | role | department
+  targetUserId       String?
+  targetRoleName     String?
+  targetDepartment   String?
+  level              String   @default("view_details") // free_busy | view_details | edit | delegate
+  canViewPrivate     Boolean  @default(false)
+  isAssistant        Boolean  @default(false)
+  displayColorKey    String?
+  isVisibleInSidebar Boolean  @default(true)
+  createdById        String?
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  @@index([branchId, ownerUserId])
+  @@index([targetUserId])
+  @@index([targetDepartment])
+}
+
+model CalendarApprovalRule {
+  id               String   @id @default(uuid())
+  branchId         String
+  name             String
+  ruleType         String   // owner_non_delegate | resource | category
+  targetOwnerId    String?
+  targetResourceId String?
+  targetCategoryId String?
+  approverUserId   String?
+  approverRoleName String?
+  isActive         Boolean  @default(true)
+  createdById      String?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  @@index([branchId, ruleType, isActive])
+}
+
+model CalendarReminder {
+  id                     String    @id @default(uuid())
+  branchId               String
+  eventId                String
+  userId                 String
+  minutesBefore          Int       @default(15)
+  channelsJson           String    @default("[\"in_app\"]") // in_app | web_push | email | sms
+  status                 String    @default("pending") // pending | sent | snoozed | dismissed
+  snoozeUntil            DateTime?
+  lastSentOccurrenceDate String?
+  sentAt                 DateTime?
+  createdAt              DateTime  @default(now())
+  updatedAt              DateTime  @updatedAt
+
+  @@index([eventId])
+  @@index([userId, status])
+  @@index([branchId, status])
+}
+
+model CalendarReminderLog {
+  id             String   @id @default(uuid())
+  reminderId     String
+  eventId        String
+  occurrenceDate String
+  userId         String
+  channel        String
+  idempotencyKey String   @unique
+  status         String   @default("sent") // sent | skipped | failed
+  detail         String?
+  sentAt         DateTime @default(now())
+
+  @@index([eventId, occurrenceDate])
+  @@index([userId, sentAt])
+}
+
+model CalendarMeetingTemplate {
+  id                     String   @id @default(uuid())
+  branchId               String?
+  ownerId                String?
+  scope                  String   @default("personal") // personal | shared
+  name                   String
+  defaultTitle           String
+  durationMinutes        Int      @default(60)
+  categoryId             String?
+  defaultResourceIdsJson String?
+  defaultAttendeesJson   String?
+  defaultRemindersJson   String?
+  agendaItemsJson        String?
+  relatedType            String?
+  descriptionTemplate    String?
+  linkedNoteTemplateId   String?
+  isActive               Boolean  @default(true)
+  createdById            String?
+  createdAt              DateTime @default(now())
+  updatedAt              DateTime @updatedAt
+
+  @@index([branchId, scope])
+  @@index([ownerId])
+}
+
+model CalendarAgendaItem {
+  id              String    @id @default(uuid())
+  eventId         String
+  sortOrder       Int       @default(0)
+  title           String
+  durationMinutes Int       @default(10)
+  notes           String?
+  isActionItem    Boolean   @default(false)
+  assigneeUserId  String?
+  dueDate         DateTime?
+  linkedTodoId    String?
+  isCompleted     Boolean   @default(false)
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  @@index([eventId, sortOrder])
+}
+
+model CalendarSyncConfig {
+  id             String   @id @default(uuid())
+  branchId       String
+  sourceModule   String   // todo | order | finance | purchase_order | shipment | vehicle_doc | vehicle_maintenance | rma | leave | rent_reservation | hotel_reservation | tour_booking
+  enabled        Boolean  @default(true)
+  allowWriteBack Boolean  @default(false)
+  categoryId     String?
+  updatedById    String?
+  updatedAt      DateTime @updatedAt
+
+  @@unique([branchId, sourceModule])
+  @@index([branchId])
+}
+
+model CalendarWebhookSubscription {
+  id          String   @id @default(uuid())
+  branchId    String
+  name        String
+  url         String
+  secret      String
+  eventsJson  String   // JSON array of event types
+  isActive    Boolean  @default(true)
+  maxRetries  Int      @default(3)
+  createdById String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([branchId, isActive])
+}
+
+model CalendarWebhookDeliveryLog {
+  id              String   @id @default(uuid())
+  subscriptionId  String
+  eventType       String
+  eventId         String?
+  payloadJson     String
+  signature       String
+  attempt         Int      @default(1)
+  status          String   @default("success") // success | failed | retrying
+  httpStatus      Int?
+  responseSnippet String?
+  errorMessage    String?
+  deliveredAt     DateTime @default(now())
+
+  @@index([subscriptionId, deliveredAt])
+  @@index([status])
 }
 
 

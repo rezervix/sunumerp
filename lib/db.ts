@@ -366,6 +366,16 @@ interface JsonDbData {
   calendarHoliday?: any[]
   calendarFeedToken?: any[]
   calendarSavedFilter?: any[]
+  // ── Takvim Modülü Parça 2 (Additive) ──
+  calendarShare?: any[]
+  calendarApprovalRule?: any[]
+  calendarReminder?: any[]
+  calendarReminderLog?: any[]
+  calendarMeetingTemplate?: any[]
+  calendarAgendaItem?: any[]
+  calendarSyncConfig?: any[]
+  calendarWebhookSubscription?: any[]
+  calendarWebhookDeliveryLog?: any[]
 }
 
 const initialData: JsonDbData = {
@@ -644,7 +654,17 @@ const initialData: JsonDbData = {
   calendarWorkingHours: [],
   calendarHoliday: [],
   calendarFeedToken: [],
-  calendarSavedFilter: []
+  calendarSavedFilter: [],
+  // ── Takvim Modülü Parça 2 (Additive) ──
+  calendarShare: [],
+  calendarApprovalRule: [],
+  calendarReminder: [],
+  calendarReminderLog: [],
+  calendarMeetingTemplate: [],
+  calendarAgendaItem: [],
+  calendarSyncConfig: [],
+  calendarWebhookSubscription: [],
+  calendarWebhookDeliveryLog: []
 }
 
 const globalForJsonDb = globalThis as unknown as {
@@ -2475,7 +2495,16 @@ export const prisma = new Proxy(rawPrisma, {
       "calendarWorkingHours",
       "calendarHoliday",
       "calendarFeedToken",
-      "calendarSavedFilter"
+      "calendarSavedFilter",
+      "calendarShare",
+      "calendarApprovalRule",
+      "calendarReminder",
+      "calendarReminderLog",
+      "calendarMeetingTemplate",
+      "calendarAgendaItem",
+      "calendarSyncConfig",
+      "calendarWebhookSubscription",
+      "calendarWebhookDeliveryLog"
     ]
 
     // $queryRaw stats simülasyonu (yerel test için veritabanı kapalıyken istatistik grafiklerini çalıştırır)
