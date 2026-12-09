@@ -79,6 +79,11 @@ export interface CalendarAttendeeDTO {
   responseStatus: CalendarAttendeeResponse
   comment?: string | null
   respondedAt?: string | null
+  rsvpToken?: string | null
+  rsvpUrl?: string | null
+  proposedStartDate?: string | null
+  proposedEndDate?: string | null
+  proposedNote?: string | null
 }
 
 export interface CalendarResourceDTO {
@@ -318,6 +323,18 @@ export interface CalendarEventOccurrence {
   version?: number
   canEdit?: boolean
   canDelete?: boolean
+  // Parça 2 eklemeli alanlar
+  approvalStatus?: "approved" | "pending_approval" | "rejected"
+  prepNote?: string | null
+  minutesNoteId?: string | null
+  minutesText?: string | null
+  templateId?: string | null
+  actualMinutes?: number | null
+  loggedTimeEntryId?: string | null
+  rescheduleCount?: number
+  isAutoSynced?: boolean
+  isOnBehalf?: boolean
+  shareDisplayColorKey?: CalendarColorKey | null
 }
 
 export type WeekdayCode = "MO" | "TU" | "WE" | "TH" | "FR" | "SA" | "SU"

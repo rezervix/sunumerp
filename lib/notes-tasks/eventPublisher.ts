@@ -180,6 +180,34 @@ export async function publishActivityEvent(input: PublishEventInput): Promise<vo
       })),
       category
     )
+
+    // Takvim Parça 2 — Kaynaktan Takvime olay kancası (try/catch yalıtımlı, ana işlemi asla bozmaz)
+    try {
+      const modMap: Record<string, string> = {
+        todo: "todo",
+        order: "order",
+        finance: "finance",
+        purchase_order: "purchase_order",
+        shipment: "shipment",
+        vehicle: "vehicle_maintenance",
+        rma: "rma",
+        rent_reservation: "rent_reservation",
+        hotel_reservation: "hotel_reservation",
+        tour_booking: "tour_booking",
+      }
+      const syncMod =
+        input.entityType === "todo"
+          ? "todo"
+          : input.recordType
+            ? modMap[input.recordType]
+            : undefined
+      if (syncMod) {
+        const { hookNotifyModuleDateChanged } = await import("@/lib/calendar/server/autoSyncService")
+        void hookNotifyModuleDateChanged(syncMod as any, input.branchId || "local-debug-branch")
+      }
+    } catch {
+      // Kanca hatası ana işlemi etkilemez
+    }
   } catch (error) {
     console.error("[EventPublisher] Olay yayınlanırken hata oluştu (ana işlem korundu):", error)
   }

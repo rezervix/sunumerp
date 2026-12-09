@@ -55,6 +55,19 @@ const patchEventSchema = z.object({
   resourceIds: z.array(z.string().min(1)).max(15).optional(),
   scope: z.enum(["single", "this_and_following", "all"]).optional(),
   occurrenceDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
+  expectedVersion: z.number().int().min(1).optional(),
+  confirmedWriteBack: z.boolean().optional(),
+  prepNote: z.string().max(4000).nullable().optional(),
+  cancelReason: z.string().max(500).nullable().optional(),
+  reminders: z
+    .array(
+      z.object({
+        minutesBefore: z.number().int().min(0).max(43200),
+        channels: z.array(z.enum(["in_app", "web_push", "email", "sms"])).min(1),
+      })
+    )
+    .max(5)
+    .optional(),
 })
 
 export async function GET(
@@ -96,7 +109,14 @@ export async function PATCH(
     const outcome = await updateCalendarEvent(id, parsed.data, auth.actor)
     if (!outcome.ok) {
       return NextResponse.json(
-        { error: outcome.error, conflictResult: outcome.conflictResult },
+        {
+          error: outcome.error,
+          conflictResult: outcome.conflictResult,
+          versionConflict: outcome.versionConflict,
+          serverVersion: outcome.serverVersion,
+          requiresConfirmation: outcome.requiresConfirmation,
+          confirmMessage: outcome.confirmMessage,
+        },
         { status: outcome.status }
       )
     }

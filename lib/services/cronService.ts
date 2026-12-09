@@ -10,6 +10,7 @@ import { createNotification, createNotificationMany } from "./notificationServic
 import { evaluateAndDispatchLogisticsAlerts } from "@/lib/logistics/notifications"
 import { runTaskScheduledChecks } from "@/lib/notes-tasks/taskCronEngine"
 import { runQuoteScheduledChecks } from "@/lib/calculator/server/quoteCronEngine"
+import { runCalendarScheduledChecks } from "@/lib/calendar/server/reminderAndCronService"
 
 class ContentCronService {
   private intervalId: NodeJS.Timeout | null = null
@@ -59,6 +60,9 @@ class ContentCronService {
         }),
         runQuoteScheduledChecks().catch((err) => {
           console.error("Calculator Quote Scheduled Checks Cron Error:", err)
+        }),
+        runCalendarScheduledChecks().catch((err) => {
+          console.error("Calendar Scheduled Checks Cron Error:", err)
         }),
       ])
     } catch (error) {

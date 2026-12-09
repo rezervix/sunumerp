@@ -28,6 +28,11 @@ import {
   loadPersonnelLeaveBlocks,
   resolveWorkingHoursForUser,
 } from "./calendarService"
+import { loadBranchShares } from "./accessControl"
+import { isEmailTransportConfigured, listPendingApprovalRequests } from "./inviteApprovalService"
+import { listMeetingTemplates } from "./templateService"
+import { listUserReminders } from "./reminderAndCronService"
+import { listCalendarSyncConfigs } from "./autoSyncService"
 
 function safeJsonParse<T>(raw: unknown, fallback: T): T {
   if (!raw) return fallback
@@ -183,6 +188,9 @@ export async function upsertCalendarWorkingHours(
     schedule: WeeklySchedule
     defaultView?: CalendarViewMode | null
     shortcutKey?: string | null
+    defaultReminderMinutes?: number
+    dailyDigestEnabled?: boolean
+    dailyDigestTime?: string
   },
   actor: CalendarActor
 ): Promise<CalendarWorkingHoursDTO> {
@@ -211,6 +219,9 @@ export async function upsertCalendarWorkingHours(
     scheduleJson: JSON.stringify(input.schedule || DEFAULT_WEEKLY_SCHEDULE),
     defaultView: input.defaultView ?? null,
     shortcutKey: input.shortcutKey ?? null,
+    ...(input.defaultReminderMinutes !== undefined ? { defaultReminderMinutes: input.defaultReminderMinutes } : {}),
+    ...(input.dailyDigestEnabled !== undefined ? { dailyDigestEnabled: input.dailyDigestEnabled } : {}),
+    ...(input.dailyDigestTime !== undefined ? { dailyDigestTime: input.dailyDigestTime } : {}),
   }
 
   const saved = match
@@ -403,6 +414,11 @@ export async function getCalendarBootstrapData(actor: CalendarActor) {
     savedFilters,
     feedTokens,
     usersRaw,
+    shares,
+    approvalData,
+    templateData,
+    reminders,
+    syncConfigs,
   ] = await Promise.all([
     listCalendarCategories(actor.branchId, actor.userId),
     listCalendarResources(actor.branchId, false),
@@ -413,6 +429,11 @@ export async function getCalendarBootstrapData(actor: CalendarActor) {
     listSavedFilters(actor.branchId, actor.userId),
     listUserFeedTokens(actor.branchId, actor.userId),
     prisma.user.findMany().catch(() => []),
+    loadBranchShares(actor.branchId),
+    listPendingApprovalRequests(actor),
+    listMeetingTemplates(actor.branchId, actor.userId),
+    listUserReminders(actor.branchId, actor.userId),
+    listCalendarSyncConfigs(actor.branchId),
   ])
 
   const users: CalendarUserSummary[] = (usersRaw as any[]).map((u) => ({
@@ -441,5 +462,12 @@ export async function getCalendarBootstrapData(actor: CalendarActor) {
     feedTokens,
     users,
     externalCapabilities: getExternalCalendarCapabilities(),
+    emailConfigured: isEmailTransportConfigured(),
+    shares,
+    pendingApprovalsCount: approvalData.pending.length,
+    templates: templateData.items,
+    noteTemplates: templateData.noteTemplates,
+    reminders,
+    syncConfigs,
   }
 }

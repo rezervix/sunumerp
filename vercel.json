@@ -5,6 +5,10 @@
     {
       "path": "/api/cron/hesaplama-teklif",
       "schedule": "0 7 * * *"
+    },
+    {
+      "path": "/api/cron/takvim",
+      "schedule": "0 6 * * *"
     }
   ]
 }

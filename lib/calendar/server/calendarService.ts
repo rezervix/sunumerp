@@ -56,6 +56,17 @@ import { generateIcsCalendar, parseIcsCalendar } from "../pure/ics"
 import { withAtomicResourceLocks } from "./resourceLock"
 import { logCalendarAudit, type CalendarActor } from "./authHelper"
 import { resolveCalendarRelatedRecord } from "./recordLinkWrapper"
+import { canEditEvent, canViewEvent, loadBranchShares } from "./accessControl"
+import { emitCalendarDomainEvent } from "./eventBusAndWebhooks"
+import {
+  evaluateApprovalRequirement,
+  issueAttendeeInvitesAndNotify,
+} from "./inviteApprovalService"
+import { executeCalendarWriteBackToSource } from "./autoSyncService"
+import { upsertEventReminders } from "./reminderAndCronService"
+import { saveEventAgendaAndPrep } from "./agendaMinutesService"
+import type { CalendarReminderChannel } from "../pure/part2Types"
+import { createNotification } from "@/lib/services/notificationService"
 
 function safeJsonParse<T>(raw: unknown, fallback: T): T {
   if (!raw) return fallback
@@ -324,6 +335,7 @@ export async function listCalendarEvents(
     rawAttendees,
     rawExceptions,
     rawUsers,
+    branchShares,
   ] = await Promise.all([
     prisma.appointment.findMany({ where: { branchId } }).catch(() => []),
     prisma.calendarCategory.findMany().catch(() => []),
@@ -332,6 +344,7 @@ export async function listCalendarEvents(
     prisma.calendarAttendee.findMany().catch(() => []),
     prisma.calendarRecurrenceException.findMany().catch(() => []),
     prisma.user.findMany().catch(() => []),
+    loadBranchShares(branchId),
   ])
 
   const catMap = new Map<string, CalendarCategoryDTO>()
@@ -378,6 +391,14 @@ export async function listCalendarEvents(
   }
 
   const attendeesByEvent = new Map<string, CalendarAttendeeDTO[]>()
+  const viewerUserObj = viewerUserId ? (rawUsers as any[]).find((u) => u.id === viewerUserId) : null
+  const viewerCtx = {
+    userId: viewerUserId,
+    isAdmin: viewerIsAdmin,
+    department: viewerUserObj?.department ?? null,
+    roleName: null,
+  }
+
   for (const a of rawAttendees as any[]) {
     const list = attendeesByEvent.get(a.eventId) || []
     const u = a.userId ? userMap.get(a.userId) : undefined
@@ -391,6 +412,11 @@ export async function listCalendarEvents(
       responseStatus: a.responseStatus || "needs_action",
       comment: a.comment ?? null,
       respondedAt: a.respondedAt ? new Date(a.respondedAt).toISOString() : null,
+      rsvpToken: a.rsvpToken ?? null,
+      rsvpUrl: a.rsvpToken ? `/takvim/davet/${a.rsvpToken}` : null,
+      proposedStartDate: a.proposedStartDate ? new Date(a.proposedStartDate).toISOString() : null,
+      proposedEndDate: a.proposedEndDate ? new Date(a.proposedEndDate).toISOString() : null,
+      proposedNote: a.proposedNote ?? null,
     })
     attendeesByEvent.set(a.eventId, list)
   }
@@ -433,7 +459,10 @@ export async function listCalendarEvents(
     const resourceIds = bookingsByEvent.get(ev.id) || []
     const exceptions = exceptionsByEvent.get(ev.id) || []
 
-    const canSeeDetails = canViewPrivateEventDetails(ev, viewerUserId, attendees)
+    const viewDecision = canViewEvent(ev, viewerCtx, attendees, branchShares)
+    const editDecision = canEditEvent(ev, viewerCtx, branchShares)
+    const isAutoSynced = Boolean(ev.sourceType && ev.sourceType.startsWith("auto_"))
+    const canSeeDetails = viewDecision === "full"
     const expanded = expandRecurringEvent(
       { ...ev, exceptions },
       { rangeStart: from, rangeEnd: to, maxOccurrences: 400 }
@@ -456,12 +485,8 @@ export async function listCalendarEvents(
       const effVideoUrl = occ.overrideVideoUrl !== undefined ? occ.overrideVideoUrl : ev.videoUrl
       const effBusy = normalizeBusyStatus(occ.overrideBusyStatus || ev.busyStatus)
 
-      const canEdit =
-        Boolean(viewerUserId) &&
-        (viewerIsAdmin ||
-          !ev.ownerId ||
-          ev.ownerId === viewerUserId ||
-          ev.createdById === viewerUserId)
+      const canEdit = editDecision.allowed
+      const canDelete = editDecision.allowed && !isAutoSynced
 
       const fullOcc: CalendarEventOccurrence = {
         id: occ.isRecurring ? `appointment-${ev.id}__${occ.occurrenceDate}` : `appointment-${ev.id}`,
@@ -509,7 +534,17 @@ export async function listCalendarEvents(
         resources: resList,
         version: ev.version,
         canEdit,
-        canDelete: canEdit,
+        canDelete,
+        approvalStatus: (raw.approvalStatus || "approved") as any,
+        prepNote: raw.prepNote ?? null,
+        minutesNoteId: raw.minutesNoteId ?? null,
+        minutesText: raw.minutesText ?? null,
+        templateId: raw.templateId ?? null,
+        actualMinutes: raw.actualMinutes ?? null,
+        loggedTimeEntryId: raw.loggedTimeEntryId ?? null,
+        rescheduleCount: raw.rescheduleCount ?? 0,
+        isAutoSynced,
+        isOnBehalf: editDecision.isOnBehalf,
       }
 
       occurrences.push(canSeeDetails ? fullOcc : maskPrivateOccurrence(fullOcc))
@@ -744,7 +779,7 @@ export async function getCalendarEventById(
   if (!row) return null
 
   const ev = normalizeAppointmentRow(row)
-  const [attendeesRaw, bookingsRaw, resourcesRaw, categoryRaw, ownerUser, creatorUser] =
+  const [attendeesRaw, bookingsRaw, resourcesRaw, categoryRaw, ownerUser, creatorUser, branchShares] =
     await Promise.all([
       prisma.calendarAttendee.findMany({ where: { eventId: ev.id } }).catch(() => []),
       prisma.calendarResourceBooking.findMany({ where: { eventId: ev.id } }).catch(() => []),
@@ -756,6 +791,7 @@ export async function getCalendarEventById(
       ev.createdById
         ? prisma.user.findUnique({ where: { id: ev.createdById } }).catch(() => null)
         : Promise.resolve(null),
+      loadBranchShares(ev.branchId),
     ])
 
   const attendees: CalendarAttendeeDTO[] = (attendeesRaw as any[]).map((a) => ({
@@ -768,6 +804,11 @@ export async function getCalendarEventById(
     responseStatus: a.responseStatus || "needs_action",
     comment: a.comment ?? null,
     respondedAt: a.respondedAt ? new Date(a.respondedAt).toISOString() : null,
+    rsvpToken: a.rsvpToken ?? null,
+    rsvpUrl: a.rsvpToken ? `/takvim/davet/${a.rsvpToken}` : null,
+    proposedStartDate: a.proposedStartDate ? new Date(a.proposedStartDate).toISOString() : null,
+    proposedEndDate: a.proposedEndDate ? new Date(a.proposedEndDate).toISOString() : null,
+    proposedNote: a.proposedNote ?? null,
   }))
 
   const activeResourceIds = (bookingsRaw as any[])
@@ -782,7 +823,11 @@ export async function getCalendarEventById(
       colorKey: (r.colorKey || "sky") as CalendarColorKey,
     }))
 
-  const canSee = canViewPrivateEventDetails(ev, actor.userId, attendees)
+  const viewerCtx = { userId: actor.userId, isAdmin: actor.isAdmin, department: actor.department }
+  const canSee = canViewEvent(ev, viewerCtx, attendees, branchShares) === "full"
+  const editDec = canEditEvent(ev, viewerCtx, branchShares)
+  const isAutoSynced = Boolean(ev.sourceType && ev.sourceType.startsWith("auto_"))
+  const rawAny = row as any
   const occ: CalendarEventOccurrence = {
     id: `appointment-${ev.id}`,
     masterEventId: ev.id,
@@ -832,18 +877,18 @@ export async function getCalendarEventById(
     resourceIds: activeResourceIds,
     resources: resList,
     version: ev.version,
-    canEdit:
-      canSee &&
-      (actor.isAdmin ||
-        !ev.ownerId ||
-        ev.ownerId === actor.userId ||
-        ev.createdById === actor.userId),
-    canDelete:
-      canSee &&
-      (actor.isAdmin ||
-        !ev.ownerId ||
-        ev.ownerId === actor.userId ||
-        ev.createdById === actor.userId),
+    canEdit: canSee && editDec.allowed,
+    canDelete: canSee && editDec.allowed && !isAutoSynced,
+    approvalStatus: (rawAny.approvalStatus || "approved") as any,
+    prepNote: rawAny.prepNote ?? null,
+    minutesNoteId: rawAny.minutesNoteId ?? null,
+    minutesText: rawAny.minutesText ?? null,
+    templateId: rawAny.templateId ?? null,
+    actualMinutes: rawAny.actualMinutes ?? null,
+    loggedTimeEntryId: rawAny.loggedTimeEntryId ?? null,
+    rescheduleCount: rawAny.rescheduleCount ?? 0,
+    isAutoSynced,
+    isOnBehalf: editDec.isOnBehalf,
   }
 
   return canSee ? occ : maskPrivateOccurrence(occ)
@@ -996,6 +1041,20 @@ export interface UpsertCalendarEventInput {
     role?: "required" | "optional"
   }>
   resourceIds?: string[]
+  // Parça 2 eklemeli alanlar
+  prepNote?: string | null
+  templateId?: string | null
+  clientSyncId?: string | null
+  cancelReason?: string | null
+  reminders?: Array<{ minutesBefore: number; channels: CalendarReminderChannel[] }>
+  agendaItems?: Array<{
+    title: string
+    durationMinutes?: number
+    notes?: string | null
+    isActionItem?: boolean
+    assigneeUserId?: string | null
+    dueDate?: string | null
+  }>
 }
 
 export async function createCalendarEvent(
@@ -1042,6 +1101,34 @@ export async function createCalendarEvent(
   const attendeeUserIds = (input.attendees || [])
     .map((a) => a.userId)
     .filter((x): x is string => Boolean(x))
+
+  // Çevrimdışı eşitleme idempotency: aynı clientSyncId daha önce oluşturulduysa çift kayıt üretme
+  if (input.clientSyncId) {
+    const dup = await prisma.appointment
+      .findFirst({ where: { branchId: actor.branchId, clientSyncId: input.clientSyncId } as any })
+      .catch(() => null)
+    if (dup) {
+      const existingHydrated = await getCalendarEventById(dup.id, actor)
+      if (existingHydrated) {
+        return {
+          ok: true as const,
+          event: existingHydrated,
+          conflictResult: { hasBlockingConflict: false, hasWarnings: false, conflicts: [], suggestions: [] },
+        }
+      }
+    }
+  }
+
+  // Paylaşım/delegasyon + onay kuralı kontrolü
+  const branchShares = await loadBranchShares(actor.branchId)
+  const approvalEval = await evaluateApprovalRequirement({
+    branchId: actor.branchId,
+    ownerId,
+    resourceIds,
+    categoryId: input.categoryId ?? null,
+    actor,
+    shares: branchShares,
+  })
 
   // ATOMİK KAYNAK KİLİDİ: iki eş zamanlı istekten yalnızca biri kazanır
   return await withAtomicResourceLocks(resourceIds, async () => {
@@ -1103,6 +1190,13 @@ export async function createCalendarEvent(
         icsUid,
         attachmentsJson: input.attachments ? JSON.stringify(input.attachments) : null,
         version: 1,
+        approvalStatus: approvalEval.requiresApproval ? "pending_approval" : "approved",
+        approvalRequestedAt: approvalEval.requiresApproval ? new Date() : null,
+        approvalNote: approvalEval.matchedRule ? `Kural: ${approvalEval.matchedRule.name}` : null,
+        prepNote: input.prepNote ?? null,
+        templateId: input.templateId ?? null,
+        clientSyncId: input.clientSyncId ?? null,
+        rescheduleCount: 0,
       } as any,
     })
 
@@ -1147,7 +1241,57 @@ export async function createCalendarEvent(
         endDate: endDateIso,
         resourceCount: resourceIds.length,
         isRecurring: Boolean(rruleStr),
+        approvalStatus: approvalEval.requiresApproval ? "pending_approval" : "approved",
       },
+    })
+
+    // Hatırlatıcıları & Gündem maddelerini kaydet
+    if (input.reminders && input.reminders.length > 0) {
+      await upsertEventReminders(created.id, input.reminders, actor).catch(() => {})
+    }
+    if (input.agendaItems && input.agendaItems.length > 0) {
+      await saveEventAgendaAndPrep(created.id, { prepNote: input.prepNote, items: input.agendaItems }, actor).catch(() => {})
+    }
+
+    // Katılımcı davet token'ları ve bildirimleri
+    if (input.attendees && input.attendees.length > 0) {
+      await issueAttendeeInvitesAndNotify({
+        eventId: created.id,
+        branchId: actor.branchId,
+        title: input.title.trim(),
+        startDate: startDateIso,
+        endDate: endDateIso,
+        timezone: tz,
+        location: input.location,
+        description: input.description,
+        version: 1,
+        isPrivate: input.visibility === "private",
+        mode: "invite",
+        actor,
+      }).catch(() => {})
+    }
+
+    // Onay gerekiyorsa onaylayıcıya bildirim gönder
+    if (approvalEval.requiresApproval && approvalEval.approverUserId && approvalEval.approverUserId !== actor.userId) {
+      await createNotification({
+        userId: approvalEval.approverUserId,
+        title: `Takvim Onay Talebi: ${input.visibility === "private" ? "Özel Etkinlik" : input.title.trim()}`,
+        message: `${actor.fullName} onayınıza düşen bir etkinlik/kaynak talebi oluşturdu (${approvalEval.matchedRule?.name || "Onay Kuralı"}).`,
+        type: "warning",
+        moduleType: "takvim",
+        link: `/dashboard/takvim?eventId=${encodeURIComponent(created.id)}`,
+      }).catch(() => {})
+    }
+
+    // Olay yayıncısı & imzalı webhooklar
+    void emitCalendarDomainEvent({
+      branchId: actor.branchId,
+      eventType: "CalendarEventCreated",
+      eventId: created.id,
+      actorUserId: actor.userId,
+      title: input.title.trim(),
+      isPrivate: input.visibility === "private",
+      data: { startDate: startDateIso, endDate: endDateIso, ownerId, resourceIds },
     })
 
     const hydrated = await getCalendarEventById(created.id, actor)
@@ -1164,11 +1308,22 @@ export async function updateCalendarEvent(
   input: Partial<UpsertCalendarEventInput> & {
     scope?: RecurrenceEditScope
     occurrenceDate?: string
+    expectedVersion?: number
+    confirmedWriteBack?: boolean
   },
   actor: CalendarActor
 ): Promise<
   | { ok: true; event: CalendarEventOccurrence; conflictResult: ConflictCheckResult }
-  | { ok: false; status: number; error: string; conflictResult?: ConflictCheckResult }
+  | {
+      ok: false
+      status: number
+      error: string
+      conflictResult?: ConflictCheckResult
+      versionConflict?: boolean
+      serverVersion?: number
+      requiresConfirmation?: boolean
+      confirmMessage?: string
+    }
 > {
   const cleanId = rawId.replace(/^appointment-/, "").split("__")[0]
   const existingRow = await prisma.appointment.findUnique({ where: { id: cleanId } }).catch(() => null)
@@ -1177,9 +1332,10 @@ export async function updateCalendarEvent(
   }
 
   const existing = normalizeAppointmentRow(existingRow)
-  const existingAttendeesRaw = await prisma.calendarAttendee
-    .findMany({ where: { eventId: existing.id } })
-    .catch(() => [])
+  const [existingAttendeesRaw, branchShares] = await Promise.all([
+    prisma.calendarAttendee.findMany({ where: { eventId: existing.id } }).catch(() => []),
+    loadBranchShares(existing.branchId),
+  ])
   const existingAttendees: CalendarAttendeeDTO[] = (existingAttendeesRaw as any[]).map((a) => ({
     id: a.id,
     eventId: a.eventId,
@@ -1190,21 +1346,44 @@ export async function updateCalendarEvent(
     responseStatus: a.responseStatus || "needs_action",
   }))
 
-  // Özel etkinlikte yetkisiz düzenlemeyi engelle (hata mesajında başlık SIZDIRMA)
-  if (
-    existing.visibility === "private" &&
-    !canViewPrivateEventDetails(existing, actor.userId, existingAttendees)
-  ) {
-    return { ok: false, status: 403, error: "Bu etkinlik üzerinde düzenleme yetkiniz yok." }
+  // Tekil sunucu yetki kontrolü (`canEditEvent`) — asistan/delege destekli, başlık sızdırmaz
+  const editDec = canEditEvent(
+    existing,
+    { userId: actor.userId, isAdmin: actor.isAdmin, department: actor.department },
+    branchShares
+  )
+  if (!editDec.allowed) {
+    return { ok: false, status: 403, error: editDec.reason || "Bu etkinliği düzenleme yetkiniz yok." }
   }
 
-  if (
-    !actor.isAdmin &&
-    existing.ownerId &&
-    existing.ownerId !== actor.userId &&
-    existing.createdById !== actor.userId
-  ) {
-    return { ok: false, status: 403, error: "Bu etkinliği düzenleme yetkiniz yok." }
+  // Çevrimdışı eşitleme iyimser sürüm kontrolü
+  if (input.expectedVersion !== undefined && input.expectedVersion !== existing.version) {
+    return {
+      ok: false,
+      status: 409,
+      versionConflict: true,
+      serverVersion: existing.version,
+      error: `Sürüm çakışması: Sunucudaki güncel sürüm v${existing.version} (yerel v${input.expectedVersion}).`,
+    }
+  }
+
+  // Otomatik modül etkinliği ise yalnızca güvenli beyaz liste + onay ile geri yaz
+  if (existing.sourceType && existing.sourceType.startsWith("auto_") && input.startDate) {
+    const wb = await executeCalendarWriteBackToSource({
+      event: existing,
+      newStartIso: input.startDate,
+      confirmedWriteBack: input.confirmedWriteBack,
+      actor,
+    })
+    if (!wb.ok) {
+      return {
+        ok: false,
+        status: wb.status,
+        error: wb.error,
+        requiresConfirmation: wb.requiresConfirmation,
+        confirmMessage: wb.confirmMessage,
+      }
+    }
   }
 
   const existingBookings = await prisma.calendarResourceBooking
@@ -1485,6 +1664,14 @@ export async function updateCalendarEvent(
         ...(input.relatedId !== undefined ? { relatedId: input.relatedId } : {}),
         ...(input.ownerId !== undefined ? { ownerId: input.ownerId, userId: input.ownerId } : {}),
         ...(input.attachments !== undefined ? { attachmentsJson: JSON.stringify(input.attachments) } : {}),
+        ...(input.prepNote !== undefined ? { prepNote: input.prepNote } : {}),
+        ...(input.cancelReason !== undefined ? { cancelReason: input.cancelReason } : {}),
+        ...(input.status === "cancelled" && existing.status !== "cancelled"
+          ? { cancelledAt: new Date() }
+          : {}),
+        ...(input.startDate && new Date(nextStartIso).getTime() !== new Date(existing.startDate).getTime()
+          ? { rescheduleCount: Number((existingRow as any).rescheduleCount || 0) + 1 }
+          : {}),
         recurrenceRule: nextRule,
         version: existing.version + 1,
       } as any,
@@ -1557,6 +1744,38 @@ export async function updateCalendarEvent(
       details: { scope, version: existing.version + 1 },
     })
 
+    if (input.reminders !== undefined) {
+      await upsertEventReminders(existing.id, input.reminders, actor).catch(() => {})
+    }
+
+    // Güncelleme / İptal bildirimleri (sürüm no ile)
+    const isNowCancelled = input.status === "cancelled" && existing.status !== "cancelled"
+    await issueAttendeeInvitesAndNotify({
+      eventId: existing.id,
+      branchId: existing.branchId,
+      title: updated.title,
+      startDate: nextStartIso,
+      endDate: nextEndIso,
+      timezone: tz,
+      location: updated.location,
+      description: updated.description,
+      version: existing.version + 1,
+      isPrivate: existing.visibility === "private",
+      mode: isNowCancelled ? "cancel" : "update",
+      actor,
+      cancelReason: input.cancelReason,
+    }).catch(() => {})
+
+    void emitCalendarDomainEvent({
+      branchId: existing.branchId,
+      eventType: isNowCancelled ? "CalendarEventCancelled" : "CalendarEventUpdated",
+      eventId: existing.id,
+      actorUserId: actor.userId,
+      title: updated.title,
+      isPrivate: existing.visibility === "private",
+      data: { startDate: nextStartIso, endDate: nextEndIso, version: existing.version + 1, status: updated.status },
+    })
+
     const hydrated = await getCalendarEventById(existing.id, actor)
     return { ok: true as const, event: hydrated!, conflictResult }
   })
@@ -1573,12 +1792,20 @@ export async function deleteCalendarEvent(
     return { ok: false, status: 404, error: "Etkinlik bulunamadı." }
   }
   const existing = normalizeAppointmentRow(existingRow)
-  if (
-    !actor.isAdmin &&
-    existing.ownerId &&
-    existing.ownerId !== actor.userId &&
-    existing.createdById !== actor.userId
-  ) {
+  if (existing.sourceType && existing.sourceType.startsWith("auto_")) {
+    return {
+      ok: false,
+      status: 403,
+      error: "Otomatik modül etkinlikleri elle silinemez; kaynak kayıt kapatıldığında takvimden otomatik kalkar.",
+    }
+  }
+  const branchShares = await loadBranchShares(existing.branchId)
+  const editDec = canEditEvent(
+    existing,
+    { userId: actor.userId, isAdmin: actor.isAdmin, department: actor.department },
+    branchShares
+  )
+  if (!editDec.allowed) {
     return { ok: false, status: 403, error: "Bu etkinliği silme yetkiniz yok." }
   }
 

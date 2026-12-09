@@ -26,6 +26,9 @@ const upsertSchema = z.object({
   schedule: z.record(z.string(), dayRuleSchema),
   defaultView: z.enum(["day", "week", "month", "agenda", "resource"]).nullable().optional(),
   shortcutKey: z.string().max(4).nullable().optional(),
+  defaultReminderMinutes: z.number().int().min(0).max(43200).optional(),
+  dailyDigestEnabled: z.boolean().optional(),
+  dailyDigestTime: z.string().regex(/^\d{2}:\d{2}$/).optional(),
 })
 
 export async function GET(req: Request) {

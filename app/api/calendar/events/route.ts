@@ -89,6 +89,31 @@ const createEventSchema = z.object({
     .max(50)
     .optional(),
   resourceIds: z.array(z.string().min(1)).max(15).optional(),
+  prepNote: z.string().max(4000).nullable().optional(),
+  templateId: z.string().nullable().optional(),
+  clientSyncId: z.string().max(120).nullable().optional(),
+  reminders: z
+    .array(
+      z.object({
+        minutesBefore: z.number().int().min(0).max(43200),
+        channels: z.array(z.enum(["in_app", "web_push", "email", "sms"])).min(1),
+      })
+    )
+    .max(5)
+    .optional(),
+  agendaItems: z
+    .array(
+      z.object({
+        title: z.string().min(1).max(200),
+        durationMinutes: z.number().int().min(1).max(240).optional(),
+        notes: z.string().max(1000).nullable().optional(),
+        isActionItem: z.boolean().optional(),
+        assigneeUserId: z.string().nullable().optional(),
+        dueDate: z.string().nullable().optional(),
+      })
+    )
+    .max(30)
+    .optional(),
 })
 
 /**
