@@ -1384,28 +1384,54 @@ model CandidateChat {
 // TAKVIM - RANDEVU MODELI
 // -----------------------------------------
 model Appointment {
-  id           String    @id @default(uuid())
-  branchId     String
-  title        String
-  description  String?
-  userId       String?   // Optional: user specific calendar
-  customerId   String?   // Optional: customer related appointment
-  customerName String?   // Customer name (denormalized for fast display)
-  startDate    DateTime
-  endDate      DateTime?
-  allDay       Boolean   @default(false)
-  color        String    @default("#3B82F6") // Calendar appearance color
-  location     String?
-  status       String    @default("scheduled") // scheduled, completed, cancelled
-  approvalStep String?
-  slaDeadline  DateTime?
-  assignedTo   String?
-  createdAt    DateTime  @default(now())
-  updatedAt    DateTime  @updatedAt
+  id                 String    @id @default(uuid())
+  branchId           String
+  title              String
+  description        String?
+  userId             String?   // Optional: user specific calendar
+  customerId         String?   // Optional: customer related appointment
+  customerName       String?   // Customer name (denormalized for fast display)
+  startDate          DateTime
+  endDate            DateTime?
+  allDay             Boolean   @default(false)
+  color              String    @default("#3B82F6") // Calendar appearance color
+  location           String?
+  status             String    @default("scheduled") // scheduled, completed, cancelled
+  approvalStep       String?
+  slaDeadline        DateTime?
+  assignedTo         String?
+  // ── Takvim Parça 1 (Additive) ──
+  timezone           String    @default("Europe/Istanbul")
+  allDayStartDate    String?   // YYYY-MM-DD (saat içermeyen tüm gün başlangıcı)
+  allDayEndDate      String?   // YYYY-MM-DD (dahil tüm gün bitişi)
+  videoUrl           String?
+  categoryId         String?
+  priority           String    @default("normal") // low | normal | high | urgent
+  visibility         String    @default("team")   // public | team | private
+  busyStatus         String    @default("busy")   // busy | free | tentative | out_of_office
+  relatedType        String?
+  relatedId          String?
+  recurrenceRule     String?   // RRULE alt kümesi (yerel saatte yorumlanır)
+  recurrenceParentId String?
+  ownerId            String?
+  createdById        String?
+  sourceType         String?   // manual | ics_import | auto_* (Parça 2)
+  sourceId           String?
+  icsUid             String?
+  attachmentsJson    String?
+  version            Int       @default(1)
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
 
   branch  Branch @relation(fields: [branchId], references: [id], onDelete: Cascade)
 
   @@index([branchId, startDate])
+  @@index([branchId, ownerId, startDate])
+  @@index([categoryId])
+  @@index([relatedType, relatedId])
+  @@index([recurrenceParentId])
+  @@index([sourceType, sourceId])
+  @@index([icsUid])
 }
 
 model PushSubscription {
@@ -7869,6 +7895,178 @@ model QuoteActivityLog {
 
   @@index([calculationId, createdAt])
   @@index([quoteGroupId, createdAt])
+}
+
+// =========================================
+// TAKVIM MODULU — PARCA 1 (ADDITIVE)
+// =========================================
+
+model CalendarCategory {
+  id          String   @id @default(uuid())
+  branchId    String?
+  ownerId     String?
+  name        String
+  slug        String?
+  colorKey    String   @default("brand") // tema-uyumlu palet anahtarı
+  icon        String   @default("calendar")
+  scope       String   @default("system") // system | personal
+  isDefault   Boolean  @default(false)
+  isActive    Boolean  @default(true)
+  sortOrder   Int      @default(0)
+  createdById String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([branchId, scope])
+  @@index([ownerId])
+}
+
+model CalendarAttendee {
+  id             String    @id @default(uuid())
+  eventId        String
+  userId         String?
+  email          String?
+  displayName    String?
+  role           String    @default("required")     // required | optional
+  responseStatus String    @default("needs_action") // needs_action | accepted | declined | tentative
+  comment        String?
+  respondedAt    DateTime?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  @@index([eventId])
+  @@index([userId])
+  @@index([email])
+}
+
+model CalendarResource {
+  id             String   @id @default(uuid())
+  branchId       String
+  name           String
+  type           String   // room | vehicle | equipment
+  capacity       Int?
+  location       String?
+  description    String?
+  colorKey       String   @default("sky")
+  isActive       Boolean  @default(true)
+  sourceModel    String?  // LojistikVehicle | TurizmHotelRoom | TurizmSharedResource
+  sourceRecordId String?
+  createdById    String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@index([branchId, type, isActive])
+  @@index([sourceModel, sourceRecordId])
+}
+
+model CalendarResourceBooking {
+  id          String   @id @default(uuid())
+  branchId    String
+  eventId     String
+  resourceId  String
+  startDate   DateTime
+  endDate     DateTime
+  status      String   @default("confirmed") // confirmed | cancelled
+  notes       String?
+  createdById String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([resourceId, startDate, endDate])
+  @@index([eventId])
+  @@index([branchId, status])
+}
+
+model CalendarRecurrenceException {
+  id                  String    @id @default(uuid())
+  eventId             String
+  occurrenceDate      String    // YYYY-MM-DD (yerel oluşum günü)
+  exceptionType       String    // skip | override
+  overrideStartDate   DateTime?
+  overrideEndDate     DateTime?
+  overrideTitle       String?
+  overrideLocation    String?
+  overrideDescription String?
+  overrideStatus      String?
+  overrideVideoUrl    String?
+  overrideCategoryId  String?
+  overrideBusyStatus  String?
+  createdById         String?
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+
+  @@unique([eventId, occurrenceDate])
+  @@index([eventId])
+}
+
+model CalendarWorkingHours {
+  id           String   @id @default(uuid())
+  branchId     String
+  scopeType    String   @default("user") // default | team | user
+  userId       String?
+  department   String?
+  timezone     String   @default("Europe/Istanbul")
+  weekStartDay Int      @default(1) // 1=Pazartesi, 0=Pazar
+  scheduleJson String   // Haftalık gün->saat JSON
+  defaultView  String?  // day | week | month | agenda | resource
+  shortcutKey  String?  // Alt+<key> hızlı oluşturma kısayolu
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([branchId, scopeType])
+  @@index([userId])
+  @@index([department])
+}
+
+model CalendarHoliday {
+  id                String   @id @default(uuid())
+  branchId          String?
+  date              String   // YYYY-MM-DD
+  endDate           String?  // YYYY-MM-DD (çok günlü tatil)
+  title             String
+  countryCode       String   @default("TR")
+  isRecurringYearly Boolean  @default(false)
+  isWorkingDay      Boolean  @default(false)
+  isSample          Boolean  @default(false)
+  note              String?
+  createdById       String?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  @@index([branchId, date])
+  @@index([date])
+}
+
+model CalendarFeedToken {
+  id                   String    @id @default(uuid())
+  branchId             String
+  userId               String
+  label                String    @default("Kişisel Takvim Aboneliği")
+  token                String    @unique
+  includePrivateAsBusy Boolean   @default(true)
+  filterJson           String?
+  expiresAt            DateTime?
+  revokedAt            DateTime?
+  lastAccessedAt       DateTime?
+  createdAt            DateTime  @default(now())
+  updatedAt            DateTime  @updatedAt
+
+  @@index([userId, revokedAt])
+  @@index([branchId])
+}
+
+model CalendarSavedFilter {
+  id         String   @id @default(uuid())
+  branchId   String
+  userId     String
+  name       String
+  isShared   Boolean  @default(false)
+  isDefault  Boolean  @default(false)
+  filterJson String
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([branchId, userId])
 }
 
 

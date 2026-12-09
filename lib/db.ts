@@ -356,6 +356,16 @@ interface JsonDbData {
   quoteConversionLog?: any[]
   subscriptionBillingSchedule?: any[]
   quoteActivityLog?: any[]
+  // ── Takvim Modülü Parça 1 (Additive) ──
+  calendarCategory?: any[]
+  calendarAttendee?: any[]
+  calendarResource?: any[]
+  calendarResourceBooking?: any[]
+  calendarRecurrenceException?: any[]
+  calendarWorkingHours?: any[]
+  calendarHoliday?: any[]
+  calendarFeedToken?: any[]
+  calendarSavedFilter?: any[]
 }
 
 const initialData: JsonDbData = {
@@ -624,7 +634,17 @@ const initialData: JsonDbData = {
   quotePdfArchive: [],
   quoteConversionLog: [],
   subscriptionBillingSchedule: [],
-  quoteActivityLog: []
+  quoteActivityLog: [],
+  // ── Takvim Modülü Parça 1 (Additive) ──
+  calendarCategory: [],
+  calendarAttendee: [],
+  calendarResource: [],
+  calendarResourceBooking: [],
+  calendarRecurrenceException: [],
+  calendarWorkingHours: [],
+  calendarHoliday: [],
+  calendarFeedToken: [],
+  calendarSavedFilter: []
 }
 
 const globalForJsonDb = globalThis as unknown as {
@@ -2446,7 +2466,16 @@ export const prisma = new Proxy(rawPrisma, {
       "quotePdfArchive",
       "quoteConversionLog",
       "subscriptionBillingSchedule",
-      "quoteActivityLog"
+      "quoteActivityLog",
+      "calendarCategory",
+      "calendarAttendee",
+      "calendarResource",
+      "calendarResourceBooking",
+      "calendarRecurrenceException",
+      "calendarWorkingHours",
+      "calendarHoliday",
+      "calendarFeedToken",
+      "calendarSavedFilter"
     ]
 
     // $queryRaw stats simülasyonu (yerel test için veritabanı kapalıyken istatistik grafiklerini çalıştırır)
