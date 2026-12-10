@@ -5,7 +5,6 @@ import { toast } from "sonner"
 import {
   Check,
   CheckCircle2,
-  CloudCheck,
   LayoutTemplate,
   Loader2,
   Moon,
@@ -621,7 +620,7 @@ export function AppearanceSelectorPanel() {
               </span>
             ) : (
               <span className="inline-flex items-center gap-1.5 text-[var(--ok)] font-medium">
-                <CloudCheck className="w-3.5 h-3.5" />
+                <CheckCircle2 className="w-3.5 h-3.5" />
                 {lastSavedAt ? "Hesabınıza senkronize" : "Anında uygulandı"}
               </span>
             )}
