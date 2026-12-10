@@ -889,6 +889,20 @@ export async function updateTodo(
 
   const updated = await prisma.todo.update({ where: { id: todoId }, data })
 
+  // Çift yönlü Beyaz Tahta senkronizasyonu (ERP Todo → Pano)
+  import("@/lib/whiteboard/erpIntegration")
+    .then(({ syncErpRecordToBoards }) =>
+      syncErpRecordToBoards("todo", todoId, {
+        title: updated.title,
+        description: updated.description,
+        status: updated.status,
+        priority: updated.priority,
+        assigneeId: updated.assigneeId,
+        dueDate: updated.dueDate ? String(updated.dueDate) : null,
+      })
+    )
+    .catch(() => {})
+
   // Tüm seri düzenleme seçeneği: aynı serideki açık diğer oluşumları da güncelle
   if (input.editScope === "series" && updated.recurrenceSeriesId) {
     const seriesSiblings = await prisma.todo.findMany({

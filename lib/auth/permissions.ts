@@ -133,6 +133,12 @@ export const RESOURCE_ALIASES: Record<string, string> = {
   "partner-agi": "turizm_b2b",
   partner_portali: "partner_portali",
   "partner-portali": "partner_portali",
+  // ── Akıllı Beyaz Tahta & Zihin Haritası İzin Anahtarları ─────────
+  whiteboard: "whiteboard",
+  whiteboards: "whiteboard",
+  "beyaz-tahta": "whiteboard",
+  beyaz_tahta: "whiteboard",
+  beyaztahta: "whiteboard",
 }
 
 export const PRODUCTION_PERMISSION_ACTIONS = [
@@ -319,7 +325,8 @@ export function hasPermission(
     normalizedResource === "satinalma" ||
     normalizedResource === "omnichannel" ||
     normalizedResource === "notes" ||
-    normalizedResource === "todos"
+    normalizedResource === "todos" ||
+    normalizedResource === "whiteboard"
   ) {
     const normalizedAction = normalizeProductionPermissionAction(action)
     return permissions.some((p) => normalizeProductionPermissionAction(p) === normalizedAction)
@@ -405,6 +412,7 @@ export const DEFAULT_ROLES: Record<string, Permissions> = {
     takvim: ["create", "read", "update", "delete"],
     todos: ["read", "create", "update", "delete", "assign", "manage_automation"],
     notes: ["read", "create", "update", "delete", "share"],
+    whiteboard: ["read", "create", "update", "delete", "share"],
     projects: ["create", "read", "update", "delete"],
     tasks: ["create", "read", "update", "delete"],
     cargo: ["create", "read", "update", "delete"],
@@ -456,6 +464,7 @@ export const DEFAULT_ROLES: Record<string, Permissions> = {
     projects: ["read", "create", "update"],
     todos: ["read", "create", "update", "delete", "assign", "manage_automation"],
     notes: ["read", "create", "update", "delete", "share"],
+    whiteboard: ["read", "create", "update", "delete", "share"],
     hesaplama: ["read", "create"],
     b2b: ["read", "create"],
     cargo: ["read", "create", "update"],
@@ -505,6 +514,7 @@ export const DEFAULT_ROLES: Record<string, Permissions> = {
     projects: ["read"],
     todos: ["read", "create", "update", "assign"],
     notes: ["read", "create", "update", "share"],
+    whiteboard: ["read", "create", "update", "share"],
     hesaplama: ["read"],
     b2b: ["read"],
     cargo: ["read"],
@@ -549,6 +559,7 @@ export const DEFAULT_ROLES: Record<string, Permissions> = {
     projects: ["read"],
     todos: ["read", "create", "update"],
     notes: ["read", "create", "update"],
+    whiteboard: ["read", "create", "update"],
     cargo: ["read"],
     lojistik_sevkiyat_rota: ["read", "update"],
     lojistik_filo: ["read"],
@@ -575,6 +586,7 @@ export const DEFAULT_ROLES: Record<string, Permissions> = {
     chat: ["read", "create"],
     todos: ["read", "create", "update"],
     notes: ["read", "create", "update", "share"],
+    whiteboard: ["read", "create", "update", "share"],
     satinalma: ["read"],
     omnichannel: ["read"],
     lojistik_tedarikci: ["read"],

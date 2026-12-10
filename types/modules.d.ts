@@ -314,6 +314,57 @@ declare module 'lucide-react' {
   export const MoreHorizontalIcon: LucideIcon
   export const CircleIcon: LucideIcon
   export const GripVerticalIcon: LucideIcon
+  export const AlignCenterHorizontal: LucideIcon
+  export const AlignCenterVertical: LucideIcon
+  export const AlignEndHorizontal: LucideIcon
+  export const AlignEndVertical: LucideIcon
+  export const AlignHorizontalDistributeCenter: LucideIcon
+  export const AlignStartHorizontal: LucideIcon
+  export const AlignStartVertical: LucideIcon
+  export const AlignVerticalDistributeCenter: LucideIcon
+  export const ArrowDown: LucideIcon
+  export const ArrowUp: LucideIcon
+  export const Cloud: LucideIcon
+  export const CloudOff: LucideIcon
+  export const Columns: LucideIcon
+  export const Command: LucideIcon
+  export const CornerDownLeft: LucideIcon
+  export const CornerDownRight: LucideIcon
+  export const CornerUpRight: LucideIcon
+  export const Crop: LucideIcon
+  export const Expand: LucideIcon
+  export const FileJson: LucideIcon
+  export const FileUp: LucideIcon
+  export const Flag: LucideIcon
+  export const Focus: LucideIcon
+  export const FoldVertical: LucideIcon
+  export const Frame: LucideIcon
+  export const Group: LucideIcon
+  export const Hand: LucideIcon
+  export const LayoutTemplate: LucideIcon
+  export const Lightbulb: LucideIcon
+  export const Link2: LucideIcon
+  export const Map: LucideIcon
+  export const Maximize: LucideIcon
+  export const MousePointer: LucideIcon
+  export const MousePointer2: LucideIcon
+  export const MousePointerClick: LucideIcon
+  export const PanelRightClose: LucideIcon
+  export const PanelRightOpen: LucideIcon
+  export const Pencil: LucideIcon
+  export const Printer: LucideIcon
+  export const Redo2: LucideIcon
+  export const Reply: LucideIcon
+  export const Rocket: LucideIcon
+  export const Rows: LucideIcon
+  export const Shapes: LucideIcon
+  export const SquareDashed: LucideIcon
+  export const Table2: LucideIcon
+  export const Target: LucideIcon
+  export const Type: LucideIcon
+  export const Undo2: LucideIcon
+  export const Ungroup: LucideIcon
+  export const Unlink: LucideIcon
 
   export const icons: Record<string, LucideIcon>
 }

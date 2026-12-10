@@ -31,6 +31,8 @@
     "seed:tourism:rollback": "cross-env SUNUM_DISABLE_CRON=1 npx tsx scripts/seed-tourism-demo.ts rollback",
     "seed:finance": "cross-env SUNUM_DISABLE_CRON=1 npx tsx scripts/seed-finance-demo.ts seed",
     "seed:finance:rollback": "cross-env SUNUM_DISABLE_CRON=1 npx tsx scripts/seed-finance-demo.ts rollback",
+    "seed:whiteboard": "cross-env SUNUM_DISABLE_CRON=1 npx tsx scripts/seed-whiteboard-demo.ts seed",
+    "seed:whiteboard:rollback": "cross-env SUNUM_DISABLE_CRON=1 npx tsx scripts/seed-whiteboard-demo.ts rollback",
     "db:backup": "cross-env SUNUM_DISABLE_CRON=1 npx tsx scripts/db-backup-restore.ts backup",
     "db:restore": "cross-env SUNUM_DISABLE_CRON=1 npx tsx scripts/db-backup-restore.ts restore",
     "db:drill": "cross-env SUNUM_DISABLE_CRON=1 npx tsx scripts/db-backup-restore.ts drill",

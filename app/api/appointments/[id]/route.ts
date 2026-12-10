@@ -92,6 +92,19 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ id: st
       }
     }
 
+    // Çift yönlü Beyaz Tahta senkronizasyonu (Takvim → Pano)
+    import("@/lib/whiteboard/erpIntegration")
+      .then(({ syncErpRecordToBoards }) =>
+        syncErpRecordToBoards("calendar_event", id, {
+          title: appointment.title,
+          description: (appointment as any).notes ?? appointment.description,
+          status: appointment.status,
+          startDate: appointment.startDate ? String(appointment.startDate) : (appointment as any).startTime,
+          dueDate: appointment.endDate ? String(appointment.endDate) : (appointment as any).endTime,
+        })
+      )
+      .catch(() => {})
+
     return NextResponse.json(appointment)
   } catch {
     return NextResponse.json({ error: "Sunucu hatası" }, { status: 500 })

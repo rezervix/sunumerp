@@ -248,6 +248,13 @@ function ShellInner({
             href: "/dashboard/notes",
             resource: "notlarim",
           },
+          {
+            name: "Akıllı Beyaz Tahta & Zihin Haritası",
+            shortLabel: "Beyaz Tahta",
+            href: "/dashboard/beyaz-tahta",
+            anyResources: ["whiteboard", "notlarim", "yapilacaklar"],
+            excludeSupplier: true,
+          },
         ],
       },
       {
@@ -1197,11 +1204,17 @@ function ShellInner({
           </div>
         </header>
 
-        {/* Sayfa İskeleti: max-w + px-8 py-6, bölümler arası space-y-8 */}
+        {/* Sayfa İskeleti: Beyaz Tahta editöründe tam genişlik sonsuz çalışma alanı, diğer sayfalarda max-w + px-8 py-6 */}
         <main className="flex-1 min-w-0">
-          <div className="max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-8">
-            {children}
-          </div>
+          {pathname.startsWith("/dashboard/beyaz-tahta/") ? (
+            <div className="w-full h-[calc(100vh-4rem)] overflow-hidden">
+              {children}
+            </div>
+          ) : (
+            <div className="max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-8">
+              {children}
+            </div>
+          )}
         </main>
       </div>
     </div>

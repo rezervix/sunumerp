@@ -408,6 +408,22 @@ interface JsonDbData {
   finAuditChain?: any[]
   finTeamMetric?: any[]
   finRecurringSchedule?: any[]
+  // ── Akıllı Beyaz Tahta & Zihin Haritası Modülü (Additive) ──
+  board?: any[]
+  boardMember?: any[]
+  boardPermission?: any[]
+  boardObject?: any[]
+  boardConnection?: any[]
+  boardFrame?: any[]
+  boardLayer?: any[]
+  boardComment?: any[]
+  boardTag?: any[]
+  boardTemplate?: any[]
+  boardVersion?: any[]
+  boardHistory?: any[]
+  boardErpLink?: any[]
+  boardAttachment?: any[]
+  boardPresence?: any[]
 }
 
 const initialData: JsonDbData = {
@@ -728,7 +744,23 @@ const initialData: JsonDbData = {
   finPersonnelExpense: [],
   finAuditChain: [],
   finTeamMetric: [],
-  finRecurringSchedule: []
+  finRecurringSchedule: [],
+  // ── Akıllı Beyaz Tahta & Zihin Haritası Modülü (Additive) ──
+  board: [],
+  boardMember: [],
+  boardPermission: [],
+  boardObject: [],
+  boardConnection: [],
+  boardFrame: [],
+  boardLayer: [],
+  boardComment: [],
+  boardTag: [],
+  boardTemplate: [],
+  boardVersion: [],
+  boardHistory: [],
+  boardErpLink: [],
+  boardAttachment: [],
+  boardPresence: []
 }
 
 const globalForJsonDb = globalThis as unknown as {
@@ -2615,7 +2647,23 @@ export const prisma = new Proxy(rawPrisma, {
       "finPersonnelExpense",
       "finAuditChain",
       "finTeamMetric",
-      "finRecurringSchedule"
+      "finRecurringSchedule",
+      // ── Akıllı Beyaz Tahta & Zihin Haritası Modülü ──
+      "board",
+      "boardMember",
+      "boardPermission",
+      "boardObject",
+      "boardConnection",
+      "boardFrame",
+      "boardLayer",
+      "boardComment",
+      "boardTag",
+      "boardTemplate",
+      "boardVersion",
+      "boardHistory",
+      "boardErpLink",
+      "boardAttachment",
+      "boardPresence"
     ]
 
     // $queryRaw stats simülasyonu (yerel test için veritabanı kapalıyken istatistik grafiklerini çalıştırır)
@@ -2721,4 +2769,18 @@ export const prisma = new Proxy(rawPrisma, {
 })
 
 export const db = prisma
+
+/**
+ * Atomik çoklu koleksiyon okuma/yazma yardımcısı (Beyaz Tahta toplu kayıt/senkronizasyon için).
+ * Tek bir JSON okuma ve tek bir disk yazma ile N nesne güncellemesini yüksek performansla kaydeder.
+ */
+export function runLocalDbBatch<T>(mutator: (data: JsonDbData) => { result: T; dirty?: boolean }): T {
+  const data = readJsonDb()
+  const { result, dirty } = mutator(data)
+  if (dirty) {
+    writeJsonDb(data)
+  }
+  return result
+}
+
 

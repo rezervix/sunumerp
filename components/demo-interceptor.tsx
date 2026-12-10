@@ -239,6 +239,7 @@ export function DemoModeInterceptor() {
         // Exempt auth and enterprise inventory/WMS/Omnichannel routes so real API handlers run
         if (
           url.includes("/api/auth/") ||
+          url.includes("/api/whiteboards") ||
           url.includes("/api/inventory") ||
           url.includes("/api/wms") ||
           url.includes("/api/procurement") ||

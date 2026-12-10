@@ -9,6 +9,7 @@ import { toast } from "sonner"
 import { NotesTab, TasksTab, ChatsTab, DocumentsTab, ContactsTab, CustomerFinanceTab } from "./relation-tabs"
 import { RecordContextPanel } from "@/components/notes-tasks/RecordContextPanel"
 import { RecordEventsPanel } from "@/components/calendar/RecordEventsPanel"
+import { RecordBoardsPanel } from "@/components/whiteboard/RecordBoardsPanel"
 import { ContextualHelp } from "@/components/shared/contextual-help"
 import { mockDatabase } from "@/lib/data/mockDatabase"
 import { AnimatedNumber } from "@/components/ui/motion-primitives"
@@ -537,6 +538,7 @@ export default function CustomersPage() {
                      recordLabel={selectedCustomer.name}
                    />
                    <RecordEventsPanel recordType="customer" recordId={selectedCustomer.id} recordTitle={selectedCustomer.name} compact />
+                   <RecordBoardsPanel recordType="customer" recordId={selectedCustomer.id} recordTitle={selectedCustomer.company || selectedCustomer.name} />
                  </div>
                )}
                {activeTab === "sohbet" && <ChatsTab customerId={selectedCustomer.id} />}

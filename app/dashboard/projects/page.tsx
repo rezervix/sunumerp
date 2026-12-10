@@ -8,6 +8,7 @@ import { Plus, FolderOpen, Clock, CheckCircle2, AlertTriangle, X } from "lucide-
 import { AnimatedNumber } from "@/components/ui/motion-primitives"
 import { FilePicker } from "@/components/shared/file-picker"
 import { GlassFolder, type FolderFile } from "@/components/ui/glass-folder-cards"
+import { RecordBoardsPanel } from "@/components/whiteboard/RecordBoardsPanel"
 import { DEMO_PROJECTS } from "@/lib/data/demo-projects"
 
 interface Project {
@@ -346,6 +347,10 @@ export default function ProjectsPage() {
                       onSelect: () => openEditDialog(project),
                     },
                     {
+                      label: "Beyaz Tahta Panolarını Aç",
+                      onSelect: () => router.push(`/dashboard/beyaz-tahta`),
+                    },
+                    {
                       label: (project.status === "completed" || project.status === "Tamamlandı") ? "Aktif Olarak İşaretle" : "Tamamlandı Olarak İşaretle",
                       onSelect: async () => {
                         if (isUsingDemo) {
@@ -636,6 +641,16 @@ export default function ProjectsPage() {
                   }}
                 />
               </div>
+
+              {selectedProject && (
+                <div className="pt-2">
+                  <RecordBoardsPanel
+                    recordType="project"
+                    recordId={selectedProject.id}
+                    recordTitle={selectedProject.name}
+                  />
+                </div>
+              )}
             </div>
 
             <div className="px-6 py-4 border-t border-[--line] bg-[--page] flex justify-end gap-3 mt-auto">
