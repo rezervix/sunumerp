@@ -113,10 +113,10 @@ export function StockTable({
             setCurrentPage(1)
           }}
         >
-          <SelectTrigger className="w-36 sm:w-44 text-xs bg-white border-[--line] text-[--text-2] rounded-xl h-9">
+          <SelectTrigger className="w-36 sm:w-44 text-xs bg-white border-[var(--line)] text-[var(--text-2)] rounded-xl h-9">
             <SelectValue placeholder="Tüm Kategoriler" />
           </SelectTrigger>
-          <SelectContent className="bg-white border border-[--line] text-[--text] shadow-lg">
+          <SelectContent className="bg-white border border-[var(--line)] text-[var(--text)] shadow-lg">
             <SelectItem value="ALL" className="text-xs">Tüm Kategoriler</SelectItem>
             {categories.map(cat => (
               <SelectItem key={cat} value={cat} className="text-xs">
@@ -134,12 +134,12 @@ export function StockTable({
             setCurrentPage(1)
           }}
         >
-          <SelectTrigger className="w-36 text-xs bg-white border-[--line] text-[--text-2] rounded-xl h-9">
+          <SelectTrigger className="w-36 text-xs bg-white border-[var(--line)] text-[var(--text-2)] rounded-xl h-9">
             <SelectValue placeholder="Stok Durumu" />
           </SelectTrigger>
-          <SelectContent className="bg-white border border-[--line] text-[--text] shadow-lg">
+          <SelectContent className="bg-white border border-[var(--line)] text-[var(--text)] shadow-lg">
             <SelectItem value="ALL" className="text-xs">Tüm Stoklar</SelectItem>
-            <SelectItem value="CRITICAL" className="text-xs text-[--bad] font-medium">
+            <SelectItem value="CRITICAL" className="text-xs text-[var(--bad)] font-medium">
               Kritik Seviyedekiler
             </SelectItem>
             <SelectItem value="NORMAL" className="text-xs">Yeterli Seviye</SelectItem>
@@ -148,26 +148,26 @@ export function StockTable({
       </FilterBar>
 
       {/* 2. ANA TABLO KARTI (CAM ÇERÇEVE, BEYAZ TABLO SATIRLARI) */}
-      <div className="bg-white border border-[--line] rounded-[20px] overflow-hidden shadow-card">
+      <div className="bg-white border border-[var(--line)] rounded-[20px] overflow-hidden shadow-card">
         <Table>
-          <TableHeader className="bg-[--muted-bg]/60">
-            <TableRow className="border-b border-[--line] hover:bg-transparent">
-              <TableHead className="w-[30%] py-3.5 pl-6 text-[11px] font-medium uppercase tracking-[0.12em] text-[--text-muted]">
+          <TableHeader className="bg-[var(--muted-bg)]/60">
+            <TableRow className="border-b border-[var(--line)] hover:bg-transparent">
+              <TableHead className="w-[30%] py-3.5 pl-6 text-[11px] font-medium uppercase tracking-[0.12em] text-[var(--text-muted)]">
                 1. Ürün Bilgisi
               </TableHead>
-              <TableHead className="w-[15%] text-[11px] font-medium uppercase tracking-[0.12em] text-[--text-muted]">
+              <TableHead className="w-[15%] text-[11px] font-medium uppercase tracking-[0.12em] text-[var(--text-muted)]">
                 2. Kategori & Değerleme
               </TableHead>
-              <TableHead className="w-[20%] text-[11px] font-medium uppercase tracking-[0.12em] text-[--text-muted]">
+              <TableHead className="w-[20%] text-[11px] font-medium uppercase tracking-[0.12em] text-[var(--text-muted)]">
                 3. Stok & Seviye (LED)
               </TableHead>
-              <TableHead className="w-[12%] text-right text-[11px] font-medium uppercase tracking-[0.12em] text-[--text-muted]">
+              <TableHead className="w-[12%] text-right text-[11px] font-medium uppercase tracking-[0.12em] text-[var(--text-muted)]">
                 4. Birim Maliyet
               </TableHead>
-              <TableHead className="w-[12%] text-right text-[11px] font-medium uppercase tracking-[0.12em] text-[--text-muted]">
+              <TableHead className="w-[12%] text-right text-[11px] font-medium uppercase tracking-[0.12em] text-[var(--text-muted)]">
                 5. Satış Fiyatı
               </TableHead>
-              <TableHead className="w-[11%] text-right pr-6 text-[11px] font-medium uppercase tracking-[0.12em] text-[--text-muted]">
+              <TableHead className="w-[11%] text-right pr-6 text-[11px] font-medium uppercase tracking-[0.12em] text-[var(--text-muted)]">
                 6. İşlemler
               </TableHead>
             </TableRow>
@@ -176,15 +176,15 @@ export function StockTable({
           <TableBody>
             {loading ? (
               <TableRow>
-                <TableCell colSpan={6} className="h-36 text-center text-xs text-[--text-muted]">
+                <TableCell colSpan={6} className="h-36 text-center text-xs text-[var(--text-muted)]">
                   Stok verileri yükleniyor...
                 </TableCell>
               </TableRow>
             ) : paginatedItems.length === 0 ? (
               <TableRow>
-                <TableCell colSpan={6} className="h-36 text-center text-xs text-[--text-muted]">
+                <TableCell colSpan={6} className="h-36 text-center text-xs text-[var(--text-muted)]">
                   <div className="flex flex-col items-center justify-center gap-2 py-6">
-                    <IconBoxes size={32} className="text-[--text-muted]" />
+                    <IconBoxes size={32} className="text-[var(--text-muted)]" />
                     <span>Aramanıza uygun ürün bulunamadı.</span>
                   </div>
                 </TableCell>
@@ -205,13 +205,13 @@ export function StockTable({
                   <TableRow
                     key={item.id}
                     onClick={() => onSelectItem(item.id)}
-                    className="border-b border-[--line-soft] hover:bg-[--brand-soft]/40 transition-colors cursor-pointer group"
+                    className="border-b border-[var(--line-soft)] hover:bg-[var(--brand-soft)]/40 transition-colors cursor-pointer group"
                   >
                     {/* SÜTUN 1: ÜRÜN BİLGİSİ */}
                     <TableCell className="py-3.5 pl-6">
                       <div className="space-y-1">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="font-medium text-sm text-[--text] group-hover:text-[--brand] transition-colors">
+                          <span className="font-medium text-sm text-[var(--text)] group-hover:text-[var(--brand)] transition-colors">
                             {safeText(item.name, "İsimsiz Ürün")}
                           </span>
                           {item.itemType === "MATRIX_PARENT" && (
@@ -227,7 +227,7 @@ export function StockTable({
                           )}
                         </div>
 
-                        <div className="flex items-center gap-2 text-[11px] text-[--text-muted] font-mono">
+                        <div className="flex items-center gap-2 text-[11px] text-[var(--text-muted)] font-mono">
                           <span>SKU: {safeText(item.sku, "—")}</span>
                           {item.barcode && item.barcode !== item.sku && (
                             <>
@@ -245,7 +245,7 @@ export function StockTable({
                         <Badge variant="outline" size="sm">
                           {safeText(item.category, "Genel")}
                         </Badge>
-                        <span className="text-[11px] text-[--text-muted] block">
+                        <span className="text-[11px] text-[var(--text-muted)] block">
                           {safeText(item.valuationMethod, "FIFO")} Değerleme
                         </span>
                       </div>
@@ -256,7 +256,7 @@ export function StockTable({
                       <div className="space-y-1">
                         <div className="flex items-center gap-2">
                           <span
-                            className={`text-sm font-semibold tabular-nums ${ isCritical ? "text-[--bad]" : "text-[--text]" }`}
+                            className={`text-sm font-semibold tabular-nums ${ isCritical ? "text-[var(--bad)]" : "text-[var(--text)]" }`}
                           >
                             {totalStock} {safeText(item.baseUnit, "Adet")}
                           </span>
@@ -285,10 +285,10 @@ export function StockTable({
                     {/* SÜTUN 4: BİRİM MALİYET */}
                     <TableCell className="text-right">
                       <div className="space-y-0.5">
-                        <span className="text-xs font-semibold text-[--text] tabular-nums block">
+                        <span className="text-xs font-semibold text-[var(--text)] tabular-nums block">
                           {safeCurrency(unitCost)}
                         </span>
-                        <span className="text-[11px] text-[--text-muted] block">
+                        <span className="text-[11px] text-[var(--text-muted)] block">
                           Katman Bazlı
                         </span>
                       </div>
@@ -297,10 +297,10 @@ export function StockTable({
                     {/* SÜTUN 5: SATIŞ FİYATI */}
                     <TableCell className="text-right">
                       <div className="space-y-0.5">
-                        <span className="text-xs font-semibold text-[--text] tabular-nums block">
+                        <span className="text-xs font-semibold text-[var(--text)] tabular-nums block">
                           {safeCurrency(salesPrice)}
                         </span>
-                        <span className="text-[11px] text-[--text-muted] block">
+                        <span className="text-[11px] text-[var(--text-muted)] block">
                           KDV Dahil
                         </span>
                       </div>
@@ -317,7 +317,7 @@ export function StockTable({
                           variant="ghost"
                           title="Hızlı Stok Girişi"
                           onClick={() => onQuickMove("IN", item.id)}
-                          className="h-8 w-8 p-0 text-[--brand] hover:bg-[--brand-soft] rounded-lg cursor-pointer"
+                          className="h-8 w-8 p-0 text-[var(--brand)] hover:bg-[var(--brand-soft)] rounded-lg cursor-pointer"
                         >
                           <IconArrowDownLeft size={16} />
                         </Button>
@@ -326,7 +326,7 @@ export function StockTable({
                           variant="ghost"
                           title="Hızlı Stok Çıkışı"
                           onClick={() => onQuickMove("OUT", item.id)}
-                          className="h-8 w-8 p-0 text-[--text-muted] hover:text-[--text] hover:bg-[--muted-bg] rounded-lg cursor-pointer"
+                          className="h-8 w-8 p-0 text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--muted-bg)] rounded-lg cursor-pointer"
                         >
                           <IconArrowUpRight size={16} />
                         </Button>
@@ -335,7 +335,7 @@ export function StockTable({
                           variant="ghost"
                           title="Detaylı İncele"
                           onClick={() => onSelectItem(item.id)}
-                          className="h-8 w-8 p-0 text-[--text-muted] hover:text-[--text] hover:bg-[--muted-bg] rounded-lg cursor-pointer"
+                          className="h-8 w-8 p-0 text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--muted-bg)] rounded-lg cursor-pointer"
                         >
                           <IconEye size={16} />
                         </Button>
@@ -349,9 +349,9 @@ export function StockTable({
         </Table>
 
         {/* 3. ALT BİLGİ & SAYFALAMA */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-3 px-6 py-3.5 bg-[--muted-bg]/40 border-t border-[--line]">
-          <span className="text-xs text-[--text-muted] tabular-nums">
-            Toplam <strong className="text-[--text]">{filteredItems.length}</strong> kalem ürünün{" "}
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-3 px-6 py-3.5 bg-[var(--muted-bg)]/40 border-t border-[var(--line)]">
+          <span className="text-xs text-[var(--text-muted)] tabular-nums">
+            Toplam <strong className="text-[var(--text)]">{filteredItems.length}</strong> kalem ürünün{" "}
             {filteredItems.length > 0 ? (currentPage - 1) * ITEMS_PER_PAGE + 1 : 0}-
             {Math.min(currentPage * ITEMS_PER_PAGE, filteredItems.length)} arası gösteriliyor
           </span>
@@ -367,7 +367,7 @@ export function StockTable({
               >
                 <IconChevronLeft size={14} />
               </Button>
-              <span className="text-xs text-[--text] font-medium px-2 tabular-nums">
+              <span className="text-xs text-[var(--text)] font-medium px-2 tabular-nums">
                 {currentPage} / {totalPages}
               </span>
               <Button

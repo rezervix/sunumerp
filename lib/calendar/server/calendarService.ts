@@ -654,7 +654,7 @@ export async function listCalendarEvents(
         title: t.title,
         date: new Date(t.dueDate).toISOString(),
         type: "todo",
-        color: "var(--indigo)",
+        color: "var(--brand)",
         colorKey: "indigo",
         categoryName: "Yapılacak Görev",
         categoryIcon: "star",

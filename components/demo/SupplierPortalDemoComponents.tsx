@@ -140,7 +140,7 @@ export function ErpPerspectiveSwitchButton({
           value={selectedUsername}
           onChange={(e) => setSelectedUsername(e.target.value)}
           aria-label="Demo Tedarikçi Hesabı Seç"
-          className="h-9 rounded-xl border border-[var(--warn-line)] bg-[var(--bg)] px-2.5 text-xs text-amber-200 focus:outline-none focus:border-amber-400"
+          className="h-9 rounded-xl border border-[var(--warn-line)] bg-[var(--bg)] px-2.5 text-xs text-[var(--warn)] focus:outline-none focus:border-amber-400"
         >
           {demoAccounts.map((acc) => (
             <option key={acc.username} value={acc.username}>
@@ -223,14 +223,14 @@ export function DemoPortalLoginBox({
           <Sparkles className="size-4 shrink-0" />
           <span>Demo Ortamı Hızlı Erişim (Kısıtlı Tedarikçi Rolü)</span>
         </div>
-        <span className="rounded-md bg-[var(--warn-soft)] border border-[var(--warn-line)] px-2 py-0.5 text-[10px] font-medium text-amber-200">
+        <span className="rounded-md bg-[var(--warn-soft)] border border-[var(--warn-line)] px-2 py-0.5 text-[10px] font-medium text-[var(--warn)]">
           DEMO AKTİF
         </span>
       </div>
 
       <p className="text-[11px] text-[var(--text-muted)] leading-relaxed">
         Bu kutu yalnızca demo sunumunda görünür ve{" "}
-        <span className="text-amber-200 font-medium">DISABLE_DEMO_MODE=true</span> ile kapanır.
+        <span className="text-[var(--warn)] font-medium">DISABLE_DEMO_MODE=true</span> ile kapanır.
         Yalnızca ilgili tedarikçiye izole portal yetkisi verir (şirket içi ERP kapalı kalır).
       </p>
 
@@ -307,7 +307,7 @@ export function DemoSupplierPerspectiveBar({
   return (
     <div
       data-testid="demo-perspective-return-bar"
-      className="border-b border-[var(--warn-line)] bg-[var(--warn-soft)] px-4 py-2 text-xs text-amber-200"
+      className="border-b border-[var(--warn-line)] bg-[var(--warn-soft)] px-4 py-2 text-xs text-[var(--warn)]"
     >
       <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
@@ -343,7 +343,7 @@ export function DemoPortalGuideCard({ demoModeEnabled }: { demoModeEnabled: bool
   if (!demoModeEnabled || !open) return null
 
   return (
-    <div className="rounded-2xl border border-[--brand-line] bg-[--brand]/[0.04] px-4 py-3 text-xs text-[var(--text-2)]">
+    <div className="rounded-2xl border border-[var(--brand-line)] bg-[var(--brand)]/[0.04] px-4 py-3 text-xs text-[var(--text-2)]">
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-start gap-2.5">
           <Info className="size-4 text-[#1267E6] shrink-0 mt-0.5" />
@@ -362,7 +362,7 @@ export function DemoPortalGuideCard({ demoModeEnabled }: { demoModeEnabled: bool
         <button
           type="button"
           onClick={() => setOpen(false)}
-          className="text-[11px] text-[var(--text-muted)] hover:text-[var(--text-2)] px-2 py-0.5 rounded border border-[--line]"
+          className="text-[11px] text-[var(--text-muted)] hover:text-[var(--text-2)] px-2 py-0.5 rounded border border-[var(--line)]"
         >
           Gizle
         </button>

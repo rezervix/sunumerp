@@ -99,28 +99,28 @@ export default function AjansKutuphanesiPage() {
   }
 
   return (
-    <div className="flex h-[calc(100vh-7rem)] -m-4 lg:-m-6 overflow-hidden rounded-[20px] border border-[--line] shadow-2xl bg-[#F6F8FB]">
+    <div className="flex h-[calc(100vh-7rem)] -m-4 lg:-m-6 overflow-hidden rounded-[20px] border border-[var(--line)] shadow-2xl bg-[#F6F8FB]">
 
       {/* ── Sol Panel (Sidebar) ── */}
-      <aside className="hidden lg:flex flex-col w-56 xl:w-64 shrink-0 border-r border-[--line] bg-[white]/90 backdrop-blur-xl">
+      <aside className="hidden lg:flex flex-col w-56 xl:w-64 shrink-0 border-r border-[var(--line)] bg-white/90 backdrop-blur-xl">
         {/* Başlık */}
-        <div className="flex items-center gap-2.5 px-4 py-4 border-b border-[--line]">
-          <div className="size-8 rounded-lg bg-[--brand]/10 border border-[--brand-line] flex items-center justify-center shrink-0 text-[--brand]">
-            <Library size={16} className="text-[--brand]" />
+        <div className="flex items-center gap-2.5 px-4 py-4 border-b border-[var(--line)]">
+          <div className="size-8 rounded-lg bg-[var(--brand)]/10 border border-[var(--brand-line)] flex items-center justify-center shrink-0 text-[var(--brand)]">
+            <Library size={16} className="text-[var(--brand)]" />
           </div>
           <div>
             <p className="text-sm font-semibold text-[var(--text)] leading-tight">Ajans Kütüphanesi</p>
             <div className="flex items-center gap-1.5">
               <p className="text-caption text-muted-foreground">Dosya Yönetimi</p>
               {process.env.NODE_ENV !== "production" && (
-                <span className="inline-flex items-center size-2 rounded-full bg-[--brand] animate-pulse" title="Geliştirici Esneklik Protokolü Aktif (Yerel JSON DB / Araç Simülasyonu)" />
+                <span className="inline-flex items-center size-2 rounded-full bg-[var(--brand)] animate-pulse" title="Geliştirici Esneklik Protokolü Aktif (Yerel JSON DB / Araç Simülasyonu)" />
               )}
             </div>
           </div>
         </div>
 
         {/* Hızlı erişim */}
-        <div className="px-3 py-2 space-y-0.5 border-b border-[--line]">
+        <div className="px-3 py-2 space-y-0.5 border-b border-[var(--line)]">
           {(
             [
               { key: "all", icon: Home, label: "Tüm Dosyalar" },
@@ -139,7 +139,7 @@ export default function AjansKutuphanesiPage() {
               className={cn(
                 "w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-sm transition-all",
                 section === key
-                  ? "bg-[--brand]/10 text-[--brand] font-medium border border-[--brand-line]"
+                  ? "bg-[var(--brand)]/10 text-[var(--brand)] font-medium border border-[var(--brand-line)]"
                   : "text-[var(--text-muted)] hover:bg-white hover:text-[var(--brand)] border border-transparent"
               )}
             >
@@ -170,7 +170,7 @@ export default function AjansKutuphanesiPage() {
       {/* ── Ana İçerik ── */}
       <main className="flex flex-col flex-1 min-w-0 overflow-hidden bg-[var(--bg)]">
         {/* Üst çubuk */}
-        <div className="flex items-center gap-3 px-4 py-3 border-b border-[--line] shrink-0 bg-[white]/80 backdrop-blur-xl">
+        <div className="flex items-center gap-3 px-4 py-3 border-b border-[var(--line)] shrink-0 bg-white/80 backdrop-blur-xl">
           {/* Breadcrumb */}
           <div className="flex items-center gap-1 flex-1 min-w-0 overflow-hidden">
             <button

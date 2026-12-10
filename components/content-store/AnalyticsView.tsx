@@ -42,7 +42,7 @@ export function AnalyticsView() {
   if (loading) {
     return (
       <div className="flex flex-col items-center justify-center py-32 gap-3 text-[var(--text-muted)]">
-        <Loader2 className="animate-spin text-[--brand] size-8" />
+        <Loader2 className="animate-spin text-[var(--brand)] size-8" />
         <span className="text-xs font-mono">Analitik metrikleri hesaplanıyor...</span>
       </div>
     )
@@ -58,7 +58,7 @@ export function AnalyticsView() {
   return (
     <div className="space-y-6">
       {/* ── KUTUSUZ ÜST KPI ŞERİDİ ── */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-8 py-3 border-b border-[--line]">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-8 py-3 border-b border-[var(--line)]">
         <div>
           <div className="flex items-center gap-1.5 text-[var(--text-muted)] text-[11px] uppercase tracking-wider">
             <TrendingUp className="size-3.5 text-[var(--text-muted)]" />
@@ -68,7 +68,7 @@ export function AnalyticsView() {
             <span className="text-3xl font-light text-[var(--text)]">
               <AnimatedNumber value={totalUploads} />
             </span>
-            <span className="text-[11px] font-mono text-sky-400 bg-sky-500/10 px-2 py-0.5 rounded-full border border-sky-500/20">
+            <span className="text-[11px] font-mono text-[var(--brand)] bg-sky-500/10 px-2 py-0.5 rounded-full border border-sky-500/20">
               Son 30 Gün
             </span>
           </div>
@@ -83,7 +83,7 @@ export function AnalyticsView() {
             <span className="text-3xl font-light text-[var(--text)]">
               <AnimatedNumber value={totalApprovals} />
             </span>
-            <span className="text-[11px] font-mono text-[--brand] bg-[--brand]/10 px-2 py-0.5 rounded-full border border-[--brand-line]">
+            <span className="text-[11px] font-mono text-[var(--brand)] bg-[var(--brand)]/10 px-2 py-0.5 rounded-full border border-[var(--brand-line)]">
               Aktif Yayın
             </span>
           </div>
@@ -99,7 +99,7 @@ export function AnalyticsView() {
               <AnimatedNumber value={totalViews} />
             </span>
             <span className="text-xs text-[var(--text-muted)] font-mono">/</span>
-            <span className="text-xl font-light text-[--brand]">
+            <span className="text-xl font-light text-[var(--brand)]">
               <AnimatedNumber value={totalDownloads} /> indirme
             </span>
           </div>
@@ -109,18 +109,18 @@ export function AnalyticsView() {
       {/* ── GRAFİKLER BENTO ── */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Spline Grafiği */}
-        <div className="bg-[white]/90 backdrop-blur-xl border border-[--line] rounded-[20px] p-6 shadow-2xl space-y-4">
-          <div className="flex items-center justify-between border-b border-[--line] pb-3">
+        <div className="bg-white/90 backdrop-blur-xl border border-[var(--line)] rounded-[20px] p-6 shadow-2xl space-y-4">
+          <div className="flex items-center justify-between border-b border-[var(--line)] pb-3">
             <div className="flex items-center gap-2">
-              <Sparkles className="text-[--brand] size-4" />
+              <Sparkles className="text-[var(--brand)] size-4" />
               <h4 className="text-sm font-medium text-[var(--text)]">30 Günlük Yükleme & Onay Eğilimi</h4>
             </div>
             <div className="flex items-center gap-3 text-xs font-mono">
-              <span className="flex items-center gap-1 text-sky-400">
+              <span className="flex items-center gap-1 text-[var(--brand)]">
                 <span className="size-1.5 rounded-full bg-sky-400" /> Yüklenen
               </span>
-              <span className="flex items-center gap-1 text-[--brand]">
-                <span className="size-1.5 rounded-full bg-[--brand]" /> Onaylanan
+              <span className="flex items-center gap-1 text-[var(--brand)]">
+                <span className="size-1.5 rounded-full bg-[var(--brand)]" /> Onaylanan
               </span>
             </div>
           </div>
@@ -137,16 +137,19 @@ export function AnalyticsView() {
                     <stop offset="95%" stopColor="#1267E6" stopOpacity={0}/>
                   </linearGradient>
                 </defs>
-                <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.04)" vertical={false} />
-                <XAxis dataKey="date" stroke="#71717A" tick={{ fill: "#71717A", fontSize: 10 }} />
-                <YAxis stroke="#71717A" tick={{ fill: "#71717A", fontSize: 10 }} allowDecimals={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#E3E8F0" vertical={false} />
+                <XAxis dataKey="date" stroke="#5B6B82" tick={{ fill: "#5B6B82", fontSize: 10 }} />
+                <YAxis stroke="#5B6B82" tick={{ fill: "#5B6B82", fontSize: 10 }} allowDecimals={false} />
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: "white",
-                    borderColor: "rgba(255,255,255,0.1)",
+                    backgroundColor: "#FFFFFF",
+                    borderColor: "#E3E8F0",
                     borderRadius: "12px",
-                    color: "#fff",
+                    color: "#0B1B33",
+                    boxShadow: "0 8px 24px -12px rgba(11, 27, 51, 0.14)",
                   }}
+                  itemStyle={{ color: "#0B1B33" }}
+                  labelStyle={{ color: "#5B6B82", fontWeight: 600 }}
                 />
                 <Area type="monotone" dataKey="uploads" stroke="#38BDF8" strokeWidth={2} fill="url(#uploadsGrad)" />
                 <Area type="monotone" dataKey="approvals" stroke="#1267E6" strokeWidth={2.5} fill="url(#approvalsGrad)" />
@@ -156,24 +159,27 @@ export function AnalyticsView() {
         </div>
 
         {/* Niş Dağılım Grafiği */}
-        <div className="bg-[white]/90 backdrop-blur-xl border border-[--line] rounded-[20px] p-6 shadow-2xl space-y-4">
-          <div className="flex items-center gap-2 border-b border-[--line] pb-3">
-            <BarChart2 className="text-[--brand] size-4" />
+        <div className="bg-white/90 backdrop-blur-xl border border-[var(--line)] rounded-[20px] p-6 shadow-2xl space-y-4">
+          <div className="flex items-center gap-2 border-b border-[var(--line)] pb-3">
+            <BarChart2 className="text-[var(--brand)] size-4" />
             <h4 className="text-sm font-medium text-[var(--text)]">Niş ve Kategori Dağılımı</h4>
           </div>
           <div className="h-72">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={data.nicheDistribution} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.04)" vertical={false} />
-                <XAxis dataKey="name" stroke="#71717A" tick={{ fill: "#71717A", fontSize: 10 }} />
-                <YAxis stroke="#71717A" tick={{ fill: "#71717A", fontSize: 10 }} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#E3E8F0" vertical={false} />
+                <XAxis dataKey="name" stroke="#5B6B82" tick={{ fill: "#5B6B82", fontSize: 10 }} />
+                <YAxis stroke="#5B6B82" tick={{ fill: "#5B6B82", fontSize: 10 }} />
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: "white",
-                    borderColor: "rgba(255,255,255,0.1)",
+                    backgroundColor: "#FFFFFF",
+                    borderColor: "#E3E8F0",
                     borderRadius: "12px",
-                    color: "#fff",
+                    color: "#0B1B33",
+                    boxShadow: "0 8px 24px -12px rgba(11, 27, 51, 0.14)",
                   }}
+                  itemStyle={{ color: "#0B1B33" }}
+                  labelStyle={{ color: "#5B6B82", fontWeight: 600 }}
                 />
                 <Bar dataKey="count" fill="#1267E6" radius={[6, 6, 0, 0]} />
               </BarChart>

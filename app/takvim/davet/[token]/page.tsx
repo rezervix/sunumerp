@@ -263,7 +263,7 @@ export default function PublicCalendarRsvpPage() {
                   onClick={() => submitResponse("tentative")}
                   className={`inline-flex items-center justify-center gap-1.5 rounded-xl border px-3 py-2.5 font-semibold transition-colors ${
                     invite.responseStatus === "tentative"
-                      ? "border-[var(--warn)] bg-[var(--warn-fill)] text-white"
+                      ? "border-[var(--warn)] bg-[var(--warn)] text-white"
                       : "border-[var(--warn-fill)] bg-[var(--warn-soft)] text-[var(--warn)] hover:opacity-90"
                   }`}
                 >

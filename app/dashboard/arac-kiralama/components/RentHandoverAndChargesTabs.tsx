@@ -242,7 +242,7 @@ export function RentHandoverAndReturnTab({
   return (
     <div className="space-y-4">
       {/* Rezervasyon Seçici ve Form Tipi */}
-      <div className="bg-[white]/90 border border-[--line] rounded-[20px] p-4 flex flex-wrap items-center justify-between gap-3">
+      <div className="bg-white/90 border border-[var(--line)] rounded-[20px] p-4 flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-3">
           <div>
             <label className="block text-[10px] text-[var(--text-muted)] mb-1">
@@ -272,14 +272,14 @@ export function RentHandoverAndReturnTab({
             <button
               type="button"
               onClick={() => setFormType('DELIVERY')}
-              className={`px-3.5 py-2 rounded-xl text-xs font-medium cursor-pointer ${ formType === 'DELIVERY' ? 'bg-[#1267E6] text-[var(--text)] font-semibold' : 'bg-[--muted-bg] text-[var(--text-2)]' }`}
+              className={`px-3.5 py-2 rounded-xl text-xs font-medium cursor-pointer ${ formType === 'DELIVERY' ? 'bg-[#1267E6] text-white font-semibold' : 'bg-[var(--muted-bg)] text-[var(--text-2)]' }`}
             >
               1. Teslim (Çıkış) Ekspertiz Formu
             </button>
             <button
               type="button"
               onClick={() => setFormType('RETURN')}
-              className={`px-3.5 py-2 rounded-xl text-xs font-medium cursor-pointer ${ formType === 'RETURN' ? 'bg-[#1267E6] text-[var(--text)] font-semibold' : 'bg-[--muted-bg] text-[var(--text-2)]' }`}
+              className={`px-3.5 py-2 rounded-xl text-xs font-medium cursor-pointer ${ formType === 'RETURN' ? 'bg-[#1267E6] text-white font-semibold' : 'bg-[var(--muted-bg)] text-[var(--text-2)]' }`}
             >
               2. İade (Dönüş) &amp; Fark Hesaplama Formu
             </button>
@@ -290,7 +290,7 @@ export function RentHandoverAndReturnTab({
       {/* Ana Ekspertiz Formu + İki Form Karşılaştırma Paneli */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
         {/* Sol: Mobil Uyumlu Teslim/İade Giriş Formu */}
-        <div className="lg:col-span-7 bg-[white]/90 border border-[--line] rounded-[20px] p-5 space-y-4 text-xs">
+        <div className="lg:col-span-7 bg-white/90 border border-[var(--line)] rounded-[20px] p-5 space-y-4 text-xs">
           <div className="flex items-center justify-between">
             <h3 className="text-sm font-bold text-[var(--text)]">
               {formType === 'DELIVERY'
@@ -346,7 +346,7 @@ export function RentHandoverAndReturnTab({
                         active ? prev.filter((z) => z !== zone) : [...prev, zone]
                       )
                     }
-                    className={`px-2.5 py-1 rounded-lg text-[11px] border transition cursor-pointer ${ active ? 'bg-[var(--bad-soft)] text-[var(--bad)] border-[var(--bad-line)] font-semibold' : 'bg-[#F6F8FB] text-[var(--text-muted)] border-[--line] hover:text-[var(--brand)]' }`}
+                    className={`px-2.5 py-1 rounded-lg text-[11px] border transition cursor-pointer ${ active ? 'bg-[var(--bad-soft)] text-[var(--bad)] border-[var(--bad-line)] font-semibold' : 'bg-[#F6F8FB] text-[var(--text-muted)] border-[var(--line)] hover:text-[var(--brand)]' }`}
                   >
                     {zone}
                   </button>
@@ -359,7 +359,7 @@ export function RentHandoverAndReturnTab({
           <div className="space-y-2">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <label className="text-[var(--text-muted)]">Ekspertiz &amp; Hasar Fotoğrafları</label>
-              <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/[0.08] hover:bg-white/[0.14] text-[var(--text)] cursor-pointer">
+              <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[var(--muted-bg)] hover:bg-[var(--muted-bg)] text-[var(--text)] cursor-pointer">
                 <Upload className="w-3.5 h-3.5 text-[#1267E6]" />
                 <span>{uploading ? 'Yükleniyor...' : 'Fotoğraf Yükle'}</span>
                 <input
@@ -382,7 +382,7 @@ export function RentHandoverAndReturnTab({
                       prev.includes(dp.url) ? prev : [...prev, dp.url]
                     )
                   }
-                  className="px-2.5 py-1 rounded-lg bg-[#F6F8FB] border border-[--line] text-[10px] text-[var(--text-2)] hover:border-[--brand-line] cursor-pointer"
+                  className="px-2.5 py-1 rounded-lg bg-[#F6F8FB] border border-[var(--line)] text-[10px] text-[var(--text-2)] hover:border-[var(--brand-line)] cursor-pointer"
                 >
                   + {dp.label}
                 </button>
@@ -485,7 +485,7 @@ export function RentHandoverAndReturnTab({
               onMouseUp={() => {
                 drawingRef.current = false;
               }}
-              className="w-full bg-[#F6F8FB] border border-dashed border-[--brand-line] rounded-xl cursor-crosshair"
+              className="w-full bg-[#F6F8FB] border border-dashed border-[var(--brand-line)] rounded-xl cursor-crosshair"
             />
           </div>
 
@@ -493,7 +493,7 @@ export function RentHandoverAndReturnTab({
             type="button"
             disabled={submitting}
             onClick={handleSubmitForm}
-            className="w-full py-2.5 rounded-xl bg-[#1267E6] hover:bg-[--brand] text-[var(--text)] font-semibold cursor-pointer"
+            className="w-full py-2.5 rounded-xl bg-[#1267E6] hover:bg-[var(--brand)] text-white font-semibold cursor-pointer"
           >
             {submitting
               ? 'İşleniyor...'
@@ -504,13 +504,13 @@ export function RentHandoverAndReturnTab({
         </div>
 
         {/* Sağ: Teslim vs İade Karşılaştırma & Otomatik Fark Hesabı */}
-        <div className="lg:col-span-5 bg-[white]/90 border border-[--line] rounded-[20px] p-5 space-y-3 text-xs">
+        <div className="lg:col-span-5 bg-white/90 border border-[var(--line)] rounded-[20px] p-5 space-y-3 text-xs">
           <h3 className="text-sm font-bold text-[var(--text)]">
             Teslim vs İade Formu Karşılaştırması &amp; Fark Hesabı
           </h3>
           {liveComparison ? (
             <div className="space-y-2.5">
-              <div className="bg-[#F6F8FB] border border-[--line] rounded-xl p-3 flex items-center justify-between">
+              <div className="bg-[#F6F8FB] border border-[var(--line)] rounded-xl p-3 flex items-center justify-between">
                 <div>
                   <div className="text-[11px] text-[var(--text-muted)]">Kilometre Karşılaştırması</div>
                   <div className="text-[var(--text)] font-mono">
@@ -527,7 +527,7 @@ export function RentHandoverAndReturnTab({
                 </div>
               </div>
 
-              <div className="bg-[#F6F8FB] border border-[--line] rounded-xl p-3 flex items-center justify-between">
+              <div className="bg-[#F6F8FB] border border-[var(--line)] rounded-xl p-3 flex items-center justify-between">
                 <div>
                   <div className="text-[11px] text-[var(--text-muted)]">Yakıt Seviyesi Karşılaştırması</div>
                   <div className="text-[var(--text)] font-mono">
@@ -540,7 +540,7 @@ export function RentHandoverAndReturnTab({
                 </div>
               </div>
 
-              <div className="bg-[#F6F8FB] border border-[--line] rounded-xl p-3 flex items-center justify-between">
+              <div className="bg-[#F6F8FB] border border-[var(--line)] rounded-xl p-3 flex items-center justify-between">
                 <div>
                   <div className="text-[11px] text-[var(--text-muted)]">Zaman / Gecikme Kontrolü</div>
                   <div className="text-[var(--text)] font-mono">
@@ -553,7 +553,7 @@ export function RentHandoverAndReturnTab({
                 </div>
               </div>
 
-              <div className="bg-[#F6F8FB] border border-[--line] rounded-xl p-3 flex items-center justify-between">
+              <div className="bg-[#F6F8FB] border border-[var(--line)] rounded-xl p-3 flex items-center justify-between">
                 <div>
                   <div className="text-[11px] text-[var(--text-muted)]">Karoser Yeni Hasar Farkı</div>
                   <div className="text-[var(--text)]">
@@ -567,7 +567,7 @@ export function RentHandoverAndReturnTab({
                 </div>
               </div>
 
-              <div className="bg-[--brand]/10 border border-[--brand-line] rounded-xl p-3.5 space-y-1.5">
+              <div className="bg-[var(--brand)]/10 border border-[var(--brand-line)] rounded-xl p-3.5 space-y-1.5">
                 <div className="flex justify-between text-[var(--text-2)]">
                   <span>Alınan Depozito:</span>
                   <span className="font-mono">
@@ -591,7 +591,7 @@ export function RentHandoverAndReturnTab({
           ) : null}
 
           {/* Kayıtlı Teslim/İade Ekspertiz Geçmişi */}
-          <div className="pt-2 border-t border-[--line] space-y-2">
+          <div className="pt-2 border-t border-[var(--line)] space-y-2">
             <h4 className="text-xs font-semibold text-[var(--text)]">
               Kayıtlı Teslim &amp; İade Ekspertiz Formları ({inspectionForms.length})
             </h4>
@@ -606,7 +606,7 @@ export function RentHandoverAndReturnTab({
                 return (
                   <div
                     key={f.id}
-                    className="bg-[#F6F8FB] border border-[--line] rounded-xl p-2.5 flex items-center justify-between gap-2"
+                    className="bg-[#F6F8FB] border border-[var(--line)] rounded-xl p-2.5 flex items-center justify-between gap-2"
                   >
                     <div>
                       <div className="font-mono font-semibold text-[var(--text)]">
@@ -792,7 +792,7 @@ export function RentDepositsChargesAndPenaltiesTab({
   return (
     <div className="space-y-5">
       {/* 1. Depozito ve Ek Ücretler Defteri */}
-      <div className="bg-[white]/90 border border-[--line] rounded-[20px] p-4 space-y-3">
+      <div className="bg-white/90 border border-[var(--line)] rounded-[20px] p-4 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h3 className="text-sm font-bold text-[var(--text)]">
@@ -807,7 +807,7 @@ export function RentDepositsChargesAndPenaltiesTab({
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse min-w-[900px]">
             <thead>
-              <tr className="border-b border-[--line] text-[11px] text-[var(--text-muted)]">
+              <tr className="border-b border-[var(--line)] text-[11px] text-[var(--text-muted)]">
                 <th className="py-2 px-3">Kayıt No / Rezervasyon</th>
                 <th className="py-2 px-3">Araç / Müşteri</th>
                 <th className="py-2 px-3">İşlem Türü</th>
@@ -817,9 +817,9 @@ export function RentDepositsChargesAndPenaltiesTab({
                 <th className="py-2 px-3 text-right">İşlem</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/[0.05] text-xs">
+            <tbody className="divide-y divide-[var(--line-soft)] text-xs">
               {depositCharges.map((chg: any) => (
-                <tr key={chg.id} className="hover:bg-[--page]">
+                <tr key={chg.id} className="hover:bg-[var(--page)]">
                   <td className="py-2.5 px-3 font-mono">
                     <div className="font-semibold text-[var(--text)]">{chg.entryNo}</div>
                     <div className="text-[11px] text-[var(--text-muted)]">{chg.reservationNo}</div>
@@ -839,7 +839,7 @@ export function RentDepositsChargesAndPenaltiesTab({
                     ₺{Number(chg.totalWithVatTry || chg.amountTry || 0).toLocaleString('tr-TR')}
                   </td>
                   <td className="py-2.5 px-3">
-                    <span className="px-2 py-0.5 rounded-full text-[10px] bg-[--muted-bg] text-[var(--text-2)]">
+                    <span className="px-2 py-0.5 rounded-full text-[10px] bg-[var(--muted-bg)] text-[var(--text-2)]">
                       {RENT_CHARGE_STATUS_LABELS[chg.status] || chg.status}
                     </span>
                     {chg.eDocumentNo && (
@@ -865,7 +865,7 @@ export function RentDepositsChargesAndPenaltiesTab({
                           type="button"
                           disabled={submitting}
                           onClick={() => handleIssueInvoice(chg.reservationId)}
-                          className="px-2.5 py-1 rounded-lg bg-sky-500/20 text-sky-300 border border-sky-500/30 text-[11px] cursor-pointer"
+                          className="px-2.5 py-1 rounded-lg bg-sky-500/20 text-[var(--brand)] border border-sky-500/30 text-[11px] cursor-pointer"
                         >
                           Cari &amp; E-Fatura Kes
                         </button>
@@ -882,7 +882,7 @@ export function RentDepositsChargesAndPenaltiesTab({
       {/* 2. HGS/OGS Geçişleri ve Filo Trafik Cezaları Otomatik Plaka+Tarih Eşleştirme */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         {/* Sol: HGS Geçişleri & CSV İçe Aktarma */}
-        <div className="bg-[white]/90 border border-[--line] rounded-[20px] p-4 space-y-3 text-xs">
+        <div className="bg-white/90 border border-[var(--line)] rounded-[20px] p-4 space-y-3 text-xs">
           <div className="flex items-center justify-between">
             <div>
               <h3 className="text-sm font-bold text-[var(--text)]">
@@ -914,7 +914,7 @@ export function RentDepositsChargesAndPenaltiesTab({
               type="button"
               disabled={submitting}
               onClick={handleImportCsvTolls}
-              className="px-3 py-1.5 rounded-xl bg-[#1267E6] text-[var(--text)] font-semibold text-[11px] cursor-pointer"
+              className="px-3 py-1.5 rounded-xl bg-[#1267E6] text-white font-semibold text-[11px] cursor-pointer"
             >
               CSV İçe Aktar
             </button>
@@ -924,7 +924,7 @@ export function RentDepositsChargesAndPenaltiesTab({
             {tollPasses.map((tp: any) => (
               <div
                 key={tp.id}
-                className="bg-[#F6F8FB] border border-[--line] rounded-xl p-3 flex items-center justify-between gap-2"
+                className="bg-[#F6F8FB] border border-[var(--line)] rounded-xl p-3 flex items-center justify-between gap-2"
               >
                 <div>
                   <div className="font-mono font-semibold text-[var(--text)]">
@@ -942,7 +942,7 @@ export function RentDepositsChargesAndPenaltiesTab({
                 </div>
                 <div>
                   {tp.reflectionStatus === 'REFLECTED_TO_CUSTOMER' ? (
-                    <span className="px-2 py-1 rounded-full text-[10px] bg-[--brand]/15 text-[#1267E6] border border-[--brand-line]">
+                    <span className="px-2 py-1 rounded-full text-[10px] bg-[var(--brand)]/15 text-[#1267E6] border border-[var(--brand-line)]">
                       Müşteriye Yansıtıldı
                     </span>
                   ) : tp.matchedReservationId ? (
@@ -955,7 +955,7 @@ export function RentDepositsChargesAndPenaltiesTab({
                       Müşteriye Yansıt
                     </button>
                   ) : (
-                    <span className="px-2 py-1 rounded-full text-[10px] bg-[--muted-bg] text-[var(--text-muted)]">
+                    <span className="px-2 py-1 rounded-full text-[10px] bg-[var(--muted-bg)] text-[var(--text-muted)]">
                       Şirket İçi
                     </span>
                   )}
@@ -966,7 +966,7 @@ export function RentDepositsChargesAndPenaltiesTab({
         </div>
 
         {/* Sağ: Filo Trafik Cezaları (LojistikTrafficPenalty Yeniden Kullanımı) */}
-        <div className="bg-[white]/90 border border-[--line] rounded-[20px] p-4 space-y-3 text-xs">
+        <div className="bg-white/90 border border-[var(--line)] rounded-[20px] p-4 space-y-3 text-xs">
           <div>
             <h3 className="text-sm font-bold text-[var(--text)]">
               Trafik Cezaları (Filo Ortak Kayıtları) &amp; Müşteriye Rücu ({trafficPenalties.length})
@@ -980,7 +980,7 @@ export function RentDepositsChargesAndPenaltiesTab({
             {trafficPenalties.map((pen: any) => (
               <div
                 key={pen.id}
-                className="bg-[#F6F8FB] border border-[--line] rounded-xl p-3 flex items-center justify-between gap-2"
+                className="bg-[#F6F8FB] border border-[var(--line)] rounded-xl p-3 flex items-center justify-between gap-2"
               >
                 <div>
                   <div className="font-mono font-semibold text-[var(--text)]">
@@ -1000,7 +1000,7 @@ export function RentDepositsChargesAndPenaltiesTab({
                 </div>
                 <div>
                   {pen.reflectionStatus === 'REFLECTED_TO_CUSTOMER' ? (
-                    <span className="px-2 py-1 rounded-full text-[10px] bg-[--brand]/15 text-[#1267E6] border border-[--brand-line]">
+                    <span className="px-2 py-1 rounded-full text-[10px] bg-[var(--brand)]/15 text-[#1267E6] border border-[var(--brand-line)]">
                       Müşteriye Yansıtıldı
                     </span>
                   ) : pen.matchedReservationId ? (

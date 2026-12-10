@@ -107,15 +107,15 @@ export function ItemDetailDrawer({
     <Sheet open={isOpen} onOpenChange={open => !open && onClose()}>
       <SheetContent
         side="right"
-        className="w-full sm:max-w-xl p-0 overflow-y-auto bg-white border-l border-[--line] shadow-2xl flex flex-col text-[--text]"
+        className="w-full sm:max-w-xl p-0 overflow-y-auto bg-white border-l border-[var(--line)] shadow-2xl flex flex-col text-[var(--text)]"
       >
         {loading ? (
-          <div className="flex-1 flex flex-col items-center justify-center p-8 text-[--text-muted] gap-3">
-            <IconLoader size={28} className="text-[--brand]" />
+          <div className="flex-1 flex flex-col items-center justify-center p-8 text-[var(--text-muted)] gap-3">
+            <IconLoader size={28} className="text-[var(--brand)]" />
             <p className="text-xs">Veritabanından ürün ve maliyet katmanları çekiliyor...</p>
           </div>
         ) : !item ? (
-          <div className="p-6 text-center text-xs text-[--text-muted]">Ürün bilgisi yüklenemedi.</div>
+          <div className="p-6 text-center text-xs text-[var(--text-muted)]">Ürün bilgisi yüklenemedi.</div>
         ) : (
           <motion.div
             initial={{ x: 60, opacity: 0 }}
@@ -124,7 +124,7 @@ export function ItemDetailDrawer({
             className="flex-1 flex flex-col"
           >
             {/* 1. ÇEKMECE ÜST BİLGİ ALANI */}
-            <div className="p-6 border-b border-[--line] bg-[--page]/50 space-y-4">
+            <div className="p-6 border-b border-[var(--line)] bg-[var(--page)]/50 space-y-4">
               <SheetHeader className="text-left space-y-1.5">
                 <div className="flex flex-wrap items-center gap-2">
                   <Badge variant="outline" size="sm" className="font-mono">
@@ -140,40 +140,40 @@ export function ItemDetailDrawer({
                   )}
                 </div>
 
-                <SheetTitle className="text-lg font-semibold text-[--text] leading-snug">
+                <SheetTitle className="text-lg font-semibold text-[var(--text)] leading-snug">
                   {safeText(item.name)}
                 </SheetTitle>
 
-                <SheetDescription className="text-xs text-[--text-muted]">
-                  Barkod: <span className="font-mono text-[--text-2]">{safeText(item.barcode, item.sku)}</span> • Değerleme: <span className="font-medium text-[--brand]">{safeText(item.valuationMethod, "FIFO")}</span>
+                <SheetDescription className="text-xs text-[var(--text-muted)]">
+                  Barkod: <span className="font-mono text-[var(--text-2)]">{safeText(item.barcode, item.sku)}</span> • Değerleme: <span className="font-medium text-[var(--brand)]">{safeText(item.valuationMethod, "FIFO")}</span>
                 </SheetDescription>
               </SheetHeader>
 
               {/* Hızlı Özet İstatistikleri */}
               <div className="grid grid-cols-3 gap-3 pt-1">
-                <div className="p-3.5 rounded-xl bg-white border border-[--line]">
-                  <span className="text-[10px] font-medium text-[--text-muted] uppercase tracking-wider block">
+                <div className="p-3.5 rounded-xl bg-white border border-[var(--line)]">
+                  <span className="text-[10px] font-medium text-[var(--text-muted)] uppercase tracking-wider block">
                     Mevcut Stok
                   </span>
-                  <span className="text-base font-semibold text-[--text] mt-1 block tabular-nums">
+                  <span className="text-base font-semibold text-[var(--text)] mt-1 block tabular-nums">
                     {totalOnHand} {safeText(item.baseUnit, "Adet")}
                   </span>
                 </div>
 
-                <div className="p-3.5 rounded-xl bg-white border border-[--line]">
-                  <span className="text-[10px] font-medium text-[--text-muted] uppercase tracking-wider block">
+                <div className="p-3.5 rounded-xl bg-white border border-[var(--line)]">
+                  <span className="text-[10px] font-medium text-[var(--text-muted)] uppercase tracking-wider block">
                     Birim Maliyet (FIFO)
                   </span>
-                  <span className="text-base font-semibold text-[--brand] mt-1 block tabular-nums">
+                  <span className="text-base font-semibold text-[var(--brand)] mt-1 block tabular-nums">
                     {safeCurrency(item.fifoUnitCost || item.standardCost || 0)}
                   </span>
                 </div>
 
-                <div className="p-3.5 rounded-xl bg-white border border-[--line]">
-                  <span className="text-[10px] font-medium text-[--text-muted] uppercase tracking-wider block">
+                <div className="p-3.5 rounded-xl bg-white border border-[var(--line)]">
+                  <span className="text-[10px] font-medium text-[var(--text-muted)] uppercase tracking-wider block">
                     Satış Fiyatı
                   </span>
-                  <span className="text-base font-semibold text-[--text] mt-1 block tabular-nums">
+                  <span className="text-base font-semibold text-[var(--text)] mt-1 block tabular-nums">
                     {safeCurrency(item.salesPrice || 0)}
                   </span>
                 </div>
@@ -185,7 +185,7 @@ export function ItemDetailDrawer({
                   size="sm"
                   variant="secondary"
                   onClick={() => onQuickMove("IN", item.id)}
-                  className="flex-1 text-xs gap-1.5 text-[--brand] hover:bg-[--brand-soft] rounded-xl h-9"
+                  className="flex-1 text-xs gap-1.5 text-[var(--brand)] hover:bg-[var(--brand-soft)] rounded-xl h-9"
                 >
                   <IconArrowDownLeft size={15} />
                   Stok Girişi Yap
@@ -194,7 +194,7 @@ export function ItemDetailDrawer({
                   size="sm"
                   variant="secondary"
                   onClick={() => onQuickMove("OUT", item.id)}
-                  className="flex-1 text-xs gap-1.5 text-[--text-2] hover:bg-[--muted-bg] rounded-xl h-9"
+                  className="flex-1 text-xs gap-1.5 text-[var(--text-2)] hover:bg-[var(--muted-bg)] rounded-xl h-9"
                 >
                   <IconArrowUpRight size={15} />
                   Stok Çıkışı Yap
@@ -233,7 +233,7 @@ export function ItemDetailDrawer({
             <div className="flex-1 p-6">
               <Tabs defaultValue="locations" className="w-full">
                 <TabsList
-                  className={`grid ${ showProductionTab ? "grid-cols-5" : "grid-cols-4" } w-full bg-[--muted-bg] border border-[--line] p-1 rounded-xl mb-4`}
+                  className={`grid ${ showProductionTab ? "grid-cols-5" : "grid-cols-4" } w-full bg-[var(--muted-bg)] border border-[var(--line)] p-1 rounded-xl mb-4`}
                 >
                   <TabsTrigger value="locations" className="text-xs py-1.5 gap-1 rounded-lg">
                     <IconWarehouse size={13} />
@@ -254,7 +254,7 @@ export function ItemDetailDrawer({
                   {showProductionTab && (
                     <TabsTrigger
                       value="production"
-                      className="text-xs py-1.5 gap-1 text-[--brand] rounded-lg"
+                      className="text-xs py-1.5 gap-1 text-[var(--brand)] rounded-lg"
                     >
                       <IconFactory size={13} />
                       Üretim
@@ -264,12 +264,12 @@ export function ItemDetailDrawer({
 
                 {/* SEKME 1: DEPO VE RAF DAĞILIMI */}
                 <TabsContent value="locations" className="space-y-3">
-                  <h4 className="text-xs font-semibold text-[--text-muted] uppercase tracking-wide">
+                  <h4 className="text-xs font-semibold text-[var(--text-muted)] uppercase tracking-wide">
                     Depo ve Raf Bazında Anlık Stok
                   </h4>
 
                   {(!item.stockBalances || item.stockBalances.length === 0) ? (
-                    <div className="text-center py-6 text-xs text-[--text-muted] border border-dashed border-[--line] rounded-xl">
+                    <div className="text-center py-6 text-xs text-[var(--text-muted)] border border-dashed border-[var(--line)] rounded-xl">
                       Bu ürüne ait henüz kayıtlı stok hareketi bulunmuyor.
                     </div>
                   ) : (
@@ -277,33 +277,33 @@ export function ItemDetailDrawer({
                       {item.stockBalances.map((bal: any) => (
                         <div
                           key={bal.id}
-                          className="p-3.5 rounded-xl bg-white border border-[--line] hover:border-[--brand-line] transition-colors flex items-center justify-between"
+                          className="p-3.5 rounded-xl bg-white border border-[var(--line)] hover:border-[var(--brand-line)] transition-colors flex items-center justify-between"
                         >
                           <div className="space-y-1">
-                            <span className="text-xs font-semibold text-[--text] block">
+                            <span className="text-xs font-semibold text-[var(--text)] block">
                               {safeText(bal.warehouse?.name, "Depo")}
                             </span>
-                            <div className="flex items-center gap-1.5 text-[11px] text-[--text-muted]">
+                            <div className="flex items-center gap-1.5 text-[11px] text-[var(--text-muted)]">
                               <span>Raf / Lokasyon:</span>
                               <Badge variant="neutral" size="sm">
                                 {safeText(bal.storageBin?.code, bal.binCode || "Genel Depo")}
                               </Badge>
                               {bal.storageBin?.binPosition && (
-                                <span className="text-[--text-muted]">({bal.storageBin.binPosition})</span>
+                                <span className="text-[var(--text-muted)]">({bal.storageBin.binPosition})</span>
                               )}
                             </div>
                           </div>
                           <div className="text-right">
-                            <span className="text-sm font-semibold text-[--text] block tabular-nums">
+                            <span className="text-sm font-semibold text-[var(--text)] block tabular-nums">
                               {safeNumber(bal.onHandQty)} {safeText(item.baseUnit, "Adet")}
                             </span>
                             <div className="flex items-center justify-end gap-2 text-[10px]">
                               {Number(bal.reservedQty || 0) > 0 && (
-                                <span className="text-[--warn] font-mono">
+                                <span className="text-[var(--warn)] font-mono">
                                   Rezerve: {bal.reservedQty}
                                 </span>
                               )}
-                              <span className="text-[--brand] font-medium">
+                              <span className="text-[var(--brand)] font-medium">
                                 Kullanılabilir: {bal.availableQty}
                               </span>
                             </div>
@@ -315,8 +315,8 @@ export function ItemDetailDrawer({
 
                   {/* Açık Stok Rezervasyonları */}
                   {activeReservations.length > 0 && (
-                    <div className="pt-3 space-y-2 border-t border-[--line]">
-                      <div className="flex items-center gap-1.5 text-xs font-semibold text-[--warn]">
+                    <div className="pt-3 space-y-2 border-t border-[var(--line)]">
+                      <div className="flex items-center gap-1.5 text-xs font-semibold text-[var(--warn)]">
                         <IconAlertTriangle size={14} />
                         Aktif WMS Rezervasyonları ({activeReservations.length})
                       </div>
@@ -324,13 +324,13 @@ export function ItemDetailDrawer({
                         {activeReservations.map((r: any) => (
                           <div
                             key={r.id}
-                            className="p-2.5 rounded-xl bg-[--warn-soft] border border-[--warn]/20 flex items-center justify-between text-[11px]"
+                            className="p-2.5 rounded-xl bg-[var(--warn-soft)] border border-[var(--warn)]/20 flex items-center justify-between text-[11px]"
                           >
                             <div>
-                              <span className="font-mono font-semibold text-[--text]">{safeText(r.reservationNo)}</span>
-                              <span className="text-[--text-muted] ml-2">{safeText(r.sourceDocNo, r.sourceDocType)}</span>
+                              <span className="font-mono font-semibold text-[var(--text)]">{safeText(r.reservationNo)}</span>
+                              <span className="text-[var(--text-muted)] ml-2">{safeText(r.sourceDocNo, r.sourceDocType)}</span>
                             </div>
-                            <span className="font-mono font-semibold text-[--warn] tabular-nums">
+                            <span className="font-mono font-semibold text-[var(--warn)] tabular-nums">
                               {r.reservedQty} {safeText(item.baseUnit, "Adet")}
                             </span>
                           </div>
@@ -343,16 +343,16 @@ export function ItemDetailDrawer({
                 {/* SEKME 2: FIFO / LIFO MALİYET KATMANLARI */}
                 <TabsContent value="costlayers" className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <h4 className="text-xs font-semibold text-[--text-muted] uppercase tracking-wide">
+                    <h4 className="text-xs font-semibold text-[var(--text-muted)] uppercase tracking-wide">
                       Aktif Maliyet Katmanları (CostLayers)
                     </h4>
-                    <span className="text-[11px] text-[--text-muted]">
-                      Yöntem: <strong className="text-[--brand]">{safeText(item.valuationMethod, "FIFO")}</strong>
+                    <span className="text-[11px] text-[var(--text-muted)]">
+                      Yöntem: <strong className="text-[var(--brand)]">{safeText(item.valuationMethod, "FIFO")}</strong>
                     </span>
                   </div>
 
                   {(!item.costLayers || item.costLayers.length === 0) ? (
-                    <div className="text-center py-6 text-xs text-[--text-muted] border border-dashed border-[--line] rounded-xl">
+                    <div className="text-center py-6 text-xs text-[var(--text-muted)] border border-dashed border-[var(--line)] rounded-xl">
                       Aktif maliyet katmanı bulunmuyor.
                     </div>
                   ) : (
@@ -360,25 +360,25 @@ export function ItemDetailDrawer({
                       {item.costLayers.map((layer: any, idx: number) => (
                         <div
                           key={layer.id}
-                          className="p-3.5 rounded-xl bg-white border border-[--line] space-y-1.5"
+                          className="p-3.5 rounded-xl bg-white border border-[var(--line)] space-y-1.5"
                         >
                           <div className="flex items-center justify-between text-xs">
                             <div className="flex items-center gap-2">
-                              <span className="h-5 w-5 rounded-full bg-[--muted-bg] text-[--text-2] flex items-center justify-center text-[10px] font-bold">
+                              <span className="h-5 w-5 rounded-full bg-[var(--muted-bg)] text-[var(--text-2)] flex items-center justify-center text-[10px] font-bold">
                                 {idx + 1}
                               </span>
-                              <span className="font-mono font-medium text-[--text]">
+                              <span className="font-mono font-medium text-[var(--text)]">
                                 {safeText(layer.receiptDocNo, "—")}
                               </span>
                             </div>
-                            <span className="font-semibold text-[--brand] tabular-nums">
+                            <span className="font-semibold text-[var(--brand)] tabular-nums">
                               {safeCurrency(layer.unitCost)} / {safeText(item.baseUnit, "Adet")}
                             </span>
                           </div>
-                          <div className="flex items-center justify-between text-[11px] text-[--text-muted] pt-1.5 border-t border-[--line-soft]">
+                          <div className="flex items-center justify-between text-[11px] text-[var(--text-muted)] pt-1.5 border-t border-[var(--line-soft)]">
                             <span>Giriş: {safeDate(layer.layerDate)}</span>
                             <span>
-                              Kalan: <strong className="text-[--text]">{layer.remainingQty}</strong> / {layer.initialQty} {safeText(item.baseUnit, "Adet")}
+                              Kalan: <strong className="text-[var(--text)]">{layer.remainingQty}</strong> / {layer.initialQty} {safeText(item.baseUnit, "Adet")}
                             </span>
                           </div>
                         </div>
@@ -388,12 +388,12 @@ export function ItemDetailDrawer({
 
                   {/* Canlı Değerleme Özeti */}
                   {valuation && (
-                    <div className="mt-4 p-3.5 rounded-xl bg-[--muted-bg]/50 border border-[--line] text-xs space-y-1.5">
-                      <span className="font-semibold text-[--text] block">Değerleme Karşılaştırması:</span>
-                      <div className="grid grid-cols-3 gap-2 text-[11px] text-[--text-muted]">
-                        <div>FIFO: <strong className="text-[--brand] tabular-nums">{safeCurrency(valuation.fifoUnitCost)}</strong></div>
-                        <div>LIFO: <strong className="text-[--text] tabular-nums">{safeCurrency(valuation.lifoUnitCost)}</strong></div>
-                        <div>Ağırlıklı Ort: <strong className="text-[--text] tabular-nums">{safeCurrency(valuation.weightedAvgUnitCost)}</strong></div>
+                    <div className="mt-4 p-3.5 rounded-xl bg-[var(--muted-bg)]/50 border border-[var(--line)] text-xs space-y-1.5">
+                      <span className="font-semibold text-[var(--text)] block">Değerleme Karşılaştırması:</span>
+                      <div className="grid grid-cols-3 gap-2 text-[11px] text-[var(--text-muted)]">
+                        <div>FIFO: <strong className="text-[var(--brand)] tabular-nums">{safeCurrency(valuation.fifoUnitCost)}</strong></div>
+                        <div>LIFO: <strong className="text-[var(--text)] tabular-nums">{safeCurrency(valuation.lifoUnitCost)}</strong></div>
+                        <div>Ağırlıklı Ort: <strong className="text-[var(--text)] tabular-nums">{safeCurrency(valuation.weightedAvgUnitCost)}</strong></div>
                       </div>
                     </div>
                   )}
@@ -401,12 +401,12 @@ export function ItemDetailDrawer({
 
                 {/* SEKME 3: ÇOKLU BİRİM ÇEVRİMLERİ */}
                 <TabsContent value="units" className="space-y-3">
-                  <h4 className="text-xs font-semibold text-[--text-muted] uppercase tracking-wide">
+                  <h4 className="text-xs font-semibold text-[var(--text-muted)] uppercase tracking-wide">
                     Tanımlı Birim Çevrim Katsayıları
                   </h4>
 
                   {(!item.unitConversions || item.unitConversions.length === 0) ? (
-                    <div className="text-center py-6 text-xs text-[--text-muted] border border-dashed border-[--line] rounded-xl">
+                    <div className="text-center py-6 text-xs text-[var(--text-muted)] border border-dashed border-[var(--line)] rounded-xl">
                       Bu ürüne tanımlanmış ek birim çevrimi yok. Baz birim: {safeText(item.baseUnit, "Adet")}
                     </div>
                   ) : (
@@ -415,16 +415,16 @@ export function ItemDetailDrawer({
                         {item.unitConversions.map((uc: any) => (
                           <div
                             key={uc.id}
-                            className="p-3 rounded-xl bg-white border border-[--line] flex items-center justify-between text-xs"
+                            className="p-3 rounded-xl bg-white border border-[var(--line)] flex items-center justify-between text-xs"
                           >
-                            <span className="font-medium text-[--text]">
+                            <span className="font-medium text-[var(--text)]">
                               1 {safeText(uc.fromUnit)} = {uc.multiplier} {safeText(item.baseUnit, "Adet")}
                             </span>
                             <Button
                               size="sm"
                               variant="ghost"
                               onClick={() => handleQuickConvert(uc)}
-                              className="text-[11px] h-7 text-[--brand] hover:bg-[--brand-soft] rounded-lg"
+                              className="text-[11px] h-7 text-[var(--brand)] hover:bg-[var(--brand-soft)] rounded-lg"
                             >
                               Hesapla
                             </Button>
@@ -433,15 +433,15 @@ export function ItemDetailDrawer({
                       </div>
 
                       {/* Hızlı Çevrim Aracı */}
-                      <div className="p-3.5 bg-[--muted-bg]/50 border border-[--line] rounded-xl space-y-2">
-                        <span className="text-xs font-semibold text-[--text] block">Canlı Birim Dönüştürücü:</span>
+                      <div className="p-3.5 bg-[var(--muted-bg)]/50 border border-[var(--line)] rounded-xl space-y-2">
+                        <span className="text-xs font-semibold text-[var(--text)] block">Canlı Birim Dönüştürücü:</span>
                         <div className="flex gap-2">
                           <Input
                             type="number"
                             value={convertQty}
                             onChange={e => setConvertQty(e.target.value)}
                             placeholder="Miktar"
-                            className="text-xs h-8 bg-white border-[--line] text-[--text] w-24 rounded-lg"
+                            className="text-xs h-8 bg-white border-[var(--line)] text-[var(--text)] w-24 rounded-lg"
                           />
                           <Button
                             size="sm"
@@ -453,7 +453,7 @@ export function ItemDetailDrawer({
                           </Button>
                         </div>
                         {convertedResult && (
-                          <div className="text-xs font-medium text-[--brand] bg-[--brand-soft] p-2.5 rounded-lg border border-[--brand-line]">
+                          <div className="text-xs font-medium text-[var(--brand)] bg-[var(--brand-soft)] p-2.5 rounded-lg border border-[var(--brand-line)]">
                             {convertedResult}
                           </div>
                         )}
@@ -464,12 +464,12 @@ export function ItemDetailDrawer({
 
                 {/* SEKME 4: LOT VE SKT GEÇMİŞİ */}
                 <TabsContent value="lots" className="space-y-3">
-                  <h4 className="text-xs font-semibold text-[--text-muted] uppercase tracking-wide">
+                  <h4 className="text-xs font-semibold text-[var(--text-muted)] uppercase tracking-wide">
                     Parti, Lot ve Son Kullanma Tarihleri
                   </h4>
 
                   {(!item.lotSerials || item.lotSerials.length === 0) ? (
-                    <div className="text-center py-6 text-xs text-[--text-muted] border border-dashed border-[--line] rounded-xl">
+                    <div className="text-center py-6 text-xs text-[var(--text-muted)] border border-dashed border-[var(--line)] rounded-xl">
                       Bu üründe henüz kayıtlı Lot / Seri bulunmuyor.
                     </div>
                   ) : (
@@ -482,10 +482,10 @@ export function ItemDetailDrawer({
                         return (
                           <div
                             key={lot.id}
-                            className="p-3.5 rounded-xl bg-white border border-[--line] space-y-1.5"
+                            className="p-3.5 rounded-xl bg-white border border-[var(--line)] space-y-1.5"
                           >
                             <div className="flex items-center justify-between text-xs">
-                              <span className="font-mono font-semibold text-[--text]">
+                              <span className="font-mono font-semibold text-[var(--text)]">
                                 {safeText(lot.lotNumber, "Lot Yok")}
                               </span>
                               {daysLeft !== null && (
@@ -497,12 +497,12 @@ export function ItemDetailDrawer({
                                 </Badge>
                               )}
                             </div>
-                            <div className="flex items-center justify-between text-[11px] text-[--text-muted] pt-1 border-t border-[--line-soft]">
+                            <div className="flex items-center justify-between text-[11px] text-[var(--text-muted)] pt-1 border-t border-[var(--line-soft)]">
                               <span>
                                 {lot.expiryDate ? safeDate(lot.expiryDate) : "Süresiz"}
                               </span>
                               <span>
-                                Kalan: <strong className="text-[--text]">{lot.remainingQty}</strong> {safeText(item.baseUnit, "Adet")}
+                                Kalan: <strong className="text-[var(--text)]">{lot.remainingQty}</strong> {safeText(item.baseUnit, "Adet")}
                               </span>
                             </div>
                           </div>
@@ -514,8 +514,8 @@ export function ItemDetailDrawer({
                   {/* Son Hareketler */}
                   {item.stockMovements && item.stockMovements.length > 0 && (
                     <div className="pt-4 space-y-2">
-                      <div className="flex items-center gap-1.5 text-xs font-semibold text-[--text-muted]">
-                        <IconHistory size={14} className="text-[--brand]" />
+                      <div className="flex items-center gap-1.5 text-xs font-semibold text-[var(--text-muted)]">
+                        <IconHistory size={14} className="text-[var(--brand)]" />
                         Son Stok Hareketleri
                       </div>
                       <div className="space-y-1.5 max-h-48 overflow-y-auto pr-1">
@@ -530,17 +530,17 @@ export function ItemDetailDrawer({
                           return (
                             <div
                               key={move.id}
-                              className="text-[11px] p-2.5 rounded-xl bg-[--muted-bg]/40 border border-[--line-soft] flex items-center justify-between"
+                              className="text-[11px] p-2.5 rounded-xl bg-[var(--muted-bg)]/40 border border-[var(--line-soft)] flex items-center justify-between"
                             >
                               <div>
-                                <span className={isInbound ? "text-[--brand] font-medium" : "text-[--text-2] font-medium"}>
+                                <span className={isInbound ? "text-[var(--brand)] font-medium" : "text-[var(--text-2)] font-medium"}>
                                   {isOpening ? "Açılış Bakiyesi (+)" : isInbound ? "Giriş (+)" : "Çıkış (-)"}
                                 </span>
-                                <span className="text-[--text-muted] ml-1.5">
+                                <span className="text-[var(--text-muted)] ml-1.5">
                                   {safeDate(move.createdAt)}
                                 </span>
                               </div>
-                              <span className="font-mono font-medium text-[--text]">
+                              <span className="font-mono font-medium text-[var(--text)]">
                                 {move.quantity} {safeText(move.unit, "Adet")}
                               </span>
                             </div>

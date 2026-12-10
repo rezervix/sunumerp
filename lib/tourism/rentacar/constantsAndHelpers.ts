@@ -104,8 +104,8 @@ export const RENT_RESERVATION_STATUS_LABELS: Record<RentReservationStatus, strin
 
 export const RENT_RESERVATION_STATUS_BADGES: Record<RentReservationStatus, string> = {
   PENDING: "bg-[var(--warn-soft)] text-[var(--warn)] border-[var(--warn-line)]",
-  CONFIRMED: "bg-sky-500/15 text-sky-300 border-sky-500/30",
-  ACTIVE: "bg-[--ok-soft] text-[--ok] border border-[--ok]/20",
+  CONFIRMED: "bg-sky-500/15 text-[var(--brand)] border-sky-500/30",
+  ACTIVE: "bg-[var(--ok-soft)] text-[var(--ok)] border border-[var(--ok)]/20",
   COMPLETED: "bg-[var(--muted-bg)]/15 text-[var(--text-2)] border-[var(--line-soft)]",
   CANCELLED: "bg-[var(--bad-soft)] text-[var(--bad)] border-[var(--bad-line)]",
   NO_SHOW: "bg-[var(--brand-soft)]/15 text-[var(--brand)] border-[var(--brand-line)]",
@@ -178,8 +178,8 @@ export const RENT_KABIS_STATUS_LABELS: Record<string, string> = {
 }
 
 export const RENT_KABIS_STATUS_BADGES: Record<string, string> = {
-  HAZIRLANDI: "bg-sky-500/15 text-sky-300 border-sky-500/30",
-  GONDERILDI_MANUEL: "bg-[--ok-soft] text-[--ok] border border-[--ok]/20",
+  HAZIRLANDI: "bg-sky-500/15 text-[var(--brand)] border-sky-500/30",
+  GONDERILDI_MANUEL: "bg-[var(--ok-soft)] text-[var(--ok)] border border-[var(--ok)]/20",
   HATALI: "bg-[var(--bad-soft)] text-[var(--bad)] border-[var(--bad-line)]",
   EKSIK_VERI: "bg-[var(--warn-soft)] text-[var(--warn)] border-[var(--warn-line)]",
 }

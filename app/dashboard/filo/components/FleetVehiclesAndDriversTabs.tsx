@@ -140,7 +140,7 @@ export function FleetVehiclesTab({
 
   return (
     <div className="space-y-4">
-      <div className="bg-[white]/90 border border-[--line] rounded-[20px] p-4 flex flex-wrap items-center justify-between gap-3">
+      <div className="bg-white/90 border border-[var(--line)] rounded-[20px] p-4 flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2">
           <div className="relative">
             <Search className="w-3.5 h-3.5 text-[var(--text-muted)] absolute left-3 top-2.5" />
@@ -148,13 +148,13 @@ export function FleetVehiclesTab({
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Plaka, şasi (VIN) veya marka ara..."
-              className="bg-[var(--bg)] border border-[--line] rounded-full pl-8 pr-3 py-1.5 text-xs text-[var(--text)] w-60"
+              className="bg-[var(--bg)] border border-[var(--line)] rounded-full pl-8 pr-3 py-1.5 text-xs text-[var(--text)] w-60"
             />
           </div>
           <select
             value={typeFilter}
             onChange={(e) => setTypeFilter(e.target.value)}
-            className="bg-[var(--bg)] border border-[--line] rounded-full px-3 py-1.5 text-xs text-[var(--text-2)]"
+            className="bg-[var(--bg)] border border-[var(--line)] rounded-full px-3 py-1.5 text-xs text-[var(--text-2)]"
           >
             <option value="ALL">Tüm Araç Tipleri</option>
             {FLEET_VEHICLE_TYPES.map((t) => (
@@ -166,7 +166,7 @@ export function FleetVehiclesTab({
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="bg-[var(--bg)] border border-[--line] rounded-full px-3 py-1.5 text-xs text-[var(--text-2)]"
+            className="bg-[var(--bg)] border border-[var(--line)] rounded-full px-3 py-1.5 text-xs text-[var(--text-2)]"
           >
             <option value="ALL">Tüm Durumlar</option>
             {FLEET_VEHICLE_STATUSES.map((s) => (
@@ -180,7 +180,7 @@ export function FleetVehiclesTab({
         <button
           type="button"
           onClick={() => setShowForm((s) => !s)}
-          className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#1267E6] hover:bg-[--brand-hover] text-white text-xs font-semibold cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#1267E6] hover:bg-[var(--brand-hover)] text-white text-xs font-semibold cursor-pointer"
         >
           <Plus className="w-3.5 h-3.5" />
           Yeni Araç Ekle
@@ -190,7 +190,7 @@ export function FleetVehiclesTab({
       {showForm && (
         <form
           onSubmit={handleSave}
-          className="bg-[white]/90 border border-[--brand]/25 rounded-[20px] p-5 grid grid-cols-1 md:grid-cols-4 gap-3"
+          className="bg-white/90 border border-[var(--brand)]/25 rounded-[20px] p-5 grid grid-cols-1 md:grid-cols-4 gap-3"
         >
           <input required placeholder="Plaka (örn. 34 ABC 123)" value={form.plate} onChange={(e) => setForm({ ...form, plate: e.target.value })} className="bg-[var(--bg)] border border-[var(--line)] rounded-xl px-3 py-2 text-xs text-[var(--text)]" />
           <input placeholder="Şasi No (VIN)" value={form.vin} onChange={(e) => setForm({ ...form, vin: e.target.value })} className="bg-[var(--bg)] border border-[var(--line)] rounded-xl px-3 py-2 text-xs text-[var(--text)]" />
@@ -228,7 +228,7 @@ export function FleetVehiclesTab({
           )}
 
           <div className="md:col-span-4 flex justify-end gap-2">
-            <button type="button" onClick={() => setShowForm(false)} className="px-4 py-1.5 rounded-full bg-[--muted-bg] text-xs text-[var(--text-2)] cursor-pointer">İptal</button>
+            <button type="button" onClick={() => setShowForm(false)} className="px-4 py-1.5 rounded-full bg-[var(--muted-bg)] text-xs text-[var(--text-2)] cursor-pointer">İptal</button>
             <button type="submit" disabled={saving} className="px-5 py-1.5 rounded-full bg-[#1267E6] text-white text-xs font-semibold cursor-pointer">
               {saving ? 'Kaydediliyor...' : 'Kaydet'}
             </button>
@@ -236,11 +236,11 @@ export function FleetVehiclesTab({
         </form>
       )}
 
-      <div className="bg-[white]/90 border border-[--line] rounded-[20px] overflow-hidden">
+      <div className="bg-white/90 border border-[var(--line)] rounded-[20px] overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="bg-[--page] border-b border-[--line] text-[11px] uppercase tracking-wider text-[var(--text-muted)]">
+              <tr className="bg-[var(--page)] border-b border-[var(--line)] text-[11px] uppercase tracking-wider text-[var(--text-muted)]">
                 <th className="py-3 px-4">Plaka / Kod</th>
                 <th className="py-3 px-4">Araç &amp; Şasi (VIN)</th>
                 <th className="py-3 px-4">Kapasite &amp; Yakıt</th>
@@ -250,9 +250,9 @@ export function FleetVehiclesTab({
                 <th className="py-3 px-4">Durum</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/[0.05] text-xs">
+            <tbody className="divide-y divide-[var(--line-soft)] text-xs">
               {filtered.map((v) => (
-                <tr key={v.id} className="hover:bg-[--page] border-l-2 border-l-transparent hover:border-l-[--brand]">
+                <tr key={v.id} className="hover:bg-[var(--page)] border-l-2 border-l-transparent hover:border-l-[var(--brand)]">
                   <td className="py-3 px-4">
                     <div className="font-bold text-[var(--text)] flex items-center gap-1.5">
                       <Truck className="w-3.5 h-3.5 text-[#1267E6]" />
@@ -289,7 +289,7 @@ export function FleetVehiclesTab({
                     {v.expiringDocumentCount > 0 ? (
                       <span className="text-[10px] text-[var(--bad)] font-medium">{v.expiringDocumentCount} belge/vade uyarısı</span>
                     ) : (
-                      <span className="text-[10px] text-[--brand]">Belgeler güncel</span>
+                      <span className="text-[10px] text-[var(--brand)]">Belgeler güncel</span>
                     )}
                   </td>
                   <td className="py-3 px-4">
@@ -362,11 +362,11 @@ export function FleetDriversKvkkTab({
 
   return (
     <div className="space-y-4">
-      <div className="bg-[white]/90 border border-[--line] rounded-[20px] p-4 flex flex-wrap items-center justify-between gap-3">
+      <div className="bg-white/90 border border-[var(--line)] rounded-[20px] p-4 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2.5 text-xs text-[var(--text-2)]">
           <Users className="w-4 h-4 text-[#1267E6]" />
           <span className="font-semibold text-[var(--text)]">Şoför Kadrosu ({drivers.length})</span>
-          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[--muted-bg] border border-[--line] text-[11px] text-[var(--text-muted)]">
+          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[var(--muted-bg)] border border-[var(--line)] text-[11px] text-[var(--text-muted)]">
             {isKvkkRevealed ? <Unlock className="w-3 h-3 text-[var(--warn)]" /> : <Lock className="w-3 h-3 text-[#1267E6]" />}
             KVKK: {isKvkkRevealed ? 'Açık (Erişim Denetim Günlüğüne Loglandı)' : 'Maskeli Görünüm'}
           </span>
@@ -377,7 +377,7 @@ export function FleetDriversKvkkTab({
             <button
               type="button"
               onClick={onToggleRevealKvkk}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[--muted-bg] hover:bg-white/[0.12] border border-[var(--line)] text-xs text-[var(--text)] cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[var(--muted-bg)] hover:bg-[var(--muted-bg)] border border-[var(--line)] text-xs text-[var(--text)] cursor-pointer"
             >
               {isKvkkRevealed ? <EyeOff className="w-3.5 h-3.5 text-[var(--warn)]" /> : <Eye className="w-3.5 h-3.5 text-[#1267E6]" />}
               {isKvkkRevealed ? 'KVKK Alanlarını Maskele' : 'KVKK Alanlarını Aç (Logla)'}
@@ -395,7 +395,7 @@ export function FleetDriversKvkkTab({
       </div>
 
       {showAdd && (
-        <form onSubmit={handleSave} className="bg-[white]/90 border border-[--brand]/25 rounded-[20px] p-5 grid grid-cols-1 md:grid-cols-3 gap-3">
+        <form onSubmit={handleSave} className="bg-white/90 border border-[var(--brand)]/25 rounded-[20px] p-5 grid grid-cols-1 md:grid-cols-3 gap-3">
           <input required placeholder="Ad Soyad" value={form.fullName} onChange={(e) => setForm({ ...form, fullName: e.target.value })} className="bg-[var(--bg)] border border-[var(--line)] rounded-xl px-3 py-2 text-xs text-[var(--text)]" />
           <input placeholder="TCKN (KVKK maskelenir)" value={form.tckn} onChange={(e) => setForm({ ...form, tckn: e.target.value })} className="bg-[var(--bg)] border border-[var(--line)] rounded-xl px-3 py-2 text-xs text-[var(--text)]" />
           <input placeholder="Telefon" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} className="bg-[var(--bg)] border border-[var(--line)] rounded-xl px-3 py-2 text-xs text-[var(--text)]" />
@@ -409,17 +409,17 @@ export function FleetDriversKvkkTab({
           <input placeholder="Ehliyet Seri No" value={form.licenseNumber} onChange={(e) => setForm({ ...form, licenseNumber: e.target.value })} className="bg-[var(--bg)] border border-[var(--line)] rounded-xl px-3 py-2 text-xs text-[var(--text)]" />
           <input type="date" title="Ehliyet Geçerlilik" value={form.licenseExpiresAt} onChange={(e) => setForm({ ...form, licenseExpiresAt: e.target.value })} className="bg-[var(--bg)] border border-[var(--line)] rounded-xl px-3 py-2 text-xs text-[var(--text)]" />
           <div className="md:col-span-3 flex justify-end gap-2">
-            <button type="button" onClick={() => setShowAdd(false)} className="px-4 py-1.5 rounded-full bg-[--muted-bg] text-xs text-[var(--text-2)] cursor-pointer">İptal</button>
+            <button type="button" onClick={() => setShowAdd(false)} className="px-4 py-1.5 rounded-full bg-[var(--muted-bg)] text-xs text-[var(--text-2)] cursor-pointer">İptal</button>
             <button type="submit" disabled={saving} className="px-5 py-1.5 rounded-full bg-[#1267E6] text-white text-xs font-semibold cursor-pointer">Kaydet</button>
           </div>
         </form>
       )}
 
-      <div className="bg-[white]/90 border border-[--line] rounded-[20px] overflow-hidden">
+      <div className="bg-white/90 border border-[var(--line)] rounded-[20px] overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="bg-[--page] border-b border-[--line] text-[11px] uppercase tracking-wider text-[var(--text-muted)]">
+              <tr className="bg-[var(--page)] border-b border-[var(--line)] text-[11px] uppercase tracking-wider text-[var(--text-muted)]">
                 <th className="py-3 px-4">Şoför</th>
                 <th className="py-3 px-4">TCKN &amp; Telefon (KVKK)</th>
                 <th className="py-3 px-4">Ehliyet &amp; Geçerlilik</th>
@@ -428,9 +428,9 @@ export function FleetDriversKvkkTab({
                 <th className="py-3 px-4">Uyum Durumu</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/[0.05] text-xs">
+            <tbody className="divide-y divide-[var(--line-soft)] text-xs">
               {drivers.map((d) => (
-                <tr key={d.id} className="hover:bg-[--page]">
+                <tr key={d.id} className="hover:bg-[var(--page)]">
                   <td className="py-3 px-4">
                     <div className="font-semibold text-[var(--text)]">{d.fullName}</div>
                     <div className="text-[11px] text-[var(--text-muted)] font-mono">{d.code}</div>
@@ -461,7 +461,7 @@ export function FleetDriversKvkkTab({
                         <ShieldAlert className="w-3 h-3" /> Belge Yenileme Uyarısı
                       </span>
                     ) : (
-                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-[--brand]/15 text-[#1267E6] border border-[--brand-line]">
+                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-[var(--brand)]/15 text-[#1267E6] border border-[var(--brand-line)]">
                         <ShieldCheck className="w-3 h-3" /> Geçerli
                       </span>
                     )}
@@ -551,7 +551,7 @@ export function FleetDocsAndPenaltiesTab({
 
   return (
     <div className="space-y-4">
-      <div className="bg-[white]/90 border border-[--line] rounded-[20px] p-4 flex flex-wrap items-center justify-between gap-3">
+      <div className="bg-white/90 border border-[var(--line)] rounded-[20px] p-4 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3 text-xs">
           <AlertTriangle className="w-4 h-4 text-[var(--warn)]" />
           <span className="text-[var(--text)] font-semibold">
@@ -562,7 +562,7 @@ export function FleetDocsAndPenaltiesTab({
           type="button"
           disabled={sendingAlerts}
           onClick={handleDispatchAlerts}
-          className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[var(--warn-soft)] hover:bg-amber-500/30 border border-[var(--warn-line)] text-amber-200 text-xs font-semibold cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[var(--warn-soft)] hover:bg-amber-500/30 border border-[var(--warn-line)] text-[var(--warn)] text-xs font-semibold cursor-pointer"
         >
           <BellRing className="w-3.5 h-3.5" />
           {sendingAlerts ? 'Gönderiliyor...' : 'Bildirim Merkezine Uyarı Gönder'}
@@ -570,7 +570,7 @@ export function FleetDocsAndPenaltiesTab({
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <form onSubmit={handleAddDoc} className="bg-[white]/90 border border-[--line] rounded-[20px] p-4 space-y-3">
+        <form onSubmit={handleAddDoc} className="bg-white/90 border border-[var(--line)] rounded-[20px] p-4 space-y-3">
           <div className="text-sm font-semibold text-[var(--text)] flex items-center gap-2">
             <FileCheck2 className="w-4 h-4 text-[#1267E6]" /> Yeni Belge / Sigorta / Muayene
           </div>
@@ -589,7 +589,7 @@ export function FleetDocsAndPenaltiesTab({
           </div>
         </form>
 
-        <form onSubmit={handleAddPenalty} className="bg-[white]/90 border border-[--line] rounded-[20px] p-4 space-y-3">
+        <form onSubmit={handleAddPenalty} className="bg-white/90 border border-[var(--line)] rounded-[20px] p-4 space-y-3">
           <div className="text-sm font-semibold text-[var(--text)] flex items-center gap-2">
             <CreditCard className="w-4 h-4 text-[var(--bad)]" /> Trafik Cezası Kaydet
           </div>
@@ -611,18 +611,18 @@ export function FleetDocsAndPenaltiesTab({
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <div className="bg-[white]/90 border border-[--line] rounded-[20px] p-4">
+        <div className="bg-white/90 border border-[var(--line)] rounded-[20px] p-4">
           <h4 className="text-sm font-semibold text-[var(--text)] mb-3 flex items-center gap-2"><FileText className="w-4 h-4 text-[#1267E6]" /> Araç Belgeleri ({documents.length})</h4>
           <div className="space-y-2 max-h-80 overflow-y-auto">
             {documents.map((doc) => (
-              <div key={doc.id} className="bg-[--page] border border-[var(--line-soft)] rounded-xl p-3 flex items-center justify-between text-xs">
+              <div key={doc.id} className="bg-[var(--page)] border border-[var(--line-soft)] rounded-xl p-3 flex items-center justify-between text-xs">
                 <div>
                   <div className="font-semibold text-[var(--text)]">{doc.plate} · {FLEET_DOCUMENT_TYPE_LABELS[doc.docType as FleetDocumentType] || doc.docType}</div>
                   <div className="text-[11px] text-[var(--text-muted)]">
                     {doc.documentNo || '—'} · Bitiş: {doc.expiresAt ? new Date(doc.expiresAt).toLocaleDateString('tr-TR') : '—'}
                   </div>
                 </div>
-                <span className={`px-2 py-0.5 rounded-full text-[10px] font-semibold border ${ doc.expiryStatus === 'EXPIRED' ? 'bg-[var(--bad-soft)] text-[var(--bad)] border-[var(--bad-line)]' : doc.expiryStatus === 'EXPIRING_SOON' ? 'bg-[var(--warn-soft)] text-[var(--warn)] border-[var(--warn-line)]' : 'bg-[--brand]/15 text-[#1267E6] border-[--brand-line]' }`}>
+                <span className={`px-2 py-0.5 rounded-full text-[10px] font-semibold border ${ doc.expiryStatus === 'EXPIRED' ? 'bg-[var(--bad-soft)] text-[var(--bad)] border-[var(--bad-line)]' : doc.expiryStatus === 'EXPIRING_SOON' ? 'bg-[var(--warn-soft)] text-[var(--warn)] border-[var(--warn-line)]' : 'bg-[var(--brand)]/15 text-[#1267E6] border-[var(--brand-line)]' }`}>
                   {doc.expiryStatus === 'EXPIRED' ? `${Math.abs(doc.daysRemaining)}g geçti` : doc.expiryStatus === 'EXPIRING_SOON' ? `${doc.daysRemaining}g kaldı` : 'Geçerli'}
                 </span>
               </div>
@@ -630,11 +630,11 @@ export function FleetDocsAndPenaltiesTab({
           </div>
         </div>
 
-        <div className="bg-[white]/90 border border-[--line] rounded-[20px] p-4">
+        <div className="bg-white/90 border border-[var(--line)] rounded-[20px] p-4">
           <h4 className="text-sm font-semibold text-[var(--text)] mb-3 flex items-center gap-2"><ShieldAlert className="w-4 h-4 text-[var(--bad)]" /> Trafik Cezaları ({penalties.length})</h4>
           <div className="space-y-2 max-h-80 overflow-y-auto">
             {penalties.map((p) => (
-              <div key={p.id} className="bg-[--page] border border-[var(--line-soft)] rounded-xl p-3 flex items-center justify-between text-xs">
+              <div key={p.id} className="bg-[var(--page)] border border-[var(--line-soft)] rounded-xl p-3 flex items-center justify-between text-xs">
                 <div>
                   <div className="font-semibold text-[var(--text)]">{p.plate} · <span className="font-mono text-[var(--text-muted)]">{p.penaltyNo}</span></div>
                   <div className="text-[11px] text-[var(--text-muted)]">{p.reason} {p.driverName ? `· ${p.driverName}` : ''}</div>

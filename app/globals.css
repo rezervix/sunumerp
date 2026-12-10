@@ -29,12 +29,15 @@
   --ok: #0B7A3E;
   --ok-soft: #E7F6EC;
   --ok-fill: #16A34A;
+  --ok-line: #B8E6C8;
   --warn: #9A5B00;
   --warn-soft: #FFF4DC;
   --warn-fill: #F5A524;
+  --warn-line: #F7D894;
   --bad: #C42B31;
   --bad-soft: #FDECEC;
   --bad-fill: #E5484D;
+  --bad-line: #F5C2C4;
 
   /* B3. Radius, Gölge, Blur ve Yüzey Token'ları */
   --radius: 1.25rem;
@@ -176,12 +179,15 @@
   --color-ok: var(--ok);
   --color-ok-soft: var(--ok-soft);
   --color-ok-fill: var(--ok-fill);
+  --color-ok-line: var(--ok-line);
   --color-warn: var(--warn);
   --color-warn-soft: var(--warn-soft);
   --color-warn-fill: var(--warn-fill);
+  --color-warn-line: var(--warn-line);
   --color-bad: var(--bad);
   --color-bad-soft: var(--bad-soft);
   --color-bad-fill: var(--bad-fill);
+  --color-bad-line: var(--bad-line);
 
   /* Grafik Token'ları */
   --color-chart-1: var(--chart-1);
@@ -435,7 +441,7 @@
   font-weight: 500;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #a1a1aa;
+  color: var(--text-muted);
 }
 
 @utility metric-label {
@@ -443,7 +449,7 @@
   font-weight: 500;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #a1a1aa;
+  color: var(--text-muted);
 }
 
 @utility kpi-value {
@@ -466,15 +472,15 @@
   font-size: 0.875rem;
   border-radius: 0.5rem;
   transition: background-color 150ms, color 150ms;
-  color: #a1a1aa;
+  color: var(--text-2);
   cursor: pointer;
   white-space: nowrap;
   overflow: hidden;
 }
 
 @utility sidebar-item-active {
-  background-color: rgba(255, 255, 255, 0.06);
-  color: #ffffff;
+  background-color: var(--brand-soft);
+  color: var(--brand);
   font-weight: 500;
 }
 
@@ -494,7 +500,7 @@
 }
 
 .dark ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(11, 27, 51, 0.14);
 }
 
 ::-webkit-scrollbar-thumb:hover {

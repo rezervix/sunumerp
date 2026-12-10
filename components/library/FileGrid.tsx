@@ -65,13 +65,13 @@ function formatDate(date: string) {
 
 function getFileIcon(mimeType: string, size = 24) {
   const cls = `shrink-0`
-  if (mimeType.startsWith("image/")) return <Image size={size} className={cn(cls, "text-blue-400")} />
+  if (mimeType.startsWith("image/")) return <Image size={size} className={cn(cls, "text-[var(--brand)]")} />
   if (mimeType.startsWith("video/")) return <Video size={size} className={cn(cls, "text-[var(--brand)]")} />
   if (mimeType.startsWith("audio/")) return <Music size={size} className={cn(cls, "text-[var(--brand)]")} />
   if (mimeType.includes("zip") || mimeType.includes("rar") || mimeType.includes("7z"))
-    return <Archive size={size} className={cn(cls, "text-yellow-400")} />
+    return <Archive size={size} className={cn(cls, "text-[var(--warn)]")} />
   if (mimeType.includes("pdf") || mimeType.includes("word") || mimeType.includes("sheet") || mimeType.includes("presentation"))
-    return <FileText size={size} className={cn(cls, "text-red-400")} />
+    return <FileText size={size} className={cn(cls, "text-[var(--bad)]")} />
   return <File size={size} className={cn(cls, "text-muted-foreground")} />
 }
 
@@ -232,7 +232,7 @@ export function FileGrid({
               size={14}
               className={cn(
                 "transition-colors",
-                file.isStarred ? "text-yellow-400 fill-yellow-400" : "text-muted-foreground"
+                file.isStarred ? "text-[var(--warn)] fill-yellow-400" : "text-muted-foreground"
               )}
             />
           </button>
@@ -387,7 +387,7 @@ export function FileGrid({
             onClick={() => handleStar(file)}
             className="size-7 rounded-lg flex items-center justify-center hover:bg-muted text-muted-foreground"
           >
-            <Star size={14} className={cn(file.isStarred && "text-yellow-400 fill-yellow-400")} />
+            <Star size={14} className={cn(file.isStarred && "text-[var(--warn)] fill-yellow-400")} />
           </button>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
@@ -434,7 +434,7 @@ export function FileGrid({
             </div>
           </div>
           {folder.isStarred && (
-            <Star size={10} className="absolute top-2 right-2 text-yellow-400 fill-yellow-400" />
+            <Star size={10} className="absolute top-2 right-2 text-[var(--warn)] fill-yellow-400" />
           )}
         </div>
       )

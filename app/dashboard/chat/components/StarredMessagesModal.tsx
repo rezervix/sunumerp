@@ -90,7 +90,7 @@ export function StarredMessagesModal({
                           {msg.fromUser?.fullName.slice(0, 2).toUpperCase()}
                         </AvatarFallback>
                       </Avatar>
-                      <span className="text-xs font-bold text-gray-800 (--text-2)]">
+                      <span className="text-xs font-bold text-gray-800">
                         {msg.fromUser?.fullName}
                       </span>
                     </div>
@@ -103,7 +103,7 @@ export function StarredMessagesModal({
                     </button>
                   </div>
 
-                  <div className="text-xs text-gray-650 (--text-2)] leading-relaxed whitespace-pre-wrap pl-8">
+                  <div className="text-xs text-gray-650 leading-relaxed whitespace-pre-wrap pl-8">
                     {isImage ? (
                       <div className="flex items-center gap-2 mt-1">
                         <span className="material-symbols-outlined text-[16px]">image</span>
@@ -126,7 +126,7 @@ export function StarredMessagesModal({
         <div className="flex justify-end pt-3 border-t border-[var(--line-soft)]">
           <button
             onClick={onClose}
-            className="px-5 py-2 rounded-xl text-sm font-semibold bg-[var(--muted-bg)] text-gray-600 (--text-2)] hover:bg-gray-100 :bg-[var(--muted-bg)]"
+            className="px-5 py-2 rounded-xl text-sm font-semibold bg-[var(--muted-bg)] text-gray-600 hover:bg-gray-100"
           >
             Kapat
           </button>

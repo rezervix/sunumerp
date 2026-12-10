@@ -274,19 +274,19 @@ export function ProductionShopFloorTerminal() {
   }
 
   return (
-    <div className="min-h-[85vh] flex flex-col bg-[var(--bg)] text-[var(--text)] rounded-3xl border border-[--line] p-4 md:p-6 select-none">
+    <div className="min-h-[85vh] flex flex-col bg-[var(--bg)] text-[var(--text)] rounded-3xl border border-[var(--line)] p-4 md:p-6 select-none">
       {/* ── ÜST BAR: İSTASYON, OPERATÖR, SAAT & EYLEMLER ── */}
-      <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[--line]">
+      <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[var(--line)]">
         <div className="flex items-center gap-3">
-          <div className="w-12 h-12 rounded-2xl bg-[--brand]/20 border border-[--brand-line] flex items-center justify-center text-[--brand]">
+          <div className="w-12 h-12 rounded-2xl bg-[var(--brand)]/20 border border-[var(--brand-line)] flex items-center justify-center text-[var(--brand)]">
             <Cpu className="w-6 h-6 animate-pulse" />
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-xs uppercase tracking-wider font-semibold text-[--brand]">
+              <span className="text-xs uppercase tracking-wider font-semibold text-[var(--brand)]">
                 Atölye İcra Terminali (SFC)
               </span>
-              <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-mono bg-[--brand]/10 text-[--brand] border border-[--brand-line]">
+              <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-mono bg-[var(--brand)]/10 text-[var(--brand)] border border-[var(--brand-line)]">
                 CANLI
               </span>
             </div>
@@ -303,10 +303,10 @@ export function ProductionShopFloorTerminal() {
               value={selectedWorkCenterId}
               onValueChange={(val) => setSelectedWorkCenterId(val)}
             >
-              <SelectTrigger className="bg-[var(--bg)] border-[--line] h-11 text-sm font-medium">
+              <SelectTrigger className="bg-[var(--bg)] border-[var(--line)] h-11 text-sm font-medium">
                 <SelectValue placeholder="İş İstasyonu Seçin" />
               </SelectTrigger>
-              <SelectContent className="bg-[var(--bg)] border-[--line] text-[var(--text)]">
+              <SelectContent className="bg-[var(--bg)] border-[var(--line)] text-[var(--text)]">
                 {workCenters.map((wc) => (
                   <SelectItem key={wc.id} value={wc.id}>
                     {wc.code} - {wc.name}
@@ -318,9 +318,9 @@ export function ProductionShopFloorTerminal() {
 
           <button
             onClick={() => setIsPinModalOpen(true)}
-            className="flex items-center gap-2 px-3 py-2 rounded-xl bg-[var(--bg)] border border-[--line] hover:border-[--brand-line] transition-colors"
+            className="flex items-center gap-2 px-3 py-2 rounded-xl bg-[var(--bg)] border border-[var(--line)] hover:border-[var(--brand-line)] transition-colors"
           >
-            <div className="w-7 h-7 rounded-lg bg-[--brand]/10 flex items-center justify-center text-[--brand]">
+            <div className="w-7 h-7 rounded-lg bg-[var(--brand)]/10 flex items-center justify-center text-[var(--brand)]">
               <User className="w-4 h-4" />
             </div>
             <div className="text-left hidden sm:block">
@@ -334,16 +334,16 @@ export function ProductionShopFloorTerminal() {
             size="icon"
             onClick={fetchTerminalData}
             disabled={loading}
-            className="h-11 w-11 border-[--line] bg-[var(--bg)] hover:bg-[var(--muted-bg)]"
+            className="h-11 w-11 border-[var(--line)] bg-[var(--bg)] hover:bg-[var(--muted-bg)]"
           >
-            <RefreshCw className={`w-4 h-4 ${loading ? "animate-spin text-[--brand]" : ""}`} />
+            <RefreshCw className={`w-4 h-4 ${loading ? "animate-spin text-[var(--brand)]" : ""}`} />
           </Button>
 
           <Button
             variant="outline"
             size="icon"
             onClick={toggleFullscreen}
-            className="h-11 w-11 border-[--line] bg-[var(--bg)] hover:bg-[var(--muted-bg)]"
+            className="h-11 w-11 border-[var(--line)] bg-[var(--bg)] hover:bg-[var(--muted-bg)]"
           >
             {isFullscreen ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
           </Button>
@@ -353,19 +353,19 @@ export function ProductionShopFloorTerminal() {
       {/* ── BARKOD / QR OKUYUCU HIZLI GİRİŞ ÇUBUĞU ── */}
       <form onSubmit={handleBarcodeSubmit} className="my-4 flex items-center gap-2">
         <div className="relative flex-1">
-          <Barcode className="absolute left-4 top-1/2 -translate-y-1/2 w-6 h-6 text-[--brand]" />
+          <Barcode className="absolute left-4 top-1/2 -translate-y-1/2 w-6 h-6 text-[var(--brand)]" />
           <Input
             ref={barcodeInputRef}
             type="text"
             value={barcodeInput}
             onChange={(e) => setBarcodeInput(e.target.value)}
             placeholder="İş Emri veya Malzeme Barkodu Okutun (veya girip Enter'a basın)..."
-            className="pl-13 h-14 bg-[var(--bg)] border-[--brand-line] text-base md:text-lg font-mono focus-visible:ring-[--brand]"
+            className="pl-13 h-14 bg-[var(--bg)] border-[var(--brand-line)] text-base md:text-lg font-mono focus-visible:ring-[var(--brand)]"
           />
         </div>
         <Button
           type="submit"
-          className="h-14 px-6 bg-[--brand] hover:bg-[--brand] text-[var(--text)] font-semibold text-base rounded-xl"
+          className="h-14 px-6 bg-[var(--brand)] hover:bg-[var(--brand)] text-white font-semibold text-base rounded-xl"
         >
           <QrCode className="w-5 h-5 mr-2" />
           OKUT
@@ -378,7 +378,7 @@ export function ProductionShopFloorTerminal() {
         <div className="lg:col-span-2 space-y-4">
           <div className="flex items-center justify-between">
             <h2 className="text-sm font-semibold tracking-wider uppercase text-[var(--text-muted)] flex items-center gap-2">
-              <Layers className="w-4 h-4 text-[--brand]" />
+              <Layers className="w-4 h-4 text-[var(--brand)]" />
               Aktif & Bekleyen Operasyonlar ({terminalData?.activeOperations?.length || 0})
             </h2>
             <span className="text-xs text-[var(--text-muted)]">Öncelik & Sıraya Göre Sıralı</span>
@@ -402,7 +402,7 @@ export function ProductionShopFloorTerminal() {
                   <motion.div
                     key={op.id}
                     layout
-                    className={`p-5 rounded-2xl border transition-all ${ isRunning ? "bg-[--brand-soft] border-[--brand-line] shadow-lg shadow-sm" : isPaused ? "bg-amber-950/20 border-[var(--warn-line)]" : "bg-[var(--bg)]/70 border-[--line]" }`}
+                    className={`p-5 rounded-2xl border transition-all ${ isRunning ? "bg-[var(--brand-soft)] border-[var(--brand-line)] shadow-lg shadow-sm" : isPaused ? "bg-amber-950/20 border-[var(--warn-line)]" : "bg-[var(--bg)]/70 border-[var(--line)]" }`}
                   >
                     <div className="flex flex-wrap items-start justify-between gap-3">
                       <div>
@@ -410,11 +410,11 @@ export function ProductionShopFloorTerminal() {
                           <span className="font-mono text-xs px-2 py-0.5 rounded bg-[var(--muted-bg)] font-bold text-[var(--text)]">
                             #{op.operationNumber}
                           </span>
-                          <span className="font-mono text-xs text-[--brand]">
+                          <span className="font-mono text-xs text-[var(--brand)]">
                             {op.workOrder?.workOrderNumber}
                           </span>
                           <span
-                            className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${ isRunning ? "bg-[--brand]/20 text-[--brand] border border-[--brand-line]" : isPaused ? "bg-[var(--warn-soft)] text-[var(--warn)] border border-[var(--warn-line)]" : "bg-[var(--muted-bg)]/50 text-[var(--text-2)]" }`}
+                            className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${ isRunning ? "bg-[var(--brand)]/20 text-[var(--brand)] border border-[var(--brand-line)]" : isPaused ? "bg-[var(--warn-soft)] text-[var(--warn)] border border-[var(--warn-line)]" : "bg-[var(--muted-bg)]/50 text-[var(--text-2)]" }`}
                           >
                             {isRunning ? "DEVAM EDİYOR" : isPaused ? "DURAKLATILDI (DURUŞTA)" : "BEKLİYOR"}
                           </span>
@@ -432,10 +432,10 @@ export function ProductionShopFloorTerminal() {
                       <div className="text-right">
                         <p className="text-xs text-[var(--text-muted)]">Üretilen / Planlanan</p>
                         <p className="text-xl font-mono font-bold text-[var(--text)]">
-                          <span className="text-[--brand]">{op.producedQuantity}</span> / {op.plannedQuantity} {op.workOrder?.unit || "ADET"}
+                          <span className="text-[var(--brand)]">{op.producedQuantity}</span> / {op.plannedQuantity} {op.workOrder?.unit || "ADET"}
                         </p>
                         {op.scrapQuantity > 0 && (
-                          <p className="text-xs text-red-400 flex items-center justify-end gap-1 font-mono">
+                          <p className="text-xs text-[var(--bad)] flex items-center justify-end gap-1 font-mono">
                             <Flame className="w-3 h-3" /> Hurda: {op.scrapQuantity}
                           </p>
                         )}
@@ -451,11 +451,11 @@ export function ProductionShopFloorTerminal() {
                     )}
 
                     {/* EYLEM BUTONLARI - DOKUNMATİK DEV BOYUT */}
-                    <div className="mt-4 pt-3 border-t border-[--line] flex flex-wrap items-center gap-3">
+                    <div className="mt-4 pt-3 border-t border-[var(--line)] flex flex-wrap items-center gap-3">
                       {isPending && (
                         <Button
                           onClick={() => handleStartOperation(op.id)}
-                          className="h-12 px-6 bg-[--brand] hover:bg-[--brand] text-[var(--text)] font-bold text-sm rounded-xl flex-1 shadow-md shadow-sm"
+                          className="h-12 px-6 bg-[var(--brand)] hover:bg-[var(--brand)] text-white font-bold text-sm rounded-xl flex-1 shadow-md shadow-sm"
                         >
                           <Play className="w-5 h-5 mr-2" />
                           BAŞLAT
@@ -481,7 +481,7 @@ export function ProductionShopFloorTerminal() {
                               setProducedQty(String(Math.max(0, op.plannedQuantity - op.producedQuantity)))
                               setCompleteModalOpen(true)
                             }}
-                            className="h-12 px-6 bg-blue-600 hover:bg-blue-500 text-[var(--text)] font-bold text-sm rounded-xl flex-1 shadow-md shadow-blue-900/30"
+                            className="h-12 px-6 bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm rounded-xl flex-1 shadow-md shadow-blue-900/30"
                           >
                             <CheckCircle2 className="w-5 h-5 mr-2" />
                             İŞİ BİTİR / ÜRETİM GİRİŞİ
@@ -492,7 +492,7 @@ export function ProductionShopFloorTerminal() {
                       {isPaused && (
                         <Button
                           onClick={() => handleResumeOperation(op.id)}
-                          className="h-12 px-6 bg-[--brand] hover:bg-[--brand] text-[var(--text)] font-bold text-sm rounded-xl flex-1"
+                          className="h-12 px-6 bg-[var(--brand)] hover:bg-[var(--brand)] text-white font-bold text-sm rounded-xl flex-1"
                         >
                           <Play className="w-5 h-5 mr-2" />
                           DURUŞU BİTİR & DEVAM ET
@@ -508,7 +508,7 @@ export function ProductionShopFloorTerminal() {
 
         {/* Sağ Kolon: IoT Canlı Akışı & İstasyon Metrikleri */}
         <div className="space-y-4">
-          <div className="p-5 rounded-2xl bg-[var(--bg)] border border-[--line] space-y-4">
+          <div className="p-5 rounded-2xl bg-[var(--bg)] border border-[var(--line)] space-y-4">
             <h3 className="text-xs uppercase tracking-wider font-semibold text-[var(--text-muted)] flex items-center gap-2">
               <Cpu className="w-4 h-4 text-[var(--brand)]" />
               İstasyon Durumu & Canlı Veri (IoT)
@@ -521,7 +521,7 @@ export function ProductionShopFloorTerminal() {
               </div>
               <div className="p-3 rounded-xl bg-[var(--muted-bg)] border border-[var(--line-soft)]">
                 <p className="text-[10px] text-[var(--text-muted)] uppercase">Aktif Operatör</p>
-                <p className="text-sm font-semibold text-[--brand] mt-1 truncate">{operatorName}</p>
+                <p className="text-sm font-semibold text-[var(--brand)] mt-1 truncate">{operatorName}</p>
               </div>
             </div>
 
@@ -558,8 +558,8 @@ export function ProductionShopFloorTerminal() {
             </div>
           </div>
 
-          <div className="p-4 rounded-2xl bg-[--brand-soft] border border-[--brand-line] text-xs text-[var(--text-2)] space-y-2">
-            <div className="flex items-center gap-2 text-[--brand] font-semibold">
+          <div className="p-4 rounded-2xl bg-[var(--brand-soft)] border border-[var(--brand-line)] text-xs text-[var(--text-2)] space-y-2">
+            <div className="flex items-center gap-2 text-[var(--brand)] font-semibold">
               <Boxes className="w-4 h-4" />
               <span>Geri Yıkama (Backflush) Entegrasyonu</span>
             </div>
@@ -572,7 +572,7 @@ export function ProductionShopFloorTerminal() {
 
       {/* ── MODAL: OPERATÖR PIN DOĞRULAMA ── */}
       <Dialog open={isPinModalOpen} onOpenChange={setIsPinModalOpen}>
-        <DialogContent className="bg-[var(--bg)] border-[--line] text-[var(--text)] sm:max-w-md">
+        <DialogContent className="bg-[var(--bg)] border-[var(--line)] text-[var(--text)] sm:max-w-md">
           <DialogHeader>
             <DialogTitle>Operatör Hızlı Girişi (PIN / Kart)</DialogTitle>
             <DialogDescription className="text-[var(--text-muted)]">
@@ -587,7 +587,7 @@ export function ProductionShopFloorTerminal() {
               value={enteredPin}
               onChange={(e) => setEnteredPin(e.target.value)}
               placeholder="PIN Giriniz..."
-              className="h-14 text-center text-2xl font-mono tracking-widest bg-[var(--bg)] border-[--line]"
+              className="h-14 text-center text-2xl font-mono tracking-widest bg-[var(--bg)] border-[var(--line)]"
               autoFocus
             />
 
@@ -603,7 +603,7 @@ export function ProductionShopFloorTerminal() {
                     else if (key === "Giriş") handlePinSubmit()
                     else setEnteredPin((prev) => (prev.length < 6 ? prev + key : prev))
                   }}
-                  className="h-12 text-lg font-bold bg-[var(--bg)] border-[--line] hover:bg-[var(--muted-bg)]"
+                  className="h-12 text-lg font-bold bg-[var(--bg)] border-[var(--line)] hover:bg-[var(--muted-bg)]"
                 >
                   {key}
                 </Button>
@@ -615,7 +615,7 @@ export function ProductionShopFloorTerminal() {
 
       {/* ── MODAL: DURUŞ BİLDİRİMİ ── */}
       <Dialog open={stoppageModalOpen} onOpenChange={setStoppageModalOpen}>
-        <DialogContent className="bg-[var(--bg)] border-[--line] text-[var(--text)] sm:max-w-lg">
+        <DialogContent className="bg-[var(--bg)] border-[var(--line)] text-[var(--text)] sm:max-w-lg">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2 text-[var(--warn)]">
               <AlertTriangle className="w-5 h-5" />
@@ -630,10 +630,10 @@ export function ProductionShopFloorTerminal() {
             <div>
               <Label className="text-xs text-[var(--text-2)]">Duruş Nedeni Kodu</Label>
               <Select value={stoppageReason} onValueChange={setStoppageReason}>
-                <SelectTrigger className="bg-[var(--bg)] border-[--line] mt-1">
+                <SelectTrigger className="bg-[var(--bg)] border-[var(--line)] mt-1">
                   <SelectValue />
                 </SelectTrigger>
-                <SelectContent className="bg-[var(--bg)] border-[--line] text-[var(--text)]">
+                <SelectContent className="bg-[var(--bg)] border-[var(--line)] text-[var(--text)]">
                   <SelectItem value="ARIZA">Makine / Ekipman Arızası</SelectItem>
                   <SelectItem value="AYAR">Ayar & Setup (Kalıp Değişimi)</SelectItem>
                   <SelectItem value="MALZEME_YOK">Hammadde / Malzeme Eksikliği</SelectItem>
@@ -652,7 +652,7 @@ export function ProductionShopFloorTerminal() {
                 value={stoppageNotes}
                 onChange={(e) => setStoppageNotes(e.target.value)}
                 placeholder="Örn: 2 no'lu enjeksiyon valfi sıkıştı..."
-                className="bg-[var(--bg)] border-[--line] mt-1"
+                className="bg-[var(--bg)] border-[var(--line)] mt-1"
               />
             </div>
           </div>
@@ -661,7 +661,7 @@ export function ProductionShopFloorTerminal() {
             <Button
               variant="outline"
               onClick={() => setStoppageModalOpen(false)}
-              className="border-[--line]"
+              className="border-[var(--line)]"
             >
               Vazgeç
             </Button>
@@ -677,9 +677,9 @@ export function ProductionShopFloorTerminal() {
 
       {/* ── MODAL: İŞİ TAMAMLA & ÜRETİM ÇIKTISI ── */}
       <Dialog open={completeModalOpen} onOpenChange={setCompleteModalOpen}>
-        <DialogContent className="bg-[var(--bg)] border-[--line] text-[var(--text)] sm:max-w-lg">
+        <DialogContent className="bg-[var(--bg)] border-[var(--line)] text-[var(--text)] sm:max-w-lg">
           <DialogHeader>
-            <DialogTitle className="flex items-center gap-2 text-blue-400">
+            <DialogTitle className="flex items-center gap-2 text-[var(--brand)]">
               <CheckCircle2 className="w-5 h-5" />
               Operasyon Çıktı & Hurda Bildirimi
             </DialogTitle>
@@ -698,7 +698,7 @@ export function ProductionShopFloorTerminal() {
                   step="any"
                   value={producedQty}
                   onChange={(e) => setProducedQty(e.target.value)}
-                  className="bg-[var(--bg)] border-[--line] mt-1 text-lg font-mono font-bold"
+                  className="bg-[var(--bg)] border-[var(--line)] mt-1 text-lg font-mono font-bold"
                 />
               </div>
 
@@ -710,7 +710,7 @@ export function ProductionShopFloorTerminal() {
                   step="any"
                   value={scrapQty}
                   onChange={(e) => setScrapQty(e.target.value)}
-                  className="bg-[var(--bg)] border-[--line] mt-1 text-lg font-mono font-bold text-red-400"
+                  className="bg-[var(--bg)] border-[var(--line)] mt-1 text-lg font-mono font-bold text-[var(--bad)]"
                 />
               </div>
             </div>
@@ -719,10 +719,10 @@ export function ProductionShopFloorTerminal() {
               <div>
                 <Label className="text-xs text-[var(--text-2)]">Hurda Nedeni</Label>
                 <Select value={scrapReason} onValueChange={setScrapReason}>
-                  <SelectTrigger className="bg-[var(--bg)] border-[--line] mt-1">
+                  <SelectTrigger className="bg-[var(--bg)] border-[var(--line)] mt-1">
                     <SelectValue />
                   </SelectTrigger>
-                  <SelectContent className="bg-[var(--bg)] border-[--line] text-[var(--text)]">
+                  <SelectContent className="bg-[var(--bg)] border-[var(--line)] text-[var(--text)]">
                     <SelectItem value="HAMMADDE_HATASI">Hammadde Bozuk / Kusurlu</SelectItem>
                     <SelectItem value="OPERATOR_HATASI">Operatör Hatası</SelectItem>
                     <SelectItem value="MAKINE_HATASI">Makine / Donanım Arızası</SelectItem>
@@ -734,7 +734,7 @@ export function ProductionShopFloorTerminal() {
               </div>
             )}
 
-            <div className="grid grid-cols-2 gap-3 pt-2 border-t border-[--line]">
+            <div className="grid grid-cols-2 gap-3 pt-2 border-t border-[var(--line)]">
               <div>
                 <Label className="text-xs text-[var(--text-2)]">Fiili Makine Süresi (Dakika)</Label>
                 <Input
@@ -743,7 +743,7 @@ export function ProductionShopFloorTerminal() {
                   value={actualMachineMinutes}
                   onChange={(e) => setActualMachineMinutes(e.target.value)}
                   placeholder="Boşsa tahmini alınır"
-                  className="bg-[var(--bg)] border-[--line] mt-1 font-mono"
+                  className="bg-[var(--bg)] border-[var(--line)] mt-1 font-mono"
                 />
               </div>
 
@@ -755,7 +755,7 @@ export function ProductionShopFloorTerminal() {
                   value={actualLaborMinutes}
                   onChange={(e) => setActualLaborMinutes(e.target.value)}
                   placeholder="Boşsa tahmini alınır"
-                  className="bg-[var(--bg)] border-[--line] mt-1 font-mono"
+                  className="bg-[var(--bg)] border-[var(--line)] mt-1 font-mono"
                 />
               </div>
             </div>
@@ -765,13 +765,13 @@ export function ProductionShopFloorTerminal() {
             <Button
               variant="outline"
               onClick={() => setCompleteModalOpen(false)}
-              className="border-[--line]"
+              className="border-[var(--line)]"
             >
               Vazgeç
             </Button>
             <Button
               onClick={handleCompleteOperation}
-              className="bg-blue-600 hover:bg-blue-500 text-[var(--text)] font-bold"
+              className="bg-blue-600 hover:bg-blue-500 text-white font-bold"
             >
               Onayla ve Tamamla
             </Button>

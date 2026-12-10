@@ -209,7 +209,7 @@ export function TourPackagesAndCalendarTab({
           <button
             type="button"
             onClick={() => setShowForm((v) => !v)}
-            className="flex items-center gap-1.5 rounded-lg bg-[var(--brand)] px-3 py-1.5 text-xs font-semibold text-[var(--text)] hover:bg-[--brand-hover]"
+            className="flex items-center gap-1.5 rounded-lg bg-[var(--brand)] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[var(--brand-hover)]"
           >
             <Plus className="h-3.5 w-3.5" /> Yeni Tur Planla
           </button>
@@ -219,7 +219,7 @@ export function TourPackagesAndCalendarTab({
       {showForm && (
         <form
           onSubmit={handleSaveTour}
-          className="grid grid-cols-1 gap-3 rounded-xl border border-[--brand]/35 bg-[var(--bg)] shadow-sm p-4 md:grid-cols-4"
+          className="grid grid-cols-1 gap-3 rounded-xl border border-[var(--brand)]/35 bg-[var(--bg)] shadow-sm p-4 md:grid-cols-4"
         >
           <div className="md:col-span-4 flex items-center justify-between">
             <h4 className="text-sm font-semibold text-[var(--brand)]">
@@ -384,7 +384,7 @@ export function TourPackagesAndCalendarTab({
               <select
                 value={hotelAllotmentId}
                 onChange={(e) => setHotelAllotmentId(e.target.value)}
-                className="w-full rounded-lg border border-[--brand]/35 bg-[var(--bg)] px-2.5 py-2 text-xs text-[var(--text)]"
+                className="w-full rounded-lg border border-[var(--brand)]/35 bg-[var(--bg)] px-2.5 py-2 text-xs text-[var(--text)]"
               >
                 <option value="">Otel kontenjanı seç (opsiyonel)...</option>
                 {hotelAllotments.map((al) => (
@@ -407,7 +407,7 @@ export function TourPackagesAndCalendarTab({
             <button
               type="submit"
               disabled={busy}
-              className="rounded-lg bg-[var(--brand)] px-4 py-2 text-xs font-semibold text-[var(--text)] hover:bg-[--brand-hover]"
+              className="rounded-lg bg-[var(--brand)] px-4 py-2 text-xs font-semibold text-white hover:bg-[var(--brand-hover)]"
             >
               {busy ? 'Çakışmalar Kontrol Ediliyor...' : 'Turu Kaydet'}
             </button>
@@ -437,11 +437,11 @@ export function TourPackagesAndCalendarTab({
                       <span className="font-mono text-xs font-semibold text-[var(--brand)]">
                         {t.code}
                       </span>
-                      <span className="rounded bg-[--muted-bg] px-1.5 py-0.5 text-[10px] text-[var(--text-2)]">
+                      <span className="rounded bg-[var(--muted-bg)] px-1.5 py-0.5 text-[10px] text-[var(--text-2)]">
                         {TOUR_TYPE_LABELS[t.tourType as TourType] || t.tourType} ({t.durationDays} Gün)
                       </span>
                       {t.hotelAllotmentId && (
-                        <span className="inline-flex items-center gap-1 rounded bg-sky-500/15 px-1.5 py-0.5 text-[10px] text-sky-300">
+                        <span className="inline-flex items-center gap-1 rounded bg-sky-500/15 px-1.5 py-0.5 text-[10px] text-[var(--brand)]">
                           <Building2 className="h-3 w-3" /> Otel & KBS Bağlı
                         </span>
                       )}
@@ -454,7 +454,7 @@ export function TourPackagesAndCalendarTab({
                   </div>
 
                   <span
-                    className={`shrink-0 rounded-full border px-2.5 py-0.5 text-[10px] font-medium ${ TOUR_STATUS_BADGES[t.status as TourStatus] || 'border-[--line] text-[var(--text-2)]' }`}
+                    className={`shrink-0 rounded-full border px-2.5 py-0.5 text-[10px] font-medium ${ TOUR_STATUS_BADGES[t.status as TourStatus] || 'border-[var(--line)] text-[var(--text-2)]' }`}
                   >
                     {TOUR_STATUS_LABELS[t.status as TourStatus] || t.status}
                   </span>
@@ -473,7 +473,7 @@ export function TourPackagesAndCalendarTab({
                       {Number(t.adultPriceTry).toLocaleString('tr-TR')} ₺
                     </span>
                   </div>
-                  <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/[0.08]">
+                  <div className="h-1.5 w-full overflow-hidden rounded-full bg-[var(--muted-bg)]">
                     <div
                       className={`h-full rounded-full ${ occPct >= 95 ? 'bg-amber-400' : belowMin ? 'bg-rose-400' : 'bg-[var(--brand)]' }`}
                       style={{ width: `${occPct}%` }}
@@ -516,19 +516,19 @@ export function TourPackagesAndCalendarTab({
                 )}
               </div>
 
-              <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[--line] pt-3">
+              <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--line)] pt-3">
                 <div className="flex flex-wrap gap-1.5">
                   <button
                     type="button"
                     onClick={() => onFocusTour(t.id, 'seat_map')}
-                    className="rounded-md bg-[--brand]/15 px-2.5 py-1 text-[11px] font-medium text-[var(--brand)] hover:bg-[--brand]/30"
+                    className="rounded-md bg-[var(--brand)]/15 px-2.5 py-1 text-[11px] font-medium text-[var(--brand)] hover:bg-[var(--brand)]/30"
                   >
                     Koltuk & Duraklar
                   </button>
                   <button
                     type="button"
                     onClick={() => onFocusTour(t.id, 'bookings')}
-                    className="rounded-md bg-sky-500/15 px-2.5 py-1 text-[11px] font-medium text-sky-300 hover:bg-sky-500/30"
+                    className="rounded-md bg-sky-500/15 px-2.5 py-1 text-[11px] font-medium text-[var(--brand)] hover:bg-sky-500/30"
                   >
                     Manifesto & Rezervasyon
                   </button>
@@ -720,8 +720,8 @@ export function TourSeatMapAndStopsTab({
                 </p>
               </div>
               <div className="flex gap-1.5 text-[10px]">
-                <span className="rounded bg-[--brand]/15 px-2 py-0.5 text-[var(--brand)]">Boş</span>
-                <span className="rounded bg-sky-500/20 px-2 py-0.5 text-sky-300">Erkek (E)</span>
+                <span className="rounded bg-[var(--brand)]/15 px-2 py-0.5 text-[var(--brand)]">Boş</span>
+                <span className="rounded bg-sky-500/20 px-2 py-0.5 text-[var(--brand)]">Erkek (E)</span>
                 <span className="rounded bg-[var(--brand-soft)]/20 px-2 py-0.5 text-[var(--brand)]">Kadın (K)</span>
               </div>
             </div>
@@ -746,7 +746,7 @@ export function TourSeatMapAndStopsTab({
 
             {/* Koltuk Sıraları */}
             <div className="space-y-2 rounded-xl border border-[var(--line)] bg-[var(--bg)] p-3">
-              <div className="mb-2 flex justify-between border-b border-[--line] pb-1.5 text-[10px] text-[var(--text-muted)]">
+              <div className="mb-2 flex justify-between border-b border-[var(--line)] pb-1.5 text-[10px] text-[var(--text-muted)]">
                 <span>ŞOFÖR / KAPTAN</span>
                 <span>ÖN KAPI / REHBER</span>
               </div>
@@ -760,10 +760,10 @@ export function TourSeatMapAndStopsTab({
                       {leftSeats.map((slot) => {
                         const pax = paxBySeat.get(slot.seatNumber);
                         const cls = !pax
-                          ? 'border-[--brand-line] bg-[--brand]/10 text-[var(--brand)] hover:bg-[--brand]/25'
+                          ? 'border-[var(--brand-line)] bg-[var(--brand)]/10 text-[var(--brand)] hover:bg-[var(--brand)]/25'
                           : pax.gender === 'F'
                             ? 'border-[var(--brand-line)]/40 bg-[var(--brand-soft)]/20 text-[var(--brand)]'
-                            : 'border-sky-500/40 bg-sky-500/20 text-sky-200';
+                            : 'border-sky-500/40 bg-sky-500/20 text-[var(--brand)]';
                         return (
                           <button
                             key={slot.seatNumber}
@@ -788,10 +788,10 @@ export function TourSeatMapAndStopsTab({
                       {rightSeats.map((slot) => {
                         const pax = paxBySeat.get(slot.seatNumber);
                         const cls = !pax
-                          ? 'border-[--brand-line] bg-[--brand]/10 text-[var(--brand)] hover:bg-[--brand]/25'
+                          ? 'border-[var(--brand-line)] bg-[var(--brand)]/10 text-[var(--brand)] hover:bg-[var(--brand)]/25'
                           : pax.gender === 'F'
                             ? 'border-[var(--brand-line)]/40 bg-[var(--brand-soft)]/20 text-[var(--brand)]'
-                            : 'border-sky-500/40 bg-sky-500/20 text-sky-200';
+                            : 'border-sky-500/40 bg-sky-500/20 text-[var(--brand)]';
                         return (
                           <button
                             key={slot.seatNumber}
@@ -828,7 +828,7 @@ export function TourSeatMapAndStopsTab({
                     {tour.estimatedDistanceKm || tour.routeEstimate?.estimatedDistanceKm || 0} km (tahmini)
                   </strong>{' '}
                   · Tahmini Süre:{' '}
-                  <strong className="text-sky-300">
+                  <strong className="text-[var(--brand)]">
                     {tour.estimatedDurationMinutes || tour.routeEstimate?.estimatedDurationMinutes || 0} dk (tahmini)
                   </strong>
                 </p>
@@ -858,16 +858,16 @@ export function TourSeatMapAndStopsTab({
                     className="flex items-center justify-between rounded-lg border border-[var(--line)] bg-[var(--bg)] px-3 py-2 text-xs"
                   >
                     <div className="flex items-center gap-2">
-                      <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[--brand]/20 font-mono text-[10px] font-bold text-[var(--brand)]">
+                      <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[var(--brand)]/20 font-mono text-[10px] font-bold text-[var(--brand)]">
                         {s.sequenceNo}
                       </span>
                       <div>
-                        <span className="font-mono font-semibold text-sky-300">{s.pickupTime}</span>{' '}
+                        <span className="font-mono font-semibold text-[var(--brand)]">{s.pickupTime}</span>{' '}
                         <span className="font-medium text-[var(--text)]">{s.stopName}</span>{' '}
                         <span className="text-[var(--text-muted)]">({s.district || '-'})</span>
                       </div>
                     </div>
-                    <span className="rounded bg-[--muted-bg] px-2 py-0.5 text-[10px] text-[var(--text-2)]">
+                    <span className="rounded bg-[var(--muted-bg)] px-2 py-0.5 text-[10px] text-[var(--text-2)]">
                       {paxAtStop} yolcu
                     </span>
                   </div>
@@ -875,7 +875,7 @@ export function TourSeatMapAndStopsTab({
               })}
             </div>
 
-            <form onSubmit={handleAddStop} className="grid grid-cols-2 gap-2 border-t border-[--line] pt-3">
+            <form onSubmit={handleAddStop} className="grid grid-cols-2 gap-2 border-t border-[var(--line)] pt-3">
               <input
                 required
                 value={stopName}
@@ -914,7 +914,7 @@ export function TourSeatMapAndStopsTab({
               <button
                 type="submit"
                 disabled={busy}
-                className="col-span-2 flex items-center justify-center gap-1.5 rounded-lg bg-[--brand]/20 py-1.5 text-xs font-medium text-[var(--brand)] hover:bg-[--brand]/30"
+                className="col-span-2 flex items-center justify-center gap-1.5 rounded-lg bg-[var(--brand)]/20 py-1.5 text-xs font-medium text-[var(--brand)] hover:bg-[var(--brand)]/30"
               >
                 <MapPin className="h-3.5 w-3.5" /> Biniş Durağı Ekle & Tahmini Rotayı Güncelle
               </button>

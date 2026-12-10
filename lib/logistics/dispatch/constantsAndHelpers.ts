@@ -52,11 +52,11 @@ export const DISPATCH_TRIP_STATUS_LABELS: Record<DispatchTripStatus, string> = {
 
 export const DISPATCH_TRIP_STATUS_BADGES: Record<DispatchTripStatus, string> = {
   TASLAK: "bg-[var(--muted-bg)]/15 text-[var(--text-2)] border-[var(--line)]",
-  ONAYLANDI: "bg-[--ok-soft] text-[--ok] border border-[--ok]/20",
+  ONAYLANDI: "bg-[var(--ok-soft)] text-[var(--ok)] border border-[var(--ok)]/20",
   YUKLENIYOR: "bg-[var(--warn-soft)] text-[var(--warn)] border-[var(--warn-line)]",
-  YOLDA: "bg-sky-500/15 text-sky-300 border-sky-500/30",
+  YOLDA: "bg-sky-500/15 text-[var(--brand)] border-sky-500/30",
   TESLIMAT_SURUYOR: "bg-[var(--brand-soft)]/15 text-[var(--brand)] border-[var(--brand-line)]",
-  TAMAMLANDI: "bg-[--brand]/20 text-[#1267E6] border-[--brand]/40",
+  TAMAMLANDI: "bg-[var(--brand)]/20 text-[#1267E6] border-[var(--brand)]/40",
   IPTAL: "bg-[var(--bad-soft)] text-[var(--bad)] border-[var(--bad-line)]",
 }
 
@@ -71,10 +71,10 @@ export const DISPATCH_STOP_STATUS_LABELS: Record<DispatchStopStatus, string> = {
 
 export const DISPATCH_STOP_STATUS_BADGES: Record<DispatchStopStatus, string> = {
   BEKLIYOR: "bg-[var(--muted-bg)]/15 text-[var(--text-2)] border-[var(--line-soft)]",
-  YOLDA: "bg-sky-500/15 text-sky-300 border-sky-500/25",
+  YOLDA: "bg-sky-500/15 text-[var(--brand)] border-sky-500/25",
   VARISTA: "bg-[var(--warn-soft)] text-[var(--warn)] border-amber-500/25",
-  TESLIM_EDILDI: "bg-[--brand]/15 text-[#1267E6] border-[--brand]/30",
-  KISMI_TESLIM: "bg-[var(--warn-soft)] text-amber-200 border-amber-500/35",
+  TESLIM_EDILDI: "bg-[var(--brand)]/15 text-[#1267E6] border-[var(--brand)]/30",
+  KISMI_TESLIM: "bg-[var(--warn-soft)] text-[var(--warn)] border-amber-500/35",
   TESLIM_EDILEMEDI: "bg-[var(--bad-soft)] text-[var(--bad)] border-[var(--bad-line)]",
 }
 

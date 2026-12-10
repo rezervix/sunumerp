@@ -259,14 +259,14 @@ export default function DeveloperConsolePage() {
   return (
     <div className="space-y-6 max-w-7xl mx-auto pb-12">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[white]/90 p-6 rounded-[20px] border border-[--line] shadow-2xl">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white/90 p-6 rounded-[20px] border border-[var(--line)] shadow-2xl">
         <div className="space-y-1">
           <div className="flex items-center gap-2.5">
-            <div className="p-2 rounded-xl bg-[--brand-soft] text-[--brand] border border-[--brand-line]">
+            <div className="p-2 rounded-xl bg-[var(--brand-soft)] text-[var(--brand)] border border-[var(--brand-line)]">
               <Terminal className="w-5 h-5" />
             </div>
-            <h1 className="text-xl font-light text-[--text] tracking-tight">Geliştirici Konsolu</h1>
-            <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-[--brand-soft] text-[--brand] border border-[--brand-line]">
+            <h1 className="text-xl font-light text-[var(--text)] tracking-tight">Geliştirici Konsolu</h1>
+            <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-[var(--brand-soft)] text-[var(--brand)] border border-[var(--brand-line)]">
               PLATFORM DEVELOPER ONLY
             </span>
           </div>
@@ -279,7 +279,7 @@ export default function DeveloperConsolePage() {
           <button
             onClick={() => handleClearCache()}
             disabled={saving}
-            className="px-4 py-2 text-xs font-medium rounded-full border border-[--line] text-[var(--text-2)] hover:text-[--text] hover:bg-[--muted-bg] transition-all flex items-center gap-1.5 cursor-pointer"
+            className="px-4 py-2 text-xs font-medium rounded-full border border-[var(--line)] text-[var(--text-2)] hover:text-[var(--text)] hover:bg-[var(--muted-bg)] transition-all flex items-center gap-1.5 cursor-pointer"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${saving ? "animate-spin" : ""}`} />
             Cache Temizle
@@ -299,7 +299,7 @@ export default function DeveloperConsolePage() {
                 <button
                   key={tab.id}
                   onClick={() => setActiveTab(tab.id)}
-                  className={`flex items-center gap-3 px-3.5 py-3 rounded-xl text-xs font-medium transition-all shrink-0 lg:shrink cursor-pointer border ${ isActive ? tab.danger ? "bg-[var(--bad-soft)] border-[var(--bad-line)] text-[var(--bad)] shadow-sm" : "bg-[--brand-soft] border-[--brand-line] text-[--brand] shadow-sm" : tab.danger ? "border-transparent text-[var(--bad)]/80 hover:bg-[var(--bad-soft)]" : "border-transparent text-[var(--text-muted)] hover:bg-white/[0.04] hover:text-[--text]" }`}
+                  className={`flex items-center gap-3 px-3.5 py-3 rounded-xl text-xs font-medium transition-all shrink-0 lg:shrink cursor-pointer border ${ isActive ? tab.danger ? "bg-[var(--bad-soft)] border-[var(--bad-line)] text-[var(--bad)] shadow-sm" : "bg-[var(--brand-soft)] border-[var(--brand-line)] text-[var(--brand)] shadow-sm" : tab.danger ? "border-transparent text-[var(--bad)]/80 hover:bg-[var(--bad-soft)]" : "border-transparent text-[var(--text-muted)] hover:bg-[var(--muted-bg)] hover:text-[var(--text)]" }`}
                 >
                   <Icon className="w-4 h-4 shrink-0" />
                   <span>{tab.label}</span>
@@ -309,18 +309,18 @@ export default function DeveloperConsolePage() {
           </nav>
 
           {/* Dev Info Box */}
-          <div className="p-4 bg-[white]/90 rounded-[20px] border border-[--line] space-y-2 text-xs">
+          <div className="p-4 bg-white/90 rounded-[20px] border border-[var(--line)] space-y-2 text-xs">
             <div className="flex items-center justify-between text-[var(--text-muted)]">
               <span>Ortam:</span>
-              <span className="font-mono font-medium text-[--text]">{devInfo?.environment || "production"}</span>
+              <span className="font-mono font-medium text-[var(--text)]">{devInfo?.environment || "production"}</span>
             </div>
             <div className="flex items-center justify-between text-[var(--text-muted)]">
               <span>Sürüm:</span>
-              <span className="font-mono text-[--text]">{devInfo?.version || "v1.0 Kurumsal"}</span>
+              <span className="font-mono text-[var(--text)]">{devInfo?.version || "v1.0 Kurumsal"}</span>
             </div>
             <div className="flex items-center justify-between text-[var(--text-muted)]">
               <span>Geliştirici:</span>
-              <span className="font-medium text-[--brand]">{session?.user?.fullName}</span>
+              <span className="font-medium text-[var(--brand)]">{session?.user?.fullName}</span>
             </div>
           </div>
         </div>
@@ -333,10 +333,10 @@ export default function DeveloperConsolePage() {
             <>
               {/* TAB 1: Ortam & Sürüm */}
               {activeTab === "environment" && (
-                <div className="bg-[white]/90 rounded-[20px] border border-[--line] p-6 space-y-6 shadow-2xl">
+                <div className="bg-white/90 rounded-[20px] border border-[var(--line)] p-6 space-y-6 shadow-2xl">
                   <div>
-                    <h3 className="text-base font-light text-[--text] flex items-center gap-2">
-                      <Server className="w-5 h-5 text-[--brand]" />
+                    <h3 className="text-base font-light text-[var(--text)] flex items-center gap-2">
+                      <Server className="w-5 h-5 text-[var(--brand)]" />
                       Ortam & Çalışma Sürümü Yapılandırması
                     </h3>
                     <p className="text-xs text-[var(--text-muted)] mt-1">
@@ -345,10 +345,10 @@ export default function DeveloperConsolePage() {
                   </div>
 
                   <div className="space-y-4">
-                    <div className="p-4 rounded-xl bg-[#F6F8FB]/60 border border-[--line] space-y-3">
+                    <div className="p-4 rounded-xl bg-[#F6F8FB]/60 border border-[var(--line)] space-y-3">
                       <div className="flex items-center justify-between">
                         <div>
-                          <h4 className="text-xs font-medium text-[--text]">Local Debug Branch Seçeneği</h4>
+                          <h4 className="text-xs font-medium text-[var(--text)]">Local Debug Branch Seçeneği</h4>
                           <p className="text-[11px] text-[var(--text-muted)] mt-0.5">
                             Etkinleştirildiğinde şube seçicide yalnızca yetkili geliştiricilere özel "Local Debug Branch" gösterilir.
                           </p>
@@ -360,22 +360,22 @@ export default function DeveloperConsolePage() {
                             setConfig(updated)
                             handleSaveDevConfig(updated)
                           }}
-                          className={`w-11 h-6 rounded-full transition-all duration-300 p-0.5 flex items-center cursor-pointer ${ config.securityDisabled ? "bg-[--brand] shadow-xs justify-end" : "bg-[var(--muted-bg)] justify-start" }`}
+                          className={`w-11 h-6 rounded-full transition-all duration-300 p-0.5 flex items-center cursor-pointer ${ config.securityDisabled ? "bg-[var(--brand)] shadow-xs justify-end" : "bg-[var(--muted-bg)] justify-start" }`}
                         >
                           <span className="size-5 rounded-full bg-white shadow-md transition-transform" />
                         </button>
                       </div>
                     </div>
 
-                    <div className="p-4 rounded-xl bg-[#F6F8FB]/60 border border-[--line] space-y-3">
-                      <h4 className="text-xs font-medium text-[--text]">Sunucu & Çalışma Zamanı Detayları</h4>
+                    <div className="p-4 rounded-xl bg-[#F6F8FB]/60 border border-[var(--line)] space-y-3">
+                      <h4 className="text-xs font-medium text-[var(--text)]">Sunucu & Çalışma Zamanı Detayları</h4>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                        <div className="p-3 rounded-lg bg-[white] border border-[--line] font-mono text-[11px]">
-                          <span className="text-[var(--text-muted)]">Node Environment:</span> <span className="text-[--brand]">{devInfo?.environment}</span>
+                        <div className="p-3 rounded-lg bg-white border border-[var(--line)] font-mono text-[11px]">
+                          <span className="text-[var(--text-muted)]">Node Environment:</span> <span className="text-[var(--brand)]">{devInfo?.environment}</span>
                         </div>
-                        <div className="p-3 rounded-lg bg-[white] border border-[--line] font-mono text-[11px]">
+                        <div className="p-3 rounded-lg bg-white border border-[var(--line)] font-mono text-[11px]">
                           <span className="text-[var(--text-muted)]">Tamper Protection:</span>{" "}
-                          <span className={config.tamperDetected ? "text-[var(--bad)] font-bold" : "text-[--brand]"}>
+                          <span className={config.tamperDetected ? "text-[var(--bad)] font-bold" : "text-[var(--brand)]"}>
                             {config.tamperDetected ? "İHLAL TESPİT EDİLDİ" : "Normal (Aktif)"}
                           </span>
                         </div>
@@ -387,23 +387,23 @@ export default function DeveloperConsolePage() {
 
               {/* TAB 2: Diagnostik — Radial Gauge Göstergeleri */}
               {activeTab === "diagnostics" && (
-                <div className="bg-[white]/90 rounded-[20px] border border-[--line] p-6 space-y-6 shadow-2xl">
+                <div className="bg-white/90 rounded-[20px] border border-[var(--line)] p-6 space-y-6 shadow-2xl">
                   <div>
-                    <h3 className="text-base font-light text-[--text] flex items-center gap-2">
-                      <Activity className="w-5 h-5 text-[--brand]" />
+                    <h3 className="text-base font-light text-[var(--text)] flex items-center gap-2">
+                      <Activity className="w-5 h-5 text-[var(--brand)]" />
                       Sistem Diagnostiği — Canlı Performans Kadranları
                     </h3>
                     <p className="text-xs text-[var(--text-muted)] mt-1">
                       requestAnimationFrame ile anlık UI FPS, frame jank süresi ve API ping ölçümü.
-                      {diagnosticsLoading && <span className="ml-2 text-[--brand] animate-pulse">Ölçülüyor...</span>}
+                      {diagnosticsLoading && <span className="ml-2 text-[var(--brand)] animate-pulse">Ölçülüyor...</span>}
                     </p>
                   </div>
 
                   {/* 3 Animasyonlu Radial Gauge / Gösterge Kartı */}
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                     {/* UI FPS Radial Gauge */}
-                    <div className="p-5 rounded-[20px] bg-[#F6F8FB]/80 border border-[--line] flex flex-col items-center text-center relative overflow-hidden group">
-                      <p className="text-[11px] font-medium uppercase tracking-[0.12em] text-[--brand] mb-2">Canlı UI FPS</p>
+                    <div className="p-5 rounded-[20px] bg-[#F6F8FB]/80 border border-[var(--line)] flex flex-col items-center text-center relative overflow-hidden group">
+                      <p className="text-[11px] font-medium uppercase tracking-[0.12em] text-[var(--brand)] mb-2">Canlı UI FPS</p>
                       
                       {/* SVG Radial Gauge */}
                       <div className="relative size-28 flex items-center justify-center my-1">
@@ -428,7 +428,7 @@ export default function DeveloperConsolePage() {
                           />
                         </svg>
                         <div className="absolute inset-0 flex flex-col items-center justify-center">
-                          <span className="text-2xl font-light text-[--text] tracking-tight tabular-nums">
+                          <span className="text-2xl font-light text-[var(--text)] tracking-tight tabular-nums">
                             {diagnosticsLoading ? "..." : realFps !== null ? realFps : "—"}
                           </span>
                           <span className="text-[9px] uppercase tracking-wider text-[var(--text-muted)] font-medium">FPS</span>
@@ -439,7 +439,7 @@ export default function DeveloperConsolePage() {
                     </div>
 
                     {/* Maks Frame Jank Radial Gauge */}
-                    <div className="p-5 rounded-[20px] bg-[#F6F8FB]/80 border border-[--line] flex flex-col items-center text-center relative overflow-hidden">
+                    <div className="p-5 rounded-[20px] bg-[#F6F8FB]/80 border border-[var(--line)] flex flex-col items-center text-center relative overflow-hidden">
                       <p className="text-[11px] font-medium uppercase tracking-[0.12em] text-[var(--warn)] mb-2">Frame Gecikmesi</p>
                       
                       {/* SVG Gauge */}
@@ -465,7 +465,7 @@ export default function DeveloperConsolePage() {
                           />
                         </svg>
                         <div className="absolute inset-0 flex flex-col items-center justify-center">
-                          <span className="text-2xl font-light text-[--text] tracking-tight tabular-nums">
+                          <span className="text-2xl font-light text-[var(--text)] tracking-tight tabular-nums">
                             {diagnosticsLoading ? "..." : jankMs !== null ? `${jankMs}` : "—"}
                           </span>
                           <span className="text-[9px] uppercase tracking-wider text-[var(--text-muted)] font-medium">MS</span>
@@ -476,8 +476,8 @@ export default function DeveloperConsolePage() {
                     </div>
 
                     {/* API Ping Süresi Radial Gauge */}
-                    <div className="p-5 rounded-[20px] bg-[#F6F8FB]/80 border border-[--line] flex flex-col items-center text-center relative overflow-hidden">
-                      <p className="text-[11px] font-medium uppercase tracking-[0.12em] text-[--brand] mb-2">API Ping</p>
+                    <div className="p-5 rounded-[20px] bg-[#F6F8FB]/80 border border-[var(--line)] flex flex-col items-center text-center relative overflow-hidden">
+                      <p className="text-[11px] font-medium uppercase tracking-[0.12em] text-[var(--brand)] mb-2">API Ping</p>
                       
                       {/* SVG Gauge */}
                       <div className="relative size-28 flex items-center justify-center my-1">
@@ -502,7 +502,7 @@ export default function DeveloperConsolePage() {
                           />
                         </svg>
                         <div className="absolute inset-0 flex flex-col items-center justify-center">
-                          <span className="text-2xl font-light text-[--text] tracking-tight tabular-nums">
+                          <span className="text-2xl font-light text-[var(--text)] tracking-tight tabular-nums">
                             {apiPingMs === null ? (diagnosticsLoading ? "..." : "—") : apiPingMs === -1 ? "Err" : `${apiPingMs}`}
                           </span>
                           <span className="text-[9px] uppercase tracking-wider text-[var(--text-muted)] font-medium">MS</span>
@@ -513,8 +513,8 @@ export default function DeveloperConsolePage() {
                     </div>
                   </div>
 
-                  <div className="p-3 rounded-xl bg-white/[0.02] border border-[--line] text-[11px] text-[var(--text-muted)] flex items-start gap-2">
-                    <Info className="w-3.5 h-3.5 shrink-0 mt-0.5 text-[--brand]" />
+                  <div className="p-3 rounded-xl bg-[var(--muted-bg)] border border-[var(--line)] text-[11px] text-[var(--text-muted)] flex items-start gap-2">
+                    <Info className="w-3.5 h-3.5 shrink-0 mt-0.5 text-[var(--brand)]" />
                     <span>
                       GPU donanım ivmesi Electron ana süreci üzerinden aktiftir. Tarayıcı ve masaüstü uygulamasında 60 FPS akıcı render garantisi sağlanır.
                     </span>
@@ -525,7 +525,7 @@ export default function DeveloperConsolePage() {
                       setActiveTab("environment")
                       setTimeout(() => setActiveTab("diagnostics"), 50)
                     }}
-                    className="px-4 py-2 text-xs font-medium rounded-full border border-[--line] text-[var(--text-2)] hover:text-[--text] hover:bg-[--muted-bg] transition-all flex items-center gap-1.5 cursor-pointer"
+                    className="px-4 py-2 text-xs font-medium rounded-full border border-[var(--line)] text-[var(--text-2)] hover:text-[var(--text)] hover:bg-[var(--muted-bg)] transition-all flex items-center gap-1.5 cursor-pointer"
                   >
                     <RefreshCw className="w-3.5 h-3.5" />
                     Yeniden Ölç
@@ -535,10 +535,10 @@ export default function DeveloperConsolePage() {
 
               {/* TAB 3: Bakım & Banner */}
               {activeTab === "maintenance" && (
-                <div className="bg-[white]/90 rounded-[20px] border border-[--line] p-6 space-y-6 shadow-2xl">
+                <div className="bg-white/90 rounded-[20px] border border-[var(--line)] p-6 space-y-6 shadow-2xl">
                   <div>
-                    <h3 className="text-base font-light text-[--text] flex items-center gap-2">
-                      <Wrench className="w-5 h-5 text-[--brand]" />
+                    <h3 className="text-base font-light text-[var(--text)] flex items-center gap-2">
+                      <Wrench className="w-5 h-5 text-[var(--brand)]" />
                       Sistem Bakımı ve Platform Duyuru Bannerı
                     </h3>
                     <p className="text-xs text-[var(--text-muted)] mt-1">
@@ -547,10 +547,10 @@ export default function DeveloperConsolePage() {
                   </div>
 
                   <div className="space-y-4">
-                    <div className="p-4 rounded-xl bg-[#F6F8FB]/60 border border-[--line] space-y-3">
+                    <div className="p-4 rounded-xl bg-[#F6F8FB]/60 border border-[var(--line)] space-y-3">
                       <div className="flex items-center justify-between">
                         <div>
-                          <h4 className="text-xs font-medium text-[--text]">Sistem Bakım Modu</h4>
+                          <h4 className="text-xs font-medium text-[var(--text)]">Sistem Bakım Modu</h4>
                           <p className="text-[11px] text-[var(--text-muted)] mt-0.5">
                             Aktif edildiğinde geliştirici dışındaki kullanıcılar bakım ekranına yönlendirilir.
                           </p>
@@ -571,16 +571,16 @@ export default function DeveloperConsolePage() {
                             setConfig(updated)
                             handleSaveDevConfig(updated)
                           }}
-                          className={`w-11 h-6 rounded-full transition-all duration-300 p-0.5 flex items-center cursor-pointer ${ config.systemMaintenance?.maintenanceMode ? "bg-[--brand] shadow-xs justify-end" : "bg-[var(--muted-bg)] justify-start" }`}
+                          className={`w-11 h-6 rounded-full transition-all duration-300 p-0.5 flex items-center cursor-pointer ${ config.systemMaintenance?.maintenanceMode ? "bg-[var(--brand)] shadow-xs justify-end" : "bg-[var(--muted-bg)] justify-start" }`}
                         >
                           <span className="size-5 rounded-full bg-white shadow-md transition-transform" />
                         </button>
                       </div>
                     </div>
 
-                    <div className="p-4 rounded-xl bg-[#F6F8FB]/60 border border-[--line] space-y-3">
+                    <div className="p-4 rounded-xl bg-[#F6F8FB]/60 border border-[var(--line)] space-y-3">
                       <div className="flex items-center justify-between">
-                        <h4 className="text-xs font-medium text-[--text]">Duyuru Bandını Göster</h4>
+                        <h4 className="text-xs font-medium text-[var(--text)]">Duyuru Bandını Göster</h4>
                         {/* Akıcı Zümrüt Switch/Toggle */}
                         <button
                           type="button"
@@ -596,7 +596,7 @@ export default function DeveloperConsolePage() {
                             setConfig(updated)
                             handleSaveDevConfig(updated)
                           }}
-                          className={`w-11 h-6 rounded-full transition-all duration-300 p-0.5 flex items-center cursor-pointer ${ config.systemMaintenance?.showAnnouncementBanner ? "bg-[--brand] shadow-xs justify-end" : "bg-[var(--muted-bg)] justify-start" }`}
+                          className={`w-11 h-6 rounded-full transition-all duration-300 p-0.5 flex items-center cursor-pointer ${ config.systemMaintenance?.showAnnouncementBanner ? "bg-[var(--brand)] shadow-xs justify-end" : "bg-[var(--muted-bg)] justify-start" }`}
                         >
                           <span className="size-5 rounded-full bg-white shadow-md transition-transform" />
                         </button>
@@ -616,14 +616,14 @@ export default function DeveloperConsolePage() {
                               }
                             })
                           }}
-                          className="w-full px-3.5 py-2 bg-white border border-[--line] focus:border-[--brand-line] rounded-xl text-xs text-[--text] placeholder:text-[var(--text-muted)] outline-none"
+                          className="w-full px-3.5 py-2 bg-white border border-[var(--line)] focus:border-[var(--brand-line)] rounded-xl text-xs text-[var(--text)] placeholder:text-[var(--text-muted)] outline-none"
                           placeholder="Örn: 24 Temmuz 23:00'da planlı sistem güncellemesi yapılacaktır."
                         />
                       </div>
                       <button
                         onClick={() => handleSaveDevConfig(config)}
                         disabled={saving}
-                        className="px-4 py-2 bg-[#1267E6] text-white hover:from-[--brand-hover] hover:to-[--brand] rounded-full text-xs font-medium transition-all flex items-center gap-1.5 cursor-pointer"
+                        className="px-4 py-2 bg-[#1267E6] text-white hover:from-[var(--brand-hover)] hover:to-[var(--brand)] rounded-full text-xs font-medium transition-all flex items-center gap-1.5 cursor-pointer"
                       >
                         {saving ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Save className="w-3.5 h-3.5" />}
                         Kaydet

@@ -282,7 +282,7 @@ export function ProductionCapacityWorkspace() {
   return (
     <div className="space-y-6">
       {/* ── ÜST BAŞLIK VE EYLEMLER ── */}
-      <div className="flex flex-wrap items-center justify-between gap-4 p-6 rounded-3xl bg-[var(--bg)] border border-[--line] backdrop-blur-md">
+      <div className="flex flex-wrap items-center justify-between gap-4 p-6 rounded-3xl bg-[var(--bg)] border border-[var(--line)] backdrop-blur-md">
         <div className="flex items-center gap-4">
           <div className="w-12 h-12 rounded-2xl bg-[var(--warn-soft)] border border-[var(--warn-line)] flex items-center justify-center text-[var(--warn)]">
             <Cpu className="w-6 h-6 animate-pulse" />
@@ -308,7 +308,7 @@ export function ProductionCapacityWorkspace() {
             size="sm"
             onClick={fetchData}
             disabled={loading}
-            className="rounded-xl border-[--line] hover:bg-[var(--muted-bg)] text-[var(--text-2)]"
+            className="rounded-xl border-[var(--line)] hover:bg-[var(--muted-bg)] text-[var(--text-2)]"
           >
             <RefreshCw className={`w-4 h-4 mr-2 ${loading ? "animate-spin" : ""}`} />
             Yenile
@@ -340,7 +340,7 @@ export function ProductionCapacityWorkspace() {
         <div className="p-4 rounded-2xl bg-[var(--muted-bg)] border border-[var(--line-soft)] space-y-1">
           <div className="flex items-center justify-between text-xs text-[var(--text-muted)]">
             <span>Açık Operasyonlar</span>
-            <Layers className="w-4 h-4 text-blue-400" />
+            <Layers className="w-4 h-4 text-[var(--brand)]" />
           </div>
           <div className="text-2xl font-bold text-[var(--text)]">
             {overviewData?.totalOpenOperationsCount || 0}
@@ -396,10 +396,10 @@ export function ProductionCapacityWorkspace() {
       )}
 
       {/* ── MODÜL SEKMELERİ ── */}
-      <div className="flex items-center gap-2 border-b border-[--line] pb-2">
+      <div className="flex items-center gap-2 border-b border-[var(--line)] pb-2">
         <button
           onClick={() => setActiveTab("overview")}
-          className={`px-4 py-2 rounded-xl text-sm font-medium transition-all ${ activeTab === "overview" ? "bg-[var(--muted-bg)] text-[var(--text)] border border-[--line]" : "text-[var(--text-muted)] hover:text-[var(--brand)]" }`}
+          className={`px-4 py-2 rounded-xl text-sm font-medium transition-all ${ activeTab === "overview" ? "bg-[var(--muted-bg)] text-[var(--text)] border border-[var(--line)]" : "text-[var(--text-muted)] hover:text-[var(--brand)]" }`}
         >
           <BarChart3 className="w-4 h-4 inline mr-2" />
           Kapasite & Yük Özeti
@@ -407,7 +407,7 @@ export function ProductionCapacityWorkspace() {
 
         <button
           onClick={() => setActiveTab("gantt")}
-          className={`px-4 py-2 rounded-xl text-sm font-medium transition-all ${ activeTab === "gantt" ? "bg-[var(--muted-bg)] text-[var(--text)] border border-[--line]" : "text-[var(--text-muted)] hover:text-[var(--brand)]" }`}
+          className={`px-4 py-2 rounded-xl text-sm font-medium transition-all ${ activeTab === "gantt" ? "bg-[var(--muted-bg)] text-[var(--text)] border border-[var(--line)]" : "text-[var(--text-muted)] hover:text-[var(--brand)]" }`}
         >
           <Calendar className="w-4 h-4 inline mr-2" />
           Görsel Çizelgeleyici (Gantt)
@@ -415,7 +415,7 @@ export function ProductionCapacityWorkspace() {
 
         <button
           onClick={() => setActiveTab("ctp")}
-          className={`px-4 py-2 rounded-xl text-sm font-medium transition-all ${ activeTab === "ctp" ? "bg-[var(--muted-bg)] text-[var(--text)] border border-[--line]" : "text-[var(--text-muted)] hover:text-[var(--brand)]" }`}
+          className={`px-4 py-2 rounded-xl text-sm font-medium transition-all ${ activeTab === "ctp" ? "bg-[var(--muted-bg)] text-[var(--text)] border border-[var(--line)]" : "text-[var(--text-muted)] hover:text-[var(--brand)]" }`}
         >
           <Target className="w-4 h-4 inline mr-2" />
           Söz Verilebilir Teslim (CTP)
@@ -423,7 +423,7 @@ export function ProductionCapacityWorkspace() {
 
         <button
           onClick={() => setActiveTab("variance")}
-          className={`px-4 py-2 rounded-xl text-sm font-medium transition-all ${ activeTab === "variance" ? "bg-[var(--muted-bg)] text-[var(--text)] border border-[--line]" : "text-[var(--text-muted)] hover:text-[var(--brand)]" }`}
+          className={`px-4 py-2 rounded-xl text-sm font-medium transition-all ${ activeTab === "variance" ? "bg-[var(--muted-bg)] text-[var(--text)] border border-[var(--line)]" : "text-[var(--text-muted)] hover:text-[var(--brand)]" }`}
         >
           <TrendingUp className="w-4 h-4 inline mr-2" />
           Süre Varyansı & Öğrenme
@@ -431,7 +431,7 @@ export function ProductionCapacityWorkspace() {
 
         <button
           onClick={() => setActiveTab("alerts")}
-          className={`px-4 py-2 rounded-xl text-sm font-medium transition-all ${ activeTab === "alerts" ? "bg-[var(--muted-bg)] text-[var(--text)] border border-[--line]" : "text-[var(--text-muted)] hover:text-[var(--brand)]" }`}
+          className={`px-4 py-2 rounded-xl text-sm font-medium transition-all ${ activeTab === "alerts" ? "bg-[var(--muted-bg)] text-[var(--text)] border border-[var(--line)]" : "text-[var(--text-muted)] hover:text-[var(--brand)]" }`}
         >
           <AlertTriangle className="w-4 h-4 inline mr-2" />
           Darboğaz & Uyarılar ({overviewData?.recentAlerts?.length || 0})
@@ -473,7 +473,7 @@ export function ProductionCapacityWorkspace() {
                     </TableRow>
                   ) : (
                     overviewData.workCenters.map((wc: any) => (
-                      <TableRow key={wc.workCenterId} className="border-[var(--line-soft)] hover:bg-[--page]">
+                      <TableRow key={wc.workCenterId} className="border-[var(--line-soft)] hover:bg-[var(--page)]">
                         <TableCell className="font-mono font-medium text-[var(--warn)]">{wc.code}</TableCell>
                         <TableCell className="font-semibold text-[var(--text)]">{wc.name}</TableCell>
                         <TableCell className="text-[var(--text-2)] font-mono">
@@ -484,7 +484,7 @@ export function ProductionCapacityWorkspace() {
                           {wc.workingDays.join(", ")}
                         </TableCell>
                         <TableCell>
-                          <span className="px-2 py-0.5 rounded-full text-xs font-medium bg-[--brand]/10 text-[--brand] border border-[--brand-line]">
+                          <span className="px-2 py-0.5 rounded-full text-xs font-medium bg-[var(--brand)]/10 text-[var(--brand)] border border-[var(--brand-line)]">
                             Aktif
                           </span>
                         </TableCell>
@@ -510,15 +510,15 @@ export function ProductionCapacityWorkspace() {
                   value={ganttSearchQuery}
                   onChange={(e) => setGanttSearchQuery(e.target.value)}
                   placeholder="İş Emri veya Operasyon Ara..."
-                  className="pl-9 h-10 w-64 bg-[var(--bg)] border-[--line] text-sm"
+                  className="pl-9 h-10 w-64 bg-[var(--bg)] border-[var(--line)] text-sm"
                 />
               </div>
 
               <Select value={ganttFilterWc} onValueChange={setGanttFilterWc}>
-                <SelectTrigger className="w-56 h-10 bg-[var(--bg)] border-[--line] text-sm">
+                <SelectTrigger className="w-56 h-10 bg-[var(--bg)] border-[var(--line)] text-sm">
                   <SelectValue placeholder="İş Merkezi Filtresi" />
                 </SelectTrigger>
-                <SelectContent className="bg-[var(--bg)] border-[--line] text-[var(--text)]">
+                <SelectContent className="bg-[var(--bg)] border-[var(--line)] text-[var(--text)]">
                   <SelectItem value="ALL">Tüm İstasyonlar</SelectItem>
                   {(ganttData?.workCenters || []).map((w: any) => (
                     <SelectItem key={w.workCenterId} value={w.workCenterId}>
@@ -534,7 +534,7 @@ export function ProductionCapacityWorkspace() {
                 <span className="w-3 h-3 rounded bg-blue-500 inline-block" /> Planlandı
               </span>
               <span className="flex items-center gap-1.5 text-[var(--text-muted)]">
-                <span className="w-3 h-3 rounded bg-[--brand] inline-block" /> İcrada
+                <span className="w-3 h-3 rounded bg-[var(--brand)] inline-block" /> İcrada
               </span>
               <span className="flex items-center gap-1.5 text-[var(--text-muted)]">
                 <span className="w-3 h-3 rounded bg-[var(--brand-soft)] inline-block" /> Kilitli
@@ -555,7 +555,7 @@ export function ProductionCapacityWorkspace() {
                 return (
                   <div
                     key={wc.workCenterId}
-                    className="p-5 rounded-2xl bg-[var(--bg)] border border-[--line] space-y-3"
+                    className="p-5 rounded-2xl bg-[var(--bg)] border border-[var(--line)] space-y-3"
                   >
                     <div className="flex items-center justify-between border-b border-[var(--line-soft)] pb-2">
                       <div className="flex items-center gap-3">
@@ -589,7 +589,7 @@ export function ProductionCapacityWorkspace() {
                                 setEditWorkCenterId(task.workCenterId)
                                 setEditIsLocked(task.isLocked)
                               }}
-                              className={`p-3 rounded-xl border text-xs cursor-pointer transition-all ${ isDelayed ? "bg-rose-950/40 border-[var(--bad-line)] text-rose-200" : isLocked ? "bg-[var(--brand-soft)]/40 border-[var(--brand-line)]/50 text-[var(--brand)]" : "bg-blue-950/30 border-blue-500/40 text-blue-200" }`}
+                              className={`p-3 rounded-xl border text-xs cursor-pointer transition-all ${ isDelayed ? "bg-rose-950/40 border-[var(--bad-line)] text-[var(--bad)]" : isLocked ? "bg-[var(--brand-soft)]/40 border-[var(--brand-line)]/50 text-[var(--brand)]" : "bg-blue-950/30 border-blue-500/40 text-[var(--brand)]" }`}
                             >
                               <div className="flex items-center justify-between gap-2 font-mono font-bold mb-1">
                                 <span>{task.workOrder?.workOrderNumber || "İş Emri"}</span>
@@ -617,7 +617,7 @@ export function ProductionCapacityWorkspace() {
       {/* ── TAB 3: SÖZ VERİLEBİLİR TESLİM TARİHİ (CTP) ── */}
       {activeTab === "ctp" && (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <div className="p-6 rounded-3xl bg-[var(--bg)] border border-[--line] space-y-4">
+          <div className="p-6 rounded-3xl bg-[var(--bg)] border border-[var(--line)] space-y-4">
             <div className="flex items-center gap-3 mb-2">
               <Target className="w-5 h-5 text-[var(--warn)]" />
               <h2 className="text-base font-semibold text-[var(--text)]">CTP Simülasyon Talebi</h2>
@@ -633,7 +633,7 @@ export function ProductionCapacityWorkspace() {
                   value={ctpItemId}
                   onChange={(e) => setCtpItemId(e.target.value)}
                   placeholder="Mamul ID veya SKU..."
-                  className="h-10 bg-[var(--bg)] border-[--line] text-sm mt-1"
+                  className="h-10 bg-[var(--bg)] border-[var(--line)] text-sm mt-1"
                 />
               </div>
 
@@ -643,7 +643,7 @@ export function ProductionCapacityWorkspace() {
                   type="number"
                   value={ctpQuantity}
                   onChange={(e) => setCtpQuantity(e.target.value)}
-                  className="h-10 bg-[var(--bg)] border-[--line] text-sm mt-1 font-mono"
+                  className="h-10 bg-[var(--bg)] border-[var(--line)] text-sm mt-1 font-mono"
                 />
               </div>
 
@@ -653,7 +653,7 @@ export function ProductionCapacityWorkspace() {
                   type="date"
                   value={ctpRequestedDate}
                   onChange={(e) => setCtpRequestedDate(e.target.value)}
-                  className="h-10 bg-[var(--bg)] border-[--line] text-sm mt-1"
+                  className="h-10 bg-[var(--bg)] border-[var(--line)] text-sm mt-1"
                 />
               </div>
 
@@ -672,7 +672,7 @@ export function ProductionCapacityWorkspace() {
             </form>
           </div>
 
-          <div className="lg:col-span-2 p-6 rounded-3xl bg-[var(--bg)] border border-[--line] space-y-4">
+          <div className="lg:col-span-2 p-6 rounded-3xl bg-[var(--bg)] border border-[var(--line)] space-y-4">
             <h2 className="text-base font-semibold text-[var(--text)] flex items-center gap-2">
               <Calendar className="w-5 h-5 text-[var(--warn)]" />
               Simülasyon Sonucu ve Çizelge Önerisi
@@ -685,7 +685,7 @@ export function ProductionCapacityWorkspace() {
             ) : (
               <div className="space-y-4">
                 <div
-                  className={`p-4 rounded-2xl border flex items-center justify-between ${ ctpResult.isFeasible ? "bg-[--brand-soft] border-[--brand-line] text-[--brand]" : "bg-rose-950/20 border-[var(--bad-line)] text-[var(--bad)]" }`}
+                  className={`p-4 rounded-2xl border flex items-center justify-between ${ ctpResult.isFeasible ? "bg-[var(--brand-soft)] border-[var(--brand-line)] text-[var(--brand)]" : "bg-rose-950/20 border-[var(--bad-line)] text-[var(--bad)]" }`}
                 >
                   <div>
                     <span className="text-xs uppercase tracking-wider font-semibold">
@@ -740,7 +740,7 @@ export function ProductionCapacityWorkspace() {
 
       {/* ── TAB 4: SÜRE VARYANSI & STANDART ÖNERİSİ ── */}
       {activeTab === "variance" && (
-        <div className="p-6 rounded-3xl bg-[var(--bg)] border border-[--line] space-y-4">
+        <div className="p-6 rounded-3xl bg-[var(--bg)] border border-[var(--line)] space-y-4">
           <div className="flex items-center justify-between">
             <div>
               <h2 className="text-base font-semibold text-[var(--text)]">Planlanan vs. Gerçekleşen Çevrim Süreleri</h2>
@@ -773,14 +773,14 @@ export function ProductionCapacityWorkspace() {
                   varianceData.map((v: any, idx: number) => {
                     const isPositive = v.variancePercent > 0
                     return (
-                      <TableRow key={idx} className="border-[var(--line-soft)] hover:bg-[--page] text-xs font-mono">
+                      <TableRow key={idx} className="border-[var(--line-soft)] hover:bg-[var(--page)] text-xs font-mono">
                         <TableCell className="font-semibold text-[var(--text)] font-sans">{v.operationName}</TableCell>
                         <TableCell className="text-[var(--text-muted)]">{v.sampleCount} İcra</TableCell>
                         <TableCell className="text-[var(--text-2)]">{v.plannedStandardMinutes} dk</TableCell>
                         <TableCell className="text-[var(--text-2)] font-bold">{v.actualAverageMinutes} dk</TableCell>
                         <TableCell>
                           <span
-                            className={`px-2 py-0.5 rounded ${ isPositive ? "bg-[var(--bad-soft)] text-[var(--bad)]" : "bg-[--brand]/10 text-[--brand]" }`}
+                            className={`px-2 py-0.5 rounded ${ isPositive ? "bg-[var(--bad-soft)] text-[var(--bad)]" : "bg-[var(--brand)]/10 text-[var(--brand)]" }`}
                           >
                             {isPositive ? "+" : ""}
                             {v.variancePercent}%
@@ -801,7 +801,7 @@ export function ProductionCapacityWorkspace() {
 
       {/* ── TAB 5: DARBOĞAZ & UYARILAR ── */}
       {activeTab === "alerts" && (
-        <div className="p-6 rounded-3xl bg-[var(--bg)] border border-[--line] space-y-4">
+        <div className="p-6 rounded-3xl bg-[var(--bg)] border border-[var(--line)] space-y-4">
           <div className="flex items-center justify-between">
             <h2 className="text-base font-semibold text-[var(--text)]">Aktif Kapasite ve Aşırı Yük Uyarıları</h2>
             <span className="text-xs text-[var(--text-muted)]">Eşik Aşımı (≥ %95) ve Darboğazlar</span>
@@ -810,14 +810,14 @@ export function ProductionCapacityWorkspace() {
           <div className="space-y-3">
             {(!overviewData?.recentAlerts || overviewData.recentAlerts.length === 0) ? (
               <div className="p-12 text-center rounded-2xl bg-[var(--muted-bg)] border border-[var(--line-soft)] text-[var(--text-muted)]">
-                <CheckCircle2 className="w-10 h-10 text-[--brand] mx-auto mb-2" />
+                <CheckCircle2 className="w-10 h-10 text-[var(--brand)] mx-auto mb-2" />
                 Aktif bir kapasite aşımı veya darboğaz uyarısı bulunmuyor.
               </div>
             ) : (
               overviewData.recentAlerts.map((alert: any) => (
                 <div
                   key={alert.id}
-                  className="p-4 rounded-2xl bg-[var(--bg)] border border-[--line] flex items-center justify-between gap-4"
+                  className="p-4 rounded-2xl bg-[var(--bg)] border border-[var(--line)] flex items-center justify-between gap-4"
                 >
                   <div className="flex items-center gap-3">
                     <AlertTriangle
@@ -835,7 +835,7 @@ export function ProductionCapacityWorkspace() {
                     size="sm"
                     variant="outline"
                     onClick={() => handleAcknowledgeAlert(alert.id)}
-                    className="rounded-xl border-[--line] text-xs shrink-0"
+                    className="rounded-xl border-[var(--line)] text-xs shrink-0"
                   >
                     İncelendi
                   </Button>
@@ -848,7 +848,7 @@ export function ProductionCapacityWorkspace() {
 
       {/* ── HESAPLAMA MODALI ── */}
       <Dialog open={calculateModalOpen} onOpenChange={setCalculateModalOpen}>
-        <DialogContent className="sm:max-w-md bg-[var(--bg)] border-[--line] text-[var(--text)] rounded-3xl">
+        <DialogContent className="sm:max-w-md bg-[var(--bg)] border-[var(--line)] text-[var(--text)] rounded-3xl">
           <DialogHeader>
             <DialogTitle className="text-lg font-bold">Kapasite Çizelgeleme Motorunu Çalıştır</DialogTitle>
             <DialogDescription className="text-xs text-[var(--text-muted)]">
@@ -860,10 +860,10 @@ export function ProductionCapacityWorkspace() {
             <div>
               <Label className="text-xs text-[var(--text-2)]">Kapasite Modu *</Label>
               <Select value={schedulingMode} onValueChange={(v: any) => setSchedulingMode(v)}>
-                <SelectTrigger className="h-10 bg-[var(--bg)] border-[--line] mt-1">
+                <SelectTrigger className="h-10 bg-[var(--bg)] border-[var(--line)] mt-1">
                   <SelectValue />
                 </SelectTrigger>
-                <SelectContent className="bg-[var(--bg)] border-[--line] text-[var(--text)]">
+                <SelectContent className="bg-[var(--bg)] border-[var(--line)] text-[var(--text)]">
                   <SelectItem value="FINITE">Sonlu Kapasite (Finite - Makine Çakışması Yok)</SelectItem>
                   <SelectItem value="INFINITE">Sonsuz Kapasite (Infinite - Yük Görüntüleme)</SelectItem>
                 </SelectContent>
@@ -873,10 +873,10 @@ export function ProductionCapacityWorkspace() {
             <div>
               <Label className="text-xs text-[var(--text-2)]">Öncelik Kuralı (Dispatching Rule) *</Label>
               <Select value={priorityRule} onValueChange={(v: any) => setPriorityRule(v)}>
-                <SelectTrigger className="h-10 bg-[var(--bg)] border-[--line] mt-1">
+                <SelectTrigger className="h-10 bg-[var(--bg)] border-[var(--line)] mt-1">
                   <SelectValue />
                 </SelectTrigger>
-                <SelectContent className="bg-[var(--bg)] border-[--line] text-[var(--text)]">
+                <SelectContent className="bg-[var(--bg)] border-[var(--line)] text-[var(--text)]">
                   <SelectItem value="EDD">En Erken Teslim Tarihi (Earliest Due Date - EDD)</SelectItem>
                   <SelectItem value="FCFS">İlk Gelen İlk Yapılır (FCFS)</SelectItem>
                   <SelectItem value="CR">Kritik Oran (Critical Ratio - CR)</SelectItem>
@@ -891,7 +891,7 @@ export function ProductionCapacityWorkspace() {
                 type="number"
                 value={overloadThreshold}
                 onChange={(e) => setOverloadThreshold(e.target.value)}
-                className="h-10 bg-[var(--bg)] border-[--line] mt-1 font-mono"
+                className="h-10 bg-[var(--bg)] border-[var(--line)] mt-1 font-mono"
               />
             </div>
           </div>
@@ -900,7 +900,7 @@ export function ProductionCapacityWorkspace() {
             <Button
               variant="outline"
               onClick={() => setCalculateModalOpen(false)}
-              className="rounded-xl border-[--line]"
+              className="rounded-xl border-[var(--line)]"
             >
               Vazgeç
             </Button>
@@ -918,7 +918,7 @@ export function ProductionCapacityWorkspace() {
 
       {/* ── GÖREV DÜZENLEME & YENİDEN ZAMANLAMA MODALI ── */}
       <Dialog open={Boolean(selectedTaskForEdit)} onOpenChange={() => setSelectedTaskForEdit(null)}>
-        <DialogContent className="sm:max-w-lg bg-[var(--bg)] border-[--line] text-[var(--text)] rounded-3xl">
+        <DialogContent className="sm:max-w-lg bg-[var(--bg)] border-[var(--line)] text-[var(--text)] rounded-3xl">
           <DialogHeader>
             <DialogTitle className="text-lg font-bold">
               Operasyon Çizelgesini Düzenle (#{selectedTaskForEdit?.operation?.operationNumber})
@@ -935,7 +935,7 @@ export function ProductionCapacityWorkspace() {
                 type="datetime-local"
                 value={editStartDate}
                 onChange={(e) => setEditStartDate(e.target.value)}
-                className="h-10 bg-[var(--bg)] border-[--line] mt-1"
+                className="h-10 bg-[var(--bg)] border-[var(--line)] mt-1"
               />
             </div>
 
@@ -945,17 +945,17 @@ export function ProductionCapacityWorkspace() {
                 type="datetime-local"
                 value={editEndDate}
                 onChange={(e) => setEditEndDate(e.target.value)}
-                className="h-10 bg-[var(--bg)] border-[--line] mt-1"
+                className="h-10 bg-[var(--bg)] border-[var(--line)] mt-1"
               />
             </div>
 
             <div>
               <Label className="text-xs text-[var(--text-2)]">Atanan İş Merkezi</Label>
               <Select value={editWorkCenterId} onValueChange={setEditWorkCenterId}>
-                <SelectTrigger className="h-10 bg-[var(--bg)] border-[--line] mt-1">
+                <SelectTrigger className="h-10 bg-[var(--bg)] border-[var(--line)] mt-1">
                   <SelectValue />
                 </SelectTrigger>
-                <SelectContent className="bg-[var(--bg)] border-[--line] text-[var(--text)]">
+                <SelectContent className="bg-[var(--bg)] border-[var(--line)] text-[var(--text)]">
                   {(ganttData?.workCenters || []).map((w: any) => (
                     <SelectItem key={w.workCenterId} value={w.workCenterId}>
                       {w.code} - {w.name}
@@ -971,7 +971,7 @@ export function ProductionCapacityWorkspace() {
                 id="editLock"
                 checked={editIsLocked}
                 onChange={(e) => setEditIsLocked(e.target.checked)}
-                className="w-4 h-4 rounded bg-[var(--bg)] border-[--line] text-amber-500 focus:ring-amber-500"
+                className="w-4 h-4 rounded bg-[var(--bg)] border-[var(--line)] text-amber-500 focus:ring-amber-500"
               />
               <Label htmlFor="editLock" className="text-xs text-[var(--text-2)] cursor-pointer">
                 Bu operasyonu kilitle (Yeniden otomatik planlamada yeri sabit kalır)
@@ -983,7 +983,7 @@ export function ProductionCapacityWorkspace() {
             <Button
               variant="outline"
               onClick={() => setSelectedTaskForEdit(null)}
-              className="rounded-xl border-[--line]"
+              className="rounded-xl border-[var(--line)]"
             >
               Vazgeç
             </Button>

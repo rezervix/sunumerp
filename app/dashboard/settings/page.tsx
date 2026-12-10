@@ -65,7 +65,7 @@ function SwitchToggle({ checked, onChange, disabled, danger }: { checked: boolea
       type="button"
       disabled={disabled}
       onClick={() => onChange(!checked)}
-      className={`w-11 h-6 rounded-full transition-all duration-300 p-0.5 flex items-center cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed ${ checked ? danger ? "bg-[--bad] justify-end" : "bg-[--brand] justify-end" : "bg-[--line] justify-start" }`}
+      className={`w-11 h-6 rounded-full transition-all duration-300 p-0.5 flex items-center cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed ${ checked ? danger ? "bg-[var(--bad)] justify-end" : "bg-[var(--brand)] justify-end" : "bg-[var(--line)] justify-start" }`}
     >
       <span className="size-5 rounded-full bg-white shadow-md transition-transform" />
     </button>
@@ -513,17 +513,17 @@ export default function SettingsPage() {
   return (
     <div className="min-h-[calc(100vh-4rem)] pb-24 space-y-6">
       {/* Top Header Banner */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-[--line]">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-[var(--line)]">
         <div>
           <div className="flex items-center gap-2">
-            <h1 className="text-3xl font-light text-[--text] tracking-tight">
+            <h1 className="text-3xl font-light text-[var(--text)] tracking-tight">
               {t.settings.systemSettingsTitle}
             </h1>
-            <span className="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-[--brand-soft] text-[--brand] border border-[--brand-line]">
+            <span className="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-[var(--brand-soft)] text-[var(--brand)] border border-[var(--brand-line)]">
               {t.common.enterpriseVersion}
             </span>
           </div>
-          <p className="text-xs text-[--text-muted] mt-1">
+          <p className="text-xs text-[var(--text-muted)] mt-1">
             {t.settings.systemSettingsSubtitle}
           </p>
         </div>
@@ -531,7 +531,7 @@ export default function SettingsPage() {
         {/* Action Buttons Header */}
         <div className="flex items-center gap-3">
           {isDirty && (
-            <span className="hidden sm:flex items-center gap-1.5 text-xs font-medium text-[--warn] bg-[--warn-soft] px-3 py-1.5 rounded-full border border-[--warn-soft] animate-pulse">
+            <span className="hidden sm:flex items-center gap-1.5 text-xs font-medium text-[var(--warn)] bg-[var(--warn-soft)] px-3 py-1.5 rounded-full border border-[var(--warn-soft)] animate-pulse">
               <Info className="w-3.5 h-3.5" />
               {t.common.unsavedChanges}
             </span>
@@ -539,7 +539,7 @@ export default function SettingsPage() {
           <button
             onClick={handleCancelChanges}
             disabled={!isDirty || saving}
-            className="px-4 py-2 text-xs font-medium rounded-full border border-[--line] text-[--text-2] hover:text-[--text] bg-white hover:bg-[--muted-bg] disabled:opacity-40 transition-all flex items-center gap-1.5 cursor-pointer shadow-sm"
+            className="px-4 py-2 text-xs font-medium rounded-full border border-[var(--line)] text-[var(--text-2)] hover:text-[var(--text)] bg-white hover:bg-[var(--muted-bg)] disabled:opacity-40 transition-all flex items-center gap-1.5 cursor-pointer shadow-sm"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             {t.common.cancel}
@@ -547,7 +547,7 @@ export default function SettingsPage() {
           <button
             onClick={handleSaveAll}
             disabled={!isDirty || saving}
-            className="px-4 py-2 text-xs font-medium rounded-full bg-gradient-to-r from-[--brand] to-[--blue] hover:opacity-90 text-white disabled:opacity-40 shadow-sm transition-all flex items-center gap-1.5 cursor-pointer"
+            className="px-4 py-2 text-xs font-medium rounded-full bg-gradient-to-r from-[var(--brand)] to-[var(--blue)] hover:opacity-90 text-white disabled:opacity-40 shadow-sm transition-all flex items-center gap-1.5 cursor-pointer"
           >
             {saving ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Save className="w-3.5 h-3.5" />}
             {t.common.saveChanges}
@@ -562,18 +562,18 @@ export default function SettingsPage() {
         <div className="lg:col-span-4 xl:col-span-3 space-y-3 sticky top-4">
           {/* Tab Search Filter */}
           <div className="relative">
-            <Search className="w-4 h-4 absolute left-3 top-2.5 text-[--text-muted]" />
+            <Search className="w-4 h-4 absolute left-3 top-2.5 text-[var(--text-muted)]" />
             <input
               type="text"
               placeholder={t.common.searchInSettings}
               value={searchQuery}
               onChange={e => setSearchQuery(e.target.value)}
-              className="w-full pl-9 pr-3 py-2 bg-white border border-[--line] rounded-full text-xs text-[--text] focus:outline-none focus:border-[--brand] transition-all placeholder:text-[--text-muted] shadow-sm"
+              className="w-full pl-9 pr-3 py-2 bg-white border border-[var(--line)] rounded-full text-xs text-[var(--text)] focus:outline-none focus:border-[var(--brand)] transition-all placeholder:text-[var(--text-muted)] shadow-sm"
             />
           </div>
 
           {/* Navigation Tab Buttons */}
-          <nav role="tablist" aria-label="Ayarlar Kategorileri" className="flex lg:flex-col overflow-x-auto lg:overflow-visible gap-1 pb-2 lg:pb-0 scrollbar-none bg-white/80 backdrop-blur-xl p-2 rounded-[20px] border border-[--line] shadow-sm">
+          <nav role="tablist" aria-label="Ayarlar Kategorileri" className="flex lg:flex-col overflow-x-auto lg:overflow-visible gap-1 pb-2 lg:pb-0 scrollbar-none bg-white/80 backdrop-blur-xl p-2 rounded-[20px] border border-[var(--line)] shadow-sm">
             {filteredTabs.map(tab => {
               const Icon = tab.icon
               const isActive = activeTab === tab.id
@@ -585,14 +585,14 @@ export default function SettingsPage() {
                   aria-controls={`panel-${tab.id}`}
                   id={`tab-${tab.id}`}
                   onClick={() => setActiveTab(tab.id)}
-                  className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-left text-xs font-medium transition-all shrink-0 lg:shrink cursor-pointer border ${ isActive ? tab.danger ? "bg-[--bad-soft] border-[--bad-soft] text-[--bad] shadow-xs" : "bg-[--brand-soft] border-[--brand-line] text-[--brand] shadow-xs" : tab.danger ? "border-transparent text-[--bad] hover:bg-[--bad-soft]" : "border-transparent text-[--text-muted] hover:bg-[--muted-bg] hover:text-[--text]" }`}
+                  className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-left text-xs font-medium transition-all shrink-0 lg:shrink cursor-pointer border ${ isActive ? tab.danger ? "bg-[var(--bad-soft)] border-[var(--bad-soft)] text-[var(--bad)] shadow-xs" : "bg-[var(--brand-soft)] border-[var(--brand-line)] text-[var(--brand)] shadow-xs" : tab.danger ? "border-transparent text-[var(--bad)] hover:bg-[var(--bad-soft)]" : "border-transparent text-[var(--text-muted)] hover:bg-[var(--muted-bg)] hover:text-[var(--text)]" }`}
                 >
-                  <Icon className={`w-4 h-4 shrink-0 ${isActive ? (tab.danger ? "text-[--bad]" : "text-[--brand]") : "text-[--text-muted]"}`} />
+                  <Icon className={`w-4 h-4 shrink-0 ${isActive ? (tab.danger ? "text-[var(--bad)]" : "text-[var(--brand)]") : "text-[var(--text-muted)]"}`} />
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center justify-between gap-1">
                       <span className="truncate">{tab.label}</span>
                       {tab.badge && (
-                        <span className="text-[9px] uppercase tracking-wider font-bold px-1.5 py-0.2 rounded bg-[--brand-soft] text-[--brand] border border-[--brand-line] shrink-0">
+                        <span className="text-[9px] uppercase tracking-wider font-bold px-1.5 py-0.2 rounded bg-[var(--brand-soft)] text-[var(--brand)] border border-[var(--brand-line)] shrink-0">
                           {tab.badge}
                         </span>
                       )}
@@ -1046,16 +1046,16 @@ export default function SettingsPage() {
                     </div>
 
                     {/* Logoya Özel Dynamic Dark Mode Color Pickers */}
-                    <div className="p-4 rounded-xl bg-[var(--bg)] border border-neutral-800 text-neutral-100 space-y-3 shadow-md">
+                    <div className="p-4 rounded-xl bg-[var(--bg)] border border-[var(--line)] text-[var(--text)] space-y-3 shadow-sm">
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-2">
                           <Moon className="w-4 h-4 text-[var(--brand)]" />
-                          <h4 className="text-xs font-bold text-neutral-200 uppercase tracking-wider">Logodan Üretilen Karanlık Tema Paleti</h4>
+                          <h4 className="text-xs font-bold text-[var(--text)] uppercase tracking-wider">Logodan Üretilen Karanlık Tema Paleti</h4>
                         </div>
                         <button
                           type="button"
                           onClick={() => handleRegenerateDarkColors()}
-                          className="px-2.5 py-1 rounded-lg bg-[var(--brand-soft)] text-indigo-300 hover:bg-indigo-500/30 text-[10px] font-bold transition-all flex items-center gap-1 cursor-pointer"
+                          className="px-2.5 py-1 rounded-lg bg-[var(--brand-soft)] text-[var(--brand)] border border-[var(--brand-line)] hover:bg-[var(--brand-soft-2)] text-[10px] font-bold transition-all flex items-center gap-1 cursor-pointer"
                         >
                           <RefreshCw className="w-3 h-3" /> Logodan Yeniden Üret
                         </button>
@@ -1063,7 +1063,7 @@ export default function SettingsPage() {
 
                       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                         <div className="space-y-1">
-                          <label className="text-[10px] font-semibold text-neutral-400">Koyu Arka Plan (Bg)</label>
+                          <label className="text-[10px] font-semibold text-[var(--text-muted)]">Koyu Arka Plan (Bg)</label>
                           <div className="flex items-center gap-2">
                             <input
                               type="color"
@@ -1071,12 +1071,12 @@ export default function SettingsPage() {
                               onChange={e => setDarkBgColor(e.target.value)}
                               className="w-7 h-7 rounded cursor-pointer bg-transparent border-0"
                             />
-                            <span className="font-mono text-[11px] font-bold uppercase text-neutral-300">{darkBgColor}</span>
+                            <span className="font-mono text-[11px] font-bold uppercase text-[var(--text-2)]">{darkBgColor}</span>
                           </div>
                         </div>
 
                         <div className="space-y-1">
-                          <label className="text-[10px] font-semibold text-neutral-400">Koyu Kart (Card)</label>
+                          <label className="text-[10px] font-semibold text-[var(--text-muted)]">Koyu Kart (Card)</label>
                           <div className="flex items-center gap-2">
                             <input
                               type="color"
@@ -1084,12 +1084,12 @@ export default function SettingsPage() {
                               onChange={e => setDarkCardColor(e.target.value)}
                               className="w-7 h-7 rounded cursor-pointer bg-transparent border-0"
                             />
-                            <span className="font-mono text-[11px] font-bold uppercase text-neutral-300">{darkCardColor}</span>
+                            <span className="font-mono text-[11px] font-bold uppercase text-[var(--text-2)]">{darkCardColor}</span>
                           </div>
                         </div>
 
                         <div className="space-y-1">
-                          <label className="text-[10px] font-semibold text-neutral-400">Koyu Vurgu Rengi (Primary)</label>
+                          <label className="text-[10px] font-semibold text-[var(--text-muted)]">Koyu Vurgu Rengi (Primary)</label>
                           <div className="flex items-center gap-2">
                             <input
                               type="color"
@@ -1097,7 +1097,7 @@ export default function SettingsPage() {
                               onChange={e => setDarkPrimaryColor(e.target.value)}
                               className="w-7 h-7 rounded cursor-pointer bg-transparent border-0"
                             />
-                            <span className="font-mono text-[11px] font-bold uppercase text-neutral-300">{darkPrimaryColor}</span>
+                            <span className="font-mono text-[11px] font-bold uppercase text-[var(--text-2)]">{darkPrimaryColor}</span>
                           </div>
                         </div>
                       </div>
@@ -1108,15 +1108,15 @@ export default function SettingsPage() {
                       <h4 className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider">Arayüz Canlı Önizlemesi (Açık ve Logoya Özel Koyu Tema)</h4>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-[11px]">
                         {/* Light Preview */}
-                        <div className="border border-border rounded-xl p-3 bg-white text-gray-900 space-y-2 shadow-xs">
-                          <div className="flex items-center justify-between border-b pb-1.5 border-gray-100">
+                        <div className="border border-border rounded-xl p-3 bg-white text-[var(--text)] space-y-2 shadow-xs">
+                          <div className="flex items-center justify-between border-b pb-1.5 border-[var(--line-soft)]">
                             <div className="flex items-center gap-1.5">
                               <img src={brandLogo} alt="Logo" className="h-4 object-contain" />
                               <span className="font-bold text-[9px]">Açık Tema</span>
                             </div>
                             <span className="size-2 rounded-full" style={{ backgroundColor: primaryColor }} />
                           </div>
-                          <div className="h-4 rounded px-2 flex items-center justify-center text-[9px] font-bold text-[var(--text)] shadow-xs" style={{ backgroundColor: primaryColor }}>
+                          <div className="h-4 rounded px-2 flex items-center justify-center text-[9px] font-bold text-white shadow-xs" style={{ backgroundColor: primaryColor }}>
                             Birincil Buton
                           </div>
                         </div>
@@ -1126,11 +1126,11 @@ export default function SettingsPage() {
                           <div className="flex items-center justify-between border-b pb-1.5 border-neutral-700">
                             <div className="flex items-center gap-1.5">
                               <img src={brandLogo} alt="Logo" className="h-4 object-contain" />
-                              <span className="font-bold text-[9px] text-neutral-200">Logoya Özel Koyu Tema</span>
+                              <span className="font-bold text-[9px] text-white">Logoya Özel Koyu Tema</span>
                             </div>
                             <span className="size-2 rounded-full" style={{ backgroundColor: darkPrimaryColor }} />
                           </div>
-                          <div className="h-4 rounded px-2 flex items-center justify-center text-[9px] font-bold text-[var(--text)] shadow-xs" style={{ backgroundColor: darkPrimaryColor }}>
+                          <div className="h-4 rounded px-2 flex items-center justify-center text-[9px] font-bold text-white shadow-xs" style={{ backgroundColor: darkPrimaryColor }}>
                             Koyu Buton
                           </div>
                         </div>

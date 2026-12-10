@@ -354,7 +354,7 @@ export function MessageInputBar({
           </div>
           <button
             onClick={onCancelReply}
-            className="w-6 h-6 rounded-full flex items-center justify-center hover:bg-gray-200 :bg-[var(--muted-bg)] text-[var(--text-muted)]"
+            className="w-6 h-6 rounded-full flex items-center justify-center hover:bg-gray-200 text-[var(--text-muted)]"
           >
             <span className="material-symbols-outlined text-[18px]">close</span>
           </button>
@@ -393,7 +393,7 @@ export function MessageInputBar({
             <div className="relative">
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <button className="h-[46px] w-[46px] rounded-xl flex items-center justify-center text-[var(--text-muted)] hover:bg-gray-50 :bg-[var(--muted-bg)] transition-colors">
+                  <button className="h-[46px] w-[46px] rounded-xl flex items-center justify-center text-[var(--text-muted)] hover:bg-gray-50 transition-colors">
                     <span className="material-symbols-outlined text-[24px]">add_circle</span>
                   </button>
                 </DropdownMenuTrigger>
@@ -411,7 +411,7 @@ export function MessageInputBar({
                     Ses Dosyası
                   </DropdownMenuItem>
                   <DropdownMenuItem onClick={shareLocation} className="rounded-xl gap-3 cursor-pointer py-2">
-                    <span className="material-symbols-outlined text-[--brand]">location_on</span>
+                    <span className="material-symbols-outlined text-[var(--brand)]">location_on</span>
                     Konum
                   </DropdownMenuItem>
                   <DropdownMenuItem onClick={() => setIsPollOpen(true)} className="rounded-xl gap-3 cursor-pointer py-2">
@@ -427,7 +427,7 @@ export function MessageInputBar({
             {/* Main Textarea Container */}
             <div className="flex-1 bg-gray-50 border border-[var(--line)] rounded-2xl flex items-end overflow-hidden focus-within:ring-2 focus-within:ring-primary/20 focus-within:border-primary transition-all relative min-h-[46px] max-h-[120px]">
               {uploading && (
-                <div className="absolute inset-0 bg-white/80 (--muted-bg)] backdrop-blur-sm z-10 flex items-center justify-center gap-2 select-none">
+                <div className="absolute inset-0 bg-white/80 backdrop-blur-sm z-10 flex items-center justify-center gap-2 select-none">
                   <span className="w-4 h-4 border-2 border-primary border-t-transparent rounded-full animate-spin" />
                   <span className="text-xs font-semibold text-primary">Gönderiliyor...</span>
                 </div>
@@ -436,7 +436,7 @@ export function MessageInputBar({
               {/* Simple inline Emojis list as quick picker */}
               <button
                 onClick={() => setIsEmojiPickerOpen(!isEmojiPickerOpen)}
-                className="p-3 text-[var(--text-muted)] hover:text-gray-600 :text-[var(--text-2)] transition-colors shrink-0"
+                className="p-3 text-[var(--text-muted)] hover:text-gray-600 transition-colors shrink-0"
               >
                 😊
               </button>
@@ -552,7 +552,7 @@ export function MessageInputBar({
 
             {/* Config Toggles */}
             <div className="flex flex-col gap-2 pt-2">
-              <label className="flex items-center justify-between p-2 hover:bg-gray-50 :bg-[var(--muted-bg)] rounded-xl transition cursor-pointer">
+              <label className="flex items-center justify-between p-2 hover:bg-gray-50 rounded-xl transition cursor-pointer">
                 <span className="text-xs font-semibold">Anonim Oy Verme</span>
                 <input
                   type="checkbox"
@@ -562,7 +562,7 @@ export function MessageInputBar({
                 />
               </label>
 
-              <label className="flex items-center justify-between p-2 hover:bg-gray-50 :bg-[var(--muted-bg)] rounded-xl transition cursor-pointer">
+              <label className="flex items-center justify-between p-2 hover:bg-gray-50 rounded-xl transition cursor-pointer">
                 <span className="text-xs font-semibold">Çoklu Seçime İzin Ver</span>
                 <input
                   type="checkbox"
@@ -587,7 +587,7 @@ export function MessageInputBar({
           <div className="mt-4 flex justify-end gap-3 border-t border-[var(--line-soft)] pt-3">
             <button
               onClick={() => setIsPollOpen(false)}
-              className="px-4 py-2 rounded-xl text-sm font-semibold bg-[var(--muted-bg)] text-gray-600 (--text-2)] hover:bg-gray-100 :bg-[var(--muted-bg)]"
+              className="px-4 py-2 rounded-xl text-sm font-semibold bg-[var(--muted-bg)] text-gray-600 hover:bg-gray-100"
             >
               İptal
             </button>

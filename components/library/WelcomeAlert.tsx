@@ -43,12 +43,12 @@ export function WelcomeAlert({ className }: WelcomeAlertProps) {
   return (
     <div
       className={cn(
-        "relative w-full rounded-2xl border border-[--brand-line] bg-[white]/90 backdrop-blur-xl p-5 shadow-2xl transition-all animate-in fade-in slide-in-from-bottom-2 duration-300",
+        "relative w-full rounded-2xl border border-[var(--brand-line)] bg-white/90 backdrop-blur-xl p-5 shadow-2xl transition-all animate-in fade-in slide-in-from-bottom-2 duration-300",
         className
       )}
     >
       <div className="flex gap-4 items-start">
-        <div className="size-10 rounded-xl bg-[--brand]/10 flex items-center justify-center shrink-0 border border-[--brand-line] text-[--brand]">
+        <div className="size-10 rounded-xl bg-[var(--brand)]/10 flex items-center justify-center shrink-0 border border-[var(--brand-line)] text-[var(--brand)]">
           <Info size={20} className="animate-pulse" />
         </div>
         
@@ -64,13 +64,13 @@ export function WelcomeAlert({ className }: WelcomeAlertProps) {
               Değerli Ekip Arkadaşlarımız,
             </p>
             <p>
-              Operasyonel verimliliğimizi ve veri güvenliğimizi en üst seviyeye taşımak amacıyla gerçekleştirdiğimiz dijital dönüşüm süreçlerimizin bir parçası olarak, yeni <strong className="font-semibold text-[--brand]">Ajans Kütüphanesi</strong> sistemimiz devreye alınmıştır.
+              Operasyonel verimliliğimizi ve veri güvenliğimizi en üst seviyeye taşımak amacıyla gerçekleştirdiğimiz dijital dönüşüm süreçlerimizin bir parçası olarak, yeni <strong className="font-semibold text-[var(--brand)]">Ajans Kütüphanesi</strong> sistemimiz devreye alınmıştır.
             </p>
             <p>
               Geçmişte harici bulut servisleri üzerinden yürütülen tüm dosya yönetimi, paylaşım, arşivleme ve içerik yükleme süreçleri artık tamamen bu yeni merkezi panelimiz üzerinden gerçekleştirilecektir.
             </p>
             <p>
-              Tüm iş süreçlerinizde dosya ve arşiv yönetimlerinizi bu panel aracılığıyla sürdürmenizi önemle rica ederiz. Sorularınız için <strong className="font-semibold text-[--brand]">{BRAND_CONFIG.contactPerson}</strong> ile iletişime geçebilirsiniz.
+              Tüm iş süreçlerinizde dosya ve arşiv yönetimlerinizi bu panel aracılığıyla sürdürmenizi önemle rica ederiz. Sorularınız için <strong className="font-semibold text-[var(--brand)]">{BRAND_CONFIG.contactPerson}</strong> ile iletişime geçebilirsiniz.
             </p>
           </div>
 
@@ -87,7 +87,7 @@ export function WelcomeAlert({ className }: WelcomeAlertProps) {
             variant="outline"
             size="sm"
             onClick={handleClose}
-            className="text-xs h-8 border-[--line] bg-[--page] text-[var(--text-muted)] hover:text-[var(--brand)] hover:bg-[--muted-bg] transition-colors rounded-xl"
+            className="text-xs h-8 border-[var(--line)] bg-[var(--page)] text-[var(--text-muted)] hover:text-[var(--brand)] hover:bg-[var(--muted-bg)] transition-colors rounded-xl"
           >
             <X size={13} className="sm:mr-1" />
             <span className="hidden sm:inline">Anladım, kapat</span>

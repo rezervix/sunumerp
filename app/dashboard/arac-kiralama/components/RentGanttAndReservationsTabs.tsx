@@ -26,12 +26,12 @@ import {
 
 const GANTT_CELL_BADGES: Record<string, { bg: string; label: string; short: string }> = {
   RENTED: {
-    bg: 'bg-[--brand]/25 text-[#1267E6] border-[--brand-line]',
+    bg: 'bg-[var(--brand)]/25 text-[#1267E6] border-[var(--brand-line)]',
     label: 'Kirada (Teslim Edildi)',
     short: 'KİRADA',
   },
   RESERVED: {
-    bg: 'bg-sky-500/25 text-sky-300 border-sky-500/40',
+    bg: 'bg-sky-500/25 text-[var(--brand)] border-sky-500/40',
     label: 'Rezerve (Onaylı/Bekleyen)',
     short: 'REZ',
   },
@@ -74,7 +74,7 @@ export function RentAvailabilityGanttTab({
   return (
     <div className="space-y-4">
       {/* Filtre Çubuğu ve Renk Lejantı */}
-      <div className="bg-[white]/90 border border-[--line] rounded-[20px] p-4 flex flex-wrap items-center justify-between gap-3">
+      <div className="bg-white/90 border border-[var(--line)] rounded-[20px] p-4 flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2.5">
           <div>
             <label className="block text-[10px] text-[var(--text-muted)] mb-1">Araç Sınıfı Filtresi</label>
@@ -120,23 +120,23 @@ export function RentAvailabilityGanttTab({
 
         {/* Renk=Durum Lejantı */}
         <div className="flex flex-wrap items-center gap-2 text-[11px]">
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[--brand]/20 text-[#1267E6] border border-[--brand-line]">
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[var(--brand)]/20 text-[#1267E6] border border-[var(--brand-line)]">
             <span className="w-2 h-2 rounded-full bg-[#1267E6]" /> Kirada
           </span>
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-sky-500/20 text-sky-300 border border-sky-500/30">
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-sky-500/20 text-[var(--brand)] border border-sky-500/30">
             <span className="w-2 h-2 rounded-full bg-sky-400" /> Rezerve
           </span>
           <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[var(--warn-soft)] text-[var(--warn)] border border-[var(--warn-line)]">
             <span className="w-2 h-2 rounded-full bg-amber-400" /> Bakımda (Kiralanamaz)
           </span>
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[--muted-bg] text-[var(--text-2)] border border-[--line]">
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[var(--muted-bg)] text-[var(--text-2)] border border-[var(--line)]">
             <span className="w-2 h-2 rounded-full bg-zinc-400" /> Boş / Müsait Gün
           </span>
         </div>
       </div>
 
       {/* Gantt Zaman Çizelgesi Tablosu */}
-      <div className="bg-[white]/90 border border-[--line] rounded-[20px] p-4 overflow-x-auto">
+      <div className="bg-white/90 border border-[var(--line)] rounded-[20px] p-4 overflow-x-auto">
         <div className="flex items-center justify-between mb-3">
           <div>
             <h3 className="text-sm font-semibold text-[var(--text)]">
@@ -150,8 +150,8 @@ export function RentAvailabilityGanttTab({
 
         <table className="w-full text-left border-collapse min-w-[1100px]">
           <thead>
-            <tr className="border-b border-[--line] text-[10px] text-[var(--text-muted)]">
-              <th className="py-2.5 px-3 w-56 sticky left-0 bg-[white] z-10">Araç &amp; Sınıf</th>
+            <tr className="border-b border-[var(--line)] text-[10px] text-[var(--text-muted)]">
+              <th className="py-2.5 px-3 w-56 sticky left-0 bg-white z-10">Araç &amp; Sınıf</th>
               <th className="py-2.5 px-2 w-28 text-center">Doluluk / Boş Gün</th>
               {dateHeaders.map((dt) => {
                 const [, m, d] = dt.split('-');
@@ -163,10 +163,10 @@ export function RentAvailabilityGanttTab({
               })}
             </tr>
           </thead>
-          <tbody className="divide-y divide-white/[0.05] text-xs">
+          <tbody className="divide-y divide-[var(--line-soft)] text-xs">
             {rows.map((row: any) => (
-              <tr key={row.vehicleId} className="hover:bg-[--page]">
-                <td className="py-2.5 px-3 sticky left-0 bg-[white] z-10 border-r border-[var(--line-soft)]">
+              <tr key={row.vehicleId} className="hover:bg-[var(--page)]">
+                <td className="py-2.5 px-3 sticky left-0 bg-white z-10 border-r border-[var(--line-soft)]">
                   <div className="font-mono font-semibold text-[var(--text)] flex items-center gap-1.5">
                     <span>{row.plate}</span>
                     {row.rentalStatus === 'MAINTENANCE' && (
@@ -220,7 +220,7 @@ export function RentAvailabilityGanttTab({
       </div>
 
       {/* Atomik Çift Rezervasyon & Bakım Çakışması Engellenen Girişimler Günlüğü */}
-      <div className="bg-[white]/90 border border-[--line] rounded-[20px] p-4">
+      <div className="bg-white/90 border border-[var(--line)] rounded-[20px] p-4">
         <div className="flex items-center gap-2 mb-2.5">
           <ShieldAlert className="w-4 h-4 text-[var(--warn)]" />
           <h4 className="text-xs font-semibold text-[var(--text)]">
@@ -606,7 +606,7 @@ export function RentReservationsAndContractsTab({
   return (
     <div className="space-y-4">
       {/* Üst Filtre ve Yeni Rezervasyon Butonu */}
-      <div className="bg-[white]/90 border border-[--line] rounded-[20px] p-4 flex flex-wrap items-center justify-between gap-3">
+      <div className="bg-white/90 border border-[var(--line)] rounded-[20px] p-4 flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2.5">
           <div className="relative">
             <Search className="w-3.5 h-3.5 text-[var(--text-muted)] absolute left-3 top-2.5" />
@@ -637,7 +637,7 @@ export function RentReservationsAndContractsTab({
         <button
           type="button"
           onClick={() => setShowNewModal(true)}
-          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#1267E6] hover:bg-[--brand] text-white text-xs font-semibold cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#1267E6] hover:bg-[var(--brand)] text-white text-xs font-semibold cursor-pointer"
         >
           <Plus className="w-4 h-4" />
           Yeni Kiralama Rezervasyonu
@@ -645,10 +645,10 @@ export function RentReservationsAndContractsTab({
       </div>
 
       {/* Rezervasyonlar Tablosu */}
-      <div className="bg-[white]/90 border border-[--line] rounded-[20px] p-4 overflow-x-auto">
+      <div className="bg-white/90 border border-[var(--line)] rounded-[20px] p-4 overflow-x-auto">
         <table className="w-full text-left border-collapse min-w-[980px]">
           <thead>
-            <tr className="border-b border-[--line] text-[11px] text-[var(--text-muted)]">
+            <tr className="border-b border-[var(--line)] text-[11px] text-[var(--text-muted)]">
               <th className="py-2.5 px-3">Rezervasyon / Sözleşme</th>
               <th className="py-2.5 px-3">Araç &amp; Sınıf</th>
               <th className="py-2.5 px-3">Kiracı Müşteri &amp; Ek Sürücü</th>
@@ -658,7 +658,7 @@ export function RentReservationsAndContractsTab({
               <th className="py-2.5 px-3 text-right">Operasyon İşlemleri</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-white/[0.05] text-xs">
+          <tbody className="divide-y divide-[var(--line-soft)] text-xs">
             {filteredReservations.map((r: any) => {
               const statusKey = (r.status || 'CONFIRMED') as RentReservationStatus;
               const badgeCls =
@@ -670,7 +670,7 @@ export function RentReservationsAndContractsTab({
                 r.status === 'ACTIVE' && new Date(r.endAt).getTime() < Date.now();
 
               return (
-                <tr key={r.id} className="hover:bg-[--page]">
+                <tr key={r.id} className="hover:bg-[var(--page)]">
                   <td className="py-3 px-3">
                     <div className="font-mono font-semibold text-[var(--text)]">{r.reservationNo}</div>
                     {contract ? (
@@ -681,7 +681,7 @@ export function RentReservationsAndContractsTab({
                       <div className="text-[11px] text-[var(--text-muted)]">Sözleşme bekliyor</div>
                     )}
                     {r.extensionCount > 0 && (
-                      <span className="inline-block mt-0.5 px-1.5 py-0.5 rounded text-[10px] bg-sky-500/15 text-sky-300">
+                      <span className="inline-block mt-0.5 px-1.5 py-0.5 rounded text-[10px] bg-sky-500/15 text-[var(--brand)]">
                         +{r.extensionCount} kez uzatıldı
                       </span>
                     )}
@@ -704,7 +704,7 @@ export function RentReservationsAndContractsTab({
                       {r.customer?.name || r.customer?.company || 'Kiracı'}
                     </div>
                     {r.additionalDriverName && (
-                      <div className="text-[11px] text-sky-300">
+                      <div className="text-[11px] text-[var(--brand)]">
                         Ek Sürücü: {r.additionalDriverName}
                       </div>
                     )}
@@ -752,7 +752,7 @@ export function RentReservationsAndContractsTab({
                           setSignerName(r.customer?.name || '');
                           setActiveContractModal({ reservation: r, contract });
                         }}
-                        className="px-2.5 py-1 rounded-lg bg-[--muted-bg] hover:bg-white/[0.12] text-[11px] text-[var(--text)] cursor-pointer"
+                        className="px-2.5 py-1 rounded-lg bg-[var(--muted-bg)] hover:bg-[var(--muted-bg)] text-[11px] text-[var(--text)] cursor-pointer"
                       >
                         Sözleşme / İmza
                       </button>
@@ -762,7 +762,7 @@ export function RentReservationsAndContractsTab({
                           <button
                             type="button"
                             onClick={() => onGoToHandoverForReservation(r.id)}
-                            className="px-2.5 py-1 rounded-lg bg-[--brand]/20 hover:bg-[--brand]/30 text-[11px] text-[#1267E6] border border-[--brand-line] cursor-pointer"
+                            className="px-2.5 py-1 rounded-lg bg-[var(--brand)]/20 hover:bg-[var(--brand)]/30 text-[11px] text-[#1267E6] border border-[var(--brand-line)] cursor-pointer"
                           >
                             {r.status === 'CONFIRMED' ? 'Teslim Formu' : 'İade Al'}
                           </button>
@@ -776,7 +776,7 @@ export function RentReservationsAndContractsTab({
                               );
                               setExtendEndAt(nextDt.toISOString().slice(0, 16));
                             }}
-                            className="px-2 py-1 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 text-[11px] text-sky-300 cursor-pointer"
+                            className="px-2 py-1 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 text-[11px] text-[var(--brand)] cursor-pointer"
                           >
                             Uzat
                           </button>
@@ -802,7 +802,7 @@ export function RentReservationsAndContractsTab({
                         <button
                           type="button"
                           onClick={() => handleStatusChange(r.id, 'CONFIRMED')}
-                          className="px-2.5 py-1 rounded-lg bg-[--brand]/20 text-[#1267E6] text-[11px] cursor-pointer"
+                          className="px-2.5 py-1 rounded-lg bg-[var(--brand)]/20 text-[#1267E6] text-[11px] cursor-pointer"
                         >
                           Onayla
                         </button>
@@ -831,7 +831,7 @@ export function RentReservationsAndContractsTab({
       {/* YENİ REZERVASYON MODAL */}
       {showNewModal && (
         <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-[white] border border-[var(--line)] rounded-[20px] max-w-2xl w-full p-5 space-y-4 max-h-[90vh] overflow-y-auto">
+          <div className="bg-white border border-[var(--line)] rounded-[20px] max-w-2xl w-full p-5 space-y-4 max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between">
               <h3 className="text-sm font-bold text-[var(--text)]">
                 Yeni Kiralama Rezervasyonu (Atomik Çakışma &amp; Ehliyet Kontrolü)
@@ -908,7 +908,7 @@ export function RentReservationsAndContractsTab({
                     return (
                       <label
                         key={ex.id}
-                        className={`flex items-center justify-between p-2.5 rounded-xl border cursor-pointer ${ checked ? 'bg-[--brand]/15 border-[--brand-line] text-[var(--text)]' : 'bg-[#F6F8FB] border-[--line] text-[var(--text-2)]' }`}
+                        className={`flex items-center justify-between p-2.5 rounded-xl border cursor-pointer ${ checked ? 'bg-[var(--brand)]/15 border-[var(--brand-line)] text-[var(--text)]' : 'bg-[#F6F8FB] border-[var(--line)] text-[var(--text-2)]' }`}
                       >
                         <div className="flex items-center gap-2">
                           <input
@@ -970,7 +970,7 @@ export function RentReservationsAndContractsTab({
               </div>
 
               {/* Canlı Fiyat Özeti */}
-              <div className="bg-[#F6F8FB] border border-[--brand-line] rounded-xl p-3 flex flex-wrap items-center justify-between gap-2">
+              <div className="bg-[#F6F8FB] border border-[var(--brand-line)] rounded-xl p-3 flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <div className="text-[11px] text-[var(--text-muted)]">
                     {livePricing.rentalDays} Gün ({livePricing.tierApplied} Kademe) · Günlük ₺
@@ -992,14 +992,14 @@ export function RentReservationsAndContractsTab({
                 <button
                   type="button"
                   onClick={() => setShowNewModal(false)}
-                  className="px-4 py-2 rounded-xl bg-[--muted-bg] text-[var(--text-2)] cursor-pointer"
+                  className="px-4 py-2 rounded-xl bg-[var(--muted-bg)] text-[var(--text-2)] cursor-pointer"
                 >
                   Vazgeç
                 </button>
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="px-4 py-2 rounded-xl bg-[#1267E6] text-[var(--text)] font-semibold cursor-pointer"
+                  className="px-4 py-2 rounded-xl bg-[#1267E6] text-white font-semibold cursor-pointer"
                 >
                   {submitting ? 'Kaydediliyor...' : 'Atomik Kontrol İle Rezervasyonu Kaydet'}
                 </button>
@@ -1012,7 +1012,7 @@ export function RentReservationsAndContractsTab({
       {/* SÜRE UZATMA MODAL */}
       {extendModalRes && (
         <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-[white] border border-[var(--line)] rounded-[20px] max-w-md w-full p-5 space-y-3 text-xs">
+          <div className="bg-white border border-[var(--line)] rounded-[20px] max-w-md w-full p-5 space-y-3 text-xs">
             <h3 className="text-sm font-bold text-[var(--text)]">
               Rezervasyon Süresi Uzat — {extendModalRes.reservationNo}
             </h3>
@@ -1042,7 +1042,7 @@ export function RentReservationsAndContractsTab({
               <button
                 type="button"
                 onClick={() => setExtendModalRes(null)}
-                className="px-3 py-1.5 rounded-xl bg-[--muted-bg] text-[var(--text-2)] cursor-pointer"
+                className="px-3 py-1.5 rounded-xl bg-[var(--muted-bg)] text-[var(--text-2)] cursor-pointer"
               >
                 Kapat
               </button>
@@ -1050,7 +1050,7 @@ export function RentReservationsAndContractsTab({
                 type="button"
                 disabled={submitting}
                 onClick={handleExtendReservation}
-                className="px-4 py-1.5 rounded-xl bg-[#1267E6] text-[var(--text)] font-semibold cursor-pointer"
+                className="px-4 py-1.5 rounded-xl bg-[#1267E6] text-white font-semibold cursor-pointer"
               >
                 Süreyi Uzat
               </button>
@@ -1062,7 +1062,7 @@ export function RentReservationsAndContractsTab({
       {/* ARAÇ DEĞİŞTİRME / İKAME MODAL */}
       {swapModalRes && (
         <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-[white] border border-[var(--line)] rounded-[20px] max-w-md w-full p-5 space-y-3 text-xs">
+          <div className="bg-white border border-[var(--line)] rounded-[20px] max-w-md w-full p-5 space-y-3 text-xs">
             <h3 className="text-sm font-bold text-[var(--text)]">
               Araç Değiştir / İkame Ata — {swapModalRes.reservationNo}
             </h3>
@@ -1095,7 +1095,7 @@ export function RentReservationsAndContractsTab({
               <button
                 type="button"
                 onClick={() => setSwapModalRes(null)}
-                className="px-3 py-1.5 rounded-xl bg-[--muted-bg] text-[var(--text-2)] cursor-pointer"
+                className="px-3 py-1.5 rounded-xl bg-[var(--muted-bg)] text-[var(--text-2)] cursor-pointer"
               >
                 Kapat
               </button>
@@ -1115,7 +1115,7 @@ export function RentReservationsAndContractsTab({
       {/* KİRALAMA SÖZLEŞMESİ, TARAYICI İMZA ALANI VE YAZDIR / PDF MODAL */}
       {activeContractModal && (
         <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-[white] border border-[var(--line)] rounded-[20px] max-w-3xl w-full p-5 space-y-4 max-h-[90vh] overflow-y-auto text-xs">
+          <div className="bg-white border border-[var(--line)] rounded-[20px] max-w-3xl w-full p-5 space-y-4 max-h-[90vh] overflow-y-auto text-xs">
             <div className="flex items-center justify-between">
               <div>
                 <span className="px-2.5 py-0.5 rounded-full text-[10px] bg-[var(--warn-soft)] text-[var(--warn)] border border-[var(--warn-line)]">
@@ -1136,7 +1136,7 @@ export function RentReservationsAndContractsTab({
               </button>
             </div>
 
-            <pre className="bg-[#F6F8FB] border border-[--line] rounded-xl p-4 text-[11px] text-[var(--text-2)] whitespace-pre-wrap font-sans leading-relaxed max-h-60 overflow-y-auto">
+            <pre className="bg-[#F6F8FB] border border-[var(--line)] rounded-xl p-4 text-[11px] text-[var(--text-2)] whitespace-pre-wrap font-sans leading-relaxed max-h-60 overflow-y-auto">
               {activeContractModal.contract?.renderedTermsText ||
                 'Sözleşme metni rezervasyon bilgilerinden üretilmeye hazır. Aşağıdan imzalayarak sözleşmeyi oluşturabilirsiniz.'}
             </pre>
@@ -1151,7 +1151,7 @@ export function RentReservationsAndContractsTab({
                   className="w-full bg-[#F6F8FB] border border-[var(--line)] rounded-xl px-3 py-2 text-[var(--text)] mb-2"
                 />
                 {activeContractModal.contract?.customerSignatureDataUrl && (
-                  <div className="bg-[#F6F8FB] border border-[--brand-line] rounded-xl p-2">
+                  <div className="bg-[#F6F8FB] border border-[var(--brand-line)] rounded-xl p-2">
                     <div className="text-[10px] text-[#1267E6] mb-1">Kayıtlı Dijital İmza:</div>
                     <img
                       src={activeContractModal.contract.customerSignatureDataUrl}
@@ -1198,7 +1198,7 @@ export function RentReservationsAndContractsTab({
                     if (t) moveSigDraw(t.clientX - rect.left, t.clientY - rect.top);
                   }}
                   onTouchEnd={endSigDraw}
-                  className="w-full bg-[#F6F8FB] border border-dashed border-[--brand-line] rounded-xl cursor-crosshair"
+                  className="w-full bg-[#F6F8FB] border border-dashed border-[var(--brand-line)] rounded-xl cursor-crosshair"
                 />
               </div>
             </div>
@@ -1224,7 +1224,7 @@ export function RentReservationsAndContractsTab({
                 <button
                   type="button"
                   onClick={() => setActiveContractModal(null)}
-                  className="px-3.5 py-2 rounded-xl bg-[--muted-bg] text-[var(--text-2)] cursor-pointer"
+                  className="px-3.5 py-2 rounded-xl bg-[var(--muted-bg)] text-[var(--text-2)] cursor-pointer"
                 >
                   Kapat
                 </button>
@@ -1232,7 +1232,7 @@ export function RentReservationsAndContractsTab({
                   type="button"
                   disabled={submitting}
                   onClick={handleGenerateOrSignContract}
-                  className="px-4 py-2 rounded-xl bg-[#1267E6] text-[var(--text)] font-semibold cursor-pointer"
+                  className="px-4 py-2 rounded-xl bg-[#1267E6] text-white font-semibold cursor-pointer"
                 >
                   {submitting ? 'Kaydediliyor...' : 'Sözleşmeyi Üret & Dijital İmzayı Kaydet'}
                 </button>

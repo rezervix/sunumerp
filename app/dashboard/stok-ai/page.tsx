@@ -230,23 +230,23 @@ export default function InventoryAiAndAnalyticsPage() {
       <InventoryModuleNav />
 
       {/* 1. ÜST AI YÖNETİCİ BRİFİNGİ (CAM KART) */}
-      <div className="bg-white/80 backdrop-blur-xl border border-[--line] rounded-[20px] p-5 sm:p-6 shadow-card">
+      <div className="bg-white/80 backdrop-blur-xl border border-[var(--line)] rounded-[20px] p-5 sm:p-6 shadow-card">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-start gap-3.5">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[--brand-soft] border border-[--brand-line] text-[--brand] shadow-sm">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[var(--brand-soft)] border border-[var(--brand-line)] text-[var(--brand)] shadow-sm">
               <BrainCircuit className="h-5 w-5" />
             </div>
             <div>
               <div className="flex flex-wrap items-center gap-2.5">
-                <h1 className="text-xl font-semibold text-[--text] tracking-tight">
+                <h1 className="text-xl font-semibold text-[var(--text)] tracking-tight">
                   AI Envanter Analizi & Talep Tahmini
                 </h1>
                 <Badge variant="brand" size="sm">
                   Canlı Veritabanı Analitiği
                 </Badge>
               </div>
-              <p className="mt-1.5 text-xs sm:text-sm text-[--text-muted] leading-relaxed">
-                {safeText(bannerText1)} <span className="font-medium text-[--text]">{safeText(bannerText2)}</span>
+              <p className="mt-1.5 text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
+                {safeText(bannerText1)} <span className="font-medium text-[var(--text)]">{safeText(bannerText2)}</span>
               </p>
             </div>
           </div>
@@ -259,7 +259,7 @@ export default function InventoryAiAndAnalyticsPage() {
               disabled={loading || refreshing}
               className="text-xs h-9 gap-1.5 rounded-xl cursor-pointer"
             >
-              <IconRefresh size={14} className={refreshing ? "animate-spin text-[--brand]" : ""} />
+              <IconRefresh size={14} className={refreshing ? "animate-spin text-[var(--brand)]" : ""} />
               Analizi Yenile
             </Button>
             <Button
@@ -277,31 +277,31 @@ export default function InventoryAiAndAnalyticsPage() {
 
       {/* 2. ANA SEKMELER */}
       <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
-        <TabsList className="bg-[--muted-bg] border border-[--line] p-1 rounded-2xl h-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-1">
+        <TabsList className="bg-[var(--muted-bg)] border border-[var(--line)] p-1 rounded-2xl h-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-1">
           <TabsTrigger
             value="ask-me-anything"
-            className="flex items-center gap-2 py-2 px-3.5 rounded-xl text-xs sm:text-sm font-medium transition data-[state=active]:bg-white data-[state=active]:text-[--brand] data-[state=active]:shadow-xs"
+            className="flex items-center gap-2 py-2 px-3.5 rounded-xl text-xs sm:text-sm font-medium transition data-[state=active]:bg-white data-[state=active]:text-[var(--brand)] data-[state=active]:shadow-xs"
           >
             <MessageSquareText className="h-4 w-4" />
             1. Doğal Dil Sorgulama (AMA)
           </TabsTrigger>
           <TabsTrigger
             value="foresight-forecasting"
-            className="flex items-center gap-2 py-2 px-3.5 rounded-xl text-xs sm:text-sm font-medium transition data-[state=active]:bg-white data-[state=active]:text-[--brand] data-[state=active]:shadow-xs"
+            className="flex items-center gap-2 py-2 px-3.5 rounded-xl text-xs sm:text-sm font-medium transition data-[state=active]:bg-white data-[state=active]:text-[var(--brand)] data-[state=active]:shadow-xs"
           >
             <TrendingUp className="h-4 w-4" />
             2. Talep Tahmini (ForesightAI)
           </TabsTrigger>
           <TabsTrigger
             value="narrative-reporting"
-            className="flex items-center gap-2 py-2 px-3.5 rounded-xl text-xs sm:text-sm font-medium transition data-[state=active]:bg-white data-[state=active]:text-[--brand] data-[state=active]:shadow-xs"
+            className="flex items-center gap-2 py-2 px-3.5 rounded-xl text-xs sm:text-sm font-medium transition data-[state=active]:bg-white data-[state=active]:text-[var(--brand)] data-[state=active]:shadow-xs"
           >
             <FileText className="h-4 w-4" />
             3. Yönetici Rapor Anlatıları
           </TabsTrigger>
           <TabsTrigger
             value="api-settings"
-            className="flex items-center gap-2 py-2 px-3.5 rounded-xl text-xs sm:text-sm font-medium transition data-[state=active]:bg-white data-[state=active]:text-[--brand] data-[state=active]:shadow-xs"
+            className="flex items-center gap-2 py-2 px-3.5 rounded-xl text-xs sm:text-sm font-medium transition data-[state=active]:bg-white data-[state=active]:text-[var(--brand)] data-[state=active]:shadow-xs"
           >
             <Settings className="h-4 w-4" />
             4. Açık API & Ayarlar
@@ -312,26 +312,26 @@ export default function InventoryAiAndAnalyticsPage() {
             TAB 1: DOĞAL DİL SORGULAMA ("ASK ME ANYTHING" - AMA)
            ══════════════════════════════════════════════════════════ */}
         <TabsContent value="ask-me-anything" className="space-y-6 focus-visible:outline-none">
-          <div className="bg-white/80 backdrop-blur-xl border border-[--line] rounded-[20px] p-6 space-y-5 shadow-card">
+          <div className="bg-white/80 backdrop-blur-xl border border-[var(--line)] rounded-[20px] p-6 space-y-5 shadow-card">
             <div>
-              <h2 className="text-sm font-semibold text-[--text] flex items-center gap-2">
-                <MessageSquareText className="h-4 w-4 text-[--brand]" />
+              <h2 className="text-sm font-semibold text-[var(--text)] flex items-center gap-2">
+                <MessageSquareText className="h-4 w-4 text-[var(--brand)]" />
                 Doğal Dil Veritabanı Sorgulama Asistanı (Ask Me Anything)
               </h2>
-              <p className="text-xs text-[--text-muted] mt-1">
+              <p className="text-xs text-[var(--text-muted)] mt-1">
                 Sorunuzu Türkçe olarak yazın; arka planda envanter kayıtları taranarak anında özet ve tablo olarak yanıtlanır.
               </p>
             </div>
 
             {/* AI Giriş Alanı */}
-            <div className="bg-[--page]/60 border border-[--line] rounded-2xl p-4 space-y-4">
+            <div className="bg-[var(--page)]/60 border border-[var(--line)] rounded-2xl p-4 space-y-4">
               <div className="flex flex-col sm:flex-row gap-2.5">
                 <Input
                   value={amaInput}
                   onChange={e => setAmaInput(e.target.value)}
                   onKeyDown={e => e.key === "Enter" && handleRunAmaQuery()}
                   placeholder="Örn: SKT'si yaklaşan lotlar hangileri? veya Depo bazlı envanter değerimiz nedir?"
-                  className="bg-white border-[--line] text-[--text] placeholder:text-[--text-muted] focus:border-[--brand] h-10 text-xs sm:text-sm flex-1 rounded-xl"
+                  className="bg-white border-[var(--line)] text-[var(--text)] placeholder:text-[var(--text-muted)] focus:border-[var(--brand)] h-10 text-xs sm:text-sm flex-1 rounded-xl"
                 />
                 <Button
                   variant="primary"
@@ -350,7 +350,7 @@ export default function InventoryAiAndAnalyticsPage() {
 
               {/* Hızlı Soru Rozetleri */}
               <div>
-                <span className="text-[11px] uppercase tracking-wider text-[--text-muted] font-medium block mb-2">
+                <span className="text-[11px] uppercase tracking-wider text-[var(--text-muted)] font-medium block mb-2">
                   Örnek Veritabanı Sorguları:
                 </span>
                 <div className="flex flex-wrap gap-2">
@@ -366,7 +366,7 @@ export default function InventoryAiAndAnalyticsPage() {
                       key={idx}
                       type="button"
                       onClick={() => handleRunAmaQuery(sampleQ)}
-                      className="rounded-xl px-3 py-1 text-xs bg-white hover:bg-[--brand-soft] border border-[--line] text-[--text-2] hover:text-[--brand] transition-colors cursor-pointer"
+                      className="rounded-xl px-3 py-1 text-xs bg-white hover:bg-[var(--brand-soft)] border border-[var(--line)] text-[var(--text-2)] hover:text-[var(--brand)] transition-colors cursor-pointer"
                     >
                       {sampleQ}
                     </button>
@@ -377,34 +377,34 @@ export default function InventoryAiAndAnalyticsPage() {
 
             {/* AI Yanıt Kartı */}
             {amaResult && (
-              <div className="bg-white border border-[--line] rounded-2xl p-5 space-y-4 shadow-sm">
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[--line-soft] pb-3">
+              <div className="bg-white border border-[var(--line)] rounded-2xl p-5 space-y-4 shadow-sm">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--line-soft)] pb-3">
                   <div className="flex items-center gap-2.5">
                     <Badge variant="brand" size="sm">
                       {safeText(amaResult.intentDetected, "Sorgu")}
                     </Badge>
-                    <span className="text-xs text-[--text-muted]">
-                      Güven Skoru: <strong className="text-[--text] font-medium">%{safeNumber(amaResult.confidencePercent, 95)}</strong> ({safeNumber(amaResult.executionTimeMs, 32)} ms)
+                    <span className="text-xs text-[var(--text-muted)]">
+                      Güven Skoru: <strong className="text-[var(--text)] font-medium">%{safeNumber(amaResult.confidencePercent, 95)}</strong> ({safeNumber(amaResult.executionTimeMs, 32)} ms)
                     </span>
                   </div>
                   {amaResult.executedQueryExpression && (
-                    <code className="font-mono text-[11px] text-[--text-muted] bg-[--muted-bg] px-3 py-1 rounded-lg border border-[--line]">
+                    <code className="font-mono text-[11px] text-[var(--text-muted)] bg-[var(--muted-bg)] px-3 py-1 rounded-lg border border-[var(--line)]">
                       {amaResult.executedQueryExpression}
                     </code>
                   )}
                 </div>
 
                 {/* Özet Cümle */}
-                <div className="text-xs sm:text-sm text-[--text] leading-relaxed bg-[--brand-soft]/40 border border-[--brand-line] p-4 rounded-xl">
+                <div className="text-xs sm:text-sm text-[var(--text)] leading-relaxed bg-[var(--brand-soft)]/40 border border-[var(--brand-line)] p-4 rounded-xl">
                   {safeText(amaResult.answerNarrative || amaResult.summaryText)}
                 </div>
 
                 {/* Sonuç Tablosu */}
                 {amaResult.columns && amaResult.columns.length > 0 && (
-                  <div className="border border-[--line] rounded-xl overflow-hidden">
+                  <div className="border border-[var(--line)] rounded-xl overflow-hidden">
                     <div className="overflow-x-auto">
                       <table className="w-full text-left text-xs">
-                        <thead className="bg-[--muted-bg]/60 text-[--text-muted] border-b border-[--line] uppercase text-[11px] tracking-wider font-medium">
+                        <thead className="bg-[var(--muted-bg)]/60 text-[var(--text-muted)] border-b border-[var(--line)] uppercase text-[11px] tracking-wider font-medium">
                           <tr>
                             {amaResult.columns.map((col: string) => (
                               <th key={col} className="px-4 py-3">
@@ -413,11 +413,11 @@ export default function InventoryAiAndAnalyticsPage() {
                             ))}
                           </tr>
                         </thead>
-                        <tbody className="divide-y divide-[--line-soft]">
+                        <tbody className="divide-y divide-[var(--line-soft)]">
                           {(amaResult.rows || []).map((row: any, rIdx: number) => (
-                            <tr key={rIdx} className="hover:bg-[--brand-soft]/30 transition-colors">
+                            <tr key={rIdx} className="hover:bg-[var(--brand-soft)]/30 transition-colors">
                               {amaResult.columns.map((col: string) => (
-                                <td key={col} className="px-4 py-3 text-[--text]">
+                                <td key={col} className="px-4 py-3 text-[var(--text)]">
                                   {String(row[col] ?? "—")}
                                 </td>
                               ))}
@@ -431,15 +431,15 @@ export default function InventoryAiAndAnalyticsPage() {
 
                 {/* Önerilen Aksiyonlar */}
                 {amaResult.recommendedActions && amaResult.recommendedActions.length > 0 && (
-                  <div className="pt-2 border-t border-[--line-soft] flex flex-wrap items-center gap-2">
+                  <div className="pt-2 border-t border-[var(--line-soft)] flex flex-wrap items-center gap-2">
                     {amaResult.recommendedActions.map((act: string, idx: number) => (
                       <Link key={idx} href="/dashboard/satinalma">
                         <Button
                           size="sm"
                           variant="secondary"
-                          className="h-8 text-xs gap-1.5 rounded-xl text-[--brand] hover:bg-[--brand-soft]"
+                          className="h-8 text-xs gap-1.5 rounded-xl text-[var(--brand)] hover:bg-[var(--brand-soft)]"
                         >
-                          <IconCheck size={14} className="text-[--brand]" />
+                          <IconCheck size={14} className="text-[var(--brand)]" />
                           {act}
                         </Button>
                       </Link>
@@ -466,11 +466,11 @@ export default function InventoryAiAndAnalyticsPage() {
                 <div
                   key={fc.id}
                   onClick={() => setSelectedForecastId(fc.id)}
-                  className={`cursor-pointer bg-white/80 backdrop-blur-xl border p-5 rounded-[20px] flex flex-col justify-between space-y-3.5 transition-all shadow-card ${ isSelected ? "border-[--brand] ring-2 ring-[--brand]/20 shadow-md" : "border-[--line] hover:border-[--brand-line]" }`}
+                  className={`cursor-pointer bg-white/80 backdrop-blur-xl border p-5 rounded-[20px] flex flex-col justify-between space-y-3.5 transition-all shadow-card ${ isSelected ? "border-[var(--brand)] ring-2 ring-[var(--brand)]/20 shadow-md" : "border-[var(--line)] hover:border-[var(--brand-line)]" }`}
                 >
                   <div>
                     <div className="flex items-center justify-between gap-1">
-                      <span className="font-mono text-xs font-semibold text-[--brand]">{safeText(fc.sku)}</span>
+                      <span className="font-mono text-xs font-semibold text-[var(--brand)]">{safeText(fc.sku)}</span>
                       {fc.isDeadStock ? (
                         <Badge variant="warn" size="sm">
                           Hareketsiz Stok
@@ -481,41 +481,41 @@ export default function InventoryAiAndAnalyticsPage() {
                         </Badge>
                       )}
                     </div>
-                    <h3 className="text-sm font-medium text-[--text] mt-2 line-clamp-1">
+                    <h3 className="text-sm font-medium text-[var(--text)] mt-2 line-clamp-1">
                       {safeText(fc.itemName)}
                     </h3>
-                    <div className="flex items-center justify-between text-xs text-[--text-muted] pt-1">
-                      <span>Mevcut: <strong className="text-[--text] font-medium">{fc.currentAvailableStock} {safeText(fc.unit, "Adet")}</strong></span>
-                      <span>Devir: <strong className="text-[--brand] font-medium">{safeRateX(fc.turnoverRateAnnual)}</strong></span>
+                    <div className="flex items-center justify-between text-xs text-[var(--text-muted)] pt-1">
+                      <span>Mevcut: <strong className="text-[var(--text)] font-medium">{fc.currentAvailableStock} {safeText(fc.unit, "Adet")}</strong></span>
+                      <span>Devir: <strong className="text-[var(--brand)] font-medium">{safeRateX(fc.turnoverRateAnnual)}</strong></span>
                     </div>
                   </div>
 
                   <div className="space-y-3">
-                    <div className="grid grid-cols-3 gap-1.5 bg-[--page] border border-[--line] p-2.5 rounded-xl text-center text-xs">
+                    <div className="grid grid-cols-3 gap-1.5 bg-[var(--page)] border border-[var(--line)] p-2.5 rounded-xl text-center text-xs">
                       <div>
-                        <span className="text-[--text-muted] block text-[10px]">30 Gün</span>
-                        <strong className="text-[--text] font-semibold">{fc.forecast30d}</strong>
+                        <span className="text-[var(--text-muted)] block text-[10px]">30 Gün</span>
+                        <strong className="text-[var(--text)] font-semibold">{fc.forecast30d}</strong>
                       </div>
                       <div>
-                        <span className="text-[--text-muted] block text-[10px]">60 Gün</span>
-                        <strong className="text-[--text] font-semibold">{fc.forecast60d}</strong>
+                        <span className="text-[var(--text-muted)] block text-[10px]">60 Gün</span>
+                        <strong className="text-[var(--text)] font-semibold">{fc.forecast60d}</strong>
                       </div>
                       <div>
-                        <span className="text-[--text-muted] block text-[10px]">90 Gün</span>
-                        <strong className="text-[--brand] font-semibold">{fc.forecast90d}</strong>
+                        <span className="text-[var(--text-muted)] block text-[10px]">90 Gün</span>
+                        <strong className="text-[var(--brand)] font-semibold">{fc.forecast90d}</strong>
                       </div>
                     </div>
 
                     {fc.nearestExpiryDays !== null && fc.nearestExpiryDays <= 30 && (
-                      <div className="flex items-center gap-1.5 text-[11px] text-[--warn] bg-[--warn-soft] px-2.5 py-1 rounded-lg border border-[--warn]/20">
+                      <div className="flex items-center gap-1.5 text-[11px] text-[var(--warn)] bg-[var(--warn-soft)] px-2.5 py-1 rounded-lg border border-[var(--warn)]/20">
                         <Clock className="h-3 w-3 shrink-0" />
                         <span>SKT: {fc.nearestExpiryDays} gün kaldı ({fc.expiringLotQty} {fc.unit})</span>
                       </div>
                     )}
 
                     <div className="flex items-center justify-between text-xs">
-                      <span className="text-[--text-muted]">Önerilen Sipariş:</span>
-                      <strong className={fc.recommendedOrderQty > 0 ? "text-[--bad] font-semibold" : "text-[--brand] font-semibold"}>
+                      <span className="text-[var(--text-muted)]">Önerilen Sipariş:</span>
+                      <strong className={fc.recommendedOrderQty > 0 ? "text-[var(--bad)] font-semibold" : "text-[var(--brand)] font-semibold"}>
                         {fc.recommendedOrderQty > 0 ? `+${fc.recommendedOrderQty} ${fc.unit}` : "Gerekmiyor"}
                       </strong>
                     </div>
@@ -545,13 +545,13 @@ export default function InventoryAiAndAnalyticsPage() {
 
           {/* Seçili Ürünün Gelecek Trend Grafiği */}
           {activeForecast && (
-            <div className="bg-white/80 backdrop-blur-xl border border-[--line] p-6 rounded-[20px] space-y-5 shadow-card">
+            <div className="bg-white/80 backdrop-blur-xl border border-[var(--line)] p-6 rounded-[20px] space-y-5 shadow-card">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <h3 className="text-sm sm:text-base font-semibold text-[--text]">
+                  <h3 className="text-sm sm:text-base font-semibold text-[var(--text)]">
                     {safeText(activeForecast.itemName)} ({safeText(activeForecast.sku)}) — Gerçek Hareket & 90 Günlük Projeksiyon
                   </h3>
-                  <p className="text-xs text-[--text-muted] mt-0.5">
+                  <p className="text-xs text-[var(--text-muted)] mt-0.5">
                     {safeText(activeForecast.channelTrendLabel)} • Mevsimsellik: ×{activeForecast.seasonalityFactor} • Güven Skoru: %{activeForecast.confidenceScorePercent}
                   </p>
                 </div>
@@ -573,25 +573,25 @@ export default function InventoryAiAndAnalyticsPage() {
                   return (
                     <div
                       key={idx}
-                      className={`p-3.5 rounded-xl border flex flex-col justify-between ${ isFuture ? "border-[--brand-line] bg-[--brand-soft]/30" : "border-[--line] bg-[--page]/60" }`}
+                      className={`p-3.5 rounded-xl border flex flex-col justify-between ${ isFuture ? "border-[var(--brand-line)] bg-[var(--brand-soft)]/30" : "border-[var(--line)] bg-[var(--page)]/60" }`}
                     >
-                      <div className="text-xs font-medium text-[--text]">{pt.month}</div>
-                      <div className="my-2.5 h-24 flex items-end justify-center bg-white rounded-xl p-2 border border-[--line]">
+                      <div className="text-xs font-medium text-[var(--text)]">{pt.month}</div>
+                      <div className="my-2.5 h-24 flex items-end justify-center bg-white rounded-xl p-2 border border-[var(--line)]">
                         <div
-                          className={`w-full rounded-t-lg transition-all ${ isFuture ? "bg-gradient-to-t from-[--brand] to-[--sky]" : "bg-[--brand]" }`}
+                          className={`w-full rounded-t-lg transition-all ${ isFuture ? "bg-gradient-to-t from-[var(--brand)] to-[var(--sky)]" : "bg-[var(--brand)]" }`}
                           style={{ height: `${barHeightPercent}%` }}
                         />
                       </div>
                       <div className="text-[11px] space-y-1">
                         {pt.actual !== undefined && (
-                          <div className="flex justify-between text-[--text-muted]">
+                          <div className="flex justify-between text-[var(--text-muted)]">
                             <span>Gerçekleşen:</span>
-                            <strong className="text-[--brand] font-medium">{pt.actual}</strong>
+                            <strong className="text-[var(--brand)] font-medium">{pt.actual}</strong>
                           </div>
                         )}
-                        <div className="flex justify-between text-[--text-muted]">
+                        <div className="flex justify-between text-[var(--text-muted)]">
                           <span>Tahmin:</span>
-                          <strong className="text-[--text] font-semibold">{pt.forecast}</strong>
+                          <strong className="text-[var(--text)] font-semibold">{pt.forecast}</strong>
                         </div>
                       </div>
                     </div>
@@ -607,16 +607,16 @@ export default function InventoryAiAndAnalyticsPage() {
            ══════════════════════════════════════════════════════════ */}
         <TabsContent value="narrative-reporting" className="space-y-6 focus-visible:outline-none">
           {narrativeReports.map(rep => (
-            <div key={rep.id} className="bg-white/80 backdrop-blur-xl border border-[--line] p-6 rounded-[20px] space-y-5 shadow-card">
-              <div className="pb-4 border-b border-[--line-soft]">
+            <div key={rep.id} className="bg-white/80 backdrop-blur-xl border border-[var(--line)] p-6 rounded-[20px] space-y-5 shadow-card">
+              <div className="pb-4 border-b border-[var(--line-soft)]">
                 <div className="flex items-center justify-between">
                   <Badge variant="brand" size="sm" className="font-mono">
                     {safeText(rep.reportCode)}
                   </Badge>
-                  <span className="text-xs text-[--text-muted]">{safeText(rep.generatedAt)}</span>
+                  <span className="text-xs text-[var(--text-muted)]">{safeText(rep.generatedAt)}</span>
                 </div>
-                <h3 className="text-base font-semibold text-[--text] mt-2.5">{safeText(rep.title)}</h3>
-                <p className="text-xs font-normal text-[--text-muted] mt-1">
+                <h3 className="text-base font-semibold text-[var(--text)] mt-2.5">{safeText(rep.title)}</h3>
+                <p className="text-xs font-normal text-[var(--text-muted)] mt-1">
                   {safeText(rep.executiveBrief)}
                 </p>
               </div>
@@ -626,15 +626,15 @@ export default function InventoryAiAndAnalyticsPage() {
                 {(rep.kpiHighlights || []).map((kpi, idx) => (
                   <div
                     key={idx}
-                    className="bg-[--page]/60 border border-[--line] p-4 rounded-xl space-y-1"
+                    className="bg-[var(--page)]/60 border border-[var(--line)] p-4 rounded-xl space-y-1"
                   >
-                    <span className="text-[11px] uppercase tracking-wider text-[--text-muted] font-medium block">
+                    <span className="text-[11px] uppercase tracking-wider text-[var(--text-muted)] font-medium block">
                       {safeText(kpi.label)}
                     </span>
-                    <strong className="text-2xl font-light text-[--text] block tabular-nums">
+                    <strong className="text-2xl font-light text-[var(--text)] block tabular-nums">
                       {safeText(kpi.value)}
                     </strong>
-                    <span className="text-xs text-[--brand] block font-medium">
+                    <span className="text-xs text-[var(--brand)] block font-medium">
                       {safeText(kpi.trend)}
                     </span>
                   </div>
@@ -644,7 +644,7 @@ export default function InventoryAiAndAnalyticsPage() {
               {/* Detay Paragraflar */}
               <div className="space-y-2.5">
                 {(rep.narrativeParagraphs || []).map((p, idx) => (
-                  <p key={idx} className="text-xs sm:text-sm text-[--text-2] leading-relaxed bg-[--page]/40 p-4 rounded-xl border border-[--line]">
+                  <p key={idx} className="text-xs sm:text-sm text-[var(--text-2)] leading-relaxed bg-[var(--page)]/40 p-4 rounded-xl border border-[var(--line)]">
                     {p}
                   </p>
                 ))}
@@ -652,21 +652,21 @@ export default function InventoryAiAndAnalyticsPage() {
 
               {/* Temel Bulgular */}
               <div>
-                <span className="text-xs font-medium text-[--text-muted] uppercase tracking-wider block mb-2.5">
+                <span className="text-xs font-medium text-[var(--text-muted)] uppercase tracking-wider block mb-2.5">
                   Veritabanı Temel Bulguları:
                 </span>
-                <ul className="space-y-2 text-xs text-[--text-2]">
+                <ul className="space-y-2 text-xs text-[var(--text-2)]">
                   {(rep.keyFindings || []).map((finding, idx) => (
                     <li key={idx} className="flex items-start gap-2.5">
-                      <span className="h-1.5 w-1.5 rounded-full bg-[--brand] mt-1.5 shrink-0" />
+                      <span className="h-1.5 w-1.5 rounded-full bg-[var(--brand)] mt-1.5 shrink-0" />
                       <span>{finding}</span>
                     </li>
                   ))}
                 </ul>
               </div>
 
-              <div className="p-4 bg-[--muted-bg]/40 rounded-xl border border-[--line] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
-                <span className="text-[--text] font-normal">{safeText(rep.financialRiskSummary)}</span>
+              <div className="p-4 bg-[var(--muted-bg)]/40 rounded-xl border border-[var(--line)] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+                <span className="text-[var(--text)] font-normal">{safeText(rep.financialRiskSummary)}</span>
                 <Link href="/dashboard/satinalma">
                   <Button size="sm" variant="primary" className="text-xs h-8 rounded-xl font-medium">
                     Satın Alma & Siparişe Git
@@ -682,21 +682,21 @@ export default function InventoryAiAndAnalyticsPage() {
            ══════════════════════════════════════════════════════════ */}
         <TabsContent value="api-settings" className="space-y-6 focus-visible:outline-none">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-            <div className="bg-white/80 backdrop-blur-xl border border-[--line] rounded-[20px] p-6 lg:col-span-7 space-y-4 shadow-card">
+            <div className="bg-white/80 backdrop-blur-xl border border-[var(--line)] rounded-[20px] p-6 lg:col-span-7 space-y-4 shadow-card">
               <div>
-                <h3 className="text-sm font-semibold text-[--text] flex items-center gap-2">
-                  <Terminal className="h-4 w-4 text-[--brand]" />
+                <h3 className="text-sm font-semibold text-[var(--text)] flex items-center gap-2">
+                  <Terminal className="h-4 w-4 text-[var(--brand)]" />
                   Açık REST API v1 (`/api/v1/inventory`) & Dış Sistem Bağlantısı
                 </h3>
-                <p className="text-xs text-[--text-muted] mt-1">
+                <p className="text-xs text-[var(--text-muted)] mt-1">
                   Pazaryerleri, 3PL kargo firmaları ve barkod el terminalleri için gerçek zamanlı stok uç noktası.
                 </p>
               </div>
 
               {/* API Test Konsolu */}
-              <div className="bg-[--page]/60 border border-[--line] rounded-xl p-4 space-y-3.5">
+              <div className="bg-[var(--page)]/60 border border-[var(--line)] rounded-xl p-4 space-y-3.5">
                 <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2 text-xs font-mono text-[--brand] font-semibold">
+                  <div className="flex items-center gap-2 text-xs font-mono text-[var(--brand)] font-semibold">
                     <Terminal className="h-4 w-4" />
                     GET /api/v1/inventory
                   </div>
@@ -712,14 +712,14 @@ export default function InventoryAiAndAnalyticsPage() {
                   </Button>
                 </div>
                 {apiTestResponse && (
-                  <pre className="text-[11px] font-mono text-[--text] overflow-x-auto max-h-56 bg-white border border-[--line] p-3 rounded-xl">
+                  <pre className="text-[11px] font-mono text-[var(--text)] overflow-x-auto max-h-56 bg-white border border-[var(--line)] p-3 rounded-xl">
                     {apiTestResponse}
                   </pre>
                 )}
               </div>
 
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-2">
-                <span className="text-xs text-[--text-muted]">
+                <span className="text-xs text-[var(--text-muted)]">
                   Gelişmiş ERP Veri Geçiş Sihirbazı ve Eklenti ayarları için:
                 </span>
                 <Link href="/dashboard/envanter-ekosistem">
@@ -734,33 +734,33 @@ export default function InventoryAiAndAnalyticsPage() {
               </div>
             </div>
 
-            <div className="bg-white/80 backdrop-blur-xl border border-[--line] rounded-[20px] p-6 lg:col-span-5 space-y-4 shadow-card">
+            <div className="bg-white/80 backdrop-blur-xl border border-[var(--line)] rounded-[20px] p-6 lg:col-span-5 space-y-4 shadow-card">
               <div>
-                <h3 className="text-sm font-semibold text-[--text] flex items-center gap-2">
-                  <Webhook className="h-4 w-4 text-[--brand]" />
+                <h3 className="text-sm font-semibold text-[var(--text)] flex items-center gap-2">
+                  <Webhook className="h-4 w-4 text-[var(--brand)]" />
                   Canlı Sistem Kapasite & Veritabanı Özeti
                 </h3>
-                <p className="text-xs text-[--text-muted] mt-1">
+                <p className="text-xs text-[var(--text-muted)] mt-1">
                   Aktif envanter tablolarındaki kayıt ve kota durumu.
                 </p>
               </div>
 
               <div className="space-y-3 text-xs">
-                <div className="flex items-center justify-between p-3.5 rounded-xl bg-[--page]/60 border border-[--line]">
-                  <span className="text-[--text-muted]">Aktif Depo Sayısı</span>
-                  <strong className="text-[--text] font-mono font-semibold">
+                <div className="flex items-center justify-between p-3.5 rounded-xl bg-[var(--page)]/60 border border-[var(--line)]">
+                  <span className="text-[var(--text-muted)]">Aktif Depo Sayısı</span>
+                  <strong className="text-[var(--text)] font-mono font-semibold">
                     {ecosystemData?.saasUsage?.currentWarehouses || 3} Depo
                   </strong>
                 </div>
-                <div className="flex items-center justify-between p-3.5 rounded-xl bg-[--page]/60 border border-[--line]">
-                  <span className="text-[--text-muted]">Aktif Stok Kartı (SKU)</span>
-                  <strong className="text-[--brand] font-mono font-semibold">
+                <div className="flex items-center justify-between p-3.5 rounded-xl bg-[var(--page)]/60 border border-[var(--line)]">
+                  <span className="text-[var(--text-muted)]">Aktif Stok Kartı (SKU)</span>
+                  <strong className="text-[var(--brand)] font-mono font-semibold">
                     {ecosystemData?.saasUsage?.currentActiveSkus || forecasts.length} Ürün
                   </strong>
                 </div>
-                <div className="flex items-center justify-between p-3.5 rounded-xl bg-[--page]/60 border border-[--line]">
-                  <span className="text-[--text-muted]">Omnichannel Sipariş Kaydı</span>
-                  <strong className="text-[--text] font-mono font-semibold">
+                <div className="flex items-center justify-between p-3.5 rounded-xl bg-[var(--page)]/60 border border-[var(--line)]">
+                  <span className="text-[var(--text-muted)]">Omnichannel Sipariş Kaydı</span>
+                  <strong className="text-[var(--text)] font-mono font-semibold">
                     {ecosystemData?.saasUsage?.currentMonthlyOrders || 4} Sipariş
                   </strong>
                 </div>

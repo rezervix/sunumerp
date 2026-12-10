@@ -253,8 +253,8 @@ export default function LeadsPage() {
       {/* Header */}
       <StaggerItem className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl lg:text-3xl font-semibold text-[--text] tracking-tight">Potansiyel Müşteriler</h1>
-          <p className="text-sm text-[--text-muted] mt-1">
+          <h1 className="text-2xl lg:text-3xl font-semibold text-[var(--text)] tracking-tight">Potansiyel Müşteriler</h1>
+          <p className="text-sm text-[var(--text-muted)] mt-1">
             {currentBranch ? `${currentBranch.name} - Yeni fırsatları takip edin` : "Yeni fırsatları takip edin"}
           </p>
         </div>
@@ -264,7 +264,7 @@ export default function LeadsPage() {
               resetForm()
               setIsCreateDialogOpen(true)
             }}
-            className="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-[--brand] to-[--blue] hover:opacity-90 text-white px-5 py-2.5 rounded-full text-sm font-medium transition-all shadow-sm"
+            className="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-[var(--brand)] to-[var(--blue)] hover:opacity-90 text-white px-5 py-2.5 rounded-full text-sm font-medium transition-all shadow-sm"
           >
             <span className="material-symbols-outlined text-[20px]">add</span>
             Yeni Lead Ekle
@@ -273,62 +273,62 @@ export default function LeadsPage() {
       </StaggerItem>
 
       {/* Borderless KPI Strip */}
-      <StaggerItem className="grid grid-cols-2 md:grid-cols-4 gap-8 py-4 border-b border-[--line]">
+      <StaggerItem className="grid grid-cols-2 md:grid-cols-4 gap-8 py-4 border-b border-[var(--line)]">
         <div>
-          <div className="flex items-center gap-2 text-[11px] uppercase tracking-[0.12em] text-[--text-muted] font-medium mb-2">
-            <span className="material-symbols-outlined text-[15px] text-[--brand]">group_add</span>
+          <div className="flex items-center gap-2 text-[11px] uppercase tracking-[0.12em] text-[var(--text-muted)] font-medium mb-2">
+            <span className="material-symbols-outlined text-[15px] text-[var(--brand)]">group_add</span>
             <span>TOPLAM LEAD</span>
           </div>
           <div className="flex items-baseline gap-3">
-            <span className="text-3xl font-light text-[--text] tracking-tight tabular-nums">
+            <span className="text-3xl font-light text-[var(--text)] tracking-tight tabular-nums">
               <AnimatedNumber value={safeNumber(leads.length, 0)} />
             </span>
-            <span className="bg-[--brand-soft] text-[--brand] border border-[--brand-line] text-xs px-2 py-0.5 rounded-full whitespace-nowrap font-medium">
+            <span className="bg-[var(--brand-soft)] text-[var(--brand)] border border-[var(--brand-line)] text-xs px-2 py-0.5 rounded-full whitespace-nowrap font-medium">
               Aday Havuzu
             </span>
           </div>
         </div>
 
         <div>
-          <div className="flex items-center gap-2 text-[11px] uppercase tracking-[0.12em] text-[--text-muted] font-medium mb-2">
-            <span className="material-symbols-outlined text-[15px] text-[--ok]">local_fire_department</span>
+          <div className="flex items-center gap-2 text-[11px] uppercase tracking-[0.12em] text-[var(--text-muted)] font-medium mb-2">
+            <span className="material-symbols-outlined text-[15px] text-[var(--ok)]">local_fire_department</span>
             <span>SICAK LEADS</span>
           </div>
           <div className="flex items-baseline gap-3">
-            <span className="text-3xl font-light text-[--text] tracking-tight tabular-nums">
+            <span className="text-3xl font-light text-[var(--text)] tracking-tight tabular-nums">
               <AnimatedNumber value={safeNumber(hotLeads, 0)} />
             </span>
-            <span className="bg-[--ok-soft] text-[--ok] border border-[--ok-soft] text-xs px-2 py-0.5 rounded-full whitespace-nowrap font-medium">
+            <span className="bg-[var(--ok-soft)] text-[var(--ok)] border border-[var(--ok-soft)] text-xs px-2 py-0.5 rounded-full whitespace-nowrap font-medium">
               Yüksek Öncelikli
             </span>
           </div>
         </div>
 
         <div>
-          <div className="flex items-center gap-2 text-[11px] uppercase tracking-[0.12em] text-[--text-muted] font-medium mb-2">
-            <span className="material-symbols-outlined text-[15px] text-[--warn]">device_thermostat</span>
+          <div className="flex items-center gap-2 text-[11px] uppercase tracking-[0.12em] text-[var(--text-muted)] font-medium mb-2">
+            <span className="material-symbols-outlined text-[15px] text-[var(--warn)]">device_thermostat</span>
             <span>ILIK LEADS</span>
           </div>
           <div className="flex items-baseline gap-3">
-            <span className="text-3xl font-light text-[--text] tracking-tight tabular-nums">
+            <span className="text-3xl font-light text-[var(--text)] tracking-tight tabular-nums">
               <AnimatedNumber value={safeNumber(warmLeads, 0)} />
             </span>
-            <span className="bg-[--warn-soft] text-[--warn] border border-[--warn-soft] text-xs px-2 py-0.5 rounded-full whitespace-nowrap font-medium">
+            <span className="bg-[var(--warn-soft)] text-[var(--warn)] border border-[var(--warn-soft)] text-xs px-2 py-0.5 rounded-full whitespace-nowrap font-medium">
               Orta Öncelikli
             </span>
           </div>
         </div>
 
         <div>
-          <div className="flex items-center gap-2 text-[11px] uppercase tracking-[0.12em] text-[--text-muted] font-medium mb-2">
-            <span className="material-symbols-outlined text-[15px] text-[--text-muted]">ac_unit</span>
+          <div className="flex items-center gap-2 text-[11px] uppercase tracking-[0.12em] text-[var(--text-muted)] font-medium mb-2">
+            <span className="material-symbols-outlined text-[15px] text-[var(--text-muted)]">ac_unit</span>
             <span>SOĞUK LEADS</span>
           </div>
           <div className="flex items-baseline gap-3">
-            <span className="text-3xl font-light text-[--text] tracking-tight tabular-nums">
+            <span className="text-3xl font-light text-[var(--text)] tracking-tight tabular-nums">
               <AnimatedNumber value={safeNumber(coldLeads, 0)} />
             </span>
-            <span className="bg-[--muted-bg] text-[--text-muted] border border-[--line] text-xs px-2 py-0.5 rounded-full whitespace-nowrap font-medium">
+            <span className="bg-[var(--muted-bg)] text-[var(--text-muted)] border border-[var(--line)] text-xs px-2 py-0.5 rounded-full whitespace-nowrap font-medium">
               Düşük Öncelikli
             </span>
           </div>
@@ -336,17 +336,17 @@ export default function LeadsPage() {
       </StaggerItem>
 
       {/* Main Table */}
-      <StaggerItem className="bg-white/80 backdrop-blur-xl border border-[--line] rounded-[20px] shadow-sm overflow-hidden">
-        <div className="p-5 border-b border-[--line] bg-[var(--muted-bg)] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-          <h2 className="text-lg font-semibold text-[--navy]">Tüm Potansiyel Müşteriler</h2>
+      <StaggerItem className="bg-white/80 backdrop-blur-xl border border-[var(--line)] rounded-[20px] shadow-sm overflow-hidden">
+        <div className="p-5 border-b border-[var(--line)] bg-[var(--muted-bg)] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <h2 className="text-lg font-semibold text-[var(--navy)]">Tüm Potansiyel Müşteriler</h2>
           <div className="relative sm:w-64">
-            <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[--text-muted] text-[20px]">search</span>
+            <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)] text-[20px]">search</span>
             <input
               type="text"
               placeholder="Lead ara..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-10 pr-4 py-2 bg-white border border-[--line] rounded-xl text-sm text-[--text] placeholder:text-[--text-muted] focus:border-[--brand] outline-none transition-all shadow-xs"
+              className="w-full pl-10 pr-4 py-2 bg-white border border-[var(--line)] rounded-xl text-sm text-[var(--text)] placeholder:text-[var(--text-muted)] focus:border-[var(--brand)] outline-none transition-all shadow-xs"
             />
           </div>
         </div>
@@ -354,31 +354,31 @@ export default function LeadsPage() {
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="bg-[--muted-bg] border-b border-[--line]">
-                <th className="px-6 py-4 text-[11px] font-semibold text-[--text-muted] uppercase tracking-wider">İsim / Şirket</th>
-                <th className="px-6 py-4 text-[11px] font-semibold text-[--text-muted] uppercase tracking-wider">İletişim</th>
-                <th className="px-6 py-4 text-[11px] font-semibold text-[--text-muted] uppercase tracking-wider">Durum</th>
-                <th className="px-6 py-4 text-right text-[11px] font-semibold text-[--text-muted] uppercase tracking-wider">İşlemler</th>
+              <tr className="bg-[var(--muted-bg)] border-b border-[var(--line)]">
+                <th className="px-6 py-4 text-[11px] font-semibold text-[var(--text-muted)] uppercase tracking-wider">İsim / Şirket</th>
+                <th className="px-6 py-4 text-[11px] font-semibold text-[var(--text-muted)] uppercase tracking-wider">İletişim</th>
+                <th className="px-6 py-4 text-[11px] font-semibold text-[var(--text-muted)] uppercase tracking-wider">Durum</th>
+                <th className="px-6 py-4 text-right text-[11px] font-semibold text-[var(--text-muted)] uppercase tracking-wider">İşlemler</th>
               </tr>
             </thead>
             <tbody>
               {filteredLeads.length === 0 ? (
                 <tr>
-                  <td colSpan={4} className="px-6 py-12 text-center text-[--text-muted]">Kayıt bulunamadı.</td>
+                  <td colSpan={4} className="px-6 py-12 text-center text-[var(--text-muted)]">Kayıt bulunamadı.</td>
                 </tr>
               ) : (
                 filteredLeads.map((lead) => (
-                  <tr key={lead.id} className="border-b border-[--line] hover:bg-[--brand-soft]/30 transition-all group">
+                  <tr key={lead.id} className="border-b border-[var(--line)] hover:bg-[var(--brand-soft)]/30 transition-all group">
                     <td className="px-6 py-4">
-                      <div className="font-semibold text-[--navy]">{safeText(lead.name, "İsimsiz")}</div>
-                      <div className="text-xs text-[--text-muted]">{lead.company || "-"}</div>
+                      <div className="font-semibold text-[var(--navy)]">{safeText(lead.name, "İsimsiz")}</div>
+                      <div className="text-xs text-[var(--text-muted)]">{lead.company || "-"}</div>
                     </td>
                     <td className="px-6 py-4">
-                      <div className="text-sm font-medium text-[--text]">{lead.phone || "-"}</div>
-                      <div className="text-xs text-[--text-muted]">{lead.email || "-"}</div>
+                      <div className="text-sm font-medium text-[var(--text)]">{lead.phone || "-"}</div>
+                      <div className="text-xs text-[var(--text-muted)]">{lead.email || "-"}</div>
                     </td>
                     <td className="px-6 py-4">
-                      <span className={`inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium ${lead.status === "hot" ? "bg-[--ok-soft] text-[--ok] border border-[--ok-soft]" : lead.status === "warm" ? "bg-[--brand-soft] text-[--brand] border border-[--brand-line]" : lead.status === "contacted" ? "bg-[--brand-soft] text-[--brand] border border-[--brand-line]" : lead.status === "lost" ? "bg-[--bad-soft] text-[--bad] border border-[--bad-soft]" : "bg-[--muted-bg] text-[--text-muted] border border-[--line]" }`}>
+                      <span className={`inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium ${lead.status === "hot" ? "bg-[var(--ok-soft)] text-[var(--ok)] border border-[var(--ok-soft)]" : lead.status === "warm" ? "bg-[var(--brand-soft)] text-[var(--brand)] border border-[var(--brand-line)]" : lead.status === "contacted" ? "bg-[var(--brand-soft)] text-[var(--brand)] border border-[var(--brand-line)]" : lead.status === "lost" ? "bg-[var(--bad-soft)] text-[var(--bad)] border border-[var(--bad-soft)]" : "bg-[var(--muted-bg)] text-[var(--text-muted)] border border-[var(--line)]" }`}>
                         {lead.status === "hot" ? "Sıcak" :
                           lead.status === "warm" ? "Ilık" :
                             lead.status === "contacted" ? "İletişime Geçildi" :
@@ -390,21 +390,21 @@ export default function LeadsPage() {
                       <div className="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 max-lg:opacity-100 transition-opacity">
                         <button
                           onClick={() => router.push(`/dashboard/hesaplama-araci?leadId=${lead.id}`)}
-                          className="px-2.5 py-1 text-xs font-medium text-[--brand] bg-[--brand-soft] border border-[--brand-line] hover:bg-[--brand-soft-2] rounded-full transition-colors whitespace-nowrap"
+                          className="px-2.5 py-1 text-xs font-medium text-[var(--brand)] bg-[var(--brand-soft)] border border-[var(--brand-line)] hover:bg-[var(--brand-soft-2)] rounded-full transition-colors whitespace-nowrap"
                           title="Bu fırsat için hesaplama ve teklif oluştur"
                         >
                           Teklif Oluştur
                         </button>
                         <button
                           onClick={() => handleGenerateMessage(lead)}
-                          className="p-1.5 text-[--text-muted] hover:text-[--brand] hover:bg-[--brand-soft] rounded-lg transition-colors"
+                          className="p-1.5 text-[var(--text-muted)] hover:text-[var(--brand)] hover:bg-[var(--brand-soft)] rounded-lg transition-colors"
                           title="WhatsApp Mesajı Hazırla"
                         >
                           <span className="material-symbols-outlined text-[20px]">send</span>
                         </button>
                         <button
                           onClick={() => openEditDialog(lead)}
-                          className="p-1.5 text-[--text-muted] hover:text-[--text] hover:bg-[--muted-bg] rounded-lg transition-colors"
+                          className="p-1.5 text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--muted-bg)] rounded-lg transition-colors"
                           title="Düzenle"
                         >
                           <span className="material-symbols-outlined text-[20px]">edit</span>
@@ -422,15 +422,15 @@ export default function LeadsPage() {
       {/* Create Dialog (Multi-Step with AnimatePresence) */}
       {isCreateDialogOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B1B33]/40 backdrop-blur-sm p-4" onClick={() => setIsCreateDialogOpen(false)}>
-          <div className="bg-white border border-[--line] rounded-[20px] shadow-2xl w-full max-w-lg overflow-hidden" onClick={(e) => e.stopPropagation()}>
-            <div className="flex items-center justify-between p-6 border-b border-[--line] bg-[--page]">
+          <div className="bg-white border border-[var(--line)] rounded-[20px] shadow-2xl w-full max-w-lg overflow-hidden" onClick={(e) => e.stopPropagation()}>
+            <div className="flex items-center justify-between p-6 border-b border-[var(--line)] bg-[var(--page)]">
               <div className="flex items-center gap-3">
-                <h2 className="text-xl font-semibold text-[--navy]">Yeni Lead Ekle</h2>
-                <span className="px-2.5 py-0.5 rounded-full text-xs font-medium bg-[--brand-soft] text-[--brand] border border-[--brand-line]">
+                <h2 className="text-xl font-semibold text-[var(--navy)]">Yeni Lead Ekle</h2>
+                <span className="px-2.5 py-0.5 rounded-full text-xs font-medium bg-[var(--brand-soft)] text-[var(--brand)] border border-[var(--brand-line)]">
                   Adım {currentStep} / 3
                 </span>
               </div>
-              <button onClick={() => setIsCreateDialogOpen(false)} className="p-1.5 text-[--text-muted] hover:text-[--text] hover:bg-[--muted-bg] rounded-lg transition-colors"><span className="material-symbols-outlined">close</span></button>
+              <button onClick={() => setIsCreateDialogOpen(false)} className="p-1.5 text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--muted-bg)] rounded-lg transition-colors"><span className="material-symbols-outlined">close</span></button>
             </div>
 
             <div className="p-6 overflow-hidden">
@@ -445,50 +445,50 @@ export default function LeadsPage() {
                     className="space-y-4"
                   >
                     <div className="space-y-1.5">
-                      <label className="text-sm font-medium text-[--text-2]">Adı Soyadı</label>
+                      <label className="text-sm font-medium text-[var(--text-2)]">Adı Soyadı</label>
                       <input
                         type="text"
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                         placeholder="Can Arslan"
-                        className="w-full px-4 py-2 bg-white border border-[--line] rounded-xl text-sm text-[--text] focus:border-[--brand] outline-none shadow-xs"
+                        className="w-full px-4 py-2 bg-white border border-[var(--line)] rounded-xl text-sm text-[var(--text)] focus:border-[var(--brand)] outline-none shadow-xs"
                       />
                     </div>
                     <div className="space-y-1.5">
-                      <label className="text-sm font-medium text-[--text-2]">Firma Adı</label>
+                      <label className="text-sm font-medium text-[var(--text-2)]">Firma Adı</label>
                       <input
                         type="text"
                         value={formData.company}
                         onChange={(e) => setFormData({ ...formData, company: e.target.value })}
                         placeholder="Firma Ltd. Şti."
-                        className="w-full px-4 py-2 bg-white border border-[--line] rounded-xl text-sm text-[--text] focus:border-[--brand] outline-none shadow-xs"
+                        className="w-full px-4 py-2 bg-white border border-[var(--line)] rounded-xl text-sm text-[var(--text)] focus:border-[var(--brand)] outline-none shadow-xs"
                       />
                     </div>
                     <div className="space-y-1.5">
-                      <label className="text-sm font-medium text-[--text-2]">Telefon Numarası *</label>
+                      <label className="text-sm font-medium text-[var(--text-2)]">Telefon Numarası *</label>
                       <input
                         type="text"
                         value={formData.phone}
                         onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                         placeholder="+90 5XX XXX XX XX"
-                        className="w-full px-4 py-2 bg-white border border-[--line] rounded-xl text-sm text-[--text] focus:border-[--brand] outline-none shadow-xs"
+                        className="w-full px-4 py-2 bg-white border border-[var(--line)] rounded-xl text-sm text-[var(--text)] focus:border-[var(--brand)] outline-none shadow-xs"
                       />
                     </div>
                     <div className="space-y-1.5">
-                      <label className="text-sm font-medium text-[--text-2]">E-posta</label>
+                      <label className="text-sm font-medium text-[var(--text-2)]">E-posta</label>
                       <input
                         type="email"
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                         placeholder="ornek@mail.com"
-                        className="w-full px-4 py-2 bg-white border border-[--line] rounded-xl text-sm text-[--text] focus:border-[--brand] outline-none shadow-xs"
+                        className="w-full px-4 py-2 bg-white border border-[var(--line)] rounded-xl text-sm text-[var(--text)] focus:border-[var(--brand)] outline-none shadow-xs"
                       />
                     </div>
                     <div className="pt-4">
                       <button
                         onClick={() => setCurrentStep(2)}
                         disabled={!formData.phone}
-                        className="w-full py-2.5 bg-gradient-to-r from-[--brand] to-[--blue] hover:opacity-90 text-white rounded-full font-medium disabled:opacity-50 transition-all shadow-sm"
+                        className="w-full py-2.5 bg-gradient-to-r from-[var(--brand)] to-[var(--blue)] hover:opacity-90 text-white rounded-full font-medium disabled:opacity-50 transition-all shadow-sm"
                       >
                         Devam Et
                       </button>
@@ -508,18 +508,18 @@ export default function LeadsPage() {
                     <motion.div
                       animate={{ scale: [1, 1.08, 1] }}
                       transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
-                      className="w-16 h-16 rounded-full bg-[--brand-soft] border border-[--brand-line] text-[--brand] flex items-center justify-center mx-auto shadow-sm"
+                      className="w-16 h-16 rounded-full bg-[var(--brand-soft)] border border-[var(--brand-line)] text-[var(--brand)] flex items-center justify-center mx-auto shadow-sm"
                     >
                       <span className="material-symbols-outlined text-3xl">auto_awesome</span>
                     </motion.div>
-                    <h3 className="text-lg font-semibold text-[--navy]">Pazarlama mesajı yollamak ister misiniz?</h3>
+                    <h3 className="text-lg font-semibold text-[var(--navy)]">Pazarlama mesajı yollamak ister misiniz?</h3>
                     <div className="flex gap-4">
                       <button
                         onClick={() => {
                           setFormData({ ...formData, wantMarketing: true })
                           setCurrentStep(3)
                         }}
-                        className="flex-1 py-3 bg-gradient-to-r from-[--brand] to-[--blue] hover:opacity-90 text-white rounded-full font-medium transition-all shadow-sm"
+                        className="flex-1 py-3 bg-gradient-to-r from-[var(--brand)] to-[var(--blue)] hover:opacity-90 text-white rounded-full font-medium transition-all shadow-sm"
                       >
                         Evet
                       </button>
@@ -528,12 +528,12 @@ export default function LeadsPage() {
                           setFormData({ ...formData, wantMarketing: false })
                           handleCreate()
                         }}
-                        className="flex-1 py-3 bg-white border border-[--line] text-[--text-2] rounded-full font-medium hover:bg-[--muted-bg] transition-colors shadow-xs"
+                        className="flex-1 py-3 bg-white border border-[var(--line)] text-[var(--text-2)] rounded-full font-medium hover:bg-[var(--muted-bg)] transition-colors shadow-xs"
                       >
                         Hayır
                       </button>
                     </div>
-                    <button onClick={() => setCurrentStep(1)} className="text-sm text-[--brand] hover:underline font-medium">Geri Dön</button>
+                    <button onClick={() => setCurrentStep(1)} className="text-sm text-[var(--brand)] hover:underline font-medium">Geri Dön</button>
                   </motion.div>
                 )}
 
@@ -547,38 +547,38 @@ export default function LeadsPage() {
                     className="space-y-4"
                   >
                     <div className="space-y-1.5">
-                      <label className="text-sm font-medium text-[--text-2]">Instagram Sayfası Linki</label>
+                      <label className="text-sm font-medium text-[var(--text-2)]">Instagram Sayfası Linki</label>
                       <input
                         type="text"
                         value={formData.instagramUrl}
                         onChange={(e) => setFormData({ ...formData, instagramUrl: e.target.value })}
                         placeholder="https://instagram.com/..."
-                        className="w-full px-4 py-2 bg-white border border-[--line] rounded-xl text-sm text-[--text] focus:border-[--brand] outline-none shadow-xs"
+                        className="w-full px-4 py-2 bg-white border border-[var(--line)] rounded-xl text-sm text-[var(--text)] focus:border-[var(--brand)] outline-none shadow-xs"
                       />
                     </div>
                     <div className="space-y-1.5">
-                      <label className="text-sm font-medium text-[--text-2]">Web Sitesi Linki</label>
+                      <label className="text-sm font-medium text-[var(--text-2)]">Web Sitesi Linki</label>
                       <input
                         type="text"
                         value={formData.websiteUrl}
                         onChange={(e) => setFormData({ ...formData, websiteUrl: e.target.value })}
                         placeholder="https://..."
-                        className="w-full px-4 py-2 bg-white border border-[--line] rounded-xl text-sm text-[--text] focus:border-[--brand] outline-none shadow-xs"
+                        className="w-full px-4 py-2 bg-white border border-[var(--line)] rounded-xl text-sm text-[var(--text)] focus:border-[var(--brand)] outline-none shadow-xs"
                       />
                     </div>
                     <div className="space-y-1.5">
-                      <label className="text-sm font-medium text-[--text-2]">Google Maps İşletme Linki</label>
+                      <label className="text-sm font-medium text-[var(--text-2)]">Google Maps İşletme Linki</label>
                       <input
                         type="text"
                         value={formData.googleMapsUrl}
                         onChange={(e) => setFormData({ ...formData, googleMapsUrl: e.target.value })}
                         placeholder="https://maps.google.com/..."
-                        className="w-full px-4 py-2 bg-white border border-[--line] rounded-xl text-sm text-[--text] focus:border-[--brand] outline-none shadow-xs"
+                        className="w-full px-4 py-2 bg-white border border-[var(--line)] rounded-xl text-sm text-[var(--text)] focus:border-[var(--brand)] outline-none shadow-xs"
                       />
                     </div>
                     <div className="pt-4 flex gap-3">
-                      <button onClick={() => setCurrentStep(2)} className="flex-1 py-2.5 bg-white border border-[--line] text-[--text-2] hover:bg-[--muted-bg] rounded-full font-medium transition-colors shadow-xs">Geri</button>
-                      <button onClick={handleCreate} className="flex-2 py-2.5 bg-gradient-to-r from-[--brand] to-[--blue] hover:opacity-90 text-white rounded-full font-medium px-8 transition-all shadow-sm">Lead Ekle ve Mesaj Üret</button>
+                      <button onClick={() => setCurrentStep(2)} className="flex-1 py-2.5 bg-white border border-[var(--line)] text-[var(--text-2)] hover:bg-[var(--muted-bg)] rounded-full font-medium transition-colors shadow-xs">Geri</button>
+                      <button onClick={handleCreate} className="flex-2 py-2.5 bg-gradient-to-r from-[var(--brand)] to-[var(--blue)] hover:opacity-90 text-white rounded-full font-medium px-8 transition-all shadow-sm">Lead Ekle ve Mesaj Üret</button>
                     </div>
                   </motion.div>
                 )}
@@ -591,19 +591,19 @@ export default function LeadsPage() {
       {/* Message Approval Dialog */}
       {isMessageApprovalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B1B33]/40 backdrop-blur-sm p-4">
-          <div className="bg-white border border-[--line] rounded-[20px] shadow-2xl w-full max-w-xl overflow-hidden text-[--text]">
-            <div className="flex items-center justify-between p-6 border-b border-[--line] bg-[--page]">
+          <div className="bg-white border border-[var(--line)] rounded-[20px] shadow-2xl w-full max-w-xl overflow-hidden text-[var(--text)]">
+            <div className="flex items-center justify-between p-6 border-b border-[var(--line)] bg-[var(--page)]">
               <div className="flex items-center gap-3">
                 <motion.div
                   animate={{ scale: [1, 1.08, 1] }}
                   transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
-                  className="w-10 h-10 rounded-full bg-[--brand-soft] border border-[--brand-line] flex items-center justify-center text-[--brand] shadow-sm"
+                  className="w-10 h-10 rounded-full bg-[var(--brand-soft)] border border-[var(--brand-line)] flex items-center justify-center text-[var(--brand)] shadow-sm"
                 >
                   <span className="material-symbols-outlined text-[20px]">smart_toy</span>
                 </motion.div>
-                <h2 className="text-xl font-semibold text-[--navy]">AI Mesaj Düzenleme ve Onay</h2>
+                <h2 className="text-xl font-semibold text-[var(--navy)]">AI Mesaj Düzenleme ve Onay</h2>
               </div>
-              <button onClick={() => setIsMessageApprovalOpen(false)} className="p-1.5 text-[--text-muted] hover:text-[--text] hover:bg-[--muted-bg] rounded-lg transition-colors"><span className="material-symbols-outlined">close</span></button>
+              <button onClick={() => setIsMessageApprovalOpen(false)} className="p-1.5 text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--muted-bg)] rounded-lg transition-colors"><span className="material-symbols-outlined">close</span></button>
             </div>
 
             <div className="p-6 space-y-4">
@@ -612,33 +612,33 @@ export default function LeadsPage() {
                   <motion.div
                     animate={{ scale: [1, 1.08, 1] }}
                     transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
-                    className="relative w-16 h-16 rounded-full bg-[--brand-soft] border border-[--brand-line] flex items-center justify-center text-[--brand] shadow-sm"
+                    className="relative w-16 h-16 rounded-full bg-[var(--brand-soft)] border border-[var(--brand-line)] flex items-center justify-center text-[var(--brand)] shadow-sm"
                   >
                     <span className="material-symbols-outlined text-3xl">auto_awesome</span>
                   </motion.div>
-                  <p className="text-[--text-2] font-medium animate-pulse">Gemini AI mesaj hazırlıyor...</p>
+                  <p className="text-[var(--text-2)] font-medium animate-pulse">Gemini AI mesaj hazırlıyor...</p>
                 </div>
               ) : (
                 <>
                   <div className="space-y-1.5">
-                    <label className="text-sm font-medium text-[--text-2]">Hazırlanan Pazarlama Mesajı</label>
+                    <label className="text-sm font-medium text-[var(--text-2)]">Hazırlanan Pazarlama Mesajı</label>
                     <textarea
                       value={generatedMessage}
                       onChange={(e) => setGeneratedMessage(e.target.value)}
                       rows={8}
-                      className="w-full px-4 py-3 bg-white border border-[--line] rounded-xl text-sm text-[--text] focus:border-[--brand] outline-none resize-none leading-relaxed shadow-xs"
+                      className="w-full px-4 py-3 bg-white border border-[var(--line)] rounded-xl text-sm text-[var(--text)] focus:border-[var(--brand)] outline-none resize-none leading-relaxed shadow-xs"
                       placeholder="Mesaj buraya gelecek..."
                     />
-                    <div className="flex items-center gap-2 mt-2 text-[--brand] bg-[--brand-soft] p-3 rounded-xl border border-[--brand-line]">
+                    <div className="flex items-center gap-2 mt-2 text-[var(--brand)] bg-[var(--brand-soft)] p-3 rounded-xl border border-[var(--brand-line)]">
                       <span className="material-symbols-outlined text-[18px]">info</span>
-                      <p className="text-[11px] font-medium leading-tight text-[--text-2]">
+                      <p className="text-[11px] font-medium leading-tight text-[var(--text-2)]">
                         Butona bastığınızda WhatsApp Web açılacaktır. Mesajın gönderilmesi için WhatsApp ekranında &quot;Gönder&quot; butonuna basmanız gerekmektedir.
                       </p>
                     </div>
                   </div>
                   <div className="pt-4 flex gap-3">
-                    <button onClick={() => setIsMessageApprovalOpen(false)} className="flex-1 py-2.5 bg-white border border-[--line] text-[--text-2] hover:bg-[--muted-bg] rounded-full font-medium transition-colors shadow-xs">{tText("common.cancel", "İptal")}</button>
-                    <button onClick={handleSendWhatsApp} className="flex-2 py-2.5 bg-gradient-to-r from-[--brand] to-[--blue] hover:opacity-90 text-white rounded-full font-medium px-8 transition-colors flex items-center justify-center gap-2 shadow-sm">
+                    <button onClick={() => setIsMessageApprovalOpen(false)} className="flex-1 py-2.5 bg-white border border-[var(--line)] text-[var(--text-2)] hover:bg-[var(--muted-bg)] rounded-full font-medium transition-colors shadow-xs">{tText("common.cancel", "İptal")}</button>
+                    <button onClick={handleSendWhatsApp} className="flex-2 py-2.5 bg-gradient-to-r from-[var(--brand)] to-[var(--blue)] hover:opacity-90 text-white rounded-full font-medium px-8 transition-colors flex items-center justify-center gap-2 shadow-sm">
                       <span className="material-symbols-outlined text-[20px]">open_in_new</span>
                       WhatsApp&apos;a Aktar ve Gönder
                     </button>
@@ -653,40 +653,40 @@ export default function LeadsPage() {
       {/* Edit Dialog */}
       {isEditDialogOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B1B33]/40 backdrop-blur-sm p-4" onClick={() => setIsEditDialogOpen(false)}>
-          <div className="bg-white border border-[--line] rounded-[20px] shadow-2xl w-full max-w-lg overflow-hidden text-[--text]" onClick={(e) => e.stopPropagation()}>
-            <div className="flex items-center justify-between p-6 border-b border-[--line] bg-[--page]">
-              <h2 className="text-xl font-semibold text-[--navy]">Lead Düzenle</h2>
-              <button onClick={() => setIsEditDialogOpen(false)} className="p-1.5 text-[--text-muted] hover:text-[--text] hover:bg-[--muted-bg] rounded-lg transition-colors"><span className="material-symbols-outlined">close</span></button>
+          <div className="bg-white border border-[var(--line)] rounded-[20px] shadow-2xl w-full max-w-lg overflow-hidden text-[var(--text)]" onClick={(e) => e.stopPropagation()}>
+            <div className="flex items-center justify-between p-6 border-b border-[var(--line)] bg-[var(--page)]">
+              <h2 className="text-xl font-semibold text-[var(--navy)]">Lead Düzenle</h2>
+              <button onClick={() => setIsEditDialogOpen(false)} className="p-1.5 text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--muted-bg)] rounded-lg transition-colors"><span className="material-symbols-outlined">close</span></button>
             </div>
             <div className="p-6 space-y-4 max-h-[70vh] overflow-y-auto">
               <div className="space-y-1.5">
-                <label className="text-sm font-medium text-[--text-2]">İsim</label>
-                <input type="text" value={formData.name} onChange={(e) => setFormData({ ...formData, name: e.target.value })} className="w-full px-4 py-2 bg-white border border-[--line] rounded-xl text-sm text-[--text] outline-none focus:border-[--brand] shadow-xs" />
+                <label className="text-sm font-medium text-[var(--text-2)]">İsim</label>
+                <input type="text" value={formData.name} onChange={(e) => setFormData({ ...formData, name: e.target.value })} className="w-full px-4 py-2 bg-white border border-[var(--line)] rounded-xl text-sm text-[var(--text)] outline-none focus:border-[var(--brand)] shadow-xs" />
               </div>
               <div className="space-y-1.5">
-                <label className="text-sm font-medium text-[--text-2]">Telefon</label>
-                <input type="text" value={formData.phone} onChange={(e) => setFormData({ ...formData, phone: e.target.value })} className="w-full px-4 py-2 bg-white border border-[--line] rounded-xl text-sm text-[--text] outline-none focus:border-[--brand] shadow-xs" />
+                <label className="text-sm font-medium text-[var(--text-2)]">Telefon</label>
+                <input type="text" value={formData.phone} onChange={(e) => setFormData({ ...formData, phone: e.target.value })} className="w-full px-4 py-2 bg-white border border-[var(--line)] rounded-xl text-sm text-[var(--text)] outline-none focus:border-[var(--brand)] shadow-xs" />
               </div>
               <div className="space-y-1.5">
-                <label className="text-sm font-medium text-[--text-2]">Instagram</label>
-                <input type="text" value={formData.instagramUrl} onChange={(e) => setFormData({ ...formData, instagramUrl: e.target.value })} className="w-full px-4 py-2 bg-white border border-[--line] rounded-xl text-sm text-[--text] outline-none focus:border-[--brand] shadow-xs" />
+                <label className="text-sm font-medium text-[var(--text-2)]">Instagram</label>
+                <input type="text" value={formData.instagramUrl} onChange={(e) => setFormData({ ...formData, instagramUrl: e.target.value })} className="w-full px-4 py-2 bg-white border border-[var(--line)] rounded-xl text-sm text-[var(--text)] outline-none focus:border-[var(--brand)] shadow-xs" />
               </div>
               <div className="space-y-1.5">
-                <label className="text-sm font-medium text-[--text-2]">Web Sitesi</label>
-                <input type="text" value={formData.websiteUrl} onChange={(e) => setFormData({ ...formData, websiteUrl: e.target.value })} className="w-full px-4 py-2 bg-white border border-[--line] rounded-xl text-sm text-[--text] outline-none focus:border-[--brand] shadow-xs" />
+                <label className="text-sm font-medium text-[var(--text-2)]">Web Sitesi</label>
+                <input type="text" value={formData.websiteUrl} onChange={(e) => setFormData({ ...formData, websiteUrl: e.target.value })} className="w-full px-4 py-2 bg-white border border-[var(--line)] rounded-xl text-sm text-[var(--text)] outline-none focus:border-[var(--brand)] shadow-xs" />
               </div>
               <div className="space-y-1.5">
-                <label className="text-sm font-medium text-[--text-2]">Google Maps</label>
-                <input type="text" value={formData.googleMapsUrl} onChange={(e) => setFormData({ ...formData, googleMapsUrl: e.target.value })} className="w-full px-4 py-2 bg-white border border-[--line] rounded-xl text-sm text-[--text] outline-none focus:border-[--brand] shadow-xs" />
+                <label className="text-sm font-medium text-[var(--text-2)]">Google Maps</label>
+                <input type="text" value={formData.googleMapsUrl} onChange={(e) => setFormData({ ...formData, googleMapsUrl: e.target.value })} className="w-full px-4 py-2 bg-white border border-[var(--line)] rounded-xl text-sm text-[var(--text)] outline-none focus:border-[var(--brand)] shadow-xs" />
               </div>
               <div className="space-y-1.5">
-                <label className="text-sm font-medium text-[--text-2]">Acı Noktası</label>
+                <label className="text-sm font-medium text-[var(--text-2)]">Acı Noktası</label>
                 <RichTextEditor value={formData.painPoint} onChange={(val) => setFormData({ ...formData, painPoint: val })} />
               </div>
             </div>
-            <div className="p-6 border-t border-[--line] bg-[--page] flex justify-end gap-3">
-              <button onClick={() => setIsEditDialogOpen(false)} className="px-4 py-2 bg-white border border-[--line] text-[--text-2] hover:bg-[--muted-bg] rounded-full text-sm font-medium transition-colors shadow-xs">Vazgeç</button>
-              <button onClick={handleEdit} className="px-5 py-2 bg-gradient-to-r from-[--brand] to-[--blue] hover:opacity-90 text-white rounded-full text-sm font-medium transition-all shadow-sm">Güncelle</button>
+            <div className="p-6 border-t border-[var(--line)] bg-[var(--page)] flex justify-end gap-3">
+              <button onClick={() => setIsEditDialogOpen(false)} className="px-4 py-2 bg-white border border-[var(--line)] text-[var(--text-2)] hover:bg-[var(--muted-bg)] rounded-full text-sm font-medium transition-colors shadow-xs">Vazgeç</button>
+              <button onClick={handleEdit} className="px-5 py-2 bg-gradient-to-r from-[var(--brand)] to-[var(--blue)] hover:opacity-90 text-white rounded-full text-sm font-medium transition-all shadow-sm">Güncelle</button>
             </div>
           </div>
         </div>

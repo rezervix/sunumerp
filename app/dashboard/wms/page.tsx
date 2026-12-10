@@ -190,9 +190,9 @@ export default function WmsDashboardPage() {
 
   if (loading) {
     return (
-      <div className="flex flex-col items-center justify-center min-h-[400px] space-y-3 bg-white/80 border border-[--line] rounded-[20px]">
-        <IconLoader size={28} className="text-[--brand] animate-spin" />
-        <p className="text-xs font-medium text-[--text-muted]">
+      <div className="flex flex-col items-center justify-center min-h-[400px] space-y-3 bg-white/80 border border-[var(--line)] rounded-[20px]">
+        <IconLoader size={28} className="text-[var(--brand)] animate-spin" />
+        <p className="text-xs font-medium text-[var(--text-muted)]">
           WMS Depo ve Raf Veritabanı Yükleniyor...
         </p>
       </div>
@@ -213,25 +213,25 @@ export default function WmsDashboardPage() {
       />
 
       {/* Yenile & Test Verisi Araç Çubuğu (Açık Cam Panel) */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs bg-white/80 backdrop-blur-xl border border-[--line] px-4 py-2.5 rounded-2xl shadow-xs">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs bg-white/80 backdrop-blur-xl border border-[var(--line)] px-4 py-2.5 rounded-2xl shadow-xs">
         <div className="flex items-center gap-2">
-          <span className="inline-block w-2 h-2 rounded-full bg-[--brand] animate-ping" />
-          <span className="text-[--text] font-medium">Canlı WMS Hattı Aktif</span>
+          <span className="inline-block w-2 h-2 rounded-full bg-[var(--brand)] animate-ping" />
+          <span className="text-[var(--text)] font-medium">Canlı WMS Hattı Aktif</span>
           {refreshing && (
-            <span className="text-[--brand] font-medium flex items-center gap-1 ml-2">
+            <span className="text-[var(--brand)] font-medium flex items-center gap-1 ml-2">
               <IconLoader size={12} className="animate-spin" /> Güncelleniyor...
             </span>
           )}
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
-          <div className="flex items-center gap-1.5 bg-[--page] border border-[--line] rounded-xl px-2.5 py-1">
-            <Warehouse className="w-3.5 h-3.5 text-[--brand]" />
+          <div className="flex items-center gap-1.5 bg-[var(--page)] border border-[var(--line)] rounded-xl px-2.5 py-1">
+            <Warehouse className="w-3.5 h-3.5 text-[var(--brand)]" />
             <select
               value={selectedWarehouseId}
               onChange={(e) => setSelectedWarehouseId(e.target.value)}
               aria-label="Global Depo Seçimi"
-              className="bg-transparent text-xs text-[--text] focus:outline-none cursor-pointer"
+              className="bg-transparent text-xs text-[var(--text)] focus:outline-none cursor-pointer"
             >
               <option value="ALL">Tüm Depolar</option>
               {warehouses.map((w: any) => (
@@ -246,7 +246,7 @@ export default function WmsDashboardPage() {
             variant="ghost"
             size="sm"
             onClick={() => fetchWmsData()}
-            className="h-8 px-2.5 text-xs text-[--text-muted] hover:text-[--text] gap-1.5 rounded-xl cursor-pointer"
+            className="h-8 px-2.5 text-xs text-[var(--text-muted)] hover:text-[var(--text)] gap-1.5 rounded-xl cursor-pointer"
           >
             <IconRefresh size={13} />
             Yenile
@@ -254,12 +254,12 @@ export default function WmsDashboardPage() {
 
           {demoMode && (
             <>
-              <span className="text-[--line]">•</span>
+              <span className="text-[var(--line)]">•</span>
               <Button
                 variant="ghost"
                 size="sm"
                 onClick={handleResetSeed}
-                className="h-8 px-2.5 text-xs text-[--text-muted] hover:text-[--warn] gap-1.5 rounded-xl cursor-pointer"
+                className="h-8 px-2.5 text-xs text-[var(--text-muted)] hover:text-[var(--warn)] gap-1.5 rounded-xl cursor-pointer"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
                 Örnek Verileri Sıfırla
@@ -271,10 +271,10 @@ export default function WmsDashboardPage() {
 
       {/* 2. MODÜLER TAB YAPISI */}
       <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
-        <TabsList className="grid grid-cols-2 sm:grid-cols-4 xl:grid-cols-8 gap-1 bg-[--muted-bg] border border-[--line] p-1 rounded-2xl h-auto">
+        <TabsList className="grid grid-cols-2 sm:grid-cols-4 xl:grid-cols-8 gap-1 bg-[var(--muted-bg)] border border-[var(--line)] p-1 rounded-2xl h-auto">
           <TabsTrigger
             value="wizard-flow"
-            className="flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl text-xs font-medium transition data-[state=active]:bg-white data-[state=active]:text-[--brand] data-[state=active]:shadow-xs"
+            className="flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl text-xs font-medium transition data-[state=active]:bg-white data-[state=active]:text-[var(--brand)] data-[state=active]:shadow-xs"
           >
             <Layers className="w-3.5 h-3.5 shrink-0" />
             <span className="truncate">İş Akışları</span>
@@ -282,7 +282,7 @@ export default function WmsDashboardPage() {
 
           <TabsTrigger
             value="bin-map"
-            className="flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl text-xs font-medium transition data-[state=active]:bg-white data-[state=active]:text-[--brand] data-[state=active]:shadow-xs"
+            className="flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl text-xs font-medium transition data-[state=active]:bg-white data-[state=active]:text-[var(--brand)] data-[state=active]:shadow-xs"
           >
             <MapPin className="w-3.5 h-3.5 shrink-0" />
             <span className="truncate">Depo & Raf</span>
@@ -290,7 +290,7 @@ export default function WmsDashboardPage() {
 
           <TabsTrigger
             value="counts"
-            className="flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl text-xs font-medium transition data-[state=active]:bg-white data-[state=active]:text-[--brand] data-[state=active]:shadow-xs"
+            className="flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl text-xs font-medium transition data-[state=active]:bg-white data-[state=active]:text-[var(--brand)] data-[state=active]:shadow-xs"
           >
             <ClipboardCheck className="w-3.5 h-3.5 shrink-0" />
             <span className="truncate">Sayım</span>
@@ -298,7 +298,7 @@ export default function WmsDashboardPage() {
 
           <TabsTrigger
             value="transfers"
-            className="flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl text-xs font-medium transition data-[state=active]:bg-white data-[state=active]:text-[--brand] data-[state=active]:shadow-xs"
+            className="flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl text-xs font-medium transition data-[state=active]:bg-white data-[state=active]:text-[var(--brand)] data-[state=active]:shadow-xs"
           >
             <Truck className="w-3.5 h-3.5 shrink-0" />
             <span className="truncate">Transferler</span>
@@ -306,7 +306,7 @@ export default function WmsDashboardPage() {
 
           <TabsTrigger
             value="packaging-sscc"
-            className="flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl text-xs font-medium transition data-[state=active]:bg-white data-[state=active]:text-[--brand] data-[state=active]:shadow-xs"
+            className="flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl text-xs font-medium transition data-[state=active]:bg-white data-[state=active]:text-[var(--brand)] data-[state=active]:shadow-xs"
           >
             <Boxes className="w-3.5 h-3.5 shrink-0" />
             <span className="truncate">Ambalaj/SSCC</span>
@@ -314,7 +314,7 @@ export default function WmsDashboardPage() {
 
           <TabsTrigger
             value="crossdock-kit"
-            className="flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl text-xs font-medium transition data-[state=active]:bg-white data-[state=active]:text-[--brand] data-[state=active]:shadow-xs"
+            className="flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl text-xs font-medium transition data-[state=active]:bg-white data-[state=active]:text-[var(--brand)] data-[state=active]:shadow-xs"
           >
             <Split className="w-3.5 h-3.5 shrink-0" />
             <span className="truncate">Cross-Dock</span>
@@ -322,7 +322,7 @@ export default function WmsDashboardPage() {
 
           <TabsTrigger
             value="reservations-ledger"
-            className="flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl text-xs font-medium transition data-[state=active]:bg-white data-[state=active]:text-[--brand] data-[state=active]:shadow-xs"
+            className="flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl text-xs font-medium transition data-[state=active]:bg-white data-[state=active]:text-[var(--brand)] data-[state=active]:shadow-xs"
           >
             <Lock className="w-3.5 h-3.5 shrink-0" />
             <span className="truncate">Rezervasyon</span>
@@ -330,7 +330,7 @@ export default function WmsDashboardPage() {
 
           <TabsTrigger
             value="kpi-rfid"
-            className="flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl text-xs font-medium transition data-[state=active]:bg-white data-[state=active]:text-[--brand] data-[state=active]:shadow-xs"
+            className="flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl text-xs font-medium transition data-[state=active]:bg-white data-[state=active]:text-[var(--brand)] data-[state=active]:shadow-xs"
           >
             <Activity className="w-3.5 h-3.5 shrink-0" />
             <span className="truncate">KPI & RFID</span>

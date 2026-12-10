@@ -79,7 +79,7 @@ export function StockSummaryCards({ stats, loading = false }: StockSummaryCardsP
   ]
 
   return (
-    <div className="border-y border-[--line-soft] py-2">
+    <div className="border-y border-[var(--line-soft)] py-2">
       <KpiStrip items={items} loading={loading} />
     </div>
   )

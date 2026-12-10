@@ -8,8 +8,8 @@ import { useState, useEffect } from "react"
 import { useAuth } from "@/lib/auth/context"
 
 const targetConfig: Record<string, { label: string; icon: string; bg: string; text: string }> = {
-    all: { label: "Herkese", icon: "public", bg: "bg-[--brand-soft]", text: "text-[--brand] border border-[--brand-line]" },
-    branch: { label: "Şubelere", icon: "domain", bg: "bg-white/[0.06]", text: "text-[var(--text-2)] border border-[--line]" },
+    all: { label: "Herkese", icon: "public", bg: "bg-[var(--brand-soft)]", text: "text-[var(--brand)] border border-[var(--brand-line)]" },
+    branch: { label: "Şubelere", icon: "domain", bg: "bg-[var(--muted-bg)]", text: "text-[var(--text-2)] border border-[var(--line)]" },
     staff: { label: "Personele", icon: "group", bg: "bg-[var(--warn-soft)]", text: "text-[var(--warn)] border border-[var(--warn-line)]" },
 }
 
@@ -92,7 +92,7 @@ export default function AnnouncementsPage() {
                     value={form.title}
                     onChange={e => setForm({ ...form, title: e.target.value })}
                     placeholder="Duyuru başlığı"
-                    className="w-full px-4 py-2 bg-white border border-[--line] focus:border-[--brand] focus:ring-1 focus:ring-[--brand] rounded-xl text-sm text-[--text] placeholder-[--text-muted] outline-none transition-all shadow-xs"
+                    className="w-full px-4 py-2 bg-white border border-[var(--line)] focus:border-[var(--brand)] focus:ring-1 focus:ring-[var(--brand)] rounded-xl text-sm text-[var(--text)] placeholder:text-[var(--text-muted)] outline-none transition-all shadow-xs"
                 />
             </div>
             <div className="space-y-2">
@@ -102,7 +102,7 @@ export default function AnnouncementsPage() {
                     onChange={e => setForm({ ...form, content: e.target.value })}
                     rows={4}
                     placeholder="Duyuru metni..."
-                    className="w-full px-4 py-2 bg-white border border-[--line] focus:border-[--brand] focus:ring-1 focus:ring-[--brand] rounded-xl text-sm text-[--text] placeholder-[--text-muted] outline-none transition-all resize-none shadow-xs"
+                    className="w-full px-4 py-2 bg-white border border-[var(--line)] focus:border-[var(--brand)] focus:ring-1 focus:ring-[var(--brand)] rounded-xl text-sm text-[var(--text)] placeholder:text-[var(--text-muted)] outline-none transition-all resize-none shadow-xs"
                 />
             </div>
             <div className="space-y-2">
@@ -110,7 +110,7 @@ export default function AnnouncementsPage() {
                 <select
                     value={form.targetType}
                     onChange={e => setForm({ ...form, targetType: e.target.value as Announcement["targetType"] })}
-                    className="w-full px-4 py-2 bg-white border border-[--line] focus:border-[--brand] focus:ring-1 focus:ring-[--brand] rounded-xl text-sm text-[--text] outline-none transition-all shadow-xs"
+                    className="w-full px-4 py-2 bg-white border border-[var(--line)] focus:border-[var(--brand)] focus:ring-1 focus:ring-[var(--brand)] rounded-xl text-sm text-[var(--text)] outline-none transition-all shadow-xs"
                 >
                     <option value="all" >Herkese</option>
                     <option value="branch" >Şubelere</option>
@@ -130,7 +130,7 @@ export default function AnnouncementsPage() {
                 {isSuperAdmin && (
                     <button
                         onClick={() => setIsCreateOpen(true)}
-                        className="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-[--brand] to-[--blue] hover:from-[--brand-hover] hover:to-[--brand] text-white px-4 py-2 rounded-full text-xs font-medium transition-all shadow-sm cursor-pointer"
+                        className="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-[var(--brand)] to-[var(--blue)] hover:from-[var(--brand-hover)] hover:to-[var(--brand)] text-white px-4 py-2 rounded-full text-xs font-medium transition-all shadow-sm cursor-pointer"
                     >
                         <span className="material-symbols-outlined text-[16px]">add</span>
                         Yeni Duyuru
@@ -140,7 +140,7 @@ export default function AnnouncementsPage() {
 
             <div className="grid gap-4">
                 {items.length === 0 && (
-                    <div className="bg-white/80 backdrop-blur-xl rounded-[20px] border border-[--line] shadow-sm p-12 text-center flex flex-col items-center justify-center text-[--text-muted]">
+                    <div className="bg-white/80 backdrop-blur-xl rounded-[20px] border border-[var(--line)] shadow-sm p-12 text-center flex flex-col items-center justify-center text-[var(--text-muted)]">
                         <span className="material-symbols-outlined text-4xl mb-4 sm:text-5xl text-zinc-600">campaign</span>
                         <p className="text-sm font-medium text-[var(--text-2)]">Henüz duyuru bulunmuyor</p>
                         <p className="text-xs text-[var(--text-muted)] mt-1">Yeni bir duyuru oluşturarak tüm ekiple paylaşabilirsiniz.</p>
@@ -150,7 +150,7 @@ export default function AnnouncementsPage() {
                     const cfg = targetConfig[item.targetType]
                     const Icon = cfg.icon
                     return (
-                        <div key={item.id} className="bg-white/80 backdrop-blur-xl rounded-[20px] border border-[--line] shadow-sm p-6 group transition-all">
+                        <div key={item.id} className="bg-white/80 backdrop-blur-xl rounded-[20px] border border-[var(--line)] shadow-sm p-6 group transition-all">
                             <div className="flex items-start justify-between gap-4 mb-4">
                                 <div className="flex items-start gap-4 flex-1">
                                     <div className={`p-3 rounded-2xl ${cfg.bg}`}>
@@ -174,7 +174,7 @@ export default function AnnouncementsPage() {
                                     <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 max-lg:opacity-100 transition-opacity">
                                         <button
                                             onClick={() => openEdit(item)}
-                                            className="p-1.5 text-[var(--text-muted)] hover:text-[--brand] hover:bg-white/[0.06] rounded-full transition-colors flex items-center justify-center cursor-pointer"
+                                            className="p-1.5 text-[var(--text-muted)] hover:text-[var(--brand)] hover:bg-[var(--muted-bg)] rounded-full transition-colors flex items-center justify-center cursor-pointer"
                                             title="Düzenle"
                                         >
                                             <span className="material-symbols-outlined text-[18px]">edit</span>
@@ -200,8 +200,8 @@ export default function AnnouncementsPage() {
             {/* Create Modal */}
             {isCreateOpen && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
-                    <div className="bg-white border border-[--line] text-[var(--text)] rounded-[24px] w-full max-w-md overflow-hidden shadow-2xl flex flex-col max-h-[90vh]">
-                        <div className="px-6 py-4 border-b border-[--line] flex items-center justify-between">
+                    <div className="bg-white border border-[var(--line)] text-[var(--text)] rounded-[24px] w-full max-w-md overflow-hidden shadow-2xl flex flex-col max-h-[90vh]">
+                        <div className="px-6 py-4 border-b border-[var(--line)] flex items-center justify-between">
                             <div>
                                 <h3 className="text-base font-medium text-[var(--text)]">Yeni Duyuru</h3>
                                 <p className="text-xs text-[var(--text-muted)] mt-0.5">Tüm kullanıcılara duyuru yayınlayın</p>
@@ -213,7 +213,7 @@ export default function AnnouncementsPage() {
                         <div className="px-6 flex-1 overflow-y-auto">
                             <FormContent />
                         </div>
-                        <div className="px-6 py-4 border-t border-[--line] bg-[--page] flex justify-end gap-2.5 mt-auto">
+                        <div className="px-6 py-4 border-t border-[var(--line)] bg-[var(--page)] flex justify-end gap-2.5 mt-auto">
                             <button
                                 onClick={() => setIsCreateOpen(false)}
                                 className="px-4 py-2 text-xs font-medium text-[var(--text-muted)] hover:text-[var(--brand)] rounded-full transition-colors cursor-pointer"
@@ -223,7 +223,7 @@ export default function AnnouncementsPage() {
                             <button
                                 onClick={handleCreate}
                                 disabled={loading || !form.title || !form.content}
-                                className="px-4 py-2 text-xs font-medium text-[var(--text)] bg-gradient-to-r from-[--brand] to-[--blue] hover:from-[--brand-hover] hover:to-[--brand] rounded-full transition-all disabled:opacity-50 disabled:cursor-not-allowed shadow-sm cursor-pointer"
+                                className="px-4 py-2 text-xs font-medium text-white bg-gradient-to-r from-[var(--brand)] to-[var(--blue)] hover:from-[var(--brand-hover)] hover:to-[var(--brand)] rounded-full transition-all disabled:opacity-50 disabled:cursor-not-allowed shadow-sm cursor-pointer"
                             >
                                 {loading ? "Yayınlanıyor..." : "Yayınla"}
                             </button>
@@ -235,8 +235,8 @@ export default function AnnouncementsPage() {
             {/* Edit Modal */}
             {isEditOpen && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
-                    <div className="bg-white border border-[--line] text-[var(--text)] rounded-[24px] w-full max-w-md overflow-hidden shadow-2xl flex flex-col max-h-[90vh]">
-                        <div className="px-6 py-4 border-b border-[--line] flex items-center justify-between">
+                    <div className="bg-white border border-[var(--line)] text-[var(--text)] rounded-[24px] w-full max-w-md overflow-hidden shadow-2xl flex flex-col max-h-[90vh]">
+                        <div className="px-6 py-4 border-b border-[var(--line)] flex items-center justify-between">
                             <div>
                                 <h3 className="text-base font-medium text-[var(--text)]">Duyuruyu Düzenle</h3>
                             </div>
@@ -247,7 +247,7 @@ export default function AnnouncementsPage() {
                         <div className="px-6 flex-1 overflow-y-auto">
                             <FormContent />
                         </div>
-                        <div className="px-6 py-4 border-t border-[--line] bg-[--page] flex justify-end gap-2.5 mt-auto">
+                        <div className="px-6 py-4 border-t border-[var(--line)] bg-[var(--page)] flex justify-end gap-2.5 mt-auto">
                             <button
                                 onClick={() => setIsEditOpen(false)}
                                 className="px-4 py-2 text-xs font-medium text-[var(--text-muted)] hover:text-[var(--brand)] rounded-full transition-colors cursor-pointer"
@@ -257,7 +257,7 @@ export default function AnnouncementsPage() {
                             <button
                                 onClick={handleEdit}
                                 disabled={loading}
-                                className="px-4 py-2 text-xs font-medium text-[var(--text)] bg-gradient-to-r from-[--brand] to-[--blue] hover:from-[--brand-hover] hover:to-[--brand] rounded-full transition-all disabled:opacity-50 disabled:cursor-not-allowed shadow-sm cursor-pointer"
+                                className="px-4 py-2 text-xs font-medium text-white bg-gradient-to-r from-[var(--brand)] to-[var(--blue)] hover:from-[var(--brand-hover)] hover:to-[var(--brand)] rounded-full transition-all disabled:opacity-50 disabled:cursor-not-allowed shadow-sm cursor-pointer"
                             >
                                 {loading ? "Kaydediliyor..." : "Güncelle"}
                             </button>

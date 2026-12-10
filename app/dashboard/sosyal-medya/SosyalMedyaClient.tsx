@@ -131,9 +131,9 @@ const MOCK_TEAM: TeamMember[] = [
 function getStatusBadge(status: ScheduledPost["status"]) {
   switch (status) {
     case "scheduled":
-      return <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-sky-500/10 text-sky-400 border border-sky-500/20">Planlandı</span>
+      return <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-sky-500/10 text-[var(--brand)] border border-sky-500/20">Planlandı</span>
     case "published":
-      return <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-[--brand]/10 text-[--brand] border border-[--brand-line]">Yayınlandı</span>
+      return <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-[var(--brand)]/10 text-[var(--brand)] border border-[var(--brand-line)]">Yayınlandı</span>
     case "failed":
       return <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-[var(--bad-soft)] text-[var(--bad)] border border-[var(--bad-line)]">Başarısız</span>
     case "draft":
@@ -184,18 +184,18 @@ function TabCalendar({ posts }: { posts: ScheduledPost[] }) {
   return (
     <div className="space-y-6">
       {/* Calendar nav & grid card */}
-      <div className="bg-[white]/90 backdrop-blur-xl border border-[--line] rounded-[20px] p-6 shadow-2xl">
+      <div className="bg-white/90 backdrop-blur-xl border border-[var(--line)] rounded-[20px] p-6 shadow-2xl">
         <div className="flex items-center justify-between mb-6">
           <button
             onClick={() => setCurrentDate(new Date(year, month - 1, 1))}
-            className="p-2 rounded-xl border border-[--line] bg-[--page] text-[var(--text-muted)] hover:text-[var(--brand)] hover:border-[--brand-line] transition-colors"
+            className="p-2 rounded-xl border border-[var(--line)] bg-[var(--page)] text-[var(--text-muted)] hover:text-[var(--brand)] hover:border-[var(--brand-line)] transition-colors"
           >
             <ChevronLeft className="size-4" />
           </button>
           <h3 className="text-lg font-light tracking-wide text-[var(--text)] capitalize">{monthName}</h3>
           <button
             onClick={() => setCurrentDate(new Date(year, month + 1, 1))}
-            className="p-2 rounded-xl border border-[--line] bg-[--page] text-[var(--text-muted)] hover:text-[var(--brand)] hover:border-[--brand-line] transition-colors"
+            className="p-2 rounded-xl border border-[var(--line)] bg-[var(--page)] text-[var(--text-muted)] hover:text-[var(--brand)] hover:border-[var(--brand-line)] transition-colors"
           >
             <ChevronRight className="size-4" />
           </button>
@@ -213,7 +213,7 @@ function TabCalendar({ posts }: { posts: ScheduledPost[] }) {
             {/* Grid */}
             <div className="grid grid-cols-7 gap-2">
               {Array.from({ length: offset }).map((_, i) => (
-                <div key={`empty-${i}`} className="min-h-[84px] rounded-xl bg-white/[0.01] border border-[var(--line-soft)] opacity-40" />
+                <div key={`empty-${i}`} className="min-h-[84px] rounded-xl bg-[var(--muted-bg)] border border-[var(--line-soft)] opacity-40" />
               ))}
 
               {Array.from({ length: daysInMonth }).map((_, i) => {
@@ -224,19 +224,19 @@ function TabCalendar({ posts }: { posts: ScheduledPost[] }) {
                 return (
                   <div
                     key={day}
-                    className={`min-h-[84px] p-2 rounded-xl border transition-all cursor-pointer ${ isToday ? "border-[--brand-line] bg-[--brand]/10 shadow-[0_0_15px_rgba(16,185,129,0.12)]" : "border-[var(--line-soft)] bg-[--page] hover:bg-[--muted-bg] hover:border-[var(--line-soft)]" }`}
+                    className={`min-h-[84px] p-2 rounded-xl border transition-all cursor-pointer ${ isToday ? "border-[var(--brand-line)] bg-[var(--brand)]/10 shadow-[0_0_15px_rgba(16,185,129,0.12)]" : "border-[var(--line-soft)] bg-[var(--page)] hover:bg-[var(--muted-bg)] hover:border-[var(--line-soft)]" }`}
                   >
                     <div className="flex items-center justify-between mb-1.5">
-                      <span className={`text-xs font-semibold ${isToday ? "text-[--brand]" : "text-[var(--text-muted)]"}`}>
+                      <span className={`text-xs font-semibold ${isToday ? "text-[var(--brand)]" : "text-[var(--text-muted)]"}`}>
                         {day}
                       </span>
                       {dayPosts.length > 0 && (
-                        <span className="size-1.5 rounded-full bg-[--brand] shadow-[0_0_6px_#1267E6]" />
+                        <span className="size-1.5 rounded-full bg-[var(--brand)] shadow-[0_0_6px_#1267E6]" />
                       )}
                     </div>
                     <div className="space-y-1">
                       {dayPosts.slice(0, 2).map(p => (
-                        <div key={p.id} className="text-[10px] bg-[--brand]/15 text-[--brand] border border-[--brand-line] rounded px-1.5 py-0.5 truncate">
+                        <div key={p.id} className="text-[10px] bg-[var(--brand)]/15 text-[var(--brand)] border border-[var(--brand-line)] rounded px-1.5 py-0.5 truncate">
                           {p.content}
                         </div>
                       ))}
@@ -253,17 +253,17 @@ function TabCalendar({ posts }: { posts: ScheduledPost[] }) {
       </div>
 
       {/* Upcoming posts card */}
-      <div className="bg-[white]/90 backdrop-blur-xl border border-[--line] rounded-[20px] shadow-2xl overflow-hidden">
-        <div className="p-5 border-b border-[--line] flex items-center justify-between">
+      <div className="bg-white/90 backdrop-blur-xl border border-[var(--line)] rounded-[20px] shadow-2xl overflow-hidden">
+        <div className="p-5 border-b border-[var(--line)] flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Clock className="size-4 text-[--brand]" />
+            <Clock className="size-4 text-[var(--brand)]" />
             <h3 className="font-medium text-[var(--text)] text-sm">Yaklaşan Planlanmış Gönderiler</h3>
           </div>
           <span className="text-xs text-[var(--text-muted)]">{posts.filter(p => p.status === "scheduled").length} gönderi</span>
         </div>
-        <div className="divide-y divide-white/[0.04]">
+        <div className="divide-y divide-[var(--line-soft)]">
           {posts.filter(p => p.status === "scheduled").map(p => (
-            <div key={p.id} className="px-5 py-3.5 flex items-center gap-4 hover:bg-[--page] transition-colors">
+            <div key={p.id} className="px-5 py-3.5 flex items-center gap-4 hover:bg-[var(--page)] transition-colors">
               <div className="flex -space-x-1 shrink-0">
                 {p.platforms.map(pid => (
                   <PlatformIcon key={pid} platformId={pid} />
@@ -361,7 +361,7 @@ function TabGonderiler({ posts }: { posts: ScheduledPost[] }) {
   return (
     <div className="space-y-6">
       {/* Sub tab switcher */}
-      <div className="flex gap-1 bg-[white] border border-[--line] p-1 rounded-xl w-fit">
+      <div className="flex gap-1 bg-white border border-[var(--line)] p-1 rounded-xl w-fit">
         {(["compose", "list"] as const).map(t => (
           <button
             key={t}
@@ -378,10 +378,10 @@ function TabGonderiler({ posts }: { posts: ScheduledPost[] }) {
           {/* Left 2 Cols: Compose */}
           <div className="lg:col-span-2 space-y-4">
             {/* AI Assistant Box */}
-            <div className="bg-[white]/90 backdrop-blur-xl border border-[--brand]/25 rounded-[20px] p-5 shadow-2xl relative overflow-hidden">
-              <div className="absolute top-0 right-0 w-48 h-48 bg-[--brand]/5 rounded-full blur-2xl pointer-events-none" />
+            <div className="bg-white/90 backdrop-blur-xl border border-[var(--brand)]/25 rounded-[20px] p-5 shadow-2xl relative overflow-hidden">
+              <div className="absolute top-0 right-0 w-48 h-48 bg-[var(--brand)]/5 rounded-full blur-2xl pointer-events-none" />
               <div className="flex items-center gap-2 mb-3">
-                <Sparkles className="size-4 text-[--brand]" />
+                <Sparkles className="size-4 text-[var(--brand)]" />
                 <h3 className="font-medium text-[var(--text)] text-sm">Gemini AI ile İçerik Oluştur</h3>
               </div>
               <div className="flex gap-2">
@@ -391,12 +391,12 @@ function TabGonderiler({ posts }: { posts: ScheduledPost[] }) {
                   onChange={e => setAiPrompt(e.target.value)}
                   onKeyDown={e => e.key === "Enter" && generateWithAI()}
                   placeholder="Konu veya açıklama girin (örn: Sonbahar koleksiyonu lansmanı)..."
-                  className="flex-1 px-4 py-2.5 bg-white border border-[--line] rounded-xl text-sm text-[var(--text)] placeholder-zinc-500 focus:outline-none focus:border-[--brand-line] transition-all"
+                  className="flex-1 px-4 py-2.5 bg-white border border-[var(--line)] rounded-xl text-sm text-[var(--text)] placeholder-zinc-500 focus:outline-none focus:border-[var(--brand-line)] transition-all"
                 />
                 <button
                   onClick={generateWithAI}
                   disabled={aiLoading}
-                  className="px-4 py-2.5 bg-gradient-to-r from-[--brand] to-[--blue] hover:from-[--brand-hover] hover:to-[--brand] text-white shadow-sm text-sm font-medium rounded-xl transition-all disabled:opacity-50 flex items-center gap-2 shrink-0 shadow-[0_0_15px_rgba(16,185,129,0.2)]"
+                  className="px-4 py-2.5 bg-gradient-to-r from-[var(--brand)] to-[var(--blue)] hover:from-[var(--brand-hover)] hover:to-[var(--brand)] text-white shadow-sm text-sm font-medium rounded-xl transition-all disabled:opacity-50 flex items-center gap-2 shrink-0 shadow-[0_0_15px_rgba(16,185,129,0.2)]"
                 >
                   {aiLoading ? (
                     <RefreshCw className="size-4 animate-spin" />
@@ -409,7 +409,7 @@ function TabGonderiler({ posts }: { posts: ScheduledPost[] }) {
             </div>
 
             {/* Content Editor */}
-            <div className="bg-[white]/90 backdrop-blur-xl border border-[--line] rounded-[20px] p-5 shadow-2xl space-y-3">
+            <div className="bg-white/90 backdrop-blur-xl border border-[var(--line)] rounded-[20px] p-5 shadow-2xl space-y-3">
               <div className="flex items-center justify-between">
                 <h3 className="font-medium text-[var(--text)] text-sm">Gönderi Metni</h3>
                 <span className={`text-xs font-mono ${charCount > 280 ? "text-[var(--bad)]" : "text-[var(--text-muted)]"}`}>
@@ -421,13 +421,13 @@ function TabGonderiler({ posts }: { posts: ScheduledPost[] }) {
                 onChange={e => handleContentChange(e.target.value)}
                 rows={7}
                 placeholder="Gönderi içeriğinizi buraya yazın veya AI ile oluşturun…"
-                className="w-full px-4 py-3 bg-[--page] border border-[--line] rounded-xl text-sm text-[var(--text)] placeholder-zinc-500 focus:outline-none focus:border-[--brand-line] transition-all resize-none leading-relaxed"
+                className="w-full px-4 py-3 bg-[var(--page)] border border-[var(--line)] rounded-xl text-sm text-[var(--text)] placeholder-zinc-500 focus:outline-none focus:border-[var(--brand-line)] transition-all resize-none leading-relaxed"
               />
               <div className="flex items-center gap-3 pt-1">
                 <button
                   type="button"
                   onClick={() => toast.info("Hashtag önerisi yakında eklenecek.")}
-                  className="text-xs text-[var(--text-muted)] hover:text-[--brand] flex items-center gap-1.5 transition-colors"
+                  className="text-xs text-[var(--text-muted)] hover:text-[var(--brand)] flex items-center gap-1.5 transition-colors"
                 >
                   <Tag className="size-3.5" />
                   Hashtag Öner
@@ -435,7 +435,7 @@ function TabGonderiler({ posts }: { posts: ScheduledPost[] }) {
                 <button
                   type="button"
                   onClick={() => toast.info("Emoji paneli yakında eklenecek.")}
-                  className="text-xs text-[var(--text-muted)] hover:text-[--brand] flex items-center gap-1.5 transition-colors"
+                  className="text-xs text-[var(--text-muted)] hover:text-[var(--brand)] flex items-center gap-1.5 transition-colors"
                 >
                   <Smile className="size-3.5" />
                   Emoji Ekle
@@ -444,9 +444,9 @@ function TabGonderiler({ posts }: { posts: ScheduledPost[] }) {
             </div>
 
             {/* Schedule & Actions */}
-            <div className="bg-[white]/90 backdrop-blur-xl border border-[--line] rounded-[20px] p-5 shadow-2xl space-y-4">
+            <div className="bg-white/90 backdrop-blur-xl border border-[var(--line)] rounded-[20px] p-5 shadow-2xl space-y-4">
               <h3 className="font-medium text-[var(--text)] text-sm flex items-center gap-2">
-                <Clock className="size-4 text-[--brand]" />
+                <Clock className="size-4 text-[var(--brand)]" />
                 Zamanlama Ayarı
               </h3>
               <div className="grid grid-cols-2 gap-4">
@@ -456,7 +456,7 @@ function TabGonderiler({ posts }: { posts: ScheduledPost[] }) {
                     type="date"
                     value={scheduleDate}
                     onChange={e => setScheduleDate(e.target.value)}
-                    className="w-full px-3 py-2 bg-white border border-[--line] rounded-xl text-sm text-[var(--text)] focus:outline-none focus:border-[--brand-line]"
+                    className="w-full px-3 py-2 bg-white border border-[var(--line)] rounded-xl text-sm text-[var(--text)] focus:outline-none focus:border-[var(--brand-line)]"
                   />
                 </div>
                 <div className="space-y-1.5">
@@ -465,20 +465,20 @@ function TabGonderiler({ posts }: { posts: ScheduledPost[] }) {
                     type="time"
                     value={scheduleTime}
                     onChange={e => setScheduleTime(e.target.value)}
-                    className="w-full px-3 py-2 bg-white border border-[--line] rounded-xl text-sm text-[var(--text)] focus:outline-none focus:border-[--brand-line]"
+                    className="w-full px-3 py-2 bg-white border border-[var(--line)] rounded-xl text-sm text-[var(--text)] focus:outline-none focus:border-[var(--brand-line)]"
                   />
                 </div>
               </div>
               <div className="flex gap-3 pt-2">
                 <button
                   onClick={() => { setScheduleDate(""); setScheduleTime(""); handleSchedule(); }}
-                  className="flex-1 px-4 py-2.5 border border-[--line] hover:bg-[--muted-bg] text-[var(--text-2)] rounded-xl text-sm font-medium transition-colors"
+                  className="flex-1 px-4 py-2.5 border border-[var(--line)] hover:bg-[var(--muted-bg)] text-[var(--text-2)] rounded-xl text-sm font-medium transition-colors"
                 >
                   Taslak Olarak Kaydet
                 </button>
                 <button
                   onClick={handleSchedule}
-                  className="flex-1 px-4 py-2.5 bg-gradient-to-r from-[--brand] to-[--blue] hover:from-[--brand-hover] hover:to-[--brand] text-white shadow-sm rounded-xl text-sm font-medium transition-all shadow-[0_0_15px_rgba(16,185,129,0.25)] flex items-center justify-center gap-2"
+                  className="flex-1 px-4 py-2.5 bg-gradient-to-r from-[var(--brand)] to-[var(--blue)] hover:from-[var(--brand-hover)] hover:to-[var(--brand)] text-white shadow-sm rounded-xl text-sm font-medium transition-all shadow-[0_0_15px_rgba(16,185,129,0.25)] flex items-center justify-center gap-2"
                 >
                   <Send className="size-4" />
                   {scheduleDate ? "Planla ve Sıraya Al" : "Hemen Paylaş"}
@@ -489,7 +489,7 @@ function TabGonderiler({ posts }: { posts: ScheduledPost[] }) {
 
           {/* Right Col: Platform Picker & Live Preview */}
           <div className="space-y-4">
-            <div className="bg-[white]/90 backdrop-blur-xl border border-[--line] rounded-[20px] p-5 shadow-2xl">
+            <div className="bg-white/90 backdrop-blur-xl border border-[var(--line)] rounded-[20px] p-5 shadow-2xl">
               <h3 className="font-medium text-[var(--text)] text-sm mb-4">Paylaşılacak Platformlar</h3>
               <div className="space-y-2">
                 {PLATFORMS.map(p => {
@@ -497,14 +497,14 @@ function TabGonderiler({ posts }: { posts: ScheduledPost[] }) {
                   return (
                     <label
                       key={p.id}
-                      className={`flex items-center justify-between p-2.5 rounded-xl cursor-pointer border transition-all ${ isChecked ? "bg-[--brand]/10 border-[--brand-line] text-[var(--text)]" : "bg-[--page] border-[var(--line-soft)] text-[var(--text-muted)] hover:text-[var(--text-2)] hover:bg-[--muted-bg]" }`}
+                      className={`flex items-center justify-between p-2.5 rounded-xl cursor-pointer border transition-all ${ isChecked ? "bg-[var(--brand)]/10 border-[var(--brand-line)] text-[var(--text)]" : "bg-[var(--page)] border-[var(--line-soft)] text-[var(--text-muted)] hover:text-[var(--text-2)] hover:bg-[var(--muted-bg)]" }`}
                     >
                       <div className="flex items-center gap-3">
                         <input
                           type="checkbox"
                           checked={isChecked}
                           onChange={() => togglePlatform(p.id)}
-                          className="rounded border-[var(--line)] bg-[var(--bg)] text-[--brand] focus:ring-0"
+                          className="rounded border-[var(--line)] bg-[var(--bg)] text-[var(--brand)] focus:ring-0"
                         />
                         <span className="text-sm font-medium">{p.name}</span>
                       </div>
@@ -517,14 +517,14 @@ function TabGonderiler({ posts }: { posts: ScheduledPost[] }) {
 
             {/* Live Preview Card */}
             {content && (
-              <div className="bg-[white]/90 backdrop-blur-xl border border-[--line] rounded-[20px] p-5 shadow-2xl space-y-3">
-                <div className="flex items-center justify-between border-b border-[--line] pb-3">
+              <div className="bg-white/90 backdrop-blur-xl border border-[var(--line)] rounded-[20px] p-5 shadow-2xl space-y-3">
+                <div className="flex items-center justify-between border-b border-[var(--line)] pb-3">
                   <h3 className="font-medium text-[var(--text)] text-xs uppercase tracking-wider">Canlı Önizleme</h3>
                   <Eye className="size-3.5 text-[var(--text-muted)]" />
                 </div>
                 <div className="bg-[var(--muted-bg)] rounded-xl p-4 border border-[var(--line-soft)]">
                   <div className="flex items-center gap-2 mb-3">
-                    <div className="size-8 rounded-full bg-[--brand]/15 text-[--brand] border border-[--brand-line] flex items-center justify-center text-xs font-bold">
+                    <div className="size-8 rounded-full bg-[var(--brand)]/15 text-[var(--brand)] border border-[var(--brand-line)] flex items-center justify-center text-xs font-bold">
                       SE
                     </div>
                     <div>
@@ -542,14 +542,14 @@ function TabGonderiler({ posts }: { posts: ScheduledPost[] }) {
         </div>
       ) : (
         /* Post List Table */
-        <div className="bg-[white]/90 backdrop-blur-xl border border-[--line] rounded-[20px] shadow-2xl overflow-hidden">
-          <div className="p-5 border-b border-[--line] flex items-center justify-between">
+        <div className="bg-white/90 backdrop-blur-xl border border-[var(--line)] rounded-[20px] shadow-2xl overflow-hidden">
+          <div className="p-5 border-b border-[var(--line)] flex items-center justify-between">
             <h3 className="font-medium text-[var(--text)] text-sm">Tüm Sosyal Medya Gönderileri</h3>
             <span className="text-xs text-[var(--text-muted)]">{posts.length} kayıt</span>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-sm text-left">
-              <thead className="bg-[--page] text-[var(--text-muted)] text-xs font-medium border-b border-[--line]">
+              <thead className="bg-[var(--page)] text-[var(--text-muted)] text-xs font-medium border-b border-[var(--line)]">
                 <tr>
                   <th className="px-5 py-3">İçerik</th>
                   <th className="px-5 py-3">Platformlar</th>
@@ -558,9 +558,9 @@ function TabGonderiler({ posts }: { posts: ScheduledPost[] }) {
                   <th className="px-5 py-3 text-right">İşlem</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/[0.04]">
+              <tbody className="divide-y divide-[var(--line-soft)]">
                 {posts.map(p => (
-                  <tr key={p.id} className="hover:bg-[--page] transition-colors group">
+                  <tr key={p.id} className="hover:bg-[var(--page)] transition-colors group">
                     <td className="px-5 py-4 max-w-sm">
                       <p className="truncate text-[var(--text-2)]">{p.content}</p>
                     </td>
@@ -576,7 +576,7 @@ function TabGonderiler({ posts }: { posts: ScheduledPost[] }) {
                     <td className="px-5 py-4 text-right">
                       <button
                         onClick={() => toast.info("Düzenleme paneli hazırlanıyor.")}
-                        className="opacity-0 group-hover:opacity-100 p-1.5 rounded-lg text-[var(--text-muted)] hover:text-[var(--brand)] hover:bg-[--muted-bg] transition-all"
+                        className="opacity-0 group-hover:opacity-100 p-1.5 rounded-lg text-[var(--text-muted)] hover:text-[var(--brand)] hover:bg-[var(--muted-bg)] transition-all"
                       >
                         <Edit className="size-3.5" />
                       </button>
@@ -608,18 +608,18 @@ function TabAnalitik() {
   return (
     <div className="space-y-6">
       {/* Spline Chart: Haftalık Trend */}
-      <div className="bg-[white]/90 backdrop-blur-xl border border-[--line] rounded-[20px] p-6 shadow-2xl">
+      <div className="bg-white/90 backdrop-blur-xl border border-[var(--line)] rounded-[20px] p-6 shadow-2xl">
         <div className="flex items-center justify-between mb-4">
           <div>
             <h3 className="font-medium text-[var(--text)] text-base">Haftalık Erişim ve Etkileşim Eğilimi</h3>
             <p className="text-xs text-[var(--text-muted)] mt-0.5">Parlayan Zümrüt spline analitiği</p>
           </div>
           <div className="flex items-center gap-4 text-xs font-mono">
-            <span className="flex items-center gap-1.5 text-[--brand]">
-              <span className="size-2 rounded-full bg-[--brand] shadow-[0_0_8px_#1267E6]" />
+            <span className="flex items-center gap-1.5 text-[var(--brand)]">
+              <span className="size-2 rounded-full bg-[var(--brand)] shadow-[0_0_8px_#1267E6]" />
               Erişim
             </span>
-            <span className="flex items-center gap-1.5 text-sky-400">
+            <span className="flex items-center gap-1.5 text-[var(--brand)]">
               <span className="size-2 rounded-full bg-sky-400 shadow-[0_0_8px_#38BDF8]" />
               Etkileşim
             </span>
@@ -638,17 +638,19 @@ function TabAnalitik() {
                   <stop offset="95%" stopColor="#38BDF8" stopOpacity={0}/>
                 </linearGradient>
               </defs>
-              <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" vertical={false} />
-              <XAxis dataKey="day" stroke="#71717A" tick={{ fill: "#71717A", fontSize: 11 }} />
-              <YAxis stroke="#71717A" tick={{ fill: "#71717A", fontSize: 11 }} />
+              <CartesianGrid strokeDasharray="3 3" stroke="#E3E8F0" vertical={false} />
+              <XAxis dataKey="day" stroke="#5B6B82" tick={{ fill: "#5B6B82", fontSize: 11 }} />
+              <YAxis stroke="#5B6B82" tick={{ fill: "#5B6B82", fontSize: 11 }} />
               <Tooltip
                 contentStyle={{
-                  backgroundColor: "white",
-                  borderColor: "rgba(255,255,255,0.1)",
+                  backgroundColor: "#FFFFFF",
+                  borderColor: "#E3E8F0",
                   borderRadius: "12px",
-                  color: "#fff",
-                  boxShadow: "0 10px 25px -5px rgba(0, 0, 0, 0.5)",
+                  color: "#0B1B33",
+                  boxShadow: "0 8px 24px -12px rgba(11, 27, 51, 0.14)",
                 }}
+                itemStyle={{ color: "#0B1B33" }}
+                labelStyle={{ color: "#5B6B82", fontWeight: 600 }}
               />
               <Area
                 type="monotone"
@@ -672,13 +674,13 @@ function TabAnalitik() {
       </div>
 
       {/* Per-Platform Table */}
-      <div className="bg-[white]/90 backdrop-blur-xl border border-[--line] rounded-[20px] shadow-2xl overflow-hidden">
-        <div className="p-5 border-b border-[--line]">
+      <div className="bg-white/90 backdrop-blur-xl border border-[var(--line)] rounded-[20px] shadow-2xl overflow-hidden">
+        <div className="p-5 border-b border-[var(--line)]">
           <h3 className="font-medium text-[var(--text)] text-sm">Platform Bazlı Dağılım ve Başarı Skoru</h3>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-sm text-left">
-            <thead className="bg-[--page] text-[var(--text-muted)] text-xs font-medium border-b border-[--line]">
+            <thead className="bg-[var(--page)] text-[var(--text-muted)] text-xs font-medium border-b border-[var(--line)]">
               <tr>
                 <th className="px-5 py-3">Platform</th>
                 <th className="px-5 py-3 text-right">Takipçi</th>
@@ -688,9 +690,9 @@ function TabAnalitik() {
                 <th className="px-5 py-3">Doluluk</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/[0.04]">
+            <tbody className="divide-y divide-[var(--line-soft)]">
               {MOCK_ANALYTICS.map(a => (
-                <tr key={a.platform} className="hover:bg-[--page] transition-colors">
+                <tr key={a.platform} className="hover:bg-[var(--page)] transition-colors">
                   <td className="px-5 py-3.5">
                     <div className="flex items-center gap-2">
                       <span className="size-2 rounded-full shrink-0" style={{ backgroundColor: a.color }} />
@@ -699,13 +701,13 @@ function TabAnalitik() {
                   </td>
                   <td className="px-5 py-3.5 text-right font-mono text-[var(--text-2)]">{a.followers.toLocaleString("tr-TR")}</td>
                   <td className="px-5 py-3.5 text-right font-mono text-[var(--text-2)]">{a.reach.toLocaleString("tr-TR")}</td>
-                  <td className="px-5 py-3.5 text-right font-mono text-[--brand]">%{a.engagement}</td>
+                  <td className="px-5 py-3.5 text-right font-mono text-[var(--brand)]">%{a.engagement}</td>
                   <td className="px-5 py-3.5 text-right font-mono text-[var(--text-muted)]">{a.posts}</td>
                   <td className="px-5 py-3.5">
                     <div className="flex items-center gap-2">
-                      <div className="w-24 h-1.5 bg-[--muted-bg] rounded-full overflow-hidden">
+                      <div className="w-24 h-1.5 bg-[var(--muted-bg)] rounded-full overflow-hidden">
                         <motion.div
-                          className="h-full rounded-full bg-[--brand]"
+                          className="h-full rounded-full bg-[var(--brand)]"
                           initial={{ width: 0 }}
                           animate={{ width: `${Math.min(a.engagement * 10, 100)}%` }}
                           transition={{ duration: 0.8, ease: "easeOut" }}
@@ -781,10 +783,10 @@ function TabPlatformlar() {
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {connected.map(p => (
-              <div key={p.id} className="bg-[white]/90 backdrop-blur-xl border border-[--brand-line] rounded-[20px] p-5 shadow-2xl">
+              <div key={p.id} className="bg-white/90 backdrop-blur-xl border border-[var(--brand-line)] rounded-[20px] p-5 shadow-2xl">
                 <div className="flex items-start justify-between">
                   <div className="flex items-center gap-3">
-                    <div className="size-10 rounded-xl flex items-center justify-center bg-white/[0.05]">
+                    <div className="size-10 rounded-xl flex items-center justify-center bg-[var(--muted-bg)]">
                       <span className="font-bold text-xs uppercase" style={{ color: p.color }}>{p.name.slice(0, 2)}</span>
                     </div>
                     <div>
@@ -792,7 +794,7 @@ function TabPlatformlar() {
                       {p.handle && <p className="text-xs text-[var(--text-muted)]">{p.handle}</p>}
                     </div>
                   </div>
-                  <span className="size-2 rounded-full bg-[--brand] shadow-[0_0_8px_#1267E6]" />
+                  <span className="size-2 rounded-full bg-[var(--brand)] shadow-[0_0_8px_#1267E6]" />
                 </div>
                 <button
                   onClick={() => handleDisconnect(p.id)}
@@ -812,7 +814,7 @@ function TabPlatformlar() {
         </h3>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
           {disconnected.map(p => (
-            <div key={p.id} className="bg-[white]/90 backdrop-blur-xl border border-[--line] hover:border-[var(--line-soft)] rounded-[20px] p-5 shadow-2xl transition-all">
+            <div key={p.id} className="bg-white/90 backdrop-blur-xl border border-[var(--line)] hover:border-[var(--line-soft)] rounded-[20px] p-5 shadow-2xl transition-all">
               <div className="flex items-center gap-3 mb-4">
                 <div className="size-10 rounded-xl flex items-center justify-center bg-white">
                   <span className="font-bold text-xs uppercase" style={{ color: p.color }}>{p.name.slice(0, 2)}</span>
@@ -825,7 +827,7 @@ function TabPlatformlar() {
               <button
                 onClick={() => handleConnect(p.id)}
                 disabled={connecting === p.id}
-                className="w-full py-2 text-xs font-medium text-[var(--text-2)] hover:text-[var(--brand)] bg-[--muted-bg] hover:bg-white/[0.08] border border-[--line] rounded-xl transition-all disabled:opacity-50 flex items-center justify-center gap-1.5"
+                className="w-full py-2 text-xs font-medium text-[var(--text-2)] hover:text-[var(--brand)] bg-[var(--muted-bg)] hover:bg-[var(--muted-bg)] border border-[var(--line)] rounded-xl transition-all disabled:opacity-50 flex items-center justify-center gap-1.5"
               >
                 {connecting === p.id ? (
                   <><RefreshCw className="size-3.5 animate-spin" /> Bağlanıyor…</>
@@ -855,7 +857,7 @@ function TabEkip() {
         </div>
         <button
           onClick={() => toast.info("Ekip üyesi davet paneli yakında aktif edilecek.")}
-          className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-[--brand] to-[--blue] hover:from-[--brand-hover] hover:to-[--brand] text-white shadow-sm text-xs font-semibold rounded-xl transition-all shadow-[0_0_15px_rgba(16,185,129,0.2)]"
+          className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-[var(--brand)] to-[var(--blue)] hover:from-[var(--brand-hover)] hover:to-[var(--brand)] text-white shadow-sm text-xs font-semibold rounded-xl transition-all shadow-[0_0_15px_rgba(16,185,129,0.2)]"
         >
           <Plus className="size-3.5" />
           Üye Davet Et
@@ -864,15 +866,15 @@ function TabEkip() {
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         {MOCK_TEAM.map(member => (
-          <div key={member.id} className="bg-[white]/90 backdrop-blur-xl border border-[--line] rounded-[20px] p-5 shadow-2xl">
+          <div key={member.id} className="bg-white/90 backdrop-blur-xl border border-[var(--line)] rounded-[20px] p-5 shadow-2xl">
             <div className="flex items-start gap-3.5">
-              <div className="size-10 rounded-full bg-[--brand]/10 text-[--brand] border border-[--brand-line] flex items-center justify-center font-bold text-sm shrink-0">
+              <div className="size-10 rounded-full bg-[var(--brand)]/10 text-[var(--brand)] border border-[var(--brand-line)] flex items-center justify-center font-bold text-sm shrink-0">
                 {member.fullName.substring(0, 2).toUpperCase()}
               </div>
               <div className="flex-1 min-w-0">
                 <div className="flex items-center justify-between gap-2">
                   <p className="font-medium text-[var(--text)] text-sm truncate">{member.fullName}</p>
-                  <span className="text-[11px] px-2 py-0.5 rounded-full bg-[--brand]/10 text-[--brand] border border-[--brand-line] shrink-0">
+                  <span className="text-[11px] px-2 py-0.5 rounded-full bg-[var(--brand)]/10 text-[var(--brand)] border border-[var(--brand-line)] shrink-0">
                     {member.role}
                   </span>
                 </div>
@@ -893,15 +895,15 @@ function TabEkip() {
       </div>
 
       {/* Activity Bar Chart */}
-      <div className="bg-[white]/90 backdrop-blur-xl border border-[--line] rounded-[20px] p-6 shadow-2xl space-y-4">
+      <div className="bg-white/90 backdrop-blur-xl border border-[var(--line)] rounded-[20px] p-6 shadow-2xl space-y-4">
         <h3 className="font-medium text-[var(--text)] text-sm">Ekip Üretim Performansı (Bu Ay)</h3>
         <div className="space-y-3">
           {MOCK_TEAM.sort((a, b) => b.postsThisMonth - a.postsThisMonth).map(m => (
             <div key={m.id} className="flex items-center gap-3">
               <span className="text-xs text-[var(--text-2)] w-36 truncate">{m.fullName}</span>
-              <div className="flex-1 h-2 bg-[--muted-bg] rounded-full overflow-hidden">
+              <div className="flex-1 h-2 bg-[var(--muted-bg)] rounded-full overflow-hidden">
                 <motion.div
-                  className="h-full rounded-full bg-[--brand] shadow-[0_0_8px_#1267E6]"
+                  className="h-full rounded-full bg-[var(--brand)] shadow-[0_0_8px_#1267E6]"
                   initial={{ width: 0 }}
                   animate={{ width: `${(m.postsThisMonth / maxPosts) * 100}%` }}
                   transition={{ duration: 0.8, ease: "easeOut" }}
@@ -976,8 +978,8 @@ export default function SosyalMedyaClient() {
 
         <div className="flex items-center gap-3">
           {/* Backend Status */}
-          <div className="flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-mono border border-[--line] bg-[--page]">
-            <span className={`size-2 rounded-full ${ backendStatus === "online" ? "bg-[--brand] shadow-[0_0_8px_#1267E6]" : backendStatus === "offline" ? "bg-rose-500" : "bg-amber-400 animate-pulse" }`} />
+          <div className="flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-mono border border-[var(--line)] bg-[var(--page)]">
+            <span className={`size-2 rounded-full ${ backendStatus === "online" ? "bg-[var(--brand)] shadow-[0_0_8px_#1267E6]" : backendStatus === "offline" ? "bg-rose-500" : "bg-amber-400 animate-pulse" }`} />
             <span className="text-[var(--text-2)]">
               {backendStatus === "online" ? "Postiz Bağlı" : backendStatus === "offline" ? "Postiz Çevrimdışı" : "Kontrol ediliyor"}
             </span>
@@ -985,7 +987,7 @@ export default function SosyalMedyaClient() {
 
           <button
             onClick={() => setActiveTab("gonderiler")}
-            className="bg-gradient-to-r from-[--brand] to-[--blue] hover:from-[--brand-hover] hover:to-[--brand] text-white shadow-sm px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 shadow-[0_0_15px_rgba(16,185,129,0.25)] transition-all"
+            className="bg-gradient-to-r from-[var(--brand)] to-[var(--blue)] hover:from-[var(--brand-hover)] hover:to-[var(--brand)] text-white shadow-sm px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 shadow-[0_0_15px_rgba(16,185,129,0.25)] transition-all"
           >
             <Plus className="size-4" />
             Yeni Gönderi
@@ -994,7 +996,7 @@ export default function SosyalMedyaClient() {
       </div>
 
       {/* Kutusuz (Borderless) Üst KPI Şeridi */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-8 py-3 border-b border-[--line]">
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-8 py-3 border-b border-[var(--line)]">
         <div>
           <div className="flex items-center gap-1.5 text-[var(--text-muted)] text-[11px] uppercase tracking-wider">
             <Clock className="size-3.5 text-[var(--text-muted)]" />
@@ -1004,7 +1006,7 @@ export default function SosyalMedyaClient() {
             <span className="text-3xl font-light text-[var(--text)]">
               <AnimatedNumber value={totalScheduled} />
             </span>
-            <span className="text-[11px] font-mono text-sky-400 bg-sky-500/10 px-2 py-0.5 rounded-full border border-sky-500/20">
+            <span className="text-[11px] font-mono text-[var(--brand)] bg-sky-500/10 px-2 py-0.5 rounded-full border border-sky-500/20">
               Bekleyen
             </span>
           </div>
@@ -1019,7 +1021,7 @@ export default function SosyalMedyaClient() {
             <span className="text-3xl font-light text-[var(--text)]">
               <AnimatedNumber value={totalPublished} />
             </span>
-            <span className="text-[11px] font-mono text-[--brand] bg-[--brand]/10 px-2 py-0.5 rounded-full border border-[--brand-line]">
+            <span className="text-[11px] font-mono text-[var(--brand)] bg-[var(--brand)]/10 px-2 py-0.5 rounded-full border border-[var(--brand-line)]">
               Canlıda
             </span>
           </div>
@@ -1034,7 +1036,7 @@ export default function SosyalMedyaClient() {
             <span className="text-3xl font-light text-[var(--text)]">
               <AnimatedNumber value={PLATFORMS.length} />
             </span>
-            <span className="text-[11px] font-mono text-[var(--text-muted)] bg-white/[0.05] px-2 py-0.5 rounded-full border border-[--line]">
+            <span className="text-[11px] font-mono text-[var(--text-muted)] bg-[var(--muted-bg)] px-2 py-0.5 rounded-full border border-[var(--line)]">
               Kanal
             </span>
           </div>
@@ -1049,7 +1051,7 @@ export default function SosyalMedyaClient() {
             <span className="text-3xl font-light text-[var(--text)]">
               <AnimatedNumber value={MOCK_TEAM.length} />
             </span>
-            <span className="text-[11px] font-mono text-[--brand] bg-[--brand]/10 px-2 py-0.5 rounded-full border border-[--brand-line]">
+            <span className="text-[11px] font-mono text-[var(--brand)] bg-[var(--brand)]/10 px-2 py-0.5 rounded-full border border-[var(--brand-line)]">
               Aktif
             </span>
           </div>
@@ -1057,19 +1059,19 @@ export default function SosyalMedyaClient() {
       </div>
 
       {/* Sliding Pill Tab Switcher */}
-      <div className="flex gap-1 border-b border-[--line] pb-2 overflow-x-auto scrollbar-none">
+      <div className="flex gap-1 border-b border-[var(--line)] pb-2 overflow-x-auto scrollbar-none">
         {tabs.map(t => {
           const isActive = activeTab === t.id
           return (
             <button
               key={t.id}
               onClick={() => setActiveTab(t.id)}
-              className={`relative flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-medium transition-colors ${ isActive ? "text-white" : "text-[var(--text-muted)] hover:text-[var(--text-2)]" }`}
+              className={`relative flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-medium transition-colors cursor-pointer ${ isActive ? "text-[var(--brand)] font-semibold" : "text-[var(--text-muted)] hover:text-[var(--text)]" }`}
             >
               {isActive && (
                 <motion.div
                   layoutId="socialMediaActiveTab"
-                  className="absolute inset-0 bg-white/[0.08] border border-[--line] rounded-xl"
+                  className="absolute inset-0 bg-[var(--brand-soft)] border border-[var(--brand-line)] rounded-xl"
                   transition={{ type: "spring", stiffness: 350, damping: 30 }}
                 />
               )}

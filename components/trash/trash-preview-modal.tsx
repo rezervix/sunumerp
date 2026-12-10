@@ -77,10 +77,10 @@ export function TrashPreviewModal({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-2xl max-h-[85vh] flex flex-col p-6 rounded-[24px] bg-[white] border border-[--line] shadow-2xl text-[var(--text)]">
-        <DialogHeader className="space-y-2 border-b border-[--line] pb-4">
+      <DialogContent className="max-w-2xl max-h-[85vh] flex flex-col p-6 rounded-[24px] bg-white border border-[var(--line)] shadow-2xl text-[var(--text)]">
+        <DialogHeader className="space-y-2 border-b border-[var(--line)] pb-4">
           <div className="flex items-center justify-between gap-2">
-            <Badge variant="outline" className="text-xs uppercase tracking-wider font-semibold px-2.5 py-0.5 border-[--brand-line] text-[--brand] bg-[--brand]/10">
+            <Badge variant="outline" className="text-xs uppercase tracking-wider font-semibold px-2.5 py-0.5 border-[var(--brand-line)] text-[var(--brand)] bg-[var(--brand)]/10">
               {item.entityType}
             </Badge>
 
@@ -100,15 +100,15 @@ export function TrashPreviewModal({
 
         <div className="flex-1 overflow-y-auto space-y-4 py-4 pr-1">
           {/* Meta bilgileri */}
-          <div className="grid grid-cols-2 gap-3 bg-[--page] p-4 rounded-xl border border-[--line] text-xs">
+          <div className="grid grid-cols-2 gap-3 bg-[var(--page)] p-4 rounded-xl border border-[var(--line)] text-xs">
             <div className="flex items-center gap-2">
-              <User className="w-4 h-4 text-[--brand] shrink-0" />
+              <User className="w-4 h-4 text-[var(--brand)] shrink-0" />
               <span className="text-[var(--text-muted)]">Silen Kullanıcı:</span>
               <span className="font-medium text-[var(--text)] truncate">{item.deletedByFullName}</span>
             </div>
 
             <div className="flex items-center gap-2">
-              <Calendar className="w-4 h-4 text-[--brand] shrink-0" />
+              <Calendar className="w-4 h-4 text-[var(--brand)] shrink-0" />
               <span className="text-[var(--text-muted)]">Silinme Tarihi:</span>
               <span className="font-medium text-[var(--text-2)]">{deletedDate}</span>
             </div>
@@ -120,7 +120,7 @@ export function TrashPreviewModal({
             </div>
 
             <div className="flex items-center gap-2">
-              <FileText className="w-4 h-4 text-[--brand] shrink-0" />
+              <FileText className="w-4 h-4 text-[var(--brand)] shrink-0" />
               <span className="text-[var(--text-muted)]">Orijinal ID:</span>
               <span className="font-mono text-[11px] text-[var(--text-muted)] truncate">{item.entityId}</span>
             </div>
@@ -130,12 +130,12 @@ export function TrashPreviewModal({
           {parsedFiles.length > 0 && (
             <div className="space-y-1.5">
               <h4 className="text-xs font-semibold text-[var(--text)] flex items-center gap-1.5">
-                <HardDrive className="w-3.5 h-3.5 text-blue-400" />
+                <HardDrive className="w-3.5 h-3.5 text-[var(--brand)]" />
                 Karantinadaki Dosyalar ({parsedFiles.length})
               </h4>
-              <div className="bg-[--page] border border-[--line] rounded-xl p-3 space-y-1.5">
+              <div className="bg-[var(--page)] border border-[var(--line)] rounded-xl p-3 space-y-1.5">
                 {parsedFiles.map((filePath, idx) => (
-                  <div key={idx} className="text-xs font-mono text-[var(--text-2)] truncate bg-[var(--muted-bg)] p-2 rounded-lg border border-[--line]">
+                  <div key={idx} className="text-xs font-mono text-[var(--text-2)] truncate bg-[var(--muted-bg)] p-2 rounded-lg border border-[var(--line)]">
                     {filePath}
                   </div>
                 ))}
@@ -146,22 +146,22 @@ export function TrashPreviewModal({
           {/* JSON Snapshot Viewer */}
           <div className="space-y-1.5">
             <h4 className="text-xs font-semibold text-[var(--text)] flex items-center gap-1.5">
-              <FileText className="w-3.5 h-3.5 text-[--brand]" />
+              <FileText className="w-3.5 h-3.5 text-[var(--brand)]" />
               Veri Snapshot (JSON Nesnesi)
             </h4>
-            <pre className="bg-[#F6F8FB] text-[var(--text-2)] p-4 rounded-xl text-[11px] font-mono overflow-x-auto max-h-60 border border-[--line] leading-relaxed scrollbar-thin">
+            <pre className="bg-[#F6F8FB] text-[var(--text-2)] p-4 rounded-xl text-[11px] font-mono overflow-x-auto max-h-60 border border-[var(--line)] leading-relaxed scrollbar-thin">
               {JSON.stringify(parsedPayload, null, 2)}
             </pre>
           </div>
         </div>
 
-        <DialogFooter className="pt-4 border-t border-[--line] gap-2 sm:gap-0">
+        <DialogFooter className="pt-4 border-t border-[var(--line)] gap-2 sm:gap-0">
           <Button
             variant="destructive"
             size="sm"
             onClick={() => onPurge(item.id)}
             disabled={loading}
-            className="gap-1.5 bg-[var(--bad-soft)] text-red-400 border border-[var(--bad-line)] hover:bg-red-500/30 cursor-pointer"
+            className="gap-1.5 bg-[var(--bad-soft)] text-[var(--bad)] border border-[var(--bad-line)] hover:bg-red-500/30 cursor-pointer"
           >
             <Trash2 className="w-4 h-4" />
             Kalıcı Olarak Sil
@@ -172,7 +172,7 @@ export function TrashPreviewModal({
               variant="outline"
               size="sm"
               onClick={() => onOpenChange(false)}
-              className="border-[--line] bg-white text-[var(--text-muted)] hover:text-[var(--brand)] cursor-pointer"
+              className="border-[var(--line)] bg-white text-[var(--text-muted)] hover:text-[var(--brand)] cursor-pointer"
             >
               Kapat
             </Button>
@@ -180,7 +180,7 @@ export function TrashPreviewModal({
               size="sm"
               onClick={() => onRestore(item.id)}
               disabled={loading}
-              className="gap-1.5 bg-gradient-to-r from-[--brand] to-[--blue] hover:from-[--brand-hover] hover:to-[--brand] text-white shadow-sm font-semibold cursor-pointer shadow-[0_0_15px_rgba(52,211,153,0.3)]"
+              className="gap-1.5 bg-gradient-to-r from-[var(--brand)] to-[var(--blue)] hover:from-[var(--brand-hover)] hover:to-[var(--brand)] text-white shadow-sm font-semibold cursor-pointer shadow-[0_0_15px_rgba(52,211,153,0.3)]"
             >
               <RefreshCw className="w-4 h-4" />
               Geri Yükle

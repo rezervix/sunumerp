@@ -312,7 +312,7 @@ export function HotelFloorPlanTab({
                           <button
                             type="button"
                             onClick={() => onQuickReserveRoom(room.id)}
-                            className="flex flex-1 items-center justify-center gap-1 rounded-md bg-[var(--brand)] px-2 py-1 text-[10px] font-medium text-[var(--text)] hover:bg-[var(--brand-hover)] transition-colors"
+                            className="flex flex-1 items-center justify-center gap-1 rounded-md bg-[var(--brand)] px-2 py-1 text-[10px] font-medium text-white hover:bg-[var(--brand-hover)] transition-colors"
                           >
                             <Plus className="h-3 w-3" /> Rezerve Et
                           </button>

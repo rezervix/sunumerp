@@ -248,7 +248,7 @@ export default function HotelHousekeepingMobilePage() {
               type="button"
               disabled={syncing || !effectiveOnline}
               onClick={handleSyncQueue}
-              className="flex items-center gap-1.5 rounded-lg bg-[var(--brand)] px-3 py-1.5 font-semibold text-[var(--text)] hover:bg-[var(--brand-hover)] disabled:opacity-50 transition-colors"
+              className="flex items-center gap-1.5 rounded-lg bg-[var(--brand)] px-3 py-1.5 font-semibold text-white hover:bg-[var(--brand-hover)] disabled:opacity-50 transition-colors"
             >
               <RefreshCw className={`h-3.5 w-3.5 ${syncing ? 'animate-spin' : ''}`} />
               Senkronize Et
@@ -330,7 +330,7 @@ export default function HotelHousekeepingMobilePage() {
                     <button
                       type="button"
                       onClick={() => handleTaskAction(t, 'COMPLETED')}
-                      className="flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[var(--brand)] py-2.5 text-xs font-semibold text-[var(--text)] hover:bg-[var(--brand-hover)] transition"
+                      className="flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[var(--brand)] py-2.5 text-xs font-semibold text-white hover:bg-[var(--brand-hover)] transition"
                     >
                       <CheckCircle2 className="h-4 w-4" /> Temizliği Tamamla
                     </button>
@@ -396,7 +396,7 @@ export default function HotelHousekeepingMobilePage() {
               </label>
               <button
                 type="submit"
-                className="rounded-lg bg-[var(--brand)] px-4 py-2 text-xs font-semibold text-[var(--text)] hover:bg-[var(--brand-hover)] transition"
+                className="rounded-lg bg-[var(--brand)] px-4 py-2 text-xs font-semibold text-white hover:bg-[var(--brand-hover)] transition"
               >
                 Arızayı Kaydet
               </button>

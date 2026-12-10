@@ -45,9 +45,9 @@ export function LedStockBar({
               {segmentArray.map(idx => {
                 const isActive = idx < activeCount
 
-                let bgClass = "bg-[--muted-bg]"
+                let bgClass = "bg-[var(--muted-bg)]"
                 if (isActive) {
-                  bgClass = isCritical ? "bg-[--bad-fill]" : "bg-[--brand]"
+                  bgClass = isCritical ? "bg-[var(--bad-fill)]" : "bg-[var(--brand)]"
                 }
 
                 return (
@@ -60,7 +60,7 @@ export function LedStockBar({
             </div>
 
             {availableText && (
-              <span className="text-[11px] text-[--text-muted] tabular-nums font-medium">
+              <span className="text-[11px] text-[var(--text-muted)] tabular-nums font-medium">
                 {availableText}
               </span>
             )}
@@ -69,7 +69,7 @@ export function LedStockBar({
 
         <TooltipContent side="top" className="text-xs">
           {isCritical ? (
-            <span className="text-[--bad-fill] font-semibold">
+            <span className="text-[var(--bad-fill)] font-semibold">
               Kritik Stok: {total} / Min: {minLevel}
             </span>
           ) : (

@@ -145,7 +145,7 @@ export function TourBookingsAndManifestoTab({
               href={`/api/tur?section=manifesto_pdf&tourId=${encodeURIComponent(
                 tour.id
               )}&demoCompanyId=${encodeURIComponent(demoCompanyId)}`}
-              className="flex items-center gap-1.5 rounded-lg border border-[--brand]/35 bg-[--brand]/15 px-3 py-2 text-xs font-medium text-[var(--brand)] hover:bg-[--brand]/25"
+              className="flex items-center gap-1.5 rounded-lg border border-[var(--brand)]/35 bg-[var(--brand)]/15 px-3 py-2 text-xs font-medium text-[var(--brand)] hover:bg-[var(--brand)]/25"
             >
               <Download className="h-3.5 w-3.5" /> İmzalı Manifesto PDF İndir
             </a>
@@ -161,7 +161,7 @@ export function TourBookingsAndManifestoTab({
                   'Konaklamalı tur yolcuları Otel PMS oda bloğuna ve KBS hazırlığına bağlandı.'
                 )
               }
-              className="flex items-center gap-1.5 rounded-lg border border-sky-500/35 bg-sky-500/15 px-3 py-2 text-xs font-medium text-sky-300 hover:bg-sky-500/25"
+              className="flex items-center gap-1.5 rounded-lg border border-sky-500/35 bg-sky-500/15 px-3 py-2 text-xs font-medium text-[var(--brand)] hover:bg-sky-500/25"
             >
               <Building2 className="h-3.5 w-3.5" /> Otel Oda Bloğu & KBS Hazırla
             </button>
@@ -171,7 +171,7 @@ export function TourBookingsAndManifestoTab({
         <button
           type="button"
           onClick={() => setShowBookingForm((v) => !v)}
-          className="flex items-center gap-1.5 rounded-lg bg-[var(--brand)] px-3 py-2 text-xs font-semibold text-[var(--text)] hover:bg-[--brand-hover]"
+          className="flex items-center gap-1.5 rounded-lg bg-[var(--brand)] px-3 py-2 text-xs font-semibold text-white hover:bg-[var(--brand-hover)]"
         >
           <Plus className="h-3.5 w-3.5" /> Yeni Yolcu Rezervasyonu
         </button>
@@ -180,7 +180,7 @@ export function TourBookingsAndManifestoTab({
       {showBookingForm && tour && (
         <form
           onSubmit={handleCreateBooking}
-          className="grid grid-cols-1 gap-3 rounded-xl border border-[--brand]/35 bg-[var(--bg)] shadow-sm p-4 md:grid-cols-4"
+          className="grid grid-cols-1 gap-3 rounded-xl border border-[var(--brand)]/35 bg-[var(--bg)] shadow-sm p-4 md:grid-cols-4"
         >
           <div className="md:col-span-4 flex items-center justify-between">
             <h4 className="text-sm font-semibold text-[var(--brand)]">
@@ -304,7 +304,7 @@ export function TourBookingsAndManifestoTab({
 
           <div className="md:col-span-4 flex flex-wrap items-center justify-between gap-2">
             {tour.tourType === 'MULTI_DAY' ? (
-              <label className="flex items-center gap-2 text-xs text-sky-300">
+              <label className="flex items-center gap-2 text-xs text-[var(--brand)]">
                 <input
                   type="checkbox"
                   checked={linkOvernightHotel}
@@ -318,7 +318,7 @@ export function TourBookingsAndManifestoTab({
             <button
               type="submit"
               disabled={busy}
-              className="rounded-lg bg-[var(--brand)] px-4 py-2 text-xs font-semibold text-[var(--text)]"
+              className="rounded-lg bg-[var(--brand)] px-4 py-2 text-xs font-semibold text-white"
             >
               Rezervasyonu Oluştur
             </button>
@@ -330,11 +330,11 @@ export function TourBookingsAndManifestoTab({
       {tour && (
         <>
           <div className="overflow-x-auto rounded-xl border border-[var(--line)] bg-[var(--bg)] shadow-sm">
-            <div className="border-b border-[--line] px-4 py-3 text-xs font-semibold text-[var(--text)]">
+            <div className="border-b border-[var(--line)] px-4 py-3 text-xs font-semibold text-[var(--text)]">
               Rezervasyonlar & Kısmi Ödeme / Komisyon Takibi ({tour.bookings?.length || 0})
             </div>
             <table className="w-full min-w-[840px] text-left text-xs">
-              <thead className="border-b border-[--line] bg-[var(--muted-bg)] text-[var(--text-muted)]">
+              <thead className="border-b border-[var(--line)] bg-[var(--muted-bg)] text-[var(--text-muted)]">
                 <tr>
                   <th className="px-3 py-2">Rez No / Grup</th>
                   <th className="px-3 py-2">Acenta / Kanal</th>
@@ -345,9 +345,9 @@ export function TourBookingsAndManifestoTab({
                   <th className="px-3 py-2 text-right">İşlem</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/[0.05]">
+              <tbody className="divide-y divide-[var(--line-soft)]">
                 {(tour.bookings || []).map((b: any) => (
-                  <tr key={b.id} className="hover:bg-[--page]">
+                  <tr key={b.id} className="hover:bg-[var(--page)]">
                     <td className="px-3 py-2.5">
                       <div className="font-mono font-semibold text-[var(--text)]">{b.bookingNo}</div>
                       <div className="text-[10px] text-[var(--text-muted)]">
@@ -399,7 +399,7 @@ export function TourBookingsAndManifestoTab({
                                 `${b.bookingNo} kalan bakiyesi tahsil edildi ve Finansa işlendi.`
                               )
                             }
-                            className="rounded bg-[--brand]/20 px-2 py-1 text-[10px] text-[var(--brand)]"
+                            className="rounded bg-[var(--brand)]/20 px-2 py-1 text-[10px] text-[var(--brand)]"
                           >
                             Bakiye Kapat
                           </button>
@@ -414,7 +414,7 @@ export function TourBookingsAndManifestoTab({
                                 `${b.bookingNo} için E-Belge oluşturuldu ve Finansa işlendi.`
                               )
                             }
-                            className="rounded bg-sky-500/20 px-2 py-1 text-[10px] text-sky-300"
+                            className="rounded bg-sky-500/20 px-2 py-1 text-[10px] text-[var(--brand)]"
                           >
                             E-Belge Kes
                           </button>
@@ -444,11 +444,11 @@ export function TourBookingsAndManifestoTab({
 
           {/* Yolcu Manifesto & Yoklama Tablosu */}
           <div className="overflow-x-auto rounded-xl border border-[var(--line)] bg-[var(--bg)] shadow-sm">
-            <div className="border-b border-[--line] px-4 py-3 text-xs font-semibold text-[var(--text)]">
+            <div className="border-b border-[var(--line)] px-4 py-3 text-xs font-semibold text-[var(--text)]">
               Yolcu Manifestosu & Biniş Check-In Listesi ({tour.passengers?.length || 0} Yolcu · KVKK Maskeli)
             </div>
             <table className="w-full min-w-[800px] text-left text-xs">
-              <thead className="border-b border-[--line] bg-[var(--muted-bg)] text-[var(--text-muted)]">
+              <thead className="border-b border-[var(--line)] bg-[var(--muted-bg)] text-[var(--text-muted)]">
                 <tr>
                   <th className="px-3 py-2">Koltuk</th>
                   <th className="px-3 py-2">Yolcu Ad Soyad</th>
@@ -459,9 +459,9 @@ export function TourBookingsAndManifestoTab({
                   <th className="px-3 py-2 text-right">Yoklama</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/[0.05]">
+              <tbody className="divide-y divide-[var(--line-soft)]">
                 {(tour.passengers || []).slice(0, 40).map((p: any) => (
-                  <tr key={p.id} className="hover:bg-[--page]">
+                  <tr key={p.id} className="hover:bg-[var(--page)]">
                     <td className="px-3 py-2 font-mono font-bold text-[var(--brand)]">
                       {p.seatNumber || '-'}
                     </td>
@@ -479,11 +479,11 @@ export function TourBookingsAndManifestoTab({
                     </td>
                     <td className="px-3 py-2 text-[10px]">
                       {p.kbsRecordId ? (
-                        <span className="rounded bg-[--brand]/15 px-1.5 py-0.5 text-[var(--brand)]">
+                        <span className="rounded bg-[var(--brand)]/15 px-1.5 py-0.5 text-[var(--brand)]">
                           KBS Hazır
                         </span>
                       ) : p.hotelRoomId ? (
-                        <span className="rounded bg-sky-500/15 px-1.5 py-0.5 text-sky-300">
+                        <span className="rounded bg-sky-500/15 px-1.5 py-0.5 text-[var(--brand)]">
                           Oda Atandı
                         </span>
                       ) : (
@@ -492,7 +492,7 @@ export function TourBookingsAndManifestoTab({
                     </td>
                     <td className="px-3 py-2">
                       <span
-                        className={`inline-flex rounded-full border px-2 py-0.5 text-[10px] font-medium ${ TOUR_BOARDING_STATUS_BADGES[p.boardingStatus] || 'border-[--line]' }`}
+                        className={`inline-flex rounded-full border px-2 py-0.5 text-[10px] font-medium ${ TOUR_BOARDING_STATUS_BADGES[p.boardingStatus] || 'border-[var(--line)]' }`}
                       >
                         {TOUR_BOARDING_STATUS_LABELS[p.boardingStatus] || p.boardingStatus}
                       </span>
@@ -511,7 +511,7 @@ export function TourBookingsAndManifestoTab({
                             `${p.fullName} biniş durumu güncellendi.`
                           )
                         }
-                        className="rounded bg-[--brand]/20 px-2 py-1 text-[10px] text-[var(--brand)]"
+                        className="rounded bg-[var(--brand)]/20 px-2 py-1 text-[10px] text-[var(--brand)]"
                       >
                         {p.boardingStatus === 'BOARDED' ? 'Geri Al' : 'Bindi İşaretle'}
                       </button>
@@ -597,7 +597,7 @@ export function TourResourceGanttAndConflictsTab({
       <div className="overflow-x-auto rounded-xl border border-[var(--line)] bg-[var(--bg)] shadow-sm">
         <table className="w-full min-w-[920px] border-collapse text-xs">
           <thead>
-            <tr className="border-b border-[--line] bg-[var(--muted-bg)] text-[var(--text-muted)]">
+            <tr className="border-b border-[var(--line)] bg-[var(--muted-bg)] text-[var(--text-muted)]">
               <th className="sticky left-0 z-10 bg-[var(--muted-bg)] px-3 py-2 text-left">Kaynak</th>
               {(resourceGantt?.dateHeaders || []).map((dk) => (
                 <th key={dk} className="px-1.5 py-2 text-center font-mono text-[10px]">
@@ -606,10 +606,10 @@ export function TourResourceGanttAndConflictsTab({
               ))}
             </tr>
           </thead>
-          <tbody className="divide-y divide-white/[0.05]">
+          <tbody className="divide-y divide-[var(--line-soft)]">
             {(resourceGantt?.rows || []).map((row) => (
               <tr key={`${row.resourceType}-${row.resourceId}`}>
-                <td className="sticky left-0 z-10 border-r border-[--line] bg-[var(--bg)] shadow-sm px-3 py-2">
+                <td className="sticky left-0 z-10 border-r border-[var(--line)] bg-[var(--bg)] shadow-sm px-3 py-2">
                   <div className="font-semibold text-[var(--text)]">{row.label}</div>
                   <div className="text-[10px] text-[var(--text-muted)]">{row.subLabel}</div>
                 </td>
@@ -618,23 +618,23 @@ export function TourResourceGanttAndConflictsTab({
                     {c.status === 'TOUR' ? (
                       <div
                         title={c.refLabel}
-                        className="truncate rounded bg-sky-500/25 px-1 py-1.5 text-center font-mono text-[9px] text-sky-200"
+                        className="truncate rounded bg-sky-500/25 px-1 py-1.5 text-center font-mono text-[9px] text-[var(--brand)]"
                       >
                         {c.refLabel?.slice(-5) || 'TUR'}
                       </div>
                     ) : c.status === 'RENTACAR' ? (
                       <div
                         title={`Rent-a-Car: ${c.refLabel}`}
-                        className="truncate rounded bg-amber-500/25 px-1 py-1.5 text-center font-mono text-[9px] text-amber-200"
+                        className="truncate rounded bg-amber-500/25 px-1 py-1.5 text-center font-mono text-[9px] text-[var(--warn)]"
                       >
                         KİRA
                       </div>
                     ) : c.status === 'MAINTENANCE' ? (
-                      <div className="rounded bg-rose-500/25 px-1 py-1.5 text-center text-[9px] text-rose-200">
+                      <div className="rounded bg-rose-500/25 px-1 py-1.5 text-center text-[9px] text-[var(--bad)]">
                         BAKIM
                       </div>
                     ) : (
-                      <div className="rounded bg-[--brand]/10 py-1.5 text-center text-[9px] text-[var(--brand)]/60">
+                      <div className="rounded bg-[var(--brand)]/10 py-1.5 text-center text-[9px] text-[var(--brand)]/60">
                         Boş
                       </div>
                     )}
@@ -658,7 +658,7 @@ export function TourResourceGanttAndConflictsTab({
           {conflictLogs.map((c) => (
             <div
               key={c.id}
-              className={`flex flex-wrap items-center justify-between gap-2 rounded-lg border px-3 py-2 text-xs ${ c.resolved ? 'border-[--brand]/25 bg-[--brand]/5' : 'border-[var(--bad-line)] bg-[var(--bad-soft)]' }`}
+              className={`flex flex-wrap items-center justify-between gap-2 rounded-lg border px-3 py-2 text-xs ${ c.resolved ? 'border-[var(--brand)]/25 bg-[var(--brand)]/5' : 'border-[var(--bad-line)] bg-[var(--bad-soft)]' }`}
             >
               <div className="flex items-center gap-2">
                 {c.resolved ? (
@@ -681,7 +681,7 @@ export function TourResourceGanttAndConflictsTab({
                   type="button"
                   disabled={busy}
                   onClick={() => handleResolve(c.id)}
-                  className="rounded bg-[--brand]/20 px-2.5 py-1 text-[11px] font-medium text-[var(--brand)]"
+                  className="rounded bg-[var(--brand)]/20 px-2.5 py-1 text-[11px] font-medium text-[var(--brand)]"
                 >
                   Çözüldü İşaretle
                 </button>

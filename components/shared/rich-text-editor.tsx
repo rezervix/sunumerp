@@ -54,11 +54,11 @@ const RichTextEditor = ({ value, onChange, placeholder, maxLength }: RichTextEdi
 
   return (
     <div className="space-y-2">
-      <div className="flex items-center gap-1 p-1 bg-gray-100 (--muted-bg)] rounded-lg border border-[var(--line)] mb-1">
+      <div className="flex items-center gap-1 p-1 bg-gray-100 rounded-lg border border-[var(--line)] mb-1">
         <button
           onClick={(e) => { e.preventDefault(); editor.chain().focus().toggleBold().run() }}
           disabled={!editor.can().chain().focus().toggleBold().run()}
-          className={`p-1.5 rounded hover:bg-gray-200 :bg-[var(--muted-bg)] transition-colors ${editor.isActive("bold") ? "bg-gray-200 (--muted-bg)] text-primary" : "text-[var(--text-muted)]"}`}
+          className={`p-1.5 rounded hover:bg-gray-200 transition-colors ${editor.isActive("bold") ? "bg-gray-200 text-primary" : "text-[var(--text-muted)]"}`}
           title="Kalın"
         >
           <span className="material-symbols-outlined text-[18px]">format_bold</span>
@@ -66,7 +66,7 @@ const RichTextEditor = ({ value, onChange, placeholder, maxLength }: RichTextEdi
         <button
           onClick={(e) => { e.preventDefault(); editor.chain().focus().toggleItalic().run() }}
           disabled={!editor.can().chain().focus().toggleItalic().run()}
-          className={`p-1.5 rounded hover:bg-gray-200 :bg-[var(--muted-bg)] transition-colors ${editor.isActive("italic") ? "bg-gray-200 (--muted-bg)] text-primary" : "text-[var(--text-muted)]"}`}
+          className={`p-1.5 rounded hover:bg-gray-200 transition-colors ${editor.isActive("italic") ? "bg-gray-200 text-primary" : "text-[var(--text-muted)]"}`}
           title="İtalik"
         >
           <span className="material-symbols-outlined text-[18px]">format_italic</span>
@@ -74,7 +74,7 @@ const RichTextEditor = ({ value, onChange, placeholder, maxLength }: RichTextEdi
         <button
           onClick={(e) => { e.preventDefault(); editor.chain().focus().toggleStrike().run() }}
           disabled={!editor.can().chain().focus().toggleStrike().run()}
-          className={`p-1.5 rounded hover:bg-gray-200 :bg-[var(--muted-bg)] transition-colors ${editor.isActive("strike") ? "bg-gray-200 (--muted-bg)] text-primary" : "text-[var(--text-muted)]"}`}
+          className={`p-1.5 rounded hover:bg-gray-200 transition-colors ${editor.isActive("strike") ? "bg-gray-200 text-primary" : "text-[var(--text-muted)]"}`}
           title="Üstü Çizili"
         >
           <span className="material-symbols-outlined text-[18px]">format_strikethrough</span>
@@ -82,14 +82,14 @@ const RichTextEditor = ({ value, onChange, placeholder, maxLength }: RichTextEdi
         <div className="w-px h-4 bg-gray-300 mx-1" />
         <button
           onClick={(e) => { e.preventDefault(); editor.chain().focus().toggleBulletList().run() }}
-          className={`p-1.5 rounded hover:bg-gray-200 :bg-[var(--muted-bg)] transition-colors ${editor.isActive("bulletList") ? "bg-gray-200 (--muted-bg)] text-primary" : "text-[var(--text-muted)]"}`}
+          className={`p-1.5 rounded hover:bg-gray-200 transition-colors ${editor.isActive("bulletList") ? "bg-gray-200 text-primary" : "text-[var(--text-muted)]"}`}
           title="Madde İşaretli Liste"
         >
           <span className="material-symbols-outlined text-[18px]">format_list_bulleted</span>
         </button>
         <button
           onClick={(e) => { e.preventDefault(); editor.chain().focus().toggleOrderedList().run() }}
-          className={`p-1.5 rounded hover:bg-gray-200 :bg-[var(--muted-bg)] transition-colors ${editor.isActive("orderedList") ? "bg-gray-200 (--muted-bg)] text-primary" : "text-[var(--text-muted)]"}`}
+          className={`p-1.5 rounded hover:bg-gray-200 transition-colors ${editor.isActive("orderedList") ? "bg-gray-200 text-primary" : "text-[var(--text-muted)]"}`}
           title="Numaralı Liste"
         >
           <span className="material-symbols-outlined text-[18px]">format_list_numbered</span>

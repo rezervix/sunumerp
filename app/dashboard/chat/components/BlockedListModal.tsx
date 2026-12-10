@@ -113,7 +113,7 @@ export function BlockedListModal({
         <div className="flex justify-end pt-3 border-t border-[var(--line-soft)]">
           <button
             onClick={onClose}
-            className="px-5 py-2 rounded-xl text-sm font-semibold bg-[var(--muted-bg)] text-gray-600 (--text-2)] hover:bg-gray-100 :bg-[var(--muted-bg)]"
+            className="px-5 py-2 rounded-xl text-sm font-semibold bg-[var(--muted-bg)] text-gray-600 hover:bg-gray-100"
           >
             Kapat
           </button>

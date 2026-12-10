@@ -96,7 +96,7 @@ export function PartnerNetworkAndPoolTabs({
           <div>
             <h2 className="text-base font-semibold text-[var(--text)]">Partner Firma Ağı ve Karşılıklı Onay</h2>
             <p className="text-xs text-[var(--text-muted)]">
-              Kaynak paylaşımı yalnızca <span className="text-[--brand] font-medium">Onaylı Partner (APPROVED)</span> firmalar arasında çalışır.
+              Kaynak paylaşımı yalnızca <span className="text-[var(--brand)] font-medium">Onaylı Partner (APPROVED)</span> firmalar arasında çalışır.
             </p>
           </div>
           <button
@@ -106,14 +106,14 @@ export function PartnerNetworkAndPoolTabs({
               setInviteTargetId(invitable[0]?.id || "")
               setInviteOpen(true)
             }}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[--brand] px-3 py-2 text-xs font-medium text-[var(--text)] hover:bg-[--brand] disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--brand)] px-3 py-2 text-xs font-medium text-white hover:bg-[var(--brand)] disabled:opacity-50"
           >
             <Plus className="h-3.5 w-3.5" /> Partnerlik Daveti Gönder
           </button>
         </div>
 
         {inviteOpen && (
-          <div className="rounded-xl border border-[--brand-line] bg-[var(--bg)] p-4 space-y-3">
+          <div className="rounded-xl border border-[var(--brand-line)] bg-[var(--bg)] p-4 space-y-3">
             <div className="flex items-center justify-between">
               <h3 className="text-sm font-semibold text-[var(--text)]">Yeni B2B Partnerlik Daveti</h3>
               <button type="button" onClick={() => setInviteOpen(false)} className="text-[var(--text-muted)] hover:text-[var(--text-2)]">
@@ -191,7 +191,7 @@ export function PartnerNetworkAndPoolTabs({
                     setInviteNotes("")
                   }
                 }}
-                className="rounded-lg bg-[--brand] px-4 py-1.5 text-xs font-medium text-[var(--text)] hover:bg-[--brand] disabled:opacity-50"
+                className="rounded-lg bg-[var(--brand)] px-4 py-1.5 text-xs font-medium text-white hover:bg-[var(--brand)] disabled:opacity-50"
               >
                 Daveti Gönder
               </button>
@@ -211,7 +211,7 @@ export function PartnerNetworkAndPoolTabs({
                 <div className="flex items-start justify-between gap-2">
                   <div>
                     <div className="flex items-center gap-2">
-                      <Building2 className="h-4 w-4 text-sky-400" />
+                      <Building2 className="h-4 w-4 text-[var(--brand)]" />
                       <span className="text-sm font-semibold text-[var(--text)]">{ps.counterpartyCompanyName}</span>
                     </div>
                     <p className="text-[11px] text-[var(--text-muted)] mt-0.5">
@@ -230,7 +230,7 @@ export function PartnerNetworkAndPoolTabs({
                   </div>
                   <div>
                     <span className="text-[10px] text-[var(--text-muted)] block">Komisyon</span>
-                    <span className="text-[--brand] font-medium">%{ps.commissionRatePct}</span>
+                    <span className="text-[var(--brand)] font-medium">%{ps.commissionRatePct}</span>
                   </div>
                   <div>
                     <span className="text-[10px] text-[var(--text-muted)] block">Vade</span>
@@ -255,7 +255,7 @@ export function PartnerNetworkAndPoolTabs({
                               reason: "Firma yetkilisi onayı ile kabul edildi.",
                             })
                           }
-                          className="rounded-md bg-[--brand]/90 px-2.5 py-1 text-[11px] font-medium text-[var(--text)] hover:bg-[--brand]"
+                          className="rounded-md bg-[var(--brand)]/90 px-2.5 py-1 text-[11px] font-medium text-[var(--text)] hover:bg-[var(--brand)]"
                         >
                           Yetkili Onayıyla Kabul Et
                         </button>
@@ -287,7 +287,7 @@ export function PartnerNetworkAndPoolTabs({
                             reason: "Operasyonel inceleme nedeniyle geçici askıya alındı.",
                           })
                         }
-                        className="rounded-md border border-[var(--warn-line)] bg-[var(--warn-soft)] px-2.5 py-1 text-[11px] text-orange-300 hover:bg-[var(--warn-soft)]"
+                        className="rounded-md border border-[var(--warn-line)] bg-[var(--warn-soft)] px-2.5 py-1 text-[11px] text-[var(--warn)] hover:bg-[var(--warn-soft)]"
                       >
                         Askıya Al
                       </button>
@@ -304,7 +304,7 @@ export function PartnerNetworkAndPoolTabs({
                             reason: "Partnerlik yeniden aktifleştirildi.",
                           })
                         }
-                        className="rounded-md bg-[--brand]/80 px-2.5 py-1 text-[11px] text-white hover:bg-[--brand]"
+                        className="rounded-md bg-[var(--brand)]/80 px-2.5 py-1 text-[11px] text-white hover:bg-[var(--brand)]"
                       >
                         Yeniden Aktifleştir
                       </button>
@@ -331,7 +331,7 @@ export function PartnerNetworkAndPoolTabs({
                   <button
                     type="button"
                     onClick={() => setExpandedHistoryId(isExpanded ? null : ps.id)}
-                    className="text-[11px] text-sky-400 hover:text-sky-300"
+                    className="text-[11px] text-[var(--brand)] hover:text-[var(--brand)]"
                   >
                     Geçmiş ({ps.history?.length || 0})
                   </button>
@@ -379,7 +379,7 @@ export function PartnerNetworkAndPoolTabs({
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="text-base font-semibold text-[var(--text)] flex items-center gap-2">
-              <Globe className="h-4 w-4 text-[--brand]" /> Onaylı Partnerlerin Ortak Kaynak Havuzu
+              <Globe className="h-4 w-4 text-[var(--brand)]" /> Onaylı Partnerlerin Ortak Kaynak Havuzu
             </h2>
             <p className="text-xs text-[var(--text-muted)]">
               Yalnızca onaylı partnerlerinizin bu firmaya açtığı kaynaklar veri minimizasyonu uygulanarak listelenir.
@@ -443,14 +443,14 @@ export function PartnerNetworkAndPoolTabs({
                 <div className="space-y-2">
                   <div className="flex items-start justify-between gap-2">
                     <div>
-                      <span className="text-[10px] uppercase tracking-wider text-sky-400 font-semibold">{typeMeta.label}</span>
+                      <span className="text-[10px] uppercase tracking-wider text-[var(--brand)] font-semibold">{typeMeta.label}</span>
                       <h3 className="text-sm font-semibold text-[var(--text)]">{res.title}</h3>
                       <p className="text-[11px] text-[var(--text-muted)]">
                         Sahip: <span className="text-[var(--text-2)]">{res.ownerCompanyName}</span> · {res.city || "—"}
                       </p>
                     </div>
                     <span
-                      className={`rounded-full border px-2 py-0.5 text-[10px] font-medium ${ res.isAvailableForRange ? "bg-[--brand]/15 text-[--brand] border-[--brand-line]" : "bg-[var(--bad-soft)] text-[var(--bad)] border-[var(--bad-line)]" }`}
+                      className={`rounded-full border px-2 py-0.5 text-[10px] font-medium ${ res.isAvailableForRange ? "bg-[var(--brand)]/15 text-[var(--brand)] border-[var(--brand-line)]" : "bg-[var(--bad-soft)] text-[var(--bad)] border-[var(--bad-line)]" }`}
                     >
                       {res.isAvailableForRange ? "Müsait" : "Dolu / Çakışma"}
                     </span>
@@ -459,7 +459,7 @@ export function PartnerNetworkAndPoolTabs({
                   <div className="grid grid-cols-3 gap-2 rounded-lg bg-[var(--bg)]/60 p-2 text-xs">
                     <div>
                       <span className="text-[10px] text-[var(--text-muted)] block">Partner Fiyatı</span>
-                      <span className="text-[--brand] font-semibold">
+                      <span className="text-[var(--brand)] font-semibold">
                         {formatTryB2b(res.netPartnerRateTry)}/{typeMeta.unitLabel}
                       </span>
                     </div>
@@ -474,7 +474,7 @@ export function PartnerNetworkAndPoolTabs({
                   </div>
 
                   {res.maskedFieldsNotice ? (
-                    <div className="flex items-center gap-1.5 rounded-md bg-sky-500/10 border border-sky-500/20 px-2.5 py-1.5 text-[11px] text-sky-300">
+                    <div className="flex items-center gap-1.5 rounded-md bg-sky-500/10 border border-sky-500/20 px-2.5 py-1.5 text-[11px] text-[var(--brand)]">
                       <Lock className="h-3.5 w-3.5 shrink-0" />
                       <span>Veri minimizasyonu: Plaka/şasi/dahili telefon gizli.</span>
                     </div>
@@ -504,7 +504,7 @@ export function PartnerNetworkAndPoolTabs({
                     setBookGuest("")
                     setBookNotes("")
                   }}
-                  className="w-full rounded-lg bg-[--brand]/90 px-3 py-2 text-xs font-medium text-[var(--text)] hover:bg-[--brand] disabled:opacity-50"
+                  className="w-full rounded-lg bg-[var(--brand)]/90 px-3 py-2 text-xs font-medium text-[var(--text)] hover:bg-[var(--brand)] disabled:opacity-50"
                 >
                   White-Label Çapraz Rezervasyon Aç
                 </button>
@@ -524,7 +524,7 @@ export function PartnerNetworkAndPoolTabs({
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="text-base font-semibold text-[var(--text)] flex items-center gap-2">
-              <Users className="h-4 w-4 text-sky-400" /> Kendi Paylaştığım Kaynaklar ({ownResources.length})
+              <Users className="h-4 w-4 text-[var(--brand)]" /> Kendi Paylaştığım Kaynaklar ({ownResources.length})
             </h2>
             <p className="text-xs text-[var(--text-muted)]">
               Kaynak paylaşımdan çekildiğinde mevcut onaylı çapraz rezervasyonlar korunur; yalnızca yeni talepler kapanır.
@@ -568,12 +568,12 @@ export function PartnerNetworkAndPoolTabs({
                       <div className="text-[11px] text-[var(--text-muted)]">{r.city || "—"}</div>
                     </td>
                     <td className="px-3 py-2.5">
-                      <span className="text-[--brand] font-medium">{formatTryB2b(r.netPartnerRateTry)}</span>
+                      <span className="text-[var(--brand)] font-medium">{formatTryB2b(r.netPartnerRateTry)}</span>
                       <div className="text-[11px] text-[var(--text-muted)]">%{r.commissionRatePct} komisyon</div>
                     </td>
                     <td className="px-3 py-2.5 text-[var(--text-2)]">
                       <div>{B2B_VISIBILITY_LABELS[r.visibilityScope] || r.visibilityScope}</div>
-                      <div className="text-[11px] text-sky-400">
+                      <div className="text-[11px] text-[var(--brand)]">
                         {r.hideSensitiveFields ? "Hassas alanlar gizli" : "Hassas alanlar açık"}
                       </div>
                     </td>
@@ -609,7 +609,7 @@ export function PartnerNetworkAndPoolTabs({
                               reason: "Kaynak yeniden paylaşıma açıldı.",
                             })
                           }
-                          className="rounded-md bg-[--brand]/80 px-2.5 py-1 text-[11px] text-white hover:bg-[--brand]"
+                          className="rounded-md bg-[var(--brand)]/80 px-2.5 py-1 text-[11px] text-white hover:bg-[var(--brand)]"
                         >
                           Paylaşıma Aç
                         </button>
@@ -698,7 +698,7 @@ export function PartnerNetworkAndPoolTabs({
                 <label className="block text-[11px] text-[var(--text-muted)] mb-1">Dahili İletişim (Opsiyonel)</label>
                 <input value={resPhone} onChange={(e) => setResPhone(e.target.value)} placeholder="+90 555 ..." className="w-full rounded-lg border border-[var(--line)] bg-[var(--bg)] px-2.5 py-2 text-[var(--text)]" />
               </div>
-              <label className="col-span-2 flex items-center gap-2 rounded-lg border border-sky-500/30 bg-sky-500/10 p-2.5 text-sky-200 cursor-pointer">
+              <label className="col-span-2 flex items-center gap-2 rounded-lg border border-sky-500/30 bg-sky-500/10 p-2.5 text-[var(--brand)] cursor-pointer">
                 <input type="checkbox" checked={resHideSensitive} onChange={(e) => setResHideSensitive(e.target.checked)} />
                 <span>Veri Minimizasyonu: Plaka, şasi ve dahili iletişim bilgilerini partner firmalardan gizle</span>
               </label>
@@ -742,7 +742,7 @@ export function PartnerNetworkAndPoolTabs({
       {/* WHITE-LABEL ÇAPRAZ REZERVASYON MODALI */}
       {bookingTarget && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4">
-          <div className="w-full max-w-lg rounded-xl border border-[--brand-line] bg-[var(--bg)] p-5 space-y-4">
+          <div className="w-full max-w-lg rounded-xl border border-[var(--brand-line)] bg-[var(--bg)] p-5 space-y-4">
             <div className="flex items-center justify-between">
               <div>
                 <h3 className="text-sm font-semibold text-[var(--text)]">Atomik Çapraz Rezervasyon Oluştur</h3>
@@ -781,7 +781,7 @@ export function PartnerNetworkAndPoolTabs({
               </label>
             </div>
             <div className="rounded-lg bg-[var(--bg)]/70 border border-[var(--line)] p-2.5 text-[11px] text-[var(--text-muted)] flex items-center gap-2">
-              <ShieldCheck className="h-4 w-4 text-[--brand] shrink-0" />
+              <ShieldCheck className="h-4 w-4 text-[var(--brand)] shrink-0" />
               <span>
                 Sunucu çakışma kilidi aktif: Tarih çakışması varsa HTTP 409 ile reddedilir ve alternatif kaynaklar önerilir; hata durumunda iki taraf da geri alınır.
               </span>
@@ -805,7 +805,7 @@ export function PartnerNetworkAndPoolTabs({
                   })
                   if (ok) setBookingTarget(null)
                 }}
-                className="rounded-lg bg-[--brand] px-4 py-1.5 text-xs font-medium text-[var(--text)] hover:bg-[--brand] disabled:opacity-50"
+                className="rounded-lg bg-[var(--brand)] px-4 py-1.5 text-xs font-medium text-white hover:bg-[var(--brand)] disabled:opacity-50"
               >
                 Rezervasyonu Oluştur
               </button>

@@ -16,23 +16,23 @@ import { safeNumber, safeText, safeCurrency, safeDate } from "@/lib/utils/safe-d
 
 const statusColors = {
   pending: {
-    bg: "bg-[--muted-bg] text-[--text-muted] border border-[--line]",
+    bg: "bg-[var(--muted-bg)] text-[var(--text-muted)] border border-[var(--line)]",
     icon: "schedule"
   },
   approved: {
-    bg: "bg-[--ok-soft] text-[--ok] border border-[--ok-soft]",
+    bg: "bg-[var(--ok-soft)] text-[var(--ok)] border border-[var(--ok-soft)]",
     icon: "check_circle"
   },
   "in-progress": {
-    bg: "bg-[--brand-soft] text-[--brand] border border-[--brand-line]",
+    bg: "bg-[var(--brand-soft)] text-[var(--brand)] border border-[var(--brand-line)]",
     icon: "sync"
   },
   delivered: {
-    bg: "bg-[--ok-soft] text-[--ok] border border-[--ok-soft]",
+    bg: "bg-[var(--ok-soft)] text-[var(--ok)] border border-[var(--ok-soft)]",
     icon: "task_alt"
   },
   rejected: {
-    bg: "bg-[--bad-soft] text-[--bad] border border-[--bad-soft]",
+    bg: "bg-[var(--bad-soft)] text-[var(--bad)] border border-[var(--bad-soft)]",
     icon: "cancel"
   },
 }
@@ -46,10 +46,10 @@ const statusLabels: Record<string, string> = {
 }
 
 const priorityColors = {
-  low: { bg: "bg-[--muted-bg] text-[--text-muted] border border-[--line]", label: "Düşük" },
-  normal: { bg: "bg-[--brand-soft] text-[--brand] border border-[--brand-line]", label: "Normal" },
-  high: { bg: "bg-[--warn-soft] text-[--warn] border border-[--warn-soft]", label: "Yüksek" },
-  urgent: { bg: "bg-[--bad-soft] text-[--bad] border border-[--bad-soft]", label: "Acil" },
+  low: { bg: "bg-[var(--muted-bg)] text-[var(--text-muted)] border border-[var(--line)]", label: "Düşük" },
+  normal: { bg: "bg-[var(--brand-soft)] text-[var(--brand)] border border-[var(--brand-line)]", label: "Normal" },
+  high: { bg: "bg-[var(--warn-soft)] text-[var(--warn)] border border-[var(--warn-soft)]", label: "Yüksek" },
+  urgent: { bg: "bg-[var(--bad-soft)] text-[var(--bad)] border border-[var(--bad-soft)]", label: "Acil" },
 }
 
 interface BranchOrder {
@@ -400,18 +400,18 @@ export default function OrdersPage() {
       {/* Header */}
       <StaggerItem className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6">
         <div>
-          <h1 className="text-2xl lg:text-3xl font-semibold text-[--text] tracking-tight flex items-center gap-2">
+          <h1 className="text-2xl lg:text-3xl font-semibold text-[var(--text)] tracking-tight flex items-center gap-2">
             Sipariş Yönetimi
             <ContextualHelp />
           </h1>
-          <p className="text-[--text-muted] mt-1 text-sm">Şube içi siparişlerinizi takip edin ve yönetin</p>
+          <p className="text-[var(--text-muted)] mt-1 text-sm">Şube içi siparişlerinizi takip edin ve yönetin</p>
         </div>
         <div className="flex items-center gap-2.5 w-full sm:w-auto">
           <Link
             href="/dashboard/omnichannel?tab=rma"
-            className="flex items-center justify-center gap-1.5 px-4 py-2.5 bg-white hover:bg-[--muted-bg] border border-[--line] text-[--text-2] rounded-full text-xs font-medium transition-all shadow-sm"
+            className="flex items-center justify-center gap-1.5 px-4 py-2.5 bg-white hover:bg-[var(--muted-bg)] border border-[var(--line)] text-[var(--text-2)] rounded-full text-xs font-medium transition-all shadow-sm"
           >
-            <span className="material-symbols-outlined text-[16px] text-[--brand]">assignment_return</span>
+            <span className="material-symbols-outlined text-[16px] text-[var(--brand)]">assignment_return</span>
             <span>İade &amp; RMA Merkezi</span>
           </Link>
           <button
@@ -423,7 +423,7 @@ export default function OrdersPage() {
               })
               setIsCreateDialogOpen(true)
             }}
-            className="w-full sm:w-auto flex items-center justify-center gap-2 px-5 py-2.5 bg-gradient-to-r from-[--brand] to-[--blue] hover:opacity-90 text-white rounded-full text-sm font-medium transition-all shadow-sm"
+            className="w-full sm:w-auto flex items-center justify-center gap-2 px-5 py-2.5 bg-gradient-to-r from-[var(--brand)] to-[var(--blue)] hover:opacity-90 text-white rounded-full text-sm font-medium transition-all shadow-sm"
           >
             <span className="material-symbols-outlined text-[18px]">add</span>
             <span>Yeni Sipariş</span>
@@ -432,62 +432,62 @@ export default function OrdersPage() {
       </StaggerItem>
 
       {/* Borderless KPI Strip */}
-      <StaggerItem className="grid grid-cols-2 md:grid-cols-4 gap-8 py-4 border-b border-[--line]">
+      <StaggerItem className="grid grid-cols-2 md:grid-cols-4 gap-8 py-4 border-b border-[var(--line)]">
         <div>
-          <div className="flex items-center gap-2 text-[11px] uppercase tracking-[0.12em] text-[--text-muted] font-medium mb-2">
-            <span className="material-symbols-outlined text-[15px] text-[--brand]">shopping_bag</span>
+          <div className="flex items-center gap-2 text-[11px] uppercase tracking-[0.12em] text-[var(--text-muted)] font-medium mb-2">
+            <span className="material-symbols-outlined text-[15px] text-[var(--brand)]">shopping_bag</span>
             <span>TOPLAM SİPARİŞ</span>
           </div>
           <div className="flex items-baseline gap-3">
-            <span className="text-3xl font-light text-[--text] tracking-tight tabular-nums">
+            <span className="text-3xl font-light text-[var(--text)] tracking-tight tabular-nums">
               <AnimatedNumber value={safeNumber(stats.total, 0)} />
             </span>
-            <span className="bg-[--brand-soft] text-[--brand] border border-[--brand-line] text-xs px-2 py-0.5 rounded-full whitespace-nowrap font-medium">
+            <span className="bg-[var(--brand-soft)] text-[var(--brand)] border border-[var(--brand-line)] text-xs px-2 py-0.5 rounded-full whitespace-nowrap font-medium">
               Aktif
             </span>
           </div>
         </div>
 
         <div>
-          <div className="flex items-center gap-2 text-[11px] uppercase tracking-[0.12em] text-[--text-muted] font-medium mb-2">
-            <span className="material-symbols-outlined text-[15px] text-[--warn]">schedule</span>
+          <div className="flex items-center gap-2 text-[11px] uppercase tracking-[0.12em] text-[var(--text-muted)] font-medium mb-2">
+            <span className="material-symbols-outlined text-[15px] text-[var(--warn)]">schedule</span>
             <span>BEKLEYEN</span>
           </div>
           <div className="flex items-baseline gap-3">
-            <span className="text-3xl font-light text-[--text] tracking-tight tabular-nums">
+            <span className="text-3xl font-light text-[var(--text)] tracking-tight tabular-nums">
               <AnimatedNumber value={safeNumber(stats.pending, 0)} />
             </span>
-            <span className="bg-[--warn-soft] text-[--warn] border border-[--warn-soft] text-xs px-2 py-0.5 rounded-full whitespace-nowrap font-medium">
+            <span className="bg-[var(--warn-soft)] text-[var(--warn)] border border-[var(--warn-soft)] text-xs px-2 py-0.5 rounded-full whitespace-nowrap font-medium">
               Onay Bekliyor
             </span>
           </div>
         </div>
 
         <div>
-          <div className="flex items-center gap-2 text-[11px] uppercase tracking-[0.12em] text-[--text-muted] font-medium mb-2">
-            <span className="material-symbols-outlined text-[15px] text-[--brand]">sync</span>
+          <div className="flex items-center gap-2 text-[11px] uppercase tracking-[0.12em] text-[var(--text-muted)] font-medium mb-2">
+            <span className="material-symbols-outlined text-[15px] text-[var(--brand)]">sync</span>
             <span>İŞLEMDE</span>
           </div>
           <div className="flex items-baseline gap-3">
-            <span className="text-3xl font-light text-[--text] tracking-tight tabular-nums">
+            <span className="text-3xl font-light text-[var(--text)] tracking-tight tabular-nums">
               <AnimatedNumber value={safeNumber(stats.inProgress, 0)} />
             </span>
-            <span className="bg-[--brand-soft] text-[--brand] border border-[--brand-line] text-xs px-2 py-0.5 rounded-full whitespace-nowrap font-medium">
+            <span className="bg-[var(--brand-soft)] text-[var(--brand)] border border-[var(--brand-line)] text-xs px-2 py-0.5 rounded-full whitespace-nowrap font-medium">
               Üretimde
             </span>
           </div>
         </div>
 
         <div>
-          <div className="flex items-center gap-2 text-[11px] uppercase tracking-[0.12em] text-[--text-muted] font-medium mb-2">
-            <span className="material-symbols-outlined text-[15px] text-[--ok]">task_alt</span>
+          <div className="flex items-center gap-2 text-[11px] uppercase tracking-[0.12em] text-[var(--text-muted)] font-medium mb-2">
+            <span className="material-symbols-outlined text-[15px] text-[var(--ok)]">task_alt</span>
             <span>TESLİM EDİLDİ</span>
           </div>
           <div className="flex items-baseline gap-3">
-            <span className="text-3xl font-light text-[--text] tracking-tight tabular-nums">
+            <span className="text-3xl font-light text-[var(--text)] tracking-tight tabular-nums">
               <AnimatedNumber value={safeNumber(stats.delivered, 0)} />
             </span>
-            <span className="bg-[--ok-soft] text-[--ok] border border-[--ok-soft] text-xs px-2 py-0.5 rounded-full whitespace-nowrap font-medium">
+            <span className="bg-[var(--ok-soft)] text-[var(--ok)] border border-[var(--ok-soft)] text-xs px-2 py-0.5 rounded-full whitespace-nowrap font-medium">
               Tamamlandı
             </span>
           </div>
@@ -495,12 +495,12 @@ export default function OrdersPage() {
       </StaggerItem>
 
       {/* Orders Table */}
-      <StaggerItem className="bg-white/80 backdrop-blur-xl border border-[--line] rounded-[20px] shadow-sm overflow-hidden">
-        <div className="p-5 lg:p-6 border-b border-[--line] bg-[var(--muted-bg)]">
+      <StaggerItem className="bg-white/80 backdrop-blur-xl border border-[var(--line)] rounded-[20px] shadow-sm overflow-hidden">
+        <div className="p-5 lg:p-6 border-b border-[var(--line)] bg-[var(--muted-bg)]">
           <div className="flex flex-col gap-4 lg:flex-row lg:justify-between lg:items-center">
 
             <div className="relative w-full lg:max-w-xs">
-              <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[--text-muted]">
+              <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[var(--text-muted)]">
                 <span className="material-symbols-outlined text-[20px]">search</span>
               </div>
               <input
@@ -508,7 +508,7 @@ export default function OrdersPage() {
                 placeholder="Sipariş, müşteri veya ürün ara..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-11 pr-4 py-2 bg-white border border-[--line] rounded-xl text-sm text-[--text] placeholder:text-[--text-muted] focus:border-[--brand] focus:ring-1 focus:ring-[--brand] outline-none transition-all shadow-sm"
+                className="w-full pl-11 pr-4 py-2 bg-white border border-[var(--line)] rounded-xl text-sm text-[var(--text)] placeholder:text-[var(--text-muted)] focus:border-[var(--brand)] focus:ring-1 focus:ring-[var(--brand)] outline-none transition-all shadow-sm"
               />
             </div>
 
@@ -516,7 +516,7 @@ export default function OrdersPage() {
               <select
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value)}
-                className="flex-1 lg:flex-none px-4 py-2 bg-white border border-[--line] rounded-xl text-sm text-[--text] focus:border-[--brand] outline-none transition-all shadow-sm"
+                className="flex-1 lg:flex-none px-4 py-2 bg-white border border-[var(--line)] rounded-xl text-sm text-[var(--text)] focus:border-[var(--brand)] outline-none transition-all shadow-sm"
               >
                 <option value="all">Tüm Durumlar</option>
                 <option value="pending">Bekleyen</option>
@@ -525,7 +525,7 @@ export default function OrdersPage() {
                 <option value="delivered">Teslim Edildi</option>
                 <option value="rejected">Reddedildi</option>
               </select>
-              <button className="px-4 py-2 flex items-center justify-center gap-2 bg-white border border-[--line] rounded-xl text-sm font-medium text-[--text-2] hover:bg-[--muted-bg] transition-colors shrink-0 shadow-sm">
+              <button className="px-4 py-2 flex items-center justify-center gap-2 bg-white border border-[var(--line)] rounded-xl text-sm font-medium text-[var(--text-2)] hover:bg-[var(--muted-bg)] transition-colors shrink-0 shadow-sm">
                 <span className="material-symbols-outlined text-[18px]">filter_list</span>
                 <span className="hidden sm:inline">{tText("common.filter", "Filtrele")}</span>
               </button>
@@ -536,7 +536,7 @@ export default function OrdersPage() {
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-sm">
             <thead>
-              <tr className="bg-[--muted-bg] border-b border-[--line] text-[11px] uppercase tracking-wider text-[--text-muted] font-semibold">
+              <tr className="bg-[var(--muted-bg)] border-b border-[var(--line)] text-[11px] uppercase tracking-wider text-[var(--text-muted)] font-semibold">
                 <th className="px-5 lg:px-6 py-4">Sipariş No</th>
                 <th className="px-5 lg:px-6 py-4">Başlık / Müşteri</th>
                 <th className="px-5 lg:px-6 py-4">Tür</th>
@@ -552,8 +552,8 @@ export default function OrdersPage() {
                 <tr>
                   <td colSpan={8} className="px-5 lg:px-6 py-12 text-center">
                     <div className="flex flex-col items-center gap-2">
-                      <span className="material-symbols-outlined text-4xl text-[--text-muted]">inbox</span>
-                      <p className="text-[--text-muted] font-medium">Gösterilecek sipariş bulunamadı</p>
+                      <span className="material-symbols-outlined text-4xl text-[var(--text-muted)]">inbox</span>
+                      <p className="text-[var(--text-muted)] font-medium">Gösterilecek sipariş bulunamadı</p>
                     </div>
                   </td>
                 </tr>
@@ -563,30 +563,30 @@ export default function OrdersPage() {
                   const priorityConfig = priorityColors[order.priority] || priorityColors.normal
 
                   return (
-                    <tr key={order.id} className="border-b border-[--line] hover:bg-[--brand-soft]/30 transition-all group">
-                      <td className="px-5 lg:px-6 py-4 font-mono text-[--navy] font-medium">
+                    <tr key={order.id} className="border-b border-[var(--line)] hover:bg-[var(--brand-soft)]/30 transition-all group">
+                      <td className="px-5 lg:px-6 py-4 font-mono text-[var(--navy)] font-medium">
                         {safeText(order.orderNumber, "-")}
                       </td>
                       <td className="px-5 lg:px-6 py-4">
-                        <div className="font-medium text-[--text]">{safeText(order.title, "İsimsiz Sipariş")}</div>
+                        <div className="font-medium text-[var(--text)]">{safeText(order.title, "İsimsiz Sipariş")}</div>
                         {(order.customer || order.customerName) && (
-                          <div className="text-[--brand] text-xs mt-1 flex items-center gap-1 font-medium">
+                          <div className="text-[var(--brand)] text-xs mt-1 flex items-center gap-1 font-medium">
                             <span className="material-symbols-outlined text-[12px]">person</span> 
                             {order.customer?.name || order.customerName} {order.customer?.company || order.companyName ? `(${order.customer?.company || order.companyName})` : ""}
                           </div>
                         )}
                         {order.description && (
-                          <div className="text-[--text-muted] text-xs mt-1 line-clamp-1">{order.description}</div>
+                          <div className="text-[var(--text-muted)] text-xs mt-1 line-clamp-1">{order.description}</div>
                         )}
                       </td>
-                      <td className="px-5 lg:px-6 py-4 text-[--text-2]">
+                      <td className="px-5 lg:px-6 py-4 text-[var(--text-2)]">
                         {safeText(order.orderType, "Genel")}
                       </td>
                       <td className="px-5 lg:px-6 py-4">
-                        <div className="font-semibold text-[--text]">
+                        <div className="font-semibold text-[var(--text)]">
                           {order.totalAmount ? safeCurrency(order.totalAmount) : "—"}
                         </div>
-                        <div className={`text-xs mt-1 font-medium ${ order.paymentStatus === 'paid' ? 'text-[--ok]' : order.paymentStatus === 'partial' ? 'text-[--warn]' : 'text-[--bad]' }`}>
+                        <div className={`text-xs mt-1 font-medium ${ order.paymentStatus === 'paid' ? 'text-[var(--ok)]' : order.paymentStatus === 'partial' ? 'text-[var(--warn)]' : 'text-[var(--bad)]' }`}>
                           {order.paymentStatus === 'paid' ? 'Ödendi' : order.paymentStatus === 'partial' ? 'Kısmi Ödeme' : 'Ödenmedi'}
                         </div>
                       </td>
@@ -603,7 +603,7 @@ export default function OrdersPage() {
                           {statusLabels[order.status] || order.status}
                         </span>
                       </td>
-                      <td className="px-5 lg:px-6 py-4 text-[--text-muted] text-sm">
+                      <td className="px-5 lg:px-6 py-4 text-[var(--text-muted)] text-sm">
                         {safeDate(order.orderDate)}
                       </td>
                       <td className="px-5 lg:px-6 py-4 text-right">
@@ -612,7 +612,7 @@ export default function OrdersPage() {
                             <Link
                               href={`/takip/${order.trackingToken}`}
                               target="_blank"
-                              className="p-2 text-[--brand] hover:bg-[--brand-soft] rounded-lg transition-colors flex items-center justify-center"
+                              className="p-2 text-[var(--brand)] hover:bg-[var(--brand-soft)] rounded-lg transition-colors flex items-center justify-center"
                               title="Canlı Müşteri Takip Linki"
                             >
                               <span className="material-symbols-outlined text-[20px]">share_location</span>
@@ -624,7 +624,7 @@ export default function OrdersPage() {
                                   ? `/dashboard/sevkiyat?tripId=${encodeURIComponent(order.shipmentTripId)}`
                                   : `/dashboard/sevkiyat?addSourceType=ERP_ORDER&addSourceId=${encodeURIComponent(order.id)}`
                               }
-                              className="p-2 text-[--text-muted] hover:text-[--brand] hover:bg-[--brand-soft] rounded-lg transition-colors flex items-center justify-center"
+                              className="p-2 text-[var(--text-muted)] hover:text-[var(--brand)] hover:bg-[var(--brand-soft)] rounded-lg transition-colors flex items-center justify-center"
                               title={order.shipmentTripId ? "Sefer Planını Gör" : "Sefer Planına Ekle"}
                             >
                               <span className="material-symbols-outlined text-[20px]">alt_route</span>
@@ -632,14 +632,14 @@ export default function OrdersPage() {
                           )}
                           <button
                             onClick={() => handleOpenQuickRma(order)}
-                            className="p-2 text-[--text-muted] hover:text-[--warn] hover:bg-[--warn-soft] rounded-lg transition-colors flex items-center justify-center"
+                            className="p-2 text-[var(--text-muted)] hover:text-[var(--warn)] hover:bg-[var(--warn-soft)] rounded-lg transition-colors flex items-center justify-center"
                             title="İade Başlat (RMA)"
                           >
                             <span className="material-symbols-outlined text-[20px]">assignment_return</span>
                           </button>
                           <button
                             onClick={() => window.open(`/dashboard/orders/${order.id}/print`, "_blank")}
-                            className="p-2 text-[--text-muted] hover:text-[--text] hover:bg-[--muted-bg] rounded-lg transition-colors flex items-center justify-center"
+                            className="p-2 text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--muted-bg)] rounded-lg transition-colors flex items-center justify-center"
                             title="Yazdır"
                           >
                             <span className="material-symbols-outlined text-[20px]">print</span>
@@ -665,7 +665,7 @@ export default function OrdersPage() {
                               })
                               setIsCreateDialogOpen(true)
                             }}
-                            className="p-2 text-[--text-muted] hover:text-[--brand] hover:bg-[--brand-soft] rounded-lg transition-colors flex items-center justify-center"
+                            className="p-2 text-[var(--text-muted)] hover:text-[var(--brand)] hover:bg-[var(--brand-soft)] rounded-lg transition-colors flex items-center justify-center"
                             title="Düzenle"
                           >
                             <span className="material-symbols-outlined text-[20px]">edit</span>
@@ -676,7 +676,7 @@ export default function OrdersPage() {
                               setStatusUpdate({ status: order.status, notes: "" })
                               setIsStatusDialogOpen(true)
                             }}
-                            className="p-2 text-[--text-muted] hover:text-[--brand] hover:bg-[--brand-soft] rounded-lg transition-colors flex items-center justify-center"
+                            className="p-2 text-[var(--text-muted)] hover:text-[var(--brand)] hover:bg-[var(--brand-soft)] rounded-lg transition-colors flex items-center justify-center"
                             title="Durum Güncelle"
                           >
                             <span className="material-symbols-outlined text-[20px]">edit_note</span>
@@ -694,7 +694,7 @@ export default function OrdersPage() {
                                 }
                               }
                             }}
-                            className="p-2 text-[--text-muted] hover:text-[--bad] hover:bg-[--bad-soft] rounded-lg transition-colors flex items-center justify-center"
+                            className="p-2 text-[var(--text-muted)] hover:text-[var(--bad)] hover:bg-[var(--bad-soft)] rounded-lg transition-colors flex items-center justify-center"
                             title="Sil"
                           >
                             <span className="material-symbols-outlined text-[20px]">delete</span>
@@ -713,13 +713,13 @@ export default function OrdersPage() {
       {/* Create / Edit Dialog */}
       {isCreateDialogOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B1B33]/40 backdrop-blur-sm p-4 overflow-y-auto">
-          <div className="bg-white border border-[--line] rounded-[20px] w-full max-w-3xl shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200 my-8">
+          <div className="bg-white border border-[var(--line)] rounded-[20px] w-full max-w-3xl shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200 my-8">
 
-            <div className="flex items-center justify-between p-6 border-b border-[--line] bg-[--page] sticky top-0 z-10">
-              <h2 className="text-xl font-semibold text-[--navy]">{editOrderId ? "Siparişi Düzenle" : "Yeni Sipariş Oluştur"}</h2>
+            <div className="flex items-center justify-between p-6 border-b border-[var(--line)] bg-[var(--page)] sticky top-0 z-10">
+              <h2 className="text-xl font-semibold text-[var(--navy)]">{editOrderId ? "Siparişi Düzenle" : "Yeni Sipariş Oluştur"}</h2>
               <button
                 onClick={() => setIsCreateDialogOpen(false)}
-                className="p-2 text-[--text-muted] hover:text-[--text] hover:bg-[--muted-bg] rounded-lg transition-colors"
+                className="p-2 text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--muted-bg)] rounded-lg transition-colors"
               >
                 <span className="material-symbols-outlined">close</span>
               </button>
@@ -729,51 +729,51 @@ export default function OrdersPage() {
               
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="space-y-2">
-                  <label htmlFor="orderNumber" className="block text-sm font-medium text-[--text-2]">Sipariş Numarası</label>
+                  <label htmlFor="orderNumber" className="block text-sm font-medium text-[var(--text-2)]">Sipariş Numarası</label>
                   <input
                     id="orderNumber"
                     type="text"
                     value={formData.orderNumber}
                     onChange={(e) => setFormData({ ...formData, orderNumber: e.target.value })}
                     placeholder="Otomatik Oluşturulacak"
-                    className="w-full px-4 py-2 bg-white border border-[--line] rounded-xl text-sm text-[--text] outline-none focus:border-[--brand] transition-all"
+                    className="w-full px-4 py-2 bg-white border border-[var(--line)] rounded-xl text-sm text-[var(--text)] outline-none focus:border-[var(--brand)] transition-all"
                   />
-                  <p className="text-[11px] text-[--text-muted]">Boş bırakılırsa sistem otomatik atar.</p>
+                  <p className="text-[11px] text-[var(--text-muted)]">Boş bırakılırsa sistem otomatik atar.</p>
                 </div>
                 
                 <div className="space-y-2">
-                  <label htmlFor="orderDate" className="block text-sm font-medium text-[--text-2]">Sipariş Tarihi *</label>
+                  <label htmlFor="orderDate" className="block text-sm font-medium text-[var(--text-2)]">Sipariş Tarihi *</label>
                   <input
                     id="orderDate"
                     type="date"
                     value={formData.orderDate}
                     onChange={(e) => setFormData({ ...formData, orderDate: e.target.value })}
-                    className="w-full px-4 py-2 bg-white border border-[--line] rounded-xl text-sm text-[--text] outline-none focus:border-[--brand] transition-all"
+                    className="w-full px-4 py-2 bg-white border border-[var(--line)] rounded-xl text-sm text-[var(--text)] outline-none focus:border-[var(--brand)] transition-all"
                   />
                 </div>
               </div>
 
               <div className="space-y-2">
-                <label htmlFor="title" className="block text-sm font-medium text-[--text-2]">Sipariş Başlığı *</label>
+                <label htmlFor="title" className="block text-sm font-medium text-[var(--text-2)]">Sipariş Başlığı *</label>
                 <input
                   id="title"
                   type="text"
                   value={formData.title}
                   onChange={(e) => setFormData({ ...formData, title: e.target.value })}
                   placeholder="500 Adet Kartvizit"
-                  className="w-full px-4 py-2 bg-white border border-[--line] rounded-xl text-sm text-[--text] outline-none focus:border-[--brand] transition-all"
+                  className="w-full px-4 py-2 bg-white border border-[var(--line)] rounded-xl text-sm text-[var(--text)] outline-none focus:border-[var(--brand)] transition-all"
                 />
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="space-y-2">
-                  <label htmlFor="orderType" className="block text-sm font-medium text-[--text-2]">Sipariş Türü *</label>
+                  <label htmlFor="orderType" className="block text-sm font-medium text-[var(--text-2)]">Sipariş Türü *</label>
                   <div className="relative">
                     <select
                       id="orderType"
                       value={formData.orderType}
                       onChange={(e) => setFormData({ ...formData, orderType: e.target.value })}
-                      className="w-full px-4 py-2 bg-white border border-[--line] rounded-xl text-sm text-[--text] outline-none focus:border-[--brand] transition-all appearance-none pr-10"
+                      className="w-full px-4 py-2 bg-white border border-[var(--line)] rounded-xl text-sm text-[var(--text)] outline-none focus:border-[var(--brand)] transition-all appearance-none pr-10"
                     >
                       <option value="" disabled>Tür seçin</option>
                       <option value="Baskı Malzemeleri">Baskı Malzemeleri</option>
@@ -782,27 +782,27 @@ export default function OrdersPage() {
                       <option value="Dijital Hizmet">Dijital Hizmet</option>
                       <option value="Diğer">Diğer</option>
                     </select>
-                    <div className="absolute inset-y-0 right-0 py-2 pr-3 flex items-center pointer-events-none text-[--text-muted]">
+                    <div className="absolute inset-y-0 right-0 py-2 pr-3 flex items-center pointer-events-none text-[var(--text-muted)]">
                       <span className="material-symbols-outlined text-[20px]">expand_more</span>
                     </div>
                   </div>
                 </div>
 
                 <div className="space-y-2">
-                  <label htmlFor="customerId" className="block text-sm font-medium text-[--text-2]">Kayıtlı Müşteri Seç</label>
+                  <label htmlFor="customerId" className="block text-sm font-medium text-[var(--text-2)]">Kayıtlı Müşteri Seç</label>
                   <div className="relative">
                     <select
                       id="customerId"
                       value={formData.customerId || ""}
                       onChange={(e) => setFormData({ ...formData, customerId: e.target.value })}
-                      className="w-full px-4 py-2 bg-white border border-[--line] rounded-xl text-sm text-[--text] outline-none focus:border-[--brand] transition-all appearance-none pr-10"
+                      className="w-full px-4 py-2 bg-white border border-[var(--line)] rounded-xl text-sm text-[var(--text)] outline-none focus:border-[var(--brand)] transition-all appearance-none pr-10"
                     >
                       <option value="">Bağımsız Sipariş (Aşağıdan Doldurun)</option>
                       {customers.map(c => (
                         <option key={c.id} value={c.id}>{c.name} {c.company ? `(${c.company})` : ""}</option>
                       ))}
                     </select>
-                    <div className="absolute inset-y-0 right-0 py-2 pr-3 flex items-center pointer-events-none text-[--text-muted]">
+                    <div className="absolute inset-y-0 right-0 py-2 pr-3 flex items-center pointer-events-none text-[var(--text-muted)]">
                       <span className="material-symbols-outlined text-[20px]">expand_more</span>
                     </div>
                   </div>
@@ -810,37 +810,37 @@ export default function OrdersPage() {
               </div>
 
               {!formData.customerId && (
-                <div className="p-4 rounded-2xl border border-[--line] bg-[--page] space-y-4">
-                  <h3 className="text-sm font-semibold text-[--navy]">Hızlı Müşteri Bilgileri</h3>
+                <div className="p-4 rounded-2xl border border-[var(--line)] bg-[var(--page)] space-y-4">
+                  <h3 className="text-sm font-semibold text-[var(--navy)]">Hızlı Müşteri Bilgileri</h3>
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                     <div className="space-y-2">
-                      <label className="block text-xs font-medium text-[--text-muted]">Ad Soyad</label>
+                      <label className="block text-xs font-medium text-[var(--text-muted)]">Ad Soyad</label>
                       <input
                         type="text"
                         value={formData.customerName}
                         onChange={(e) => setFormData({ ...formData, customerName: e.target.value })}
                         placeholder="Örn: Ahmet Yılmaz"
-                        className="w-full px-3 py-2 bg-white border border-[--line] rounded-xl text-sm text-[--text] outline-none"
+                        className="w-full px-3 py-2 bg-white border border-[var(--line)] rounded-xl text-sm text-[var(--text)] outline-none"
                       />
                     </div>
                     <div className="space-y-2">
-                      <label className="block text-xs font-medium text-[--text-muted]">Firma Adı</label>
+                      <label className="block text-xs font-medium text-[var(--text-muted)]">Firma Adı</label>
                       <input
                         type="text"
                         value={formData.companyName}
                         onChange={(e) => setFormData({ ...formData, companyName: e.target.value })}
                         placeholder="Örn: ABC A.Ş."
-                        className="w-full px-3 py-2 bg-white border border-[--line] rounded-xl text-sm text-[--text] outline-none"
+                        className="w-full px-3 py-2 bg-white border border-[var(--line)] rounded-xl text-sm text-[var(--text)] outline-none"
                       />
                     </div>
                     <div className="space-y-2">
-                      <label className="block text-xs font-medium text-[--text-muted]">Telefon</label>
+                      <label className="block text-xs font-medium text-[var(--text-muted)]">Telefon</label>
                       <input
                         type="text"
                         value={formData.customerPhone}
                         onChange={(e) => setFormData({ ...formData, customerPhone: e.target.value })}
                         placeholder="+90 555 123 4567"
-                        className="w-full px-3 py-2 bg-white border border-[--line] rounded-xl text-sm text-[--text] outline-none"
+                        className="w-full px-3 py-2 bg-white border border-[var(--line)] rounded-xl text-sm text-[var(--text)] outline-none"
                       />
                     </div>
                   </div>
@@ -849,7 +849,7 @@ export default function OrdersPage() {
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <div className="space-y-2">
-                  <label htmlFor="totalAmount" className="block text-sm font-medium text-[--text-2]">Fiyat (₺)</label>
+                  <label htmlFor="totalAmount" className="block text-sm font-medium text-[var(--text-2)]">Fiyat (₺)</label>
                   <input
                     id="totalAmount"
                     type="number"
@@ -857,65 +857,65 @@ export default function OrdersPage() {
                     onChange={(e) => setFormData({ ...formData, totalAmount: Number.parseFloat(e.target.value) || undefined })}
                     placeholder="0.00"
                     step="0.01"
-                    className="w-full px-4 py-2 bg-white border border-[--line] rounded-xl text-sm text-[--text] outline-none focus:border-[--brand] transition-all"
+                    className="w-full px-4 py-2 bg-white border border-[var(--line)] rounded-xl text-sm text-[var(--text)] outline-none focus:border-[var(--brand)] transition-all"
                   />
                 </div>
                 
                 <div className="space-y-2">
-                  <label htmlFor="paymentStatus" className="block text-sm font-medium text-[--text-2]">Ödeme Durumu</label>
+                  <label htmlFor="paymentStatus" className="block text-sm font-medium text-[var(--text-2)]">Ödeme Durumu</label>
                   <div className="relative">
                     <select
                       id="paymentStatus"
                       value={formData.paymentStatus}
                       onChange={(e) => setFormData({ ...formData, paymentStatus: e.target.value })}
-                      className="w-full px-4 py-2 bg-white border border-[--line] rounded-xl text-sm text-[--text] outline-none focus:border-[--brand] transition-all appearance-none pr-10"
+                      className="w-full px-4 py-2 bg-white border border-[var(--line)] rounded-xl text-sm text-[var(--text)] outline-none focus:border-[var(--brand)] transition-all appearance-none pr-10"
                     >
                       <option value="unpaid">Ödenmedi</option>
                       <option value="partial">Kısmi Ödeme</option>
                       <option value="paid">Ödendi</option>
                     </select>
-                    <div className="absolute inset-y-0 right-0 py-2 pr-3 flex items-center pointer-events-none text-[--text-muted]">
+                    <div className="absolute inset-y-0 right-0 py-2 pr-3 flex items-center pointer-events-none text-[var(--text-muted)]">
                       <span className="material-symbols-outlined text-[20px]">expand_more</span>
                     </div>
                   </div>
                 </div>
 
                 <div className="space-y-2">
-                  <label htmlFor="quantity" className="block text-sm font-medium text-[--text-2]">Miktar</label>
+                  <label htmlFor="quantity" className="block text-sm font-medium text-[var(--text-2)]">Miktar</label>
                   <input
                     id="quantity"
                     type="number"
                     value={formData.quantity || ""}
                     onChange={(e) => setFormData({ ...formData, quantity: Number.parseInt(e.target.value) || undefined })}
                     placeholder="100"
-                    className="w-full px-4 py-2 bg-white border border-[--line] rounded-xl text-sm text-[--text] outline-none focus:border-[--brand] transition-all"
+                    className="w-full px-4 py-2 bg-white border border-[var(--line)] rounded-xl text-sm text-[var(--text)] outline-none focus:border-[var(--brand)] transition-all"
                   />
                 </div>
               </div>
 
               <div className="space-y-2">
-                <label htmlFor="description" className="block text-sm font-medium text-[--text-2]">Müşteri Notu</label>
+                <label htmlFor="description" className="block text-sm font-medium text-[var(--text-2)]">Müşteri Notu</label>
                 <textarea
                   id="description"
                   value={formData.description}
                   onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                   placeholder="Müşteri talepleri veya sipariş detayları..."
                   rows={3}
-                  className="w-full px-4 py-2 bg-white border border-[--line] rounded-xl text-sm text-[--text] outline-none focus:border-[--brand] transition-all resize-none"
+                  className="w-full px-4 py-2 bg-white border border-[var(--line)] rounded-xl text-sm text-[var(--text)] outline-none focus:border-[var(--brand)] transition-all resize-none"
                 />
               </div>
 
               <div className="space-y-2">
-                <label className="block text-sm font-medium text-[--text-2]">Dosyalar</label>
+                <label className="block text-sm font-medium text-[var(--text-2)]">Dosyalar</label>
                 <div 
-                  className="border-2 border-dashed border-[--line] hover:border-[--brand] transition-colors rounded-2xl p-8 flex flex-col items-center justify-center bg-[--page] cursor-pointer"
+                  className="border-2 border-dashed border-[var(--line)] hover:border-[var(--brand)] transition-colors rounded-2xl p-8 flex flex-col items-center justify-center bg-[var(--page)] cursor-pointer"
                   onDragOver={(e) => e.preventDefault()}
                   onDrop={handleFileUpload}
                   onClick={() => fileInputRef.current?.click()}
                 >
-                  <span className="material-symbols-outlined text-4xl text-[--text-muted] mb-3">cloud_upload</span>
-                  <p className="text-sm font-medium text-[--text]">Dosyaları sürükleyip bırakın</p>
-                  <p className="text-xs text-[--text-muted] mt-1">veya seçmek için tıklayın</p>
+                  <span className="material-symbols-outlined text-4xl text-[var(--text-muted)] mb-3">cloud_upload</span>
+                  <p className="text-sm font-medium text-[var(--text)]">Dosyaları sürükleyip bırakın</p>
+                  <p className="text-xs text-[var(--text-muted)] mt-1">veya seçmek için tıklayın</p>
                   <input 
                     type="file" 
                     ref={fileInputRef} 
@@ -924,7 +924,7 @@ export default function OrdersPage() {
                     onChange={handleFileUpload} 
                   />
                   {isUploading && (
-                    <div className="mt-4 flex items-center gap-2 text-sm text-[--brand] font-medium">
+                    <div className="mt-4 flex items-center gap-2 text-sm text-[var(--brand)] font-medium">
                       <span className="material-symbols-outlined animate-spin text-[18px]">progress_activity</span>
                       Yükleniyor...
                     </div>
@@ -934,12 +934,12 @@ export default function OrdersPage() {
                 {formData.files.length > 0 && (
                   <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
                     {formData.files.map((f, idx) => (
-                      <div key={idx} className="flex items-center justify-between p-3 bg-white border border-[--line] rounded-xl shadow-sm">
+                      <div key={idx} className="flex items-center justify-between p-3 bg-white border border-[var(--line)] rounded-xl shadow-sm">
                         <div className="flex items-center gap-3 overflow-hidden">
-                          <span className="material-symbols-outlined text-[--brand] shrink-0">draft</span>
+                          <span className="material-symbols-outlined text-[var(--brand)] shrink-0">draft</span>
                           <div className="overflow-hidden">
-                            <p className="text-sm font-medium text-[--text] truncate">{f.name}</p>
-                            <p className="text-[10px] text-[--text-muted]">{(f.size / 1024).toFixed(1)} KB</p>
+                            <p className="text-sm font-medium text-[var(--text)] truncate">{f.name}</p>
+                            <p className="text-[10px] text-[var(--text-muted)]">{(f.size / 1024).toFixed(1)} KB</p>
                           </div>
                         </div>
                         <div className="flex items-center gap-1 shrink-0 ml-2">
@@ -947,7 +947,7 @@ export default function OrdersPage() {
                             href={f.url} 
                             target="_blank" 
                             rel="noreferrer"
-                            className="p-1.5 text-[--text-muted] hover:text-[--text] transition-colors rounded-md"
+                            className="p-1.5 text-[var(--text-muted)] hover:text-[var(--text)] transition-colors rounded-md"
                             title="Görüntüle"
                             onClick={(e) => e.stopPropagation()}
                           >
@@ -956,7 +956,7 @@ export default function OrdersPage() {
                           <a 
                             href={f.url} 
                             download
-                            className="p-1.5 text-[--text-muted] hover:text-[--brand] transition-colors rounded-md"
+                            className="p-1.5 text-[var(--text-muted)] hover:text-[var(--brand)] transition-colors rounded-md"
                             title="İndir"
                             onClick={(e) => e.stopPropagation()}
                           >
@@ -965,7 +965,7 @@ export default function OrdersPage() {
                           <button 
                             type="button"
                             onClick={(e) => { e.stopPropagation(); removeFile(idx); }}
-                            className="p-1.5 text-[--text-muted] hover:text-[--bad] transition-colors rounded-md"
+                            className="p-1.5 text-[var(--text-muted)] hover:text-[var(--bad)] transition-colors rounded-md"
                             title="Kaldır"
                           >
                             <span className="material-symbols-outlined text-[16px]">delete</span>
@@ -978,15 +978,15 @@ export default function OrdersPage() {
               </div>
             </div>
 
-            <div className="p-6 border-t border-[--line] bg-[--page] flex justify-end gap-3">
+            <div className="p-6 border-t border-[var(--line)] bg-[var(--page)] flex justify-end gap-3">
               <button
                 onClick={() => setIsCreateDialogOpen(false)}
-                className="px-5 py-2.5 text-sm font-medium text-[--text-2] bg-white border border-[--line] rounded-full hover:bg-[--muted-bg] transition-colors shadow-sm"
+                className="px-5 py-2.5 text-sm font-medium text-[var(--text-2)] bg-white border border-[var(--line)] rounded-full hover:bg-[var(--muted-bg)] transition-colors shadow-sm"
               >{tText("common.cancel", "İptal")}</button>
               <button
                 onClick={handleSubmit}
                 disabled={loading || !formData.title || !formData.orderType}
-                className="px-5 py-2.5 text-sm font-medium text-[var(--text)] bg-gradient-to-r from-[--brand] to-[--blue] hover:opacity-90 rounded-full transition-all disabled:opacity-50 flex items-center gap-2 shadow-sm"
+                className="px-5 py-2.5 text-sm font-medium text-white bg-gradient-to-r from-[var(--brand)] to-[var(--blue)] hover:opacity-90 rounded-full transition-all disabled:opacity-50 flex items-center gap-2 shadow-sm"
               >
                 {loading && <span className="material-symbols-outlined animate-spin text-[18px]">progress_activity</span>}
                 {loading ? "Kaydediliyor..." : editOrderId ? "Değişiklikleri Kaydet" : "Siparişi Oluştur"}
@@ -999,16 +999,16 @@ export default function OrdersPage() {
       {/* Status Update Dialog */}
       {isStatusDialogOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B1B33]/40 backdrop-blur-sm p-4">
-          <div className="bg-white border border-[--line] rounded-[20px] w-full max-w-md shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+          <div className="bg-white border border-[var(--line)] rounded-[20px] w-full max-w-md shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200">
 
-            <div className="p-6 border-b border-[--line] bg-[--page] flex items-start justify-between">
+            <div className="p-6 border-b border-[var(--line)] bg-[var(--page)] flex items-start justify-between">
               <div>
-                <h2 className="text-xl font-semibold text-[--navy]">Durum Güncelle</h2>
-                <p className="text-sm text-[--text-muted] mt-1.5">{selectedOrder?.orderNumber} - {selectedOrder?.title}</p>
+                <h2 className="text-xl font-semibold text-[var(--navy)]">Durum Güncelle</h2>
+                <p className="text-sm text-[var(--text-muted)] mt-1.5">{selectedOrder?.orderNumber} - {selectedOrder?.title}</p>
               </div>
               <button
                 onClick={() => setIsStatusDialogOpen(false)}
-                className="p-2 text-[--text-muted] hover:text-[--text] hover:bg-[--muted-bg] rounded-lg transition-colors shrink-0"
+                className="p-2 text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--muted-bg)] rounded-lg transition-colors shrink-0"
               >
                 <span className="material-symbols-outlined">close</span>
               </button>
@@ -1016,13 +1016,13 @@ export default function OrdersPage() {
 
             <div className="p-6 space-y-5">
               <div className="space-y-2">
-                <label htmlFor="update_status" className="block text-sm font-medium text-[--text-2]">Yeni Durum</label>
+                <label htmlFor="update_status" className="block text-sm font-medium text-[var(--text-2)]">Yeni Durum</label>
                 <div className="relative">
                   <select
                     id="update_status"
                     value={statusUpdate.status}
                     onChange={(e) => setStatusUpdate({ ...statusUpdate, status: e.target.value as BranchOrder["status"] })}
-                    className="w-full px-4 py-2.5 bg-white border border-[--line] rounded-xl text-sm text-[--text] outline-none focus:border-[--brand] transition-all appearance-none pr-10"
+                    className="w-full px-4 py-2.5 bg-white border border-[var(--line)] rounded-xl text-sm text-[var(--text)] outline-none focus:border-[var(--brand)] transition-all appearance-none pr-10"
                   >
                     <option value="" disabled>Durum seçin</option>
                     <option value="pending">Bekliyor</option>
@@ -1031,21 +1031,21 @@ export default function OrdersPage() {
                     <option value="delivered">Teslim Edildi</option>
                     <option value="rejected">Reddedildi</option>
                   </select>
-                  <div className="absolute inset-y-0 right-0 py-2 pr-3 flex items-center pointer-events-none text-[--text-muted]">
+                  <div className="absolute inset-y-0 right-0 py-2 pr-3 flex items-center pointer-events-none text-[var(--text-muted)]">
                     <span className="material-symbols-outlined text-[20px]">expand_more</span>
                   </div>
                 </div>
               </div>
 
               <div className="space-y-2">
-                <label htmlFor="update_notes" className="block text-sm font-medium text-[--text-2]">Not (İsteğe bağlı)</label>
+                <label htmlFor="update_notes" className="block text-sm font-medium text-[var(--text-2)]">Not (İsteğe bağlı)</label>
                 <textarea
                   id="update_notes"
                   value={statusUpdate.notes}
                   onChange={(e) => setStatusUpdate({ ...statusUpdate, notes: e.target.value })}
                   placeholder="Durum değişikliği hakkında not ekleyin..."
                   rows={3}
-                  className="w-full px-4 py-2.5 bg-white border border-[--line] rounded-xl text-sm text-[--text] outline-none focus:border-[--brand] transition-all resize-none"
+                  className="w-full px-4 py-2.5 bg-white border border-[var(--line)] rounded-xl text-sm text-[var(--text)] outline-none focus:border-[var(--brand)] transition-all resize-none"
                 />
               </div>
 
@@ -1062,15 +1062,15 @@ export default function OrdersPage() {
               )}
             </div>
 
-            <div className="p-6 border-t border-[--line] bg-[--page] flex justify-end gap-3">
+            <div className="p-6 border-t border-[var(--line)] bg-[var(--page)] flex justify-end gap-3">
               <button
                 onClick={() => setIsStatusDialogOpen(false)}
-                className="px-5 py-2.5 text-sm font-medium text-[--text-2] bg-white border border-[--line] rounded-full hover:bg-[--muted-bg] transition-colors shadow-sm"
+                className="px-5 py-2.5 text-sm font-medium text-[var(--text-2)] bg-white border border-[var(--line)] rounded-full hover:bg-[var(--muted-bg)] transition-colors shadow-sm"
               >{tText("common.cancel", "İptal")}</button>
               <button
                 onClick={handleStatusUpdate}
                 disabled={loading || !statusUpdate.status}
-                className="px-5 py-2.5 text-sm font-medium text-[var(--text)] bg-gradient-to-r from-[--brand] to-[--blue] hover:opacity-90 rounded-full transition-all disabled:opacity-50 flex items-center gap-2 shadow-sm"
+                className="px-5 py-2.5 text-sm font-medium text-white bg-gradient-to-r from-[var(--brand)] to-[var(--blue)] hover:opacity-90 rounded-full transition-all disabled:opacity-50 flex items-center gap-2 shadow-sm"
               >
                 {loading && <span className="material-symbols-outlined animate-spin text-[18px]">progress_activity</span>}
                 {loading ? "Güncelleniyor..." : "Güncelle"}

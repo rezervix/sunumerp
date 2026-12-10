@@ -126,7 +126,7 @@ export function ProductionModuleReadinessView({
     <div className="min-h-screen bg-[#F6F8FB] text-[var(--text)] p-4 md:p-6 lg:p-8 space-y-6">
       {/* Üst Modül Navigasyon Şeridi */}
       <div className="w-full overflow-x-auto no-scrollbar">
-        <div className="inline-flex items-center gap-1.5 p-1.5 rounded-2xl bg-[#FFFFFF]/90 border border-[--line] backdrop-blur-xl min-w-max">
+        <div className="inline-flex items-center gap-1.5 p-1.5 rounded-2xl bg-[#FFFFFF]/90 border border-[var(--line)] backdrop-blur-xl min-w-max">
           {/* Geliştirici/Altyapı sekmesi demo modunda gizlenir; müşteri odaklı kontrol paneli gösterilir */}
           {!isDemo && (
             <Link
@@ -136,7 +136,7 @@ export function ProductionModuleReadinessView({
               {!selectedModule && (
                 <motion.div
                   layoutId="productionModuleNavActive"
-                  className="absolute inset-0 rounded-xl bg-[--brand] shadow-[0_0_20px_rgba(52,211,153,0.3)]"
+                  className="absolute inset-0 rounded-xl bg-[var(--brand)] shadow-[0_0_20px_rgba(52,211,153,0.3)]"
                   transition={{ type: "spring", bounce: 0.18, duration: 0.45 }}
                 />
               )}
@@ -153,7 +153,7 @@ export function ProductionModuleReadinessView({
               {!selectedModule && (
                 <motion.div
                   layoutId="productionModuleNavActive"
-                  className="absolute inset-0 rounded-xl bg-[--brand] shadow-[0_0_20px_rgba(52,211,153,0.3)]"
+                  className="absolute inset-0 rounded-xl bg-[var(--brand)] shadow-[0_0_20px_rgba(52,211,153,0.3)]"
                   transition={{ type: "spring", bounce: 0.18, duration: 0.45 }}
                 />
               )}
@@ -176,7 +176,7 @@ export function ProductionModuleReadinessView({
                 {isActive && (
                   <motion.div
                     layoutId="productionModuleNavActive"
-                    className="absolute inset-0 rounded-xl bg-[--brand] shadow-[0_0_20px_rgba(52,211,153,0.3)]"
+                    className="absolute inset-0 rounded-xl bg-[var(--brand)] shadow-[0_0_20px_rgba(52,211,153,0.3)]"
                     transition={{ type: "spring", bounce: 0.18, duration: 0.45 }}
                   />
                 )}
@@ -184,7 +184,7 @@ export function ProductionModuleReadinessView({
                 <span className="relative z-10">{mod.menuLabel}</span>
                 {!isDemo && (
                   <span
-                    className={`relative z-10 px-1.5 py-0.5 rounded text-[10px] font-mono ${ isActive ? "bg-[var(--bg)]/20 text-zinc-950" : isEnabled ? "bg-[--brand]/15 text-[--brand]" : "bg-white/[0.05] text-[var(--text-muted)]" }`}
+                    className={`relative z-10 px-1.5 py-0.5 rounded text-[10px] font-mono ${ isActive ? "bg-[var(--bg)]/20 text-zinc-950" : isEnabled ? "bg-[var(--brand)]/15 text-[var(--brand)]" : "bg-[var(--muted-bg)] text-[var(--text-muted)]" }`}
                   >
                     {isEnabled ? "AÇIK" : "KAPALI"}
                   </span>
@@ -199,8 +199,8 @@ export function ProductionModuleReadinessView({
       <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
         <div>
           <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-[--brand]/10 border border-[--brand-line] flex items-center justify-center">
-              <Factory className="w-5 h-5 text-[--brand]" />
+            <div className="w-9 h-9 rounded-xl bg-[var(--brand)]/10 border border-[var(--brand-line)] flex items-center justify-center">
+              <Factory className="w-5 h-5 text-[var(--brand)]" />
             </div>
             <div>
               <h1 className="text-2xl md:text-3xl font-light tracking-tight text-[var(--text)]">
@@ -225,7 +225,7 @@ export function ProductionModuleReadinessView({
           <button
             type="button"
             onClick={() => router.push("/dashboard/stok")}
-            className="rounded-xl border border-[--line] bg-white hover:bg-white/[0.07] px-3.5 py-2 text-xs font-medium text-[var(--text-2)] flex items-center gap-1.5 transition-all cursor-pointer"
+            className="rounded-xl border border-[var(--line)] bg-white hover:bg-[var(--muted-bg)] px-3.5 py-2 text-xs font-medium text-[var(--text-2)] flex items-center gap-1.5 transition-all cursor-pointer"
           >
             <ArrowLeft className="w-3.5 h-3.5 text-[var(--text-muted)]" />
             Stok & Envantere Dön
@@ -233,9 +233,9 @@ export function ProductionModuleReadinessView({
           <button
             type="button"
             onClick={fetchStatus}
-            className="rounded-xl border border-[--line] bg-white hover:bg-white/[0.07] px-3.5 py-2 text-xs font-medium text-[var(--text-2)] flex items-center gap-1.5 transition-all cursor-pointer"
+            className="rounded-xl border border-[var(--line)] bg-white hover:bg-[var(--muted-bg)] px-3.5 py-2 text-xs font-medium text-[var(--text-2)] flex items-center gap-1.5 transition-all cursor-pointer"
           >
-            <RefreshCw className={`w-3.5 h-3.5 text-[--brand] ${loading ? "animate-spin" : ""}`} />
+            <RefreshCw className={`w-3.5 h-3.5 text-[var(--brand)] ${loading ? "animate-spin" : ""}`} />
             Durumu Yenile
           </button>
         </div>
@@ -243,7 +243,7 @@ export function ProductionModuleReadinessView({
 
       {/* 4'lü Çerçevesiz KPI Şeridi */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 rounded-2xl bg-[#FFFFFF]/60 border border-[var(--line-soft)] p-3 backdrop-blur-md">
-        <div className="flex items-center justify-between px-4 py-3 rounded-xl bg-[--page] border border-[var(--line-soft)]">
+        <div className="flex items-center justify-between px-4 py-3 rounded-xl bg-[var(--page)] border border-[var(--line-soft)]">
           <div>
             <span className="text-[11px] font-medium uppercase tracking-wider text-[var(--text-muted)]">
               {isDemo ? "Aktif Üretim Modülleri" : "Etkin Özellik Bayrağı"}
@@ -255,21 +255,21 @@ export function ProductionModuleReadinessView({
               {isDemo ? "Tüm üretim ve planlama modülleri devrede" : "Varsayılan tüm bayraklar kapalıdır"}
             </p>
           </div>
-          <div className="w-9 h-9 rounded-xl bg-[--brand]/10 border border-[--brand-line] flex items-center justify-center shrink-0">
+          <div className="w-9 h-9 rounded-xl bg-[var(--brand)]/10 border border-[var(--brand-line)] flex items-center justify-center shrink-0">
             {isDemo ? (
-              <CheckCircle2 className="w-4 h-4 text-[--brand]" />
+              <CheckCircle2 className="w-4 h-4 text-[var(--brand)]" />
             ) : (
-              <Lock className="w-4 h-4 text-[--brand]" />
+              <Lock className="w-4 h-4 text-[var(--brand)]" />
             )}
           </div>
         </div>
 
-        <div className="flex items-center justify-between px-4 py-3 rounded-xl bg-[--page] border border-[var(--line-soft)]">
+        <div className="flex items-center justify-between px-4 py-3 rounded-xl bg-[var(--page)] border border-[var(--line-soft)]">
           <div>
             <span className="text-[11px] font-medium uppercase tracking-wider text-[var(--text-muted)]">
               Mevcut Ürün Reçetesi (BOM)
             </span>
-            <div className="text-2xl md:text-3xl font-light tracking-tight text-[--brand] tabular-nums mt-1">
+            <div className="text-2xl md:text-3xl font-light tracking-tight text-[var(--brand)] tabular-nums mt-1">
               <AnimatedNumber value={isDemo ? Math.max(3, snapshot?.databaseReadiness?.bomHeaderCount ?? 0) : (snapshot?.databaseReadiness?.bomHeaderCount ?? 0)} />
             </div>
             <p className="text-[11px] text-[var(--text-muted)] mt-1">
@@ -278,12 +278,12 @@ export function ProductionModuleReadinessView({
                 : `${snapshot?.databaseReadiness?.bomComponentCount ?? 0} reçete bileşen satırı`}
             </p>
           </div>
-          <div className="w-9 h-9 rounded-xl bg-[--brand]/10 border border-[--brand-line] flex items-center justify-center shrink-0">
-            <GitBranch className="w-4 h-4 text-[--brand]" />
+          <div className="w-9 h-9 rounded-xl bg-[var(--brand)]/10 border border-[var(--brand-line)] flex items-center justify-center shrink-0">
+            <GitBranch className="w-4 h-4 text-[var(--brand)]" />
           </div>
         </div>
 
-        <div className="flex items-center justify-between px-4 py-3 rounded-xl bg-[--page] border border-[var(--line-soft)]">
+        <div className="flex items-center justify-between px-4 py-3 rounded-xl bg-[var(--page)] border border-[var(--line-soft)]">
           <div>
             <span className="text-[11px] font-medium uppercase tracking-wider text-[var(--text-muted)]">
               Üretim Atölyesi & Depo
@@ -302,7 +302,7 @@ export function ProductionModuleReadinessView({
           </div>
         </div>
 
-        <div className="flex items-center justify-between px-4 py-3 rounded-xl bg-[--page] border border-[var(--line-soft)]">
+        <div className="flex items-center justify-between px-4 py-3 rounded-xl bg-[var(--page)] border border-[var(--line-soft)]">
           <div>
             <span className="text-[11px] font-medium uppercase tracking-wider text-[var(--text-muted)]">
               Hammadde / Yarı Mamul / Mamul
@@ -324,10 +324,10 @@ export function ProductionModuleReadinessView({
 
       {/* Seçili Modül Bilgi Kartı */}
       {selectedModule && (
-        <div className="glass-panel rounded-2xl p-5 border border-[--line] flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="glass-panel rounded-2xl p-5 border border-[var(--line)] flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="space-y-1.5">
             <div className="flex items-center gap-2">
-              <span className="font-mono text-xs px-2.5 py-0.5 rounded-md bg-white/[0.05] border border-[--line] text-[--brand]">
+              <span className="font-mono text-xs px-2.5 py-0.5 rounded-md bg-[var(--muted-bg)] border border-[var(--line)] text-[var(--brand)]">
                 {selectedModule.slug.toUpperCase()}
               </span>
               <span
@@ -397,7 +397,7 @@ export function ProductionModuleReadinessView({
       {/* Üretim Modülleri Özellik Bayrağı ve RBAC İzin Matrisi Tablosu (Yalnızca Yönetici / Geliştirici Görünümünde) */}
       {!isDemo && (
       <div className="glass-table-container overflow-hidden">
-        <div className="px-5 py-4 border-b border-[--line] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div className="px-5 py-4 border-b border-[var(--line)] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
             <h3 className="text-sm font-medium text-[var(--text)]">
               Üretim Modülleri Özellik Bayrağı & İzin Kodları Matrisi
@@ -414,7 +414,7 @@ export function ProductionModuleReadinessView({
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-[--line] bg-white/[0.01]">
+              <tr className="border-b border-[var(--line)] bg-[var(--muted-bg)]">
                 <th className="py-3 pl-5 pr-3 text-[11px] font-medium uppercase tracking-wider text-[var(--text-muted)]">
                   Modül & Açıklama
                 </th>
@@ -435,7 +435,7 @@ export function ProductionModuleReadinessView({
                 </th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/[0.04]">
+            <tbody className="divide-y divide-[var(--line-soft)]">
               {PRODUCTION_MODULES_CATALOG.map((mod) => {
                 const Icon = MODULE_ICONS[mod.key]
                 const isFlagOn = snapshot?.flags?.[mod.key] ?? false
@@ -444,15 +444,15 @@ export function ProductionModuleReadinessView({
                 return (
                   <tr
                     key={mod.key}
-                    className={`transition-colors hover:bg-white/[0.025] ${ isRowSelected ? "bg-[--brand]/[0.04]" : "" }`}
+                    className={`transition-colors hover:bg-white/[0.025] ${ isRowSelected ? "bg-[var(--brand)]/[0.04]" : "" }`}
                   >
                     <td className="relative py-3.5 pl-5 pr-3">
                       <span
-                        className={`absolute left-0 top-2.5 bottom-2.5 w-[3px] rounded-r-full ${ isFlagOn ? "bg-[--brand]" : "bg-amber-400/70" }`}
+                        className={`absolute left-0 top-2.5 bottom-2.5 w-[3px] rounded-r-full ${ isFlagOn ? "bg-[var(--brand)]" : "bg-amber-400/70" }`}
                       />
                       <div className="flex items-start gap-2.5">
-                        <div className="w-8 h-8 rounded-lg bg-[--muted-bg] border border-[--line] flex items-center justify-center shrink-0 mt-0.5">
-                          <Icon className="w-4 h-4 text-[--brand]" />
+                        <div className="w-8 h-8 rounded-lg bg-[var(--muted-bg)] border border-[var(--line)] flex items-center justify-center shrink-0 mt-0.5">
+                          <Icon className="w-4 h-4 text-[var(--brand)]" />
                         </div>
                         <div>
                           <div className="text-xs font-medium text-[var(--text)]">{mod.label}</div>
@@ -464,7 +464,7 @@ export function ProductionModuleReadinessView({
                     </td>
 
                     <td className="py-3.5 px-3">
-                      <span className="font-mono text-xs text-[--brand] bg-[--brand]/10 border border-[--brand-line] px-2 py-0.5 rounded-md">
+                      <span className="font-mono text-xs text-[var(--brand)] bg-[var(--brand)]/10 border border-[var(--brand-line)] px-2 py-0.5 rounded-md">
                         {mod.key}
                       </span>
                     </td>
@@ -497,7 +497,7 @@ export function ProductionModuleReadinessView({
                           return (
                             <span
                               key={action}
-                              className={`text-[10px] font-medium px-2 py-0.5 rounded-md border ${ allowed ? "bg-[--brand]/10 text-[--brand] border-[--brand-line]" : "bg-white text-[var(--text-muted)] border-[--line]" }`}
+                              className={`text-[10px] font-medium px-2 py-0.5 rounded-md border ${ allowed ? "bg-[var(--brand)]/10 text-[var(--brand)] border-[var(--brand-line)]" : "bg-white text-[var(--text-muted)] border-[var(--line)]" }`}
                               title={`${mod.key}:${action}`}
                             >
                               {PRODUCTION_PERMISSION_ACTION_LABELS[action]} ({action})
@@ -510,7 +510,7 @@ export function ProductionModuleReadinessView({
                     <td className="py-3.5 pl-3 pr-5 text-right">
                       <Link
                         href={mod.href}
-                        className="inline-flex items-center gap-1 rounded-lg border border-[--line] bg-white hover:bg-white/[0.08] px-2.5 py-1 text-xs font-medium text-[var(--text-2)] transition-colors"
+                        className="inline-flex items-center gap-1 rounded-lg border border-[var(--line)] bg-white hover:bg-[var(--muted-bg)] px-2.5 py-1 text-xs font-medium text-[var(--text-2)] transition-colors"
                       >
                         İncele
                       </Link>

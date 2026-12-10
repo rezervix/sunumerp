@@ -60,14 +60,14 @@ export function PartnerLedgerSettlementsAndReportsTabs({
               setStlCounterpartyId(approvedPartners[0]?.counterpartyCompanyId || "")
               setNewStlOpen(true)
             }}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[--brand] px-3 py-2 text-xs font-medium text-[var(--text)] hover:bg-[--brand] disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--brand)] px-3 py-2 text-xs font-medium text-white hover:bg-[var(--brand)] disabled:opacity-50"
           >
             <Plus className="h-3.5 w-3.5" /> Yeni Mutabakat Dönemi Oluştur
           </button>
         </div>
 
         {newStlOpen && (
-          <div className="rounded-xl border border-[--brand-line] bg-[var(--bg)] p-4 space-y-3 text-xs">
+          <div className="rounded-xl border border-[var(--brand-line)] bg-[var(--bg)] p-4 space-y-3 text-xs">
             <div className="grid grid-cols-1 md:grid-cols-4 gap-3">
               <div>
                 <label className="block text-[11px] text-[var(--text-muted)] mb-1">Partner Firma</label>
@@ -112,7 +112,7 @@ export function PartnerLedgerSettlementsAndReportsTabs({
                   })
                   if (ok) setNewStlOpen(false)
                 }}
-                className="rounded-lg bg-[--brand] px-4 py-1.5 font-medium text-[var(--text)] hover:bg-[--brand]"
+                className="rounded-lg bg-[var(--brand)] px-4 py-1.5 font-medium text-white hover:bg-[var(--brand)]"
               >
                 Mutabakatı Oluştur
               </button>
@@ -132,7 +132,7 @@ export function PartnerLedgerSettlementsAndReportsTabs({
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <div>
                     <div className="flex items-center gap-2">
-                      <span className="font-mono text-xs font-semibold text-sky-300">{s.settlementNo}</span>
+                      <span className="font-mono text-xs font-semibold text-[var(--brand)]">{s.settlementNo}</span>
                       <span className={`inline-flex rounded-full border px-2 py-0.5 text-[10px] font-medium ${st.badgeClass}`}>
                         {st.label}
                       </span>
@@ -155,19 +155,19 @@ export function PartnerLedgerSettlementsAndReportsTabs({
                     </div>
                     <div>
                       <span className="text-[10px] text-[var(--text-muted)] block">Net Hakediş</span>
-                      <span className="text-[--brand] font-semibold">{formatTryB2b(s.ownerNetPayableTry)}</span>
+                      <span className="text-[var(--brand)] font-semibold">{formatTryB2b(s.ownerNetPayableTry)}</span>
                     </div>
                   </div>
                 </div>
 
                 <div className="flex flex-wrap items-center gap-4 text-[11px] text-[var(--text-muted)]">
-                  <span className={s.ownerApprovedAt ? "text-[--brand]" : "text-[var(--text-muted)]"}>
+                  <span className={s.ownerApprovedAt ? "text-[var(--brand)]" : "text-[var(--text-muted)]"}>
                     {s.ownerApprovedAt ? "✓" : "○"} Sahip Onayı ({s.ownerApprovedBy || "Bekliyor"})
                   </span>
-                  <span className={s.bookerApprovedAt ? "text-[--brand]" : "text-[var(--text-muted)]"}>
+                  <span className={s.bookerApprovedAt ? "text-[var(--brand)]" : "text-[var(--text-muted)]"}>
                     {s.bookerApprovedAt ? "✓" : "○"} Rezerve Eden Onayı ({s.bookerApprovedBy || "Bekliyor"})
                   </span>
-                  {s.eDocumentRefNo && <span className="text-sky-300">e-Belge: {s.eDocumentRefNo}</span>}
+                  {s.eDocumentRefNo && <span className="text-[var(--brand)]">e-Belge: {s.eDocumentRefNo}</span>}
                 </div>
 
                 {s.disputeNote && (
@@ -183,7 +183,7 @@ export function PartnerLedgerSettlementsAndReportsTabs({
                       type="button"
                       disabled={busy}
                       onClick={() => onAction("respond_settlement", { settlementId: s.id, decision: "APPROVE" })}
-                      className="rounded-md bg-[--brand] px-3 py-1.5 text-xs font-medium text-[var(--text)] hover:bg-[--brand]"
+                      className="rounded-md bg-[var(--brand)] px-3 py-1.5 text-xs font-medium text-white hover:bg-[var(--brand)]"
                     >
                       Mutabakatı Onayla
                     </button>
@@ -244,7 +244,7 @@ export function PartnerLedgerSettlementsAndReportsTabs({
                       type="button"
                       disabled={busy}
                       onClick={() => onAction("respond_settlement", { settlementId: s.id, decision: "MARK_SETTLED" })}
-                      className="rounded-md bg-indigo-600 px-3 py-1.5 text-xs font-medium text-[var(--text)] hover:bg-indigo-500"
+                      className="rounded-md bg-indigo-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-indigo-500"
                     >
                       Mahsuplaşmayı Kapat
                     </button>
@@ -254,7 +254,7 @@ export function PartnerLedgerSettlementsAndReportsTabs({
                       type="button"
                       disabled={busy}
                       onClick={() => onAction("issue_edocument", { targetType: "SETTLEMENT", targetId: s.id })}
-                      className="inline-flex items-center gap-1 rounded-md border border-sky-500/40 bg-sky-500/10 px-2.5 py-1 text-xs text-sky-300"
+                      className="inline-flex items-center gap-1 rounded-md border border-sky-500/40 bg-sky-500/10 px-2.5 py-1 text-xs text-[var(--brand)]"
                     >
                       <FileText className="h-3.5 w-3.5" /> Mutabakat e-Belgesi Kes
                     </button>
@@ -281,7 +281,7 @@ export function PartnerLedgerSettlementsAndReportsTabs({
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="text-base font-semibold text-[var(--text)] flex items-center gap-2">
-              <CreditCard className="h-4 w-4 text-[--brand]" /> Karşılıklı Partner Cari Hareketleri (Kendi Tarafınız)
+              <CreditCard className="h-4 w-4 text-[var(--brand)]" /> Karşılıklı Partner Cari Hareketleri (Kendi Tarafınız)
             </h2>
             <p className="text-xs text-[var(--text-muted)]">
               İzolasyon kuralı gereği yalnızca <strong className="text-[var(--text-2)]">{data.activeCompany?.name}</strong> tarafındaki alacak ve borç kayıtları gösterilir.
@@ -289,7 +289,7 @@ export function PartnerLedgerSettlementsAndReportsTabs({
           </div>
           {balanceAudit && (
             <div
-              className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs ${ balanceAudit.isBalanced ? "border-[--brand-line] bg-[--brand]/10 text-[--brand]" : "border-[var(--bad-line)] bg-[var(--bad-soft)] text-[var(--bad)]" }`}
+              className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs ${ balanceAudit.isBalanced ? "border-[var(--brand-line)] bg-[var(--brand)]/10 text-[var(--brand)]" : "border-[var(--bad-line)] bg-[var(--bad-soft)] text-[var(--bad)]" }`}
             >
               <ShieldCheck className="h-3.5 w-3.5" />
               <span>
@@ -316,18 +316,18 @@ export function PartnerLedgerSettlementsAndReportsTabs({
             <tbody className="divide-y divide-zinc-800/70">
               {entries.map((l) => (
                 <tr key={l.id} className="hover:bg-[var(--muted-bg)]/30">
-                  <td className="px-3 py-2.5 font-mono text-sky-300">{l.entryNo}</td>
+                  <td className="px-3 py-2.5 font-mono text-[var(--brand)]">{l.entryNo}</td>
                   <td className="px-3 py-2.5 text-[var(--text-2)]">{l.counterpartyCompanyName}</td>
                   <td className="px-3 py-2.5">
                     <span
-                      className={`rounded-full px-2 py-0.5 text-[10px] font-medium ${ l.entryType === "RECEIVABLE" ? "bg-[--brand]/15 text-[--brand]" : "bg-[var(--bad-soft)] text-[var(--bad)]" }`}
+                      className={`rounded-full px-2 py-0.5 text-[10px] font-medium ${ l.entryType === "RECEIVABLE" ? "bg-[var(--brand)]/15 text-[var(--brand)]" : "bg-[var(--bad-soft)] text-[var(--bad)]" }`}
                     >
                       {B2B_LEDGER_ENTRY_TYPE_LABELS[l.entryType] || l.entryType}
                     </span>
                   </td>
                   <td className="px-3 py-2.5 text-[var(--text-muted)]">{l.description}</td>
                   <td className="px-3 py-2.5 text-[var(--text-muted)]">{formatDateTrB2b(l.dueDate)}</td>
-                  <td className={`px-3 py-2.5 text-right font-semibold ${l.entryType === "RECEIVABLE" ? "text-[--brand]" : "text-[var(--bad)]"}`}>
+                  <td className={`px-3 py-2.5 text-right font-semibold ${l.entryType === "RECEIVABLE" ? "text-[var(--brand)]" : "text-[var(--bad)]"}`}>
                     {l.entryType === "RECEIVABLE" ? "+" : "-"}
                     {formatTryB2b(l.amountTry)}
                   </td>
@@ -365,13 +365,13 @@ export function PartnerLedgerSettlementsAndReportsTabs({
         <div className="flex items-center gap-2">
           <a
             href={`/api/partner-agi?section=export_report&format=xlsx${qs}`}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[--brand-line] bg-[--brand]/10 px-3 py-2 text-xs font-medium text-[--brand] hover:bg-[--brand]/20"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--brand-line)] bg-[var(--brand)]/10 px-3 py-2 text-xs font-medium text-[var(--brand)] hover:bg-[var(--brand)]/20"
           >
             <FileSpreadsheet className="h-3.5 w-3.5" /> Excel (.xlsx) İndir
           </a>
           <a
             href={`/api/partner-agi?section=export_report&format=pdf${qs}`}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-sky-500/40 bg-sky-500/10 px-3 py-2 text-xs font-medium text-sky-300 hover:bg-sky-500/20"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-sky-500/40 bg-sky-500/10 px-3 py-2 text-xs font-medium text-[var(--brand)] hover:bg-sky-500/20"
           >
             <FileText className="h-3.5 w-3.5" /> PDF (.pdf) İndir
           </a>
@@ -381,11 +381,11 @@ export function PartnerLedgerSettlementsAndReportsTabs({
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
         <div className="rounded-xl border border-[var(--line)] bg-[var(--bg)]/70 p-3.5">
           <div className="text-[11px] text-[var(--text-muted)]">Paylaşım Geliri (Net)</div>
-          <div className="text-lg font-bold text-[--brand] mt-1">{formatTryB2b(analytics.ownerRevenueTry)}</div>
+          <div className="text-lg font-bold text-[var(--brand)] mt-1">{formatTryB2b(analytics.ownerRevenueTry)}</div>
         </div>
         <div className="rounded-xl border border-[var(--line)] bg-[var(--bg)]/70 p-3.5">
           <div className="text-[11px] text-[var(--text-muted)]">White-Label Kullanım</div>
-          <div className="text-lg font-bold text-sky-300 mt-1">{formatTryB2b(analytics.bookerVolumeTry)}</div>
+          <div className="text-lg font-bold text-[var(--brand)] mt-1">{formatTryB2b(analytics.bookerVolumeTry)}</div>
         </div>
         <div className="rounded-xl border border-[var(--line)] bg-[var(--bg)]/70 p-3.5">
           <div className="text-[11px] text-[var(--text-muted)]">Kaynak Kullanım Oranı</div>
@@ -417,7 +417,7 @@ export function PartnerLedgerSettlementsAndReportsTabs({
                 <td className="px-3 py-2.5 text-right text-[var(--text-2)]">{row.reservationCount}</td>
                 <td className="px-3 py-2.5 text-right text-[var(--text-2)]">{formatTryB2b(row.grossVolumeTry)}</td>
                 <td className="px-3 py-2.5 text-right text-[var(--warn)]">{formatTryB2b(row.commissionTry)}</td>
-                <td className={`px-3 py-2.5 text-right font-semibold ${row.netBalanceTry >= 0 ? "text-[--brand]" : "text-[var(--bad)]"}`}>
+                <td className={`px-3 py-2.5 text-right font-semibold ${row.netBalanceTry >= 0 ? "text-[var(--brand)]" : "text-[var(--bad)]"}`}>
                   {formatTryB2b(row.netBalanceTry)}
                 </td>
               </tr>

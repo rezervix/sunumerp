@@ -301,7 +301,7 @@ export default function SupplierPortalPage() {
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center p-6">
-        <div className="rounded-2xl border border-[--line] bg-[var(--bg)] p-6 text-center space-y-2">
+        <div className="rounded-2xl border border-[var(--line)] bg-[var(--bg)] p-6 text-center space-y-2">
           <RefreshCw className="size-6 text-[#1267E6] animate-spin mx-auto" />
           <p className="text-xs text-[var(--text-muted)]">Tedarikçi Portalı hazırlanıyor...</p>
         </div>
@@ -327,7 +327,7 @@ export default function SupplierPortalPage() {
 
           <form
             onSubmit={handleLogin}
-            className="rounded-2xl border border-[--line] bg-[white] p-5 space-y-4 shadow-2xl"
+            className="rounded-2xl border border-[var(--line)] bg-white p-5 space-y-4 shadow-2xl"
           >
             <div>
               <label className="text-xs text-[var(--text-muted)]">Tedarikçi Kullanıcı Adı veya E-Posta</label>
@@ -337,7 +337,7 @@ export default function SupplierPortalPage() {
                 onChange={(e) => setUsername(e.target.value)}
                 placeholder="Örn: tedarikci.royal"
                 data-testid="portal-login-username"
-                className="mt-1 w-full h-10 px-3 rounded-xl border border-[--line] bg-[#F6F8FB] text-sm text-[var(--text)] focus:outline-none focus:border-[#1267E6]"
+                className="mt-1 w-full h-10 px-3 rounded-xl border border-[var(--line)] bg-[#F6F8FB] text-sm text-[var(--text)] focus:outline-none focus:border-[#1267E6]"
               />
             </div>
             <div>
@@ -349,7 +349,7 @@ export default function SupplierPortalPage() {
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
                 data-testid="portal-login-password"
-                className="mt-1 w-full h-10 px-3 rounded-xl border border-[--line] bg-[#F6F8FB] text-sm text-[var(--text)] focus:outline-none focus:border-[#1267E6]"
+                className="mt-1 w-full h-10 px-3 rounded-xl border border-[var(--line)] bg-[#F6F8FB] text-sm text-[var(--text)] focus:outline-none focus:border-[#1267E6]"
               />
             </div>
             {loginError && (
@@ -396,7 +396,7 @@ export default function SupplierPortalPage() {
       />
 
       {/* Portal Üst Çubuk */}
-      <header className="border-b border-[--line] bg-[var(--bg)] px-4 sm:px-6 py-3.5">
+      <header className="border-b border-[var(--line)] bg-[var(--bg)] px-4 sm:px-6 py-3.5">
         <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <div className="size-10 rounded-xl bg-[#1267E6]/15 border border-[#1267E6]/30 flex items-center justify-center text-[#1267E6]">
@@ -407,7 +407,7 @@ export default function SupplierPortalPage() {
                 <h1 className="text-base font-bold text-[var(--text)]" data-testid="portal-supplier-name">
                   {supplier.name}
                 </h1>
-                <span className="px-2 py-0.5 rounded-full text-[11px] font-mono border border-[--line] bg-[--muted-bg] text-[var(--text-2)]">
+                <span className="px-2 py-0.5 rounded-full text-[11px] font-mono border border-[var(--line)] bg-[var(--muted-bg)] text-[var(--text-2)]">
                   {supplier.code}
                 </span>
                 <span className="px-2 py-0.5 rounded-full text-[11px] border border-[#1267E6]/30 bg-[#1267E6]/10 text-[#1267E6]">
@@ -426,7 +426,7 @@ export default function SupplierPortalPage() {
             <button
               type="button"
               onClick={loadPortal}
-              className="inline-flex items-center gap-1.5 h-8 px-3 rounded-xl border border-[--line] bg-[--muted-bg] text-xs text-[var(--text-2)] hover:bg-white/[0.08]"
+              className="inline-flex items-center gap-1.5 h-8 px-3 rounded-xl border border-[var(--line)] bg-[var(--muted-bg)] text-xs text-[var(--text-2)] hover:bg-[var(--muted-bg)]"
             >
               <RefreshCw className="size-3.5" />
               Yenile
@@ -458,7 +458,7 @@ export default function SupplierPortalPage() {
           </div>
           <div className="rounded-2xl border border-[var(--line-soft)] bg-[var(--bg)] p-3.5">
             <div className="text-[11px] text-[var(--text-muted)]">Yanıt Bekleyen RFQ</div>
-            <div className="text-xl font-bold text-sky-300 mt-1">{stats.openRfqCount}</div>
+            <div className="text-xl font-bold text-[var(--brand)] mt-1">{stats.openRfqCount}</div>
           </div>
           <div className="rounded-2xl border border-[var(--line-soft)] bg-[var(--bg)] p-3.5">
             <div className="text-[11px] text-[var(--text-muted)]">Yoldaki ASN Sevkiyatı</div>
@@ -476,7 +476,7 @@ export default function SupplierPortalPage() {
         </div>
 
         {/* Portal Sekmeleri */}
-        <div className="flex flex-wrap gap-1.5 rounded-2xl border border-[var(--line-soft)] bg-[white] p-1.5">
+        <div className="flex flex-wrap gap-1.5 rounded-2xl border border-[var(--line-soft)] bg-white p-1.5">
           {[
             { id: "pos", label: `Satın Alma Emirleri (${purchaseOrders.length})`, icon: ClipboardCheck },
             { id: "rfqs", label: `Teklif Talepleri (${rfqs.length})`, icon: Scale },
@@ -504,7 +504,7 @@ export default function SupplierPortalPage() {
         {activeTab === "pos" && (
           <div className="space-y-3">
             {purchaseOrders.length === 0 ? (
-              <div className="rounded-2xl border border-[--line] bg-[var(--bg)] p-8 text-center text-xs text-[var(--text-muted)]">
+              <div className="rounded-2xl border border-[var(--line)] bg-[var(--bg)] p-8 text-center text-xs text-[var(--text-muted)]">
                 Tarafınıza iletilmiş satın alma emri bulunmuyor.
               </div>
             ) : (
@@ -512,13 +512,13 @@ export default function SupplierPortalPage() {
                 <div
                   key={po.id}
                   data-testid={`portal-po-${po.poNumber}`}
-                  className="rounded-2xl border border-[--line] bg-[var(--bg)] p-4 space-y-3"
+                  className="rounded-2xl border border-[var(--line)] bg-[var(--bg)] p-4 space-y-3"
                 >
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div>
                       <div className="flex flex-wrap items-center gap-2">
                         <span className="font-mono text-sm font-bold text-[#1267E6]">{po.poNumber}</span>
-                        <span className="px-2 py-0.5 rounded-full text-[11px] border border-[--line] bg-[--muted-bg] text-[var(--text-2)]">
+                        <span className="px-2 py-0.5 rounded-full text-[11px] border border-[var(--line)] bg-[var(--muted-bg)] text-[var(--text-2)]">
                           {PO_STATUS_LABELS[po.status] || po.status}
                         </span>
                       </div>
@@ -544,7 +544,7 @@ export default function SupplierPortalPage() {
                     {(po.lines || []).map((l: any) => (
                       <div
                         key={l.id}
-                        className="rounded-xl border border-[--line] bg-[var(--bg)] px-3 py-2 flex items-center justify-between text-xs"
+                        className="rounded-xl border border-[var(--line)] bg-[var(--bg)] px-3 py-2 flex items-center justify-between text-xs"
                       >
                         <div>
                           <div className="text-[var(--text-2)] font-medium">{l.itemName}</div>
@@ -562,7 +562,7 @@ export default function SupplierPortalPage() {
                     ))}
                   </div>
 
-                  <div className="flex flex-wrap items-center justify-end gap-2 pt-2 border-t border-[--line]">
+                  <div className="flex flex-wrap items-center justify-end gap-2 pt-2 border-t border-[var(--line)]">
                     {!["TESLIM_ALINDI", "TAMAMLANDI", "IPTAL"].includes(po.status) && (
                       <>
                         <button
@@ -594,7 +594,7 @@ export default function SupplierPortalPage() {
                           type="button"
                           onClick={() => openAsnModal(po)}
                           data-testid={`portal-create-asn-${po.poNumber}`}
-                          className="inline-flex items-center gap-1.5 h-8 px-3 rounded-xl border border-[--line] bg-white/[0.05] text-[var(--text)] text-xs font-medium"
+                          className="inline-flex items-center gap-1.5 h-8 px-3 rounded-xl border border-[var(--line)] bg-[var(--muted-bg)] text-[var(--text)] text-xs font-medium"
                         >
                           <Truck className="size-3.5 text-[#1267E6]" />
                           ASN Ön Sevkiyat Gönder
@@ -614,7 +614,7 @@ export default function SupplierPortalPage() {
             {rfqs.map((rfq: any) => (
               <div
                 key={rfq.id}
-                className="rounded-2xl border border-[--line] bg-[var(--bg)] p-4 flex flex-wrap items-center justify-between gap-4"
+                className="rounded-2xl border border-[var(--line)] bg-[var(--bg)] p-4 flex flex-wrap items-center justify-between gap-4"
               >
                 <div>
                   <div className="flex items-center gap-2">
@@ -650,9 +650,9 @@ export default function SupplierPortalPage() {
 
         {/* 3. GÖNDERİLEN ASN'LER */}
         {activeTab === "asns" && (
-          <div className="overflow-x-auto rounded-2xl border border-[--line] bg-[var(--bg)]">
+          <div className="overflow-x-auto rounded-2xl border border-[var(--line)] bg-[var(--bg)]">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-[--line] text-[11px] uppercase text-[var(--text-muted)]">
+              <thead className="border-b border-[var(--line)] text-[11px] uppercase text-[var(--text-muted)]">
                 <tr>
                   <th className="py-3 px-4">ASN / PO</th>
                   <th className="py-3 px-3">İrsaliye & Araç</th>
@@ -661,7 +661,7 @@ export default function SupplierPortalPage() {
                   <th className="py-3 px-4">Durum</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/[0.04]">
+              <tbody className="divide-y divide-[var(--line-soft)]">
                 {asns.map((a: any) => (
                   <tr key={a.id}>
                     <td className="py-3 px-4 font-mono">
@@ -681,7 +681,7 @@ export default function SupplierPortalPage() {
                       {new Date(a.expectedArrivalAt).toLocaleDateString("tr-TR")}
                     </td>
                     <td className="py-3 px-4">
-                      <span className="px-2 py-0.5 rounded-full text-[11px] border border-[--line] bg-[--muted-bg]">
+                      <span className="px-2 py-0.5 rounded-full text-[11px] border border-[var(--line)] bg-[var(--muted-bg)]">
                         {a.status}
                       </span>
                     </td>
@@ -697,14 +697,14 @@ export default function SupplierPortalPage() {
           <div className="space-y-4">
             <form
               onSubmit={handleUploadDoc}
-              className="rounded-2xl border border-[--line] bg-[var(--bg)] p-4 grid grid-cols-1 sm:grid-cols-5 gap-3 text-xs items-end"
+              className="rounded-2xl border border-[var(--line)] bg-[var(--bg)] p-4 grid grid-cols-1 sm:grid-cols-5 gap-3 text-xs items-end"
             >
               <div>
                 <label className="text-[var(--text-muted)]">Belge Türü</label>
                 <select
                   value={docType}
                   onChange={(e) => setDocType(e.target.value)}
-                  className="mt-1 w-full h-9 px-3 rounded-xl border border-[--line] bg-[#F6F8FB] text-[var(--text)]"
+                  className="mt-1 w-full h-9 px-3 rounded-xl border border-[var(--line)] bg-[#F6F8FB] text-[var(--text)]"
                 >
                   {Object.entries(DOC_TYPE_LABELS).map(([k, v]) => (
                     <option key={k} value={k}>
@@ -720,7 +720,7 @@ export default function SupplierPortalPage() {
                   value={docTitle}
                   onChange={(e) => setDocTitle(e.target.value)}
                   placeholder="Örn: Güncel Bitki Sağlığı Belgesi"
-                  className="mt-1 w-full h-9 px-3 rounded-xl border border-[--line] bg-[#F6F8FB] text-[var(--text)]"
+                  className="mt-1 w-full h-9 px-3 rounded-xl border border-[var(--line)] bg-[#F6F8FB] text-[var(--text)]"
                 />
               </div>
               <div>
@@ -729,7 +729,7 @@ export default function SupplierPortalPage() {
                   type="date"
                   value={docExpires}
                   onChange={(e) => setDocExpires(e.target.value)}
-                  className="mt-1 w-full h-9 px-3 rounded-xl border border-[--line] bg-[#F6F8FB] text-[var(--text)]"
+                  className="mt-1 w-full h-9 px-3 rounded-xl border border-[var(--line)] bg-[#F6F8FB] text-[var(--text)]"
                 />
               </div>
               <div>
@@ -743,7 +743,7 @@ export default function SupplierPortalPage() {
               <button
                 type="submit"
                 disabled={docBusy}
-                className="h-9 px-4 rounded-xl bg-[#1267E6] text-[var(--text)] font-semibold inline-flex items-center justify-center gap-1.5"
+                className="h-9 px-4 rounded-xl bg-[#1267E6] text-white font-semibold inline-flex items-center justify-center gap-1.5"
               >
                 <Upload className="size-3.5" />
                 {docBusy ? "Yükleniyor..." : "Belge Yükle"}
@@ -754,11 +754,11 @@ export default function SupplierPortalPage() {
               {documents.map((doc: any) => (
                 <div
                   key={doc.id}
-                  className="rounded-2xl border border-[--line] bg-[var(--bg)] p-3.5 text-xs space-y-1.5"
+                  className="rounded-2xl border border-[var(--line)] bg-[var(--bg)] p-3.5 text-xs space-y-1.5"
                 >
                   <div className="flex items-center justify-between">
                     <span className="font-semibold text-[var(--text)]">{doc.title}</span>
-                    <span className="px-2 py-0.5 rounded-full text-[10px] border border-[--line] text-[#1267E6]">
+                    <span className="px-2 py-0.5 rounded-full text-[10px] border border-[var(--line)] text-[#1267E6]">
                       {DOC_STATUS_LABELS[doc.status] || doc.status}
                     </span>
                   </div>
@@ -778,7 +778,7 @@ export default function SupplierPortalPage() {
           <div className="space-y-4">
             {scorecard?.live ? (
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-                <div className="rounded-2xl border border-[--line] bg-[var(--bg)] p-4">
+                <div className="rounded-2xl border border-[var(--line)] bg-[var(--bg)] p-4">
                   <div className="text-xs text-[var(--text-muted)]">Zamanında Teslim (OTD)</div>
                   <div className="text-2xl font-bold text-[#1267E6] mt-1">
                     %{scorecard.live.otdRate}
@@ -787,7 +787,7 @@ export default function SupplierPortalPage() {
                     Ağırlık: %{scorecard.weights?.otdWeight}
                   </div>
                 </div>
-                <div className="rounded-2xl border border-[--line] bg-[var(--bg)] p-4">
+                <div className="rounded-2xl border border-[var(--line)] bg-[var(--bg)] p-4">
                   <div className="text-xs text-[var(--text-muted)]">Miktar Uyumu</div>
                   <div className="text-2xl font-bold text-[var(--text)] mt-1">
                     %{scorecard.live.qtyComplianceRate}
@@ -796,7 +796,7 @@ export default function SupplierPortalPage() {
                     Ağırlık: %{scorecard.weights?.qtyWeight}
                   </div>
                 </div>
-                <div className="rounded-2xl border border-[--line] bg-[var(--bg)] p-4">
+                <div className="rounded-2xl border border-[var(--line)] bg-[var(--bg)] p-4">
                   <div className="text-xs text-[var(--text-muted)]">Kalite Kabul</div>
                   <div className="text-2xl font-bold text-[var(--text)] mt-1">
                     %{scorecard.live.qualityAcceptanceRate}
@@ -816,7 +816,7 @@ export default function SupplierPortalPage() {
                 </div>
               </div>
             ) : (
-              <div className="rounded-2xl border border-[--line] bg-[var(--bg)] p-6 text-xs text-[var(--text-muted)]">
+              <div className="rounded-2xl border border-[var(--line)] bg-[var(--bg)] p-6 text-xs text-[var(--text-muted)]">
                 Henüz kapanmış teslimatınız olmadığı için baz skor uygulanmaktadır.
               </div>
             )}
@@ -829,7 +829,7 @@ export default function SupplierPortalPage() {
         <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
           <form
             onSubmit={submitPoDecision}
-            className="w-full max-w-md rounded-2xl border border-[--line] bg-[var(--bg)] p-5 space-y-4 text-xs"
+            className="w-full max-w-md rounded-2xl border border-[var(--line)] bg-[var(--bg)] p-5 space-y-4 text-xs"
           >
             <div className="font-semibold text-[var(--text)] text-sm">
               {poActionTarget.poNumber} — Tedarikçi Yanıtı
@@ -837,7 +837,7 @@ export default function SupplierPortalPage() {
             <select
               value={poDecision}
               onChange={(e) => setPoDecision(e.target.value as any)}
-              className="w-full h-9 px-3 rounded-xl border border-[--line] bg-[#F6F8FB] text-[var(--text)]"
+              className="w-full h-9 px-3 rounded-xl border border-[var(--line)] bg-[#F6F8FB] text-[var(--text)]"
             >
               <option value="ONAYLANDI">Tam Onay — Belirtilen Tarihte Teslim Edeceğiz</option>
               <option value="KISMI_ONAY">Kısmi Onay / Revize Termin Bildir</option>
@@ -849,7 +849,7 @@ export default function SupplierPortalPage() {
                 type="date"
                 value={poPromisedDate}
                 onChange={(e) => setPoPromisedDate(e.target.value)}
-                className="mt-1 w-full h-9 px-3 rounded-xl border border-[--line] bg-[#F6F8FB] text-[var(--text)]"
+                className="mt-1 w-full h-9 px-3 rounded-xl border border-[var(--line)] bg-[#F6F8FB] text-[var(--text)]"
               />
             </div>
             <div>
@@ -862,21 +862,21 @@ export default function SupplierPortalPage() {
                 value={poNote}
                 onChange={(e) => setPoNote(e.target.value)}
                 placeholder="Örn: Gümrük uçak kargo gecikmesi veya sevkiyat teyidi..."
-                className="mt-1 w-full p-2.5 rounded-xl border border-[--line] bg-[#F6F8FB] text-[var(--text)]"
+                className="mt-1 w-full p-2.5 rounded-xl border border-[var(--line)] bg-[#F6F8FB] text-[var(--text)]"
               />
             </div>
             <div className="flex justify-end gap-2">
               <button
                 type="button"
                 onClick={() => setPoActionTarget(null)}
-                className="h-9 px-3 rounded-xl border border-[--line] text-[var(--text-2)]"
+                className="h-9 px-3 rounded-xl border border-[var(--line)] text-[var(--text-2)]"
               >
                 Vazgeç
               </button>
               <button
                 type="submit"
                 disabled={poBusy}
-                className="h-9 px-4 rounded-xl bg-[#1267E6] text-[var(--text)] font-semibold"
+                className="h-9 px-4 rounded-xl bg-[#1267E6] text-white font-semibold"
               >
                 {poBusy ? "Gönderiliyor..." : "Yanıtı Gönder"}
               </button>
@@ -890,7 +890,7 @@ export default function SupplierPortalPage() {
         <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
           <form
             onSubmit={submitAsn}
-            className="w-full max-w-lg rounded-2xl border border-[--line] bg-[var(--bg)] p-5 space-y-4 text-xs"
+            className="w-full max-w-lg rounded-2xl border border-[var(--line)] bg-[var(--bg)] p-5 space-y-4 text-xs"
           >
             <div className="font-semibold text-[var(--text)] text-sm">
               ASN Ön Sevkiyat İhbarı ({asnModalPo.poNumber})
@@ -902,7 +902,7 @@ export default function SupplierPortalPage() {
                   required
                   value={asnWaybill}
                   onChange={(e) => setAsnWaybill(e.target.value)}
-                  className="mt-1 w-full h-9 px-3 rounded-xl border border-[--line] bg-[#F6F8FB] text-[var(--text)]"
+                  className="mt-1 w-full h-9 px-3 rounded-xl border border-[var(--line)] bg-[#F6F8FB] text-[var(--text)]"
                 />
               </div>
               <div>
@@ -912,7 +912,7 @@ export default function SupplierPortalPage() {
                   type="date"
                   value={asnArrival}
                   onChange={(e) => setAsnArrival(e.target.value)}
-                  className="mt-1 w-full h-9 px-3 rounded-xl border border-[--line] bg-[#F6F8FB] text-[var(--text)]"
+                  className="mt-1 w-full h-9 px-3 rounded-xl border border-[var(--line)] bg-[#F6F8FB] text-[var(--text)]"
                 />
               </div>
               <div>
@@ -920,7 +920,7 @@ export default function SupplierPortalPage() {
                 <input
                   value={asnCarrier}
                   onChange={(e) => setAsnCarrier(e.target.value)}
-                  className="mt-1 w-full h-9 px-3 rounded-xl border border-[--line] bg-[#F6F8FB] text-[var(--text)]"
+                  className="mt-1 w-full h-9 px-3 rounded-xl border border-[var(--line)] bg-[#F6F8FB] text-[var(--text)]"
                 />
               </div>
               <div>
@@ -928,7 +928,7 @@ export default function SupplierPortalPage() {
                 <input
                   value={asnPlate}
                   onChange={(e) => setAsnPlate(e.target.value)}
-                  className="mt-1 w-full h-9 px-3 rounded-xl border border-[--line] bg-[#F6F8FB] text-[var(--text)]"
+                  className="mt-1 w-full h-9 px-3 rounded-xl border border-[var(--line)] bg-[#F6F8FB] text-[var(--text)]"
                 />
               </div>
             </div>
@@ -936,7 +936,7 @@ export default function SupplierPortalPage() {
               {(asnModalPo.lines || []).map((l: any) => (
                 <div
                   key={l.id}
-                  className="grid grid-cols-12 gap-2 items-center rounded-xl border border-[--line] bg-[--page] p-2"
+                  className="grid grid-cols-12 gap-2 items-center rounded-xl border border-[var(--line)] bg-[var(--page)] p-2"
                 >
                   <div className="col-span-5">
                     <div className="text-[var(--text-2)] font-medium">{l.itemName}</div>
@@ -950,7 +950,7 @@ export default function SupplierPortalPage() {
                       onChange={(e) =>
                         setAsnLineQty((p) => ({ ...p, [l.itemId]: e.target.value }))
                       }
-                      className="w-full h-8 px-2 rounded-lg border border-[--line] bg-[#F6F8FB] text-[var(--text)] font-mono"
+                      className="w-full h-8 px-2 rounded-lg border border-[var(--line)] bg-[#F6F8FB] text-[var(--text)] font-mono"
                     />
                   </div>
                   <div className="col-span-4">
@@ -960,7 +960,7 @@ export default function SupplierPortalPage() {
                       onChange={(e) =>
                         setAsnLineLot((p) => ({ ...p, [l.itemId]: e.target.value }))
                       }
-                      className="w-full h-8 px-2 rounded-lg border border-[--line] bg-[#F6F8FB] text-[var(--text)] font-mono"
+                      className="w-full h-8 px-2 rounded-lg border border-[var(--line)] bg-[#F6F8FB] text-[var(--text)] font-mono"
                     />
                   </div>
                 </div>
@@ -970,14 +970,14 @@ export default function SupplierPortalPage() {
               <button
                 type="button"
                 onClick={() => setAsnModalPo(null)}
-                className="h-9 px-3 rounded-xl border border-[--line] text-[var(--text-2)]"
+                className="h-9 px-3 rounded-xl border border-[var(--line)] text-[var(--text-2)]"
               >
                 Vazgeç
               </button>
               <button
                 type="submit"
                 disabled={asnBusy}
-                className="h-9 px-4 rounded-xl bg-[#1267E6] text-[var(--text)] font-semibold"
+                className="h-9 px-4 rounded-xl bg-[#1267E6] text-white font-semibold"
               >
                 {asnBusy ? "Gönderiliyor..." : "ASN İhbarını Gönder"}
               </button>
@@ -991,7 +991,7 @@ export default function SupplierPortalPage() {
         <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
           <form
             onSubmit={submitRfq}
-            className="w-full max-w-lg rounded-2xl border border-[--line] bg-[var(--bg)] p-5 space-y-4 text-xs"
+            className="w-full max-w-lg rounded-2xl border border-[var(--line)] bg-[var(--bg)] p-5 space-y-4 text-xs"
           >
             <div className="font-semibold text-[var(--text)] text-sm">
               RFQ Teklifi Gönder ({rfqTarget.rfqNumber})
@@ -1004,7 +1004,7 @@ export default function SupplierPortalPage() {
                   min={1}
                   value={rfqLeadDays}
                   onChange={(e) => setRfqLeadDays(e.target.value)}
-                  className="mt-1 w-full h-9 px-3 rounded-xl border border-[--line] bg-[#F6F8FB] text-[var(--text)]"
+                  className="mt-1 w-full h-9 px-3 rounded-xl border border-[var(--line)] bg-[#F6F8FB] text-[var(--text)]"
                 />
               </div>
               <div>
@@ -1014,7 +1014,7 @@ export default function SupplierPortalPage() {
                   min={0}
                   value={rfqShipping}
                   onChange={(e) => setRfqShipping(e.target.value)}
-                  className="mt-1 w-full h-9 px-3 rounded-xl border border-[--line] bg-[#F6F8FB] text-[var(--text)]"
+                  className="mt-1 w-full h-9 px-3 rounded-xl border border-[var(--line)] bg-[#F6F8FB] text-[var(--text)]"
                 />
               </div>
               <div>
@@ -1022,7 +1022,7 @@ export default function SupplierPortalPage() {
                 <input
                   value={rfqPayment}
                   onChange={(e) => setRfqPayment(e.target.value)}
-                  className="mt-1 w-full h-9 px-3 rounded-xl border border-[--line] bg-[#F6F8FB] text-[var(--text)]"
+                  className="mt-1 w-full h-9 px-3 rounded-xl border border-[var(--line)] bg-[#F6F8FB] text-[var(--text)]"
                 />
               </div>
             </div>
@@ -1030,7 +1030,7 @@ export default function SupplierPortalPage() {
               {(rfqTarget.items || []).map((it: any) => (
                 <div
                   key={it.id}
-                  className="flex items-center justify-between gap-2 rounded-xl border border-[--line] bg-[--page] p-2.5"
+                  className="flex items-center justify-between gap-2 rounded-xl border border-[var(--line)] bg-[var(--page)] p-2.5"
                 >
                   <div>
                     <div className="text-[var(--text-2)] font-medium">{it.itemName}</div>
@@ -1046,7 +1046,7 @@ export default function SupplierPortalPage() {
                     onChange={(e) =>
                       setRfqPrices((p) => ({ ...p, [it.id]: e.target.value }))
                     }
-                    className="w-28 h-8 px-2 rounded-lg border border-[--line] bg-[#F6F8FB] text-[var(--text)] text-right font-mono"
+                    className="w-28 h-8 px-2 rounded-lg border border-[var(--line)] bg-[#F6F8FB] text-[var(--text)] text-right font-mono"
                   />
                 </div>
               ))}
@@ -1055,14 +1055,14 @@ export default function SupplierPortalPage() {
               <button
                 type="button"
                 onClick={() => setRfqTarget(null)}
-                className="h-9 px-3 rounded-xl border border-[--line] text-[var(--text-2)]"
+                className="h-9 px-3 rounded-xl border border-[var(--line)] text-[var(--text-2)]"
               >
                 Vazgeç
               </button>
               <button
                 type="submit"
                 disabled={rfqBusy}
-                className="h-9 px-4 rounded-xl bg-[#1267E6] text-[var(--text)] font-semibold"
+                className="h-9 px-4 rounded-xl bg-[#1267E6] text-white font-semibold"
               >
                 {rfqBusy ? "Gönderiliyor..." : "Teklifi Gönder"}
               </button>

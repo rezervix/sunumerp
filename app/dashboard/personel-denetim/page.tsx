@@ -479,29 +479,29 @@ export default function PersonelDenetimPage() {
     <div className="h-full flex flex-col p-4 sm:p-6 lg:p-8 space-y-6 overflow-y-auto max-w-[1600px] mx-auto w-full">
       
       {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[--line] pb-5">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[var(--line)] pb-5">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[--text] flex items-center gap-2.5">
-            <Users className="h-7 w-7 text-[--brand]" />
+          <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[var(--text)] flex items-center gap-2.5">
+            <Users className="h-7 w-7 text-[var(--brand)]" />
             Ekip Yük Durumu ve Denetim
           </h1>
-          <p className="text-xs sm:text-sm text-[--text-muted] mt-1">
+          <p className="text-xs sm:text-sm text-[var(--text-muted)] mt-1">
             Şeffaflık, dengeli iş yükü yönetimi ve dönemsel personel performans takibi.
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2.5">
           <Button
             onClick={() => router.push("/dashboard/personel-denetim/gun-sonu")}
-            className="gap-2 bg-[var(--muted-bg)] hover:bg-[var(--muted-bg)] text-[var(--text-2)] border border-[--line] rounded-full font-medium text-xs h-9"
+            className="gap-2 bg-[var(--muted-bg)] hover:bg-[var(--muted-bg)] text-[var(--text-2)] border border-[var(--line)] rounded-full font-medium text-xs h-9"
             size="sm"
           >
-            <ClipboardCheck className="h-3.5 w-3.5 text-[--brand]" />
+            <ClipboardCheck className="h-3.5 w-3.5 text-[var(--brand)]" />
             Gün Sonu Raporu
           </Button>
           {isManager && (
             <Button
               onClick={() => router.push("/dashboard/personel-denetim/musteri-talepleri")}
-              className="gap-2 bg-gradient-to-r from-[--brand] to-[--blue] text-[--text] hover:from-[--brand-hover] hover:to-[--brand] text-[var(--text)] font-semibold rounded-full text-xs h-9 shadow-sm"
+              className="gap-2 bg-gradient-to-r from-[var(--brand)] to-[var(--blue)] text-white hover:from-[var(--brand-hover)] hover:to-[var(--brand)] font-semibold rounded-full text-xs h-9 shadow-sm"
               size="sm"
             >
               <MessageCircle className="h-3.5 w-3.5" />
@@ -518,7 +518,7 @@ export default function PersonelDenetimPage() {
               if (isHr) fetchHrDashboard()
               toast.success("Veriler güncellendi.")
             }}
-            className="gap-1.5 border-[--line] bg-[var(--muted-bg)] hover:bg-[var(--muted-bg)] text-[var(--text-2)] rounded-full text-xs h-9"
+            className="gap-1.5 border-[var(--line)] bg-[var(--muted-bg)] hover:bg-[var(--muted-bg)] text-[var(--text-2)] rounded-full text-xs h-9"
           >
             <RefreshCw className="h-3.5 w-3.5" />
             Yenile
@@ -527,22 +527,22 @@ export default function PersonelDenetimPage() {
       </div>
 
       {loading ? (
-        <div className="flex-1 flex flex-col items-center justify-center space-y-2 py-20 bg-white/80 backdrop-blur-xl border border-[--line] rounded-[20px]">
-          <Clock className="h-8 w-8 text-[--brand] animate-spin" />
-          <p className="text-[--text-muted] text-xs font-medium">Veriler yükleniyor...</p>
+        <div className="flex-1 flex flex-col items-center justify-center space-y-2 py-20 bg-white/80 backdrop-blur-xl border border-[var(--line)] rounded-[20px]">
+          <Clock className="h-8 w-8 text-[var(--brand)] animate-spin" />
+          <p className="text-[var(--text-muted)] text-xs font-medium">Veriler yükleniyor...</p>
         </div>
       ) : (
         <Tabs defaultValue="my-task" value={activeTab} onValueChange={setActiveTab} className="flex-1 flex flex-col space-y-6">
-          <TabsList className="grid grid-cols-2 md:grid-cols-4 max-w-2xl bg-white/80 backdrop-blur-xl border border-[--line] p-1.5 rounded-[20px] h-auto">
-            <TabsTrigger value="my-task" className="rounded-xl text-xs sm:text-sm font-medium text-[--text-muted] hover:text-[--text] transition data-[state=active]:bg-[var(--muted-bg)] data-[state=active]:text-[--text]">Aktif Görevim</TabsTrigger>
+          <TabsList className="grid grid-cols-2 md:grid-cols-4 max-w-2xl bg-white/80 backdrop-blur-xl border border-[var(--line)] p-1.5 rounded-[20px] h-auto">
+            <TabsTrigger value="my-task" className="rounded-xl text-xs sm:text-sm font-medium text-[var(--text-muted)] hover:text-[var(--text)] transition data-[state=active]:bg-[var(--muted-bg)] data-[state=active]:text-[var(--text)]">Aktif Görevim</TabsTrigger>
             {isManager && (
-              <TabsTrigger value="team-live" className="rounded-xl text-xs sm:text-sm font-medium text-[--text-muted] hover:text-[--text] transition data-[state=active]:bg-[var(--muted-bg)] data-[state=active]:text-[--text]">Canlı Ekip Panosu</TabsTrigger>
+              <TabsTrigger value="team-live" className="rounded-xl text-xs sm:text-sm font-medium text-[var(--text-muted)] hover:text-[var(--text)] transition data-[state=active]:bg-[var(--muted-bg)] data-[state=active]:text-[var(--text)]">Canlı Ekip Panosu</TabsTrigger>
             )}
             {isManager && (
-              <TabsTrigger value="mgmt" className="rounded-xl text-xs sm:text-sm font-medium text-[--text-muted] hover:text-[--text] transition data-[state=active]:bg-[var(--muted-bg)] data-[state=active]:text-[--text]">Yönetim Paneli</TabsTrigger>
+              <TabsTrigger value="mgmt" className="rounded-xl text-xs sm:text-sm font-medium text-[var(--text-muted)] hover:text-[var(--text)] transition data-[state=active]:bg-[var(--muted-bg)] data-[state=active]:text-[var(--text)]">Yönetim Paneli</TabsTrigger>
             )}
             {isHr && (
-              <TabsTrigger value="hr" className="rounded-xl text-xs sm:text-sm font-medium text-[--text-muted] hover:text-[--text] transition data-[state=active]:bg-[var(--muted-bg)] data-[state=active]:text-[--text]">İK / Performans</TabsTrigger>
+              <TabsTrigger value="hr" className="rounded-xl text-xs sm:text-sm font-medium text-[var(--text-muted)] hover:text-[var(--text)] transition data-[state=active]:bg-[var(--muted-bg)] data-[state=active]:text-[var(--text)]">İK / Performans</TabsTrigger>
             )}
           </TabsList>
 
@@ -553,13 +553,13 @@ export default function PersonelDenetimPage() {
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
               
               {/* Sol Taraf: Aktif Görev Paneli */}
-              <Card className="lg:col-span-2 border-[--line] bg-white/80 backdrop-blur-xl rounded-[20px] overflow-hidden shadow-xl text-[--text]">
-                <CardHeader className="bg-[var(--bg)] border-b border-[--line]">
-                  <CardTitle className="text-base font-semibold flex items-center gap-2 text-[--text]">
-                    <Clock className="h-4 w-4 text-[--brand] animate-pulse" />
+              <Card className="lg:col-span-2 border-[var(--line)] bg-white/80 backdrop-blur-xl rounded-[20px] overflow-hidden shadow-xl text-[var(--text)]">
+                <CardHeader className="bg-[var(--bg)] border-b border-[var(--line)]">
+                  <CardTitle className="text-base font-semibold flex items-center gap-2 text-[var(--text)]">
+                    <Clock className="h-4 w-4 text-[var(--brand)] animate-pulse" />
                     Şu An Çalıştığım Görev
                   </CardTitle>
-                  <CardDescription className="text-xs text-[--text-muted]">
+                  <CardDescription className="text-xs text-[var(--text-muted)]">
                     Gerçek zamanlı iş bildirim ve zaman takip aracı.
                   </CardDescription>
                 </CardHeader>
@@ -568,18 +568,18 @@ export default function PersonelDenetimPage() {
                     <div className="space-y-6">
                       <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
                         <div className="space-y-2">
-                          <span className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium border ${ activeTask.priority === "URGENT" ? "bg-[var(--bad-soft)] text-[var(--bad)] border-[var(--bad-line)]" : activeTask.priority === "HIGH" ? "bg-[var(--warn-soft)] text-[var(--warn)] border-[var(--warn-line)]" : activeTask.priority === "MEDIUM" ? "bg-[--brand]/10 text-[--brand] border border-[--brand-line]" : "bg-[var(--muted-bg)] text-[--text-muted] border border-[--line]" }`}>
+                          <span className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium border ${ activeTask.priority === "URGENT" ? "bg-[var(--bad-soft)] text-[var(--bad)] border-[var(--bad-line)]" : activeTask.priority === "HIGH" ? "bg-[var(--warn-soft)] text-[var(--warn)] border-[var(--warn-line)]" : activeTask.priority === "MEDIUM" ? "bg-[var(--brand)]/10 text-[var(--brand)] border border-[var(--brand-line)]" : "bg-[var(--muted-bg)] text-[var(--text-muted)] border border-[var(--line)]" }`}>
                             {activeTask.priority === "URGENT" ? "Acil" : 
                              activeTask.priority === "HIGH" ? "Yüksek" : 
                              activeTask.priority === "MEDIUM" ? "Orta" : "Düşük"} Öncelik
                           </span>
-                          <h3 className="text-xl font-semibold text-[--text] leading-tight">
+                          <h3 className="text-xl font-semibold text-[var(--text)] leading-tight">
                             {activeTask.title}
                           </h3>
-                          <p className="text-[--text-muted] text-xs max-w-xl leading-relaxed">
+                          <p className="text-[var(--text-muted)] text-xs max-w-xl leading-relaxed">
                             {activeTask.description || "Açıklama girilmemiş."}
                           </p>
-                          <div className="mt-3 flex flex-wrap items-center gap-4 text-xs text-[--text-muted]">
+                          <div className="mt-3 flex flex-wrap items-center gap-4 text-xs text-[var(--text-muted)]">
                             <span>Atayan: <strong className="text-[var(--text-2)] font-medium">{activeTask.assigner?.fullName}</strong></span>
                             {activeTask.dueDate && (
                               <span>Bitiş Tarihi: <strong className="text-[var(--bad)] font-mono">{new Date(activeTask.dueDate).toLocaleDateString("tr-TR")}</strong></span>
@@ -588,7 +588,7 @@ export default function PersonelDenetimPage() {
                         </div>
                         
                         {/* Timer Göstergesi - Zümrüt Radyal Gauge */}
-                        <div className="relative flex flex-col items-center justify-center p-4 rounded-[20px] bg-[var(--bg)] border border-[--line] shadow-inner min-w-[160px] shrink-0">
+                        <div className="relative flex flex-col items-center justify-center p-4 rounded-[20px] bg-[var(--bg)] border border-[var(--line)] shadow-inner min-w-[160px] shrink-0">
                           <div className="relative w-28 h-28 flex items-center justify-center">
                             <svg className="absolute inset-0 w-full h-full -rotate-90">
                               <circle
@@ -603,7 +603,7 @@ export default function PersonelDenetimPage() {
                                 cx="56"
                                 cy="56"
                                 r="48"
-                                className="stroke-[--brand]"
+                                className="stroke-[var(--brand)]"
                                 strokeWidth="4"
                                 fill="transparent"
                                 strokeDasharray={301.6}
@@ -616,8 +616,8 @@ export default function PersonelDenetimPage() {
                               />
                             </svg>
                             <div className="flex flex-col items-center z-10 text-center">
-                              <span className="text-[10px] font-medium text-[--text-muted] uppercase tracking-wider">Aktif Süre</span>
-                              <span className="text-xl font-mono font-bold text-[--brand] mt-0.5">
+                              <span className="text-[10px] font-medium text-[var(--text-muted)] uppercase tracking-wider">Aktif Süre</span>
+                              <span className="text-xl font-mono font-bold text-[var(--brand)] mt-0.5">
                                 {formatTime(timerSeconds)}
                               </span>
                             </div>
@@ -626,18 +626,18 @@ export default function PersonelDenetimPage() {
                       </div>
 
                       {/* Kontroller */}
-                      <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-[--line]">
+                      <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-[var(--line)]">
                         <Button 
                           variant="outline"
                           onClick={handlePauseTask}
-                          className="gap-2 border-[--line] bg-[var(--muted-bg)] hover:bg-[var(--muted-bg)] text-[var(--text-2)] rounded-full text-xs"
+                          className="gap-2 border-[var(--line)] bg-[var(--muted-bg)] hover:bg-[var(--muted-bg)] text-[var(--text-2)] rounded-full text-xs"
                         >
                           <Pause className="h-3.5 w-3.5" />
                           Çalışmayı Duraklat
                         </Button>
                         <Button 
                           onClick={() => setIsCompleteDialogOpen(true)}
-                          className="gap-2 bg-gradient-to-r from-[--brand] to-[--blue] text-[--text] hover:from-[--brand-hover] hover:to-[--brand] text-[var(--text)] font-semibold rounded-full text-xs shadow-sm"
+                          className="gap-2 bg-gradient-to-r from-[var(--brand)] to-[var(--blue)] text-white hover:from-[var(--brand-hover)] hover:to-[var(--brand)] font-semibold rounded-full text-xs shadow-sm"
                         >
                           <CheckCircle2 className="h-3.5 w-3.5" />
                           Görevi Tamamla
@@ -646,12 +646,12 @@ export default function PersonelDenetimPage() {
                     </div>
                   ) : (
                     <div className="text-center py-10 space-y-3">
-                      <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--muted-bg)] border border-[--line]">
-                        <AlertTriangle className="h-5 w-5 text-[--text-muted]" />
+                      <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--muted-bg)] border border-[var(--line)]">
+                        <AlertTriangle className="h-5 w-5 text-[var(--text-muted)]" />
                       </div>
                       <div>
-                        <h4 className="text-base font-semibold text-[--text]">Şu An Boştasınız</h4>
-                        <p className="text-[--text-muted] text-xs max-w-sm mx-auto mt-1">
+                        <h4 className="text-base font-semibold text-[var(--text)]">Şu An Boştasınız</h4>
+                        <p className="text-[var(--text-muted)] text-xs max-w-sm mx-auto mt-1">
                           Aktif olarak çalıştığınız herhangi bir görev bulunmuyor. Lütfen yan taraftaki listeden bir göreve başlayın.
                         </p>
                       </div>
@@ -661,7 +661,7 @@ export default function PersonelDenetimPage() {
               </Card>
 
               {/* Sağ Taraf: Görev Listesi ve Başlatıcı */}
-              <Card className="border-[--line] bg-white/80 backdrop-blur-xl rounded-[20px] shadow-xl text-[--text]">
+              <Card className="border-[var(--line)] bg-white/80 backdrop-blur-xl rounded-[20px] shadow-xl text-[var(--text)]">
                 <CardHeader>
                   <CardTitle className="text-lg">Atanmış Görevlerim</CardTitle>
                   <CardDescription>Üzerinizde bulunan bekleyen görevler.</CardDescription>
@@ -673,7 +673,7 @@ export default function PersonelDenetimPage() {
                         <div 
                           key={t.id} 
                           onClick={() => setSelectedTaskId(t.id)}
-                          className={`p-3 rounded-lg border text-left cursor-pointer transition-all ${ selectedTaskId === t.id ? "border-blue-500 bg-blue-50/40 " : "border-slate-100 (--line)] hover:border-slate-300 :border-[var(--line)]" }`}
+                          className={`p-3 rounded-lg border text-left cursor-pointer transition-all ${ selectedTaskId === t.id ? "border-blue-500 bg-blue-50/40 " : "border-slate-100 hover:border-slate-300" }`}
                         >
                           <div className="flex items-center justify-between">
                             <span className="text-xs font-semibold text-[var(--text-muted)]">{t.priority}</span>
@@ -693,7 +693,7 @@ export default function PersonelDenetimPage() {
                     <Button 
                       disabled={!selectedTaskId}
                       onClick={() => handleStartTask(selectedTaskId)}
-                      className="w-full gap-2 bg-blue-600 hover:bg-blue-700 text-[--text]"
+                      className="w-full gap-2 bg-blue-600 hover:bg-blue-700 text-white"
                     >
                       <Play className="h-4 w-4" />
                       Seçilen Göreve Başla
@@ -720,7 +720,7 @@ export default function PersonelDenetimPage() {
                     />
                     <div className="flex items-center justify-end gap-2 pt-2 border-t">
                       <Button variant="outline" size="sm" onClick={() => setIsCompleteDialogOpen(false)}>Vazgeç</Button>
-                      <Button size="sm" onClick={handleCompleteTask} className="bg-[--brand] hover:bg-[--brand-hover] text-[--text]">Gönder & Tamamla</Button>
+                      <Button size="sm" onClick={handleCompleteTask} className="bg-[var(--brand)] hover:bg-[var(--brand-hover)] text-white">Gönder & Tamamla</Button>
                     </div>
                   </CardContent>
                 </Card>
@@ -736,7 +736,7 @@ export default function PersonelDenetimPage() {
               
               {/* Daily mini statistics */}
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <Card className="border-slate-100 (--line)] bg-white shadow-xs">
+                <Card className="border-slate-100 bg-white shadow-xs">
                   <CardContent className="p-4 flex items-center gap-3">
                     <div className="h-10 w-10 rounded-lg bg-blue-100 flex items-center justify-center text-blue-600">
                       <Play className="h-5 w-5" />
@@ -747,9 +747,9 @@ export default function PersonelDenetimPage() {
                     </div>
                   </CardContent>
                 </Card>
-                <Card className="border-slate-100 (--line)] bg-white shadow-xs">
+                <Card className="border-slate-100 bg-white shadow-xs">
                   <CardContent className="p-4 flex items-center gap-3">
-                    <div className="h-10 w-10 rounded-lg bg-[--brand-soft] flex items-center justify-center text-[--brand] ]">
+                    <div className="h-10 w-10 rounded-lg bg-[var(--brand-soft)] flex items-center justify-center text-[var(--brand)]">
                       <CheckCircle2 className="h-5 w-5" />
                     </div>
                     <div>
@@ -758,7 +758,7 @@ export default function PersonelDenetimPage() {
                     </div>
                   </CardContent>
                 </Card>
-                <Card className="border-slate-100 (--line)] bg-white shadow-xs">
+                <Card className="border-slate-100 bg-white shadow-xs">
                   <CardContent className="p-4 flex items-center gap-3">
                     <div className="h-10 w-10 rounded-lg bg-red-100 flex items-center justify-center text-red-600">
                       <AlertTriangle className="h-5 w-5" />
@@ -792,7 +792,7 @@ export default function PersonelDenetimPage() {
               {/* Team list */}
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {teamList.map(member => (
-                  <Card key={member.id} className="border-slate-200 (--line)] hover:shadow-md transition-all">
+                  <Card key={member.id} className="border-slate-200 hover:shadow-md transition-all">
                     <CardHeader className="flex flex-row items-center gap-3 pb-3 border-b">
                       {member.avatarUrl ? (
                         <img src={member.avatarUrl} alt="avatar" className="h-10 w-10 rounded-full object-cover border" />
@@ -809,12 +809,12 @@ export default function PersonelDenetimPage() {
                     <CardContent className="pt-4 space-y-4">
                       
                       {/* Active task info */}
-                      <div className="bg-slate-50 (--muted-bg)] p-3 rounded-lg border border-slate-100 (--line)]">
+                      <div className="bg-slate-50 p-3 rounded-lg border border-slate-100">
                         <span className="text-[10px] uppercase font-bold text-[var(--text-muted)] tracking-wider">Şu An Çalıştığı Görev</span>
                         {member.activeTask ? (
                           <div className="mt-1 flex items-start justify-between gap-2">
                             <div>
-                              <h4 className="font-semibold text-xs text-slate-900 (--text)] leading-snug">{member.activeTask.title}</h4>
+                              <h4 className="font-semibold text-xs text-slate-900 leading-snug">{member.activeTask.title}</h4>
                               <span className="text-[10px] text-blue-600 font-mono mt-1 inline-block">
                                 Aktif: {formatTime(Math.floor((Date.now() - new Date(member.activeTask.startedAt).getTime()) / 1000))}
                               </span>
@@ -841,13 +841,13 @@ export default function PersonelDenetimPage() {
                       <div>
                         <span className="text-[10px] uppercase font-bold text-[var(--text-muted)] tracking-wider">İş Yükü Durumu</span>
                         <div className="grid grid-cols-4 gap-1 mt-1 text-center text-xs">
-                          <div className="bg-slate-100/50 (--muted-bg)] p-1.5 rounded-md">
+                          <div className="bg-slate-100/50 p-1.5 rounded-md">
                             <span className="text-[var(--text-muted)] font-bold block">{member.workload.todo}</span>
                             <span className="text-[9px] text-[var(--text-muted)]">Todo</span>
                           </div>
                           <div className="bg-blue-50/50 p-1.5 rounded-md">
                             <span className="text-blue-600 font-bold block">{member.workload.inProgress}</span>
-                            <span className="text-[9px] text-blue-400">Prog</span>
+                            <span className="text-[9px] text-[var(--brand)]">Prog</span>
                           </div>
                           <div className="bg-amber-50/50 p-1.5 rounded-md">
                             <span className="text-amber-600 font-bold block">{member.workload.review}</span>
@@ -895,7 +895,7 @@ export default function PersonelDenetimPage() {
                       </div>
                       <div className="flex items-center justify-end gap-2 pt-2 border-t">
                         <Button variant="outline" size="sm" onClick={() => setIsReassignDialogOpen(false)}>Vazgeç</Button>
-                        <Button size="sm" onClick={handleReassignTask} disabled={!reassignTargetUserId} className="bg-blue-600 hover:bg-blue-700 text-[--text]">Devret & Kaydet</Button>
+                        <Button size="sm" onClick={handleReassignTask} disabled={!reassignTargetUserId} className="bg-blue-600 hover:bg-blue-700 text-white">Devret & Kaydet</Button>
                       </div>
                     </CardContent>
                   </Card>
@@ -922,7 +922,7 @@ export default function PersonelDenetimPage() {
                 <Card className="border-slate-100 bg-white shadow-xs hover:shadow-md transition-shadow">
                   <CardContent className="p-5">
                     <span className="text-xs text-[var(--text-muted)] font-bold block">Görev Başarı/Tamamlama Oranı</span>
-                    <strong className="text-3xl font-extrabold text-[--brand] mt-1 block">%{mgmtSummary.completionRate}</strong>
+                    <strong className="text-3xl font-extrabold text-[var(--brand)] mt-1 block">%{mgmtSummary.completionRate}</strong>
                   </CardContent>
                 </Card>
                 <Card className="border-slate-100 bg-white shadow-xs hover:shadow-md transition-shadow">
@@ -940,7 +940,7 @@ export default function PersonelDenetimPage() {
               </div>
 
               {/* Quick Search Widget */}
-              <Card className="border-slate-200 (--line)] shadow-xs">
+              <Card className="border-slate-200 shadow-xs">
                 <CardHeader className="pb-3">
                   <CardTitle className="text-lg">Anlık Personel Sorgu Widget'ı</CardTitle>
                   <CardDescription>İstediğiniz personelin ismini aratarak şu an ne yaptığını ve bugünkü tamamlama özetini tek bakışta görün.</CardDescription>
@@ -956,11 +956,11 @@ export default function PersonelDenetimPage() {
                         className="pl-9"
                       />
                     </div>
-                    <Button onClick={fetchMgmtDashboard} className="bg-blue-600 hover:bg-blue-700 text-[--text]">Sorgula</Button>
+                    <Button onClick={fetchMgmtDashboard} className="bg-blue-600 hover:bg-blue-700 text-white">Sorgula</Button>
                   </div>
 
                   {searchResult ? (
-                    <div className="p-4 rounded-xl border border-blue-100 bg-blue-50/20 (--muted-bg)] (--line)] space-y-3">
+                    <div className="p-4 rounded-xl border border-blue-100 bg-blue-50/20 space-y-3">
                       <div className="flex items-center gap-3">
                         {searchResult.user.avatarUrl ? (
                           <img src={searchResult.user.avatarUrl} alt="avatar" className="h-10 w-10 rounded-full border object-cover" />
@@ -970,26 +970,26 @@ export default function PersonelDenetimPage() {
                           </div>
                         )}
                         <div>
-                          <h4 className="font-bold text-sm text-slate-900 ]">{searchResult.user.fullName}</h4>
+                          <h4 className="font-bold text-sm text-slate-900">{searchResult.user.fullName}</h4>
                           <span className="text-xs text-[var(--text-muted)]">{searchResult.user.position || "Ekip Üyesi"} | {searchResult.user.department || "Genel"}</span>
                         </div>
                       </div>
                       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs pt-2 border-t">
                         <div>
                           <span className="text-[var(--text-muted)] block">Şu Anki Görevi:</span>
-                          <strong className="text-slate-800 (--text-2)]">
+                          <strong className="text-slate-800">
                             {searchResult.activeTask ? searchResult.activeTask.title : "Boşta / Çalışmıyor"}
                           </strong>
                         </div>
                         <div>
                           <span className="text-[var(--text-muted)] block">Göreve Başlama Zamanı:</span>
-                          <strong className="text-slate-800 (--text-2)]">
+                          <strong className="text-slate-800">
                             {searchResult.activeTask ? new Date(searchResult.activeTask.startedAt).toLocaleTimeString("tr-TR") : "-"}
                           </strong>
                         </div>
                         <div>
                           <span className="text-[var(--text-muted)] block">Açık Görev Sayısı / Son Tamamlanan:</span>
-                          <strong className="text-slate-800 (--text-2)]">{searchResult.totalOpenTasks} açık / {searchResult.weeklyCompletions} biten</strong>
+                          <strong className="text-slate-800">{searchResult.totalOpenTasks} açık / {searchResult.weeklyCompletions} biten</strong>
                         </div>
                       </div>
                     </div>
@@ -1003,28 +1003,31 @@ export default function PersonelDenetimPage() {
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
                 
                 {/* Trend Chart (LineChart) */}
-                <Card className="lg:col-span-2 border-[--line] bg-white/80 backdrop-blur-xl rounded-[20px] shadow-xl text-[--text]">
+                <Card className="lg:col-span-2 border-[var(--line)] bg-white/80 backdrop-blur-xl rounded-[20px] shadow-xl text-[var(--text)]">
                   <CardHeader>
-                    <CardTitle className="text-base font-semibold flex items-center gap-2 text-[--text]">
-                      <TrendingUp className="h-4 w-4 text-[--brand]" />
+                    <CardTitle className="text-base font-semibold flex items-center gap-2 text-[var(--text)]">
+                      <TrendingUp className="h-4 w-4 text-[var(--brand)]" />
                       Departman Bazlı Tamamlanan Görev Trendleri
                     </CardTitle>
-                    <CardDescription className="text-xs text-[--text-muted]">Zaman içerisindeki günlük tamamlanan görev dağılımı.</CardDescription>
+                    <CardDescription className="text-xs text-[var(--text-muted)]">Zaman içerisindeki günlük tamamlanan görev dağılımı.</CardDescription>
                   </CardHeader>
                   <CardContent className="h-80">
                     <ResponsiveContainer width="100%" height="100%">
                       <LineChart data={trendData} margin={{ top: 10, right: 30, left: 0, bottom: 0 }}>
-                        <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" />
-                        <XAxis dataKey="date" stroke="#71717a" fontSize={11} />
-                        <YAxis stroke="#71717a" fontSize={11} />
+                        <CartesianGrid strokeDasharray="3 3" stroke="#E3E8F0" vertical={false} />
+                        <XAxis dataKey="date" stroke="#5B6B82" fontSize={11} />
+                        <YAxis stroke="#5B6B82" fontSize={11} />
                         <ChartTooltip 
                           contentStyle={{
-                            backgroundColor: "rgba(255,255,255,0.95)",
-                            borderColor: "rgba(255,255,255,0.1)",
+                            backgroundColor: "#FFFFFF",
+                            borderColor: "#E3E8F0",
                             borderRadius: "12px",
-                            color: "#fff",
-                            fontSize: "12px"
+                            color: "#0B1B33",
+                            fontSize: "12px",
+                            boxShadow: "0 8px 24px -12px rgba(11, 27, 51, 0.14)",
                           }}
+                          itemStyle={{ color: "#0B1B33" }}
+                          labelStyle={{ color: "#5B6B82", fontWeight: 600 }}
                         />
                         <Legend wrapperStyle={{ fontSize: "12px", paddingTop: "8px" }} />
                         {trendData.length > 0 && Object.keys(trendData[0]).filter(k => k !== "date").map((dept, idx) => {
@@ -1051,20 +1054,20 @@ export default function PersonelDenetimPage() {
                 </Card>
 
                 {/* Department Averages (Threshold Alerts) */}
-                <Card className="border-slate-200 (--line)]">
+                <Card className="border-slate-200">
                   <CardHeader>
                     <CardTitle className="text-lg">Departman Performans Eşikleri</CardTitle>
                     <CardDescription>Eşik değerlerine göre genel performans alarmları.</CardDescription>
                   </CardHeader>
                   <CardContent className="space-y-4">
                     {deptMetrics.map(dm => (
-                      <div key={dm.name} className="flex justify-between items-center p-3 rounded-lg border border-slate-100 bg-slate-50/50 (--line)]">
+                      <div key={dm.name} className="flex justify-between items-center p-3 rounded-lg border border-slate-100 bg-slate-50/50">
                         <div>
                           <strong className="text-sm block">{dm.name}</strong>
                           <span className="text-[10px] text-[var(--text-muted)]">Toplam: {dm.totalTasks} | Geciken: {dm.overdueCount}</span>
                         </div>
                         <div className="text-right">
-                          <strong className={`text-sm block ${dm.completionRate < 60 ? "text-red-500" : "text-[--brand]"}`}>
+                          <strong className={`text-sm block ${dm.completionRate < 60 ? "text-red-500" : "text-[var(--brand)]"}`}>
                             %{dm.completionRate} Başarı
                           </strong>
                           {dm.completionRate < 60 && (
@@ -1080,7 +1083,7 @@ export default function PersonelDenetimPage() {
               </div>
 
               {/* Warning List */}
-              <Card className="border-slate-200 (--line)]">
+              <Card className="border-slate-200">
                 <CardHeader>
                   <CardTitle className="text-lg">Kritik Uyarılar ve Takip Alarmları</CardTitle>
                   <CardDescription>Zaman aşımı, gecikme ve boşta durma bildirimleri listesi.</CardDescription>
@@ -1099,13 +1102,13 @@ export default function PersonelDenetimPage() {
                       </thead>
                       <tbody>
                         {warnings.map((w, idx) => (
-                          <tr key={idx} className="border-b hover:bg-slate-50/50 :bg-[var(--muted-bg)]">
+                          <tr key={idx} className="border-b hover:bg-slate-50/50">
                             <td className="py-3">
-                              <span className={`inline-flex items-center rounded-md px-2 py-0.5 text-[10px] font-semibold ${ w.type === "overdue" ? "bg-red-100 text-red-800 " : w.type === "long_active" ? "bg-amber-100 text-amber-800 " : "bg-slate-100 text-slate-800 (--muted-bg)]" }`}>
+                              <span className={`inline-flex items-center rounded-md px-2 py-0.5 text-[10px] font-semibold ${ w.type === "overdue" ? "bg-red-100 text-red-800 " : w.type === "long_active" ? "bg-amber-100 text-amber-800 " : "bg-slate-100 text-slate-800" }`}>
                                 {w.type === "overdue" ? "Gecikme" : w.type === "long_active" ? "Zaman Aşımı" : "Boşta"}
                               </span>
                             </td>
-                            <td className="py-3 text-slate-900 (--text)]">{w.message}</td>
+                            <td className="py-3 text-slate-900">{w.message}</td>
                             <td className="py-3 font-semibold">{w.assignee}</td>
                             <td className="py-3 text-[var(--text-muted)]">{w.department}</td>
                             <td className="py-3 text-[var(--text-muted)] font-mono">
@@ -1147,11 +1150,11 @@ export default function PersonelDenetimPage() {
                   </Select>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Button onClick={exportToExcel} className="gap-2 bg-[--brand] hover:bg-[--brand-hover] text-[--text]">
+                  <Button onClick={exportToExcel} className="gap-2 bg-[var(--brand)] hover:bg-[var(--brand-hover)] text-white">
                     <FileSpreadsheet className="h-4 w-4" />
                     Excel Aktar
                   </Button>
-                  <Button onClick={exportToPdf} className="gap-2 bg-red-600 hover:bg-red-700 text-[--text]">
+                  <Button onClick={exportToPdf} className="gap-2 bg-red-600 hover:bg-red-700 text-white">
                     <FileText className="h-4 w-4" />
                     PDF Aktar
                   </Button>
@@ -1159,7 +1162,7 @@ export default function PersonelDenetimPage() {
               </div>
 
               {/* Performance List */}
-              <Card className="border-slate-200 (--line)]">
+              <Card className="border-slate-200">
                 <CardHeader>
                   <CardTitle className="text-lg">Personel Dönemsel Performans Değerlendirmeleri</CardTitle>
                   <CardDescription>Bireysel performans metrikleri (Sıralama / Lig Tablosu barındırmayan, hedef bazlı sunum).</CardDescription>
@@ -1179,18 +1182,18 @@ export default function PersonelDenetimPage() {
                     </thead>
                     <tbody>
                       {hrReports.map(rep => (
-                        <tr key={rep.id} className="border-b hover:bg-slate-50/50 :bg-[var(--muted-bg)]">
-                          <td className="py-3 font-semibold text-slate-900 (--text)]">{rep.fullName}</td>
+                        <tr key={rep.id} className="border-b hover:bg-slate-50/50">
+                          <td className="py-3 font-semibold text-slate-900">{rep.fullName}</td>
                           <td className="py-3 text-[var(--text-muted)]">{rep.department || "Genel"}</td>
                           <td className="py-3 text-[var(--text-muted)]">{rep.position || "Belirtilmemiş"}</td>
                           <td className="py-3 text-center text-blue-600 font-bold">{rep.completedCount}</td>
                           <td className="py-3 text-center">{rep.avgHours} Saat</td>
-                          <td className="py-3 text-center font-semibold text-[--brand]">% {rep.onTimeRate}</td>
+                          <td className="py-3 text-center font-semibold text-[var(--brand)]">% {rep.onTimeRate}</td>
                           <td className="py-3 text-center">
                             <div className="flex items-center justify-center gap-2">
                               <span>% {rep.completionRate}</span>
-                              <div className="w-12 bg-slate-100 (--muted-bg)] rounded-full h-1.5 overflow-hidden">
-                                <div className="bg-[--brand] h-1.5 rounded-full" style={{ width: `${rep.completionRate}%` }}></div>
+                              <div className="w-12 bg-slate-100 rounded-full h-1.5 overflow-hidden">
+                                <div className="bg-[var(--brand)] h-1.5 rounded-full" style={{ width: `${rep.completionRate}%` }}></div>
                               </div>
                             </div>
                           </td>
@@ -1202,7 +1205,7 @@ export default function PersonelDenetimPage() {
               </Card>
 
               {/* Department Peer Averages */}
-              <Card className="border-slate-200 (--line)]">
+              <Card className="border-slate-200">
                 <CardHeader>
                   <CardTitle className="text-lg">Departman Akran Karşılaştırmalı Analizi</CardTitle>
                   <CardDescription>Departman genel ortalamaları üzerinden personellerin durumlarını değerlendirebileceğiniz isim ifşa etmeyen akran verileri.</CardDescription>
@@ -1230,7 +1233,7 @@ export default function PersonelDenetimPage() {
               </Card>
 
               {/* Ham veri denetimi logları (Audit Trail) */}
-              <Card className="border-slate-200 (--line)]">
+              <Card className="border-slate-200">
                 <CardHeader>
                   <CardTitle className="text-lg">Personel Görev ve Durum Denetim Logu (Audit Log)</CardTitle>
                   <CardDescription>Belirli bir döneme ait tüm görev başlatma, duraklatma ve tamamlama ham logları.</CardDescription>
@@ -1249,13 +1252,13 @@ export default function PersonelDenetimPage() {
                     </thead>
                     <tbody>
                       {rawLogs.map(log => (
-                        <tr key={log.id} className="border-b hover:bg-slate-50/50 :bg-[var(--muted-bg)]">
+                        <tr key={log.id} className="border-b hover:bg-slate-50/50">
                           <td className="py-3 text-[var(--text-muted)] font-mono">{new Date(log.startedAt).toLocaleString("tr-TR")}</td>
                           <td className="py-3 font-semibold">{log.userFullName}</td>
                           <td className="py-3 text-[var(--text-muted)]">{log.department}</td>
-                          <td className="py-3 text-slate-900 (--text)]">{log.taskTitle}</td>
+                          <td className="py-3 text-slate-900">{log.taskTitle}</td>
                           <td className="py-3">
-                            <span className={`inline-flex items-center rounded-md px-1.5 py-0.5 text-[9px] font-bold ${ log.status === "COMPLETE" ? "bg-[--brand-soft] text-[--brand]" : log.status === "PAUSE" ? "bg-amber-100 text-amber-800 " : "bg-blue-100 text-blue-800 " }`}>
+                            <span className={`inline-flex items-center rounded-md px-1.5 py-0.5 text-[9px] font-bold ${ log.status === "COMPLETE" ? "bg-[var(--brand-soft)] text-[var(--brand)]" : log.status === "PAUSE" ? "bg-amber-100 text-amber-800 " : "bg-blue-100 text-blue-800 " }`}>
                               {log.status === "START" ? "Başlatıldı" : 
                                log.status === "RESUME" ? "Devam Ettirildi" : 
                                log.status === "PAUSE" ? "Duraklatıldı" : "Tamamlandı"}

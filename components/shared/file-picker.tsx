@@ -139,7 +139,7 @@ export function FilePicker({
 
             <div
                 onClick={() => !disabled && fileInputRef.current?.click()}
-                className={`border-2 border-dashed rounded-xl p-6 flex flex-col items-center justify-center transition-all ${disabled ? "cursor-not-allowed opacity-60 border-gray-300 " : "cursor-pointer hover:bg-gray-50 :bg-[var(--muted-bg)] border-[var(--line)]"}`}
+                className={`border-2 border-dashed rounded-xl p-6 flex flex-col items-center justify-center transition-all ${disabled ? "cursor-not-allowed opacity-60 border-gray-300 " : "cursor-pointer hover:bg-gray-50 border-[var(--line)]"}`}
             >
                 <input
                     type="file"
@@ -173,7 +173,7 @@ export function FilePicker({
                         <div key={index} className="flex items-center justify-between p-2.5 bg-[var(--muted-bg)] border border-[var(--line-soft)] rounded-lg group">
                             <div className="flex items-center gap-2 min-w-0">
                                 <span className="material-symbols-outlined text-[var(--text-muted)] text-[20px]">description</span>
-                                <span className="text-xs font-medium text-gray-600 (--text-2)] truncate">
+                                <span className="text-xs font-medium text-gray-600 truncate">
                                     {url.split('/').pop()}
                                 </span>
                             </div>

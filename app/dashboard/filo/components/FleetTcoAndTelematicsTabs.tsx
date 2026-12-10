@@ -33,7 +33,7 @@ export function FleetTcoAndEfficiencyTab({
 
   return (
     <div className="space-y-4">
-      <div className="bg-[white]/90 border border-[--line] rounded-[20px] p-4 flex flex-wrap items-center justify-between gap-3">
+      <div className="bg-white/90 border border-[var(--line)] rounded-[20px] p-4 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2 text-sm font-semibold text-[var(--text)]">
           <BarChart3 className="w-4 h-4 text-[#1267E6]" />
           Araç Bazlı TCO (km Başı Maliyet), Sürüş Verimliliği &amp; Tahmini CO₂
@@ -61,7 +61,7 @@ export function FleetTcoAndEfficiencyTab({
                 setMonthInput('');
                 onMonthChange('');
               }}
-              className="px-3 py-1.5 rounded-full bg-[--muted-bg] text-xs text-[var(--text-2)] cursor-pointer"
+              className="px-3 py-1.5 rounded-full bg-[var(--muted-bg)] text-xs text-[var(--text-2)] cursor-pointer"
             >
               Tüm Dönemler
             </button>
@@ -70,29 +70,29 @@ export function FleetTcoAndEfficiencyTab({
       </div>
 
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-        <div className="bg-[white]/90 border border-[--line] rounded-[20px] p-4">
+        <div className="bg-white/90 border border-[var(--line)] rounded-[20px] p-4">
           <div className="text-[11px] text-[var(--text-muted)]">Toplam Filo Maliyeti</div>
           <div className="text-xl font-bold font-mono text-[var(--text)] mt-1">₺{Number(summary.totalFleetCostTry || 0).toLocaleString('tr-TR')}</div>
         </div>
-        <div className="bg-[white]/90 border border-[--line] rounded-[20px] p-4">
+        <div className="bg-white/90 border border-[var(--line)] rounded-[20px] p-4">
           <div className="text-[11px] text-[var(--text-muted)]">Ortalama Km Başı Maliyet</div>
           <div className="text-xl font-bold font-mono text-[#1267E6] mt-1">₺{Number(summary.avgCostPerKmTry || 0).toLocaleString('tr-TR')} / km</div>
         </div>
-        <div className="bg-[white]/90 border border-[--line] rounded-[20px] p-4">
+        <div className="bg-white/90 border border-[var(--line)] rounded-[20px] p-4">
           <div className="text-[11px] text-[var(--text-muted)]">Toplam Mesafe</div>
-          <div className="text-xl font-bold font-mono text-sky-300 mt-1">{Number(summary.totalFleetDistanceKm || 0).toLocaleString('tr-TR')} km</div>
+          <div className="text-xl font-bold font-mono text-[var(--brand)] mt-1">{Number(summary.totalFleetDistanceKm || 0).toLocaleString('tr-TR')} km</div>
         </div>
-        <div className="bg-[white]/90 border border-[--line] rounded-[20px] p-4">
+        <div className="bg-white/90 border border-[var(--line)] rounded-[20px] p-4">
           <div className="text-[11px] text-[var(--text-muted)]">Tahmini CO₂ Emisyonu *</div>
           <div className="text-xl font-bold font-mono text-[var(--warn)] mt-1">{Number(summary.totalEstimatedCo2Kg || 0).toLocaleString('tr-TR')} kg CO₂e</div>
         </div>
       </div>
 
-      <div className="bg-[white]/90 border border-[--line] rounded-[20px] overflow-hidden">
+      <div className="bg-white/90 border border-[var(--line)] rounded-[20px] overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-xs">
             <thead>
-              <tr className="bg-[--page] border-b border-[--line] text-[11px] uppercase text-[var(--text-muted)]">
+              <tr className="bg-[var(--page)] border-b border-[var(--line)] text-[11px] uppercase text-[var(--text-muted)]">
                 <th className="py-3 px-4">Araç / Şoför</th>
                 <th className="py-3 px-4">Yakıt + Bakım + Kira/Amort.</th>
                 <th className="py-3 px-4">Sürücü + Sigorta + Ceza</th>
@@ -101,7 +101,7 @@ export function FleetTcoAndEfficiencyTab({
                 <th className="py-3 px-4">Tahmini CO₂ *</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/[0.05]">
+            <tbody className="divide-y divide-[var(--line-soft)]">
               {rows.map((r: any) => (
                 <tr key={r.vehicleId}>
                   <td className="py-3 px-4">
@@ -138,7 +138,7 @@ export function FleetTcoAndEfficiencyTab({
       </div>
 
       {/* Yapılandırılabilir CO2 Katsayıları ve Resmî Dipnot */}
-      <div className="bg-[white]/90 border border-[--line] rounded-[20px] p-4 space-y-3">
+      <div className="bg-white/90 border border-[var(--line)] rounded-[20px] p-4 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="text-xs font-semibold text-[var(--text)] flex items-center gap-2">
             <Info className="w-4 h-4 text-[#1267E6]" />
@@ -148,7 +148,7 @@ export function FleetTcoAndEfficiencyTab({
         </div>
         <div className="grid grid-cols-1 md:grid-cols-4 gap-2 text-[11px]">
           {co2Factors.map((f: any) => (
-            <div key={f.id} className="bg-[var(--bg)] border border-[--line] rounded-xl p-2.5">
+            <div key={f.id} className="bg-[var(--bg)] border border-[var(--line)] rounded-xl p-2.5">
               <div className="font-semibold text-[var(--text)]">{f.fuelType} ({f.kgCo2ePerUnit} kg CO₂e/{f.unit})</div>
               <div className="text-[var(--text-muted)]">{f.sourceName} · {f.sourceYear} {f.sourceVersion ? `(${f.sourceVersion})` : ''}</div>
             </div>
@@ -223,12 +223,12 @@ export function FleetTelematicsTab({
 
   return (
     <div className="space-y-4">
-      <div className="bg-[white]/90 border border-[--line] rounded-[20px] p-4 flex flex-wrap items-center justify-between gap-2">
+      <div className="bg-white/90 border border-[var(--line)] rounded-[20px] p-4 flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2 text-sm font-semibold text-[var(--text)]">
           <Webhook className="w-4 h-4 text-[#1267E6]" />
           Telematik Entegrasyonları (Onaylı Sağlayıcı Profilleri)
         </div>
-        <span className={`px-3 py-1 rounded-full text-[11px] font-medium border ${ isDemoMode ? 'bg-[var(--warn-soft)] text-[var(--warn)] border-[var(--warn-line)]' : 'bg-[--brand]/15 text-[#1267E6] border-[--brand-line]' }`}>
+        <span className={`px-3 py-1 rounded-full text-[11px] font-medium border ${ isDemoMode ? 'bg-[var(--warn-soft)] text-[var(--warn)] border-[var(--warn-line)]' : 'bg-[var(--brand)]/15 text-[#1267E6] border-[var(--brand-line)]' }`}>
           {telematics?.telemetryModeLabel || (isDemoMode ? 'Demo Veritabanı' : 'Üretim Webhook')}
         </span>
       </div>
@@ -236,7 +236,7 @@ export function FleetTelematicsTab({
       {/* Desteklenen Sağlayıcılar (FİYAT BİLGİSİ YOK — Yalnız Erişim Şekli ve Resmî Doküman) */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
         {providers.map((p: any) => (
-          <div key={p.providerCode} className="bg-[white]/90 border border-[--line] rounded-[20px] p-4 space-y-2 text-xs">
+          <div key={p.providerCode} className="bg-white/90 border border-[var(--line)] rounded-[20px] p-4 space-y-2 text-xs">
             <div className="flex items-start justify-between gap-2">
               <div>
                 <div className="font-bold text-[var(--text)] flex items-center gap-1.5">
@@ -245,7 +245,7 @@ export function FleetTelematicsTab({
                 </div>
                 <div className="text-[11px] text-[var(--text-muted)] mt-0.5">{p.protocolSummary}</div>
               </div>
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[--muted-bg] border border-[var(--line)] text-[--brand]">
+              <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[var(--muted-bg)] border border-[var(--line)] text-[var(--brand)]">
                 {p.connectionStatus === 'DEMO_DB' ? 'Demo Verisi' : p.connectionStatus}
               </span>
             </div>
@@ -271,7 +271,7 @@ export function FleetTelematicsTab({
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         {/* Araç <-> Cihaz ID Eşleme */}
-        <form onSubmit={handleSaveMap} className="bg-[white]/90 border border-[--line] rounded-[20px] p-4 space-y-2.5">
+        <form onSubmit={handleSaveMap} className="bg-white/90 border border-[var(--line)] rounded-[20px] p-4 space-y-2.5">
           <div className="text-xs font-semibold text-[var(--text)]">Plaka / VIN ↔ Sağlayıcı Cihaz ID Eşleme</div>
           <div className="grid grid-cols-3 gap-2">
             <select required value={mapForm.vehicleId} onChange={(e) => setMapForm({ ...mapForm, vehicleId: e.target.value })} className="bg-[var(--bg)] border border-[var(--line)] rounded-xl px-2.5 py-1.5 text-xs text-[var(--text)]">
@@ -287,7 +287,7 @@ export function FleetTelematicsTab({
 
           <div className="space-y-1 max-h-40 overflow-y-auto pt-2 text-[11px]">
             {mappings.map((m: any) => (
-              <div key={m.id} className="bg-[--page] rounded-lg px-2.5 py-1.5 flex items-center justify-between text-[var(--text-2)]">
+              <div key={m.id} className="bg-[var(--page)] rounded-lg px-2.5 py-1.5 flex items-center justify-between text-[var(--text-2)]">
                 <span><strong>{m.plateSnapshot || m.vehicleId}</strong> · {m.providerCode}</span>
                 <span className="font-mono text-[var(--text-muted)]">ID: {m.externalDeviceId}</span>
               </div>
@@ -296,7 +296,7 @@ export function FleetTelematicsTab({
         </form>
 
         {/* Genel Webhook / JSON İçe Aktarım */}
-        <div className="bg-[white]/90 border border-[--line] rounded-[20px] p-4 space-y-2.5">
+        <div className="bg-white/90 border border-[var(--line)] rounded-[20px] p-4 space-y-2.5">
           <div className="flex items-center justify-between">
             <div className="text-xs font-semibold text-[var(--text)] flex items-center gap-1.5"><Upload className="w-3.5 h-3.5 text-[#1267E6]" /> Telematik JSON İçe Aktar / Test Et</div>
             <select value={importProvider} onChange={(e) => setImportProvider(e.target.value)} className="bg-[var(--bg)] border border-[var(--line)] rounded-full px-2.5 py-1 text-[11px] text-[var(--text)]">
@@ -310,18 +310,18 @@ export function FleetTelematicsTab({
             placeholder='[{"plate":"34 SNR 808","lat":41.015,"lng":29.045,"speedKmh":62,"ignitionOn":true,"eventTime":"2026-11-16T12:00:00Z"}]'
             className="w-full bg-[var(--bg)] border border-[var(--line)] rounded-xl p-2.5 text-[11px] font-mono text-[var(--text-2)]"
           />
-          <button type="button" onClick={handleImportPayloads} disabled={!importJson.trim()} className="w-full py-2 rounded-full bg-white/[0.08] hover:bg-white/[0.14] border border-[var(--line)] text-[var(--text)] text-xs font-semibold cursor-pointer">
+          <button type="button" onClick={handleImportPayloads} disabled={!importJson.trim()} className="w-full py-2 rounded-full bg-[var(--muted-bg)] hover:bg-[var(--muted-bg)] border border-[var(--line)] text-[var(--text)] text-xs font-semibold cursor-pointer">
             Normalize Et &amp; İçe Aktar
           </button>
         </div>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <div className="bg-[white]/90 border border-[--line] rounded-[20px] p-4">
+        <div className="bg-white/90 border border-[var(--line)] rounded-[20px] p-4">
           <div className="text-xs font-semibold text-[var(--text)] mb-2 flex items-center gap-1.5"><Activity className="w-3.5 h-3.5 text-[#1267E6]" /> Son Telematik Olayları ({recentEvents.length})</div>
           <div className="space-y-1.5 max-h-56 overflow-y-auto text-[11px]">
             {recentEvents.slice(0, 20).map((ev: any) => (
-              <div key={ev.id} className="bg-[--page] rounded-lg px-2.5 py-1.5 flex items-center justify-between text-[var(--text-2)]">
+              <div key={ev.id} className="bg-[var(--page)] rounded-lg px-2.5 py-1.5 flex items-center justify-between text-[var(--text-2)]">
                 <div>
                   <span className="font-semibold text-[var(--text)]">{ev.eventType}</span> · {ev.providerCode}
                   {ev.isBackfill && <span className="ml-1.5 text-[10px] text-[var(--warn)]">[Backfill]</span>}
@@ -335,11 +335,11 @@ export function FleetTelematicsTab({
           </div>
         </div>
 
-        <div className="bg-[white]/90 border border-[--line] rounded-[20px] p-4">
+        <div className="bg-white/90 border border-[var(--line)] rounded-[20px] p-4">
           <div className="text-xs font-semibold text-[var(--text)] mb-2 flex items-center gap-1.5"><AlertCircle className="w-3.5 h-3.5 text-[var(--bad)]" /> Telematik Hata Günlüğü ({errorLogs.length})</div>
           <div className="space-y-1.5 max-h-56 overflow-y-auto text-[11px]">
             {errorLogs.map((er: any) => (
-              <div key={er.id} className="bg-rose-500/5 border border-[var(--bad-line)] rounded-lg px-2.5 py-1.5 text-rose-200">
+              <div key={er.id} className="bg-rose-500/5 border border-[var(--bad-line)] rounded-lg px-2.5 py-1.5 text-[var(--bad)]">
                 <div className="font-semibold">{er.providerCode} · {er.errorCode}</div>
                 <div className="text-[var(--text-muted)]">{er.errorMessage}</div>
               </div>

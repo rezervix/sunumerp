@@ -196,40 +196,40 @@ export function DispatchRouteMap({
   }, [origin?.lat, origin?.lng, stops, polyline]);
 
   return (
-    <div className="bg-white/80 backdrop-blur-xl border border-[--line] rounded-[20px] p-4 space-y-3 shadow-sm">
+    <div className="bg-white/80 backdrop-blur-xl border border-[var(--line)] rounded-[20px] p-4 space-y-3 shadow-sm">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2 text-sm font-semibold text-[--text]">
-          <Compass className="w-4 h-4 text-[--brand]" />
+        <div className="flex items-center gap-2 text-sm font-semibold text-[var(--text)]">
+          <Compass className="w-4 h-4 text-[var(--brand)]" />
           {tripNumber ? `${tripNumber} Rota Haritası` : 'Sefer Rota Haritası'} ({stops.length} Durak)
         </div>
-        <div className="flex flex-wrap items-center gap-3 text-[11px] text-[--text-muted]">
+        <div className="flex flex-wrap items-center gap-3 text-[11px] text-[var(--text-muted)]">
           <span className="inline-flex items-center gap-1">
-            <span className="w-2.5 h-2.5 rounded-full bg-[--ok-fill]" /> Depo / Teslim
+            <span className="w-2.5 h-2.5 rounded-full bg-[var(--ok-fill)]" /> Depo / Teslim
           </span>
           <span className="inline-flex items-center gap-1">
-            <span className="w-2.5 h-2.5 rounded-full bg-[--brand]" /> Yolda
+            <span className="w-2.5 h-2.5 rounded-full bg-[var(--brand)]" /> Yolda
           </span>
           <span className="inline-flex items-center gap-1">
-            <span className="w-2.5 h-2.5 rounded-full bg-[--warn-fill]" /> Varış / Kısmi
+            <span className="w-2.5 h-2.5 rounded-full bg-[var(--warn-fill)]" /> Varış / Kısmi
           </span>
           <span className="inline-flex items-center gap-1">
-            <span className="w-2.5 h-2.5 rounded-full bg-[--bad-fill]" /> Gecikme / Başarısız
+            <span className="w-2.5 h-2.5 rounded-full bg-[var(--bad-fill)]" /> Gecikme / Başarısız
           </span>
         </div>
       </div>
 
       <div
         ref={containerRef}
-        className="w-full h-[300px] rounded-2xl overflow-hidden border border-[--line] bg-[--page]"
+        className="w-full h-[300px] rounded-2xl overflow-hidden border border-[var(--line)] bg-[var(--page)]"
       />
 
-      <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[--text-muted]">
+      <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[var(--text-muted)]">
         <span className="inline-flex items-center gap-1.5">
-          <Info className="w-3.5 h-3.5 text-[--text-muted]" />
+          <Info className="w-3.5 h-3.5 text-[var(--text-muted)]" />
           {mapConfig.attribution}
         </span>
         <span className="inline-flex items-center gap-1">
-          <MapPin className="w-3 h-3 text-[--brand]" />
+          <MapPin className="w-3 h-3 text-[var(--brand)]" />
           {mapConfig.hasExternalTileConfig ? 'Harici Harita Karosu Aktif' : 'Yerleşik Koordinat Kanvası'}
         </span>
       </div>

@@ -39,10 +39,10 @@ export function FinanceSubNav({
   return (
     <div className="space-y-4">
       {title && (
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-2 border-b border-[--line]">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-2 border-b border-[var(--line)]">
           <div>
-            <h1 className="text-2xl font-semibold tracking-tight text-[--text]">{title}</h1>
-            {subtitle && <p className="text-xs text-[--text-muted] mt-1">{subtitle}</p>}
+            <h1 className="text-2xl font-semibold tracking-tight text-[var(--text)]">{title}</h1>
+            {subtitle && <p className="text-xs text-[var(--text-muted)] mt-1">{subtitle}</p>}
           </div>
           {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
         </div>
@@ -61,8 +61,8 @@ export function FinanceSubNav({
               href={tab.href}
               className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-medium whitespace-nowrap transition-all border ${
                 active
-                  ? "bg-gradient-to-r from-[--brand] to-[--blue] text-white border-transparent shadow-xs"
-                  : "bg-white/80 text-[--text-2] border-[--line] hover:bg-[--brand-soft] hover:text-[--brand] hover:border-[--brand-line]"
+                  ? "bg-gradient-to-r from-[var(--brand)] to-[var(--blue)] text-white border-transparent shadow-xs"
+                  : "bg-white/80 text-[var(--text-2)] border-[var(--line)] hover:bg-[var(--brand-soft)] hover:text-[var(--brand)] hover:border-[var(--brand-line)]"
               }`}
             >
               <Icon className="size-3.5 shrink-0" />

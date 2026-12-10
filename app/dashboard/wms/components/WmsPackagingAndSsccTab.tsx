@@ -191,16 +191,16 @@ export function WmsPackagingAndSsccTab({
   return (
     <div className="space-y-6">
       {/* Üst Özet & Aksiyon */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white/80 backdrop-blur-xl border border-[--line] rounded-2xl p-5 shadow-sm">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white/80 backdrop-blur-xl border border-[var(--line)] rounded-2xl p-5 shadow-sm">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-[--brand-soft] border border-[--brand-line] flex items-center justify-center text-[--brand]">
+          <div className="w-10 h-10 rounded-xl bg-[var(--brand-soft)] border border-[var(--brand-line)] flex items-center justify-center text-[var(--brand)]">
             <Boxes className="h-5 w-5" />
           </div>
           <div>
-            <h3 className="text-sm font-semibold text-[--text]">
+            <h3 className="text-sm font-semibold text-[var(--text)]">
               Ambalaj Hiyerarşisi &amp; GS1-128 SSCC Palet (LPN) Yönetimi
             </h3>
-            <p className="text-xs text-[--text-muted]">
+            <p className="text-xs text-[var(--text-muted)]">
               Adet → İç Kutu → Koli → Euro Palet Ti-Hi çevrimleri ve Mod-10 doğrulamalı SSCC-18 etiket basımı.
             </p>
           </div>
@@ -210,7 +210,7 @@ export function WmsPackagingAndSsccTab({
             variant="outline"
             size="sm"
             onClick={loadLpns}
-            className="h-9 px-3.5 text-xs border-[--line] bg-white hover:bg-[--muted-bg] text-[--text-2] rounded-full gap-1.5 cursor-pointer"
+            className="h-9 px-3.5 text-xs border-[var(--line)] bg-white hover:bg-[var(--muted-bg)] text-[var(--text-2)] rounded-full gap-1.5 cursor-pointer"
           >
             <RefreshCw className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`} />
             <span>Yenile</span>
@@ -218,7 +218,7 @@ export function WmsPackagingAndSsccTab({
           <Button
             size="sm"
             onClick={() => setIsNewLpnOpen(true)}
-            className="h-9 px-4 text-xs bg-[--brand] hover:bg-[--brand-hover] text-[var(--text)] font-semibold rounded-full shadow-sm gap-1.5 cursor-pointer"
+            className="h-9 px-4 text-xs bg-[var(--brand)] hover:bg-[var(--brand-hover)] text-white font-semibold rounded-full shadow-sm gap-1.5 cursor-pointer"
           >
             <Plus className="h-3.5 w-3.5" />
             <span>Yeni SSCC-18 LPN / Palet</span>
@@ -229,55 +229,55 @@ export function WmsPackagingAndSsccTab({
       {/* Çok Seviyeli Ambalaj Hiyerarşisi Kartı */}
       <form
         onSubmit={handleSavePackagingHierarchy}
-        className="bg-white border border-[--line] rounded-2xl p-5 space-y-4 shadow-sm"
+        className="bg-white border border-[var(--line)] rounded-2xl p-5 space-y-4 shadow-sm"
       >
-        <div className="flex items-center justify-between border-b border-[--line] pb-3">
-          <div className="flex items-center gap-2 text-xs font-semibold text-[--text]">
-            <Layers className="h-4 w-4 text-[--brand]" />
+        <div className="flex items-center justify-between border-b border-[var(--line)] pb-3">
+          <div className="flex items-center gap-2 text-xs font-semibold text-[var(--text)]">
+            <Layers className="h-4 w-4 text-[var(--brand)]" />
             <span>Ürün Çok Seviyeli Ambalaj Zinciri &amp; Ti-Hi Tanımı</span>
           </div>
-          <span className="text-[11px] font-mono text-[--text-muted]">
+          <span className="text-[11px] font-mono text-[var(--text-muted)]">
             1 Palet = {safeNumber(tiCount, 4)} × {safeNumber(hiCount, 3)} = {Number(tiCount || 0) * Number(hiCount || 0)} Koli ({safeNumber(palletMult, 480)} Adet)
           </span>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-6 gap-3 items-end">
           <div className="md:col-span-2 space-y-1">
-            <Label className="text-[11px] text-[--text-muted]">Ürün Seçimi</Label>
+            <Label className="text-[11px] text-[var(--text-muted)]">Ürün Seçimi</Label>
             <select
               value={packItemId}
               onChange={(e) => setPackItemId(e.target.value)}
-              className="w-full h-9 text-xs bg-[--page] border border-[--line] text-[--text] rounded-xl px-2.5 focus:outline-none focus:border-[--brand] focus:ring-1 focus:ring-[--brand]"
+              className="w-full h-9 text-xs bg-[var(--page)] border border-[var(--line)] text-[var(--text)] rounded-xl px-2.5 focus:outline-none focus:border-[var(--brand)] focus:ring-1 focus:ring-[var(--brand)]"
             >
               {items.map((it) => (
-                <option key={it.id} value={it.id} className="bg-white text-[--text]">
+                <option key={it.id} value={it.id} className="bg-white text-[var(--text)]">
                   {it.sku} — {it.name} ({it.baseUnit})
                 </option>
               ))}
             </select>
           </div>
           <div className="space-y-1">
-            <Label className="text-[11px] text-[--text-muted]">2. İç Kutu (Adet)</Label>
+            <Label className="text-[11px] text-[var(--text-muted)]">2. İç Kutu (Adet)</Label>
             <Input
               type="number"
               min="1"
               value={innerBoxMult}
               onChange={(e) => setInnerBoxMult(e.target.value)}
-              className="h-9 text-xs font-mono bg-[--page] border-[--line] text-[--text] rounded-xl"
+              className="h-9 text-xs font-mono bg-[var(--page)] border-[var(--line)] text-[var(--text)] rounded-xl"
             />
           </div>
           <div className="space-y-1">
-            <Label className="text-[11px] text-[--text-muted]">3. Koli (Adet)</Label>
+            <Label className="text-[11px] text-[var(--text-muted)]">3. Koli (Adet)</Label>
             <Input
               type="number"
               min="1"
               value={cartonMult}
               onChange={(e) => setCartonMult(e.target.value)}
-              className="h-9 text-xs font-mono bg-[--page] border-[--line] text-[--text] rounded-xl"
+              className="h-9 text-xs font-mono bg-[var(--page)] border-[var(--line)] text-[var(--text)] rounded-xl"
             />
           </div>
           <div className="space-y-1">
-            <Label className="text-[11px] text-[--text-muted]">4. Palet (Ti×Hi / Adet)</Label>
+            <Label className="text-[11px] text-[var(--text-muted)]">4. Palet (Ti×Hi / Adet)</Label>
             <div className="flex gap-1.5">
               <Input
                 type="number"
@@ -285,7 +285,7 @@ export function WmsPackagingAndSsccTab({
                 value={tiCount}
                 onChange={(e) => setTiCount(e.target.value)}
                 placeholder="Ti"
-                className="h-9 w-14 text-xs font-mono bg-[--page] border-[--line] text-[--text] rounded-xl"
+                className="h-9 w-14 text-xs font-mono bg-[var(--page)] border-[var(--line)] text-[var(--text)] rounded-xl"
               />
               <Input
                 type="number"
@@ -293,14 +293,14 @@ export function WmsPackagingAndSsccTab({
                 value={hiCount}
                 onChange={(e) => setHiCount(e.target.value)}
                 placeholder="Hi"
-                className="h-9 w-14 text-xs font-mono bg-[--page] border-[--line] text-[--text] rounded-xl"
+                className="h-9 w-14 text-xs font-mono bg-[var(--page)] border-[var(--line)] text-[var(--text)] rounded-xl"
               />
               <Input
                 type="number"
                 min="1"
                 value={palletMult}
                 onChange={(e) => setPalletMult(e.target.value)}
-                className="h-9 flex-1 text-xs font-mono bg-[--page] border-[--line] text-[--text] rounded-xl"
+                className="h-9 flex-1 text-xs font-mono bg-[var(--page)] border-[var(--line)] text-[var(--text)] rounded-xl"
               />
             </div>
           </div>
@@ -308,7 +308,7 @@ export function WmsPackagingAndSsccTab({
             <Button
               type="submit"
               disabled={savingHierarchy}
-              className="w-full h-9 text-xs bg-white hover:bg-[--brand-soft] border border-[--line] hover:border-[--brand-line] text-[--text-2] hover:text-[--brand] rounded-xl cursor-pointer font-medium"
+              className="w-full h-9 text-xs bg-white hover:bg-[var(--brand-soft)] border border-[var(--line)] hover:border-[var(--brand-line)] text-[var(--text-2)] hover:text-[var(--brand)] rounded-xl cursor-pointer font-medium"
             >
               {savingHierarchy ? "Kaydediliyor..." : "Hiyerarşiyi Kaydet"}
             </Button>
@@ -317,11 +317,11 @@ export function WmsPackagingAndSsccTab({
       </form>
 
       {/* Aktif LPN / Paletler Tablosu */}
-      <div className="bg-white border border-[--line] rounded-2xl overflow-hidden shadow-sm">
+      <div className="bg-white border border-[var(--line)] rounded-2xl overflow-hidden shadow-sm">
         <div className="overflow-x-auto">
           <table className="w-full text-xs text-left border-collapse">
             <thead>
-              <tr className="bg-[--page] border-b border-[--line] text-[11px] text-[--text-muted] uppercase font-semibold">
+              <tr className="bg-[var(--page)] border-b border-[var(--line)] text-[11px] text-[var(--text-muted)] uppercase font-semibold">
                 <th className="py-3.5 px-5">SSCC / LPN Kodu</th>
                 <th className="py-3.5 px-3">Depo &amp; Raf</th>
                 <th className="py-3.5 px-3">Kap Tipi</th>
@@ -334,7 +334,7 @@ export function WmsPackagingAndSsccTab({
             <tbody>
               {lpns.length === 0 ? (
                 <tr>
-                  <td colSpan={7} className="py-10 text-center text-[--text-muted]">
+                  <td colSpan={7} className="py-10 text-center text-[var(--text-muted)]">
                     Kayıtlı LPN / Palet bulunamadı.
                   </td>
                 </tr>
@@ -344,48 +344,48 @@ export function WmsPackagingAndSsccTab({
                   return (
                     <tr
                       key={lpn.id}
-                      className="border-b border-[--line-soft] hover:bg-[--brand-soft]/30 transition-colors"
+                      className="border-b border-[var(--line-soft)] hover:bg-[var(--brand-soft)]/30 transition-colors"
                     >
-                      <td className="py-3.5 px-5 font-mono font-semibold text-[--text]">
+                      <td className="py-3.5 px-5 font-mono font-semibold text-[var(--text)]">
                         <div>{lpn.lpnCode}</div>
                         {lpn.rfidTagEpc && (
-                          <div className="text-[10px] text-[--text-muted]">EPC: {lpn.rfidTagEpc}</div>
+                          <div className="text-[10px] text-[var(--text-muted)]">EPC: {lpn.rfidTagEpc}</div>
                         )}
                       </td>
                       <td className="py-3.5 px-3">
-                        <div className="text-[--text] font-medium">{lpn.warehouseName}</div>
-                        <div className="text-[11px] font-mono text-[--brand]">{lpn.currentBinCode}</div>
+                        <div className="text-[var(--text)] font-medium">{lpn.warehouseName}</div>
+                        <div className="text-[11px] font-mono text-[var(--brand)]">{lpn.currentBinCode}</div>
                       </td>
-                      <td className="py-3.5 px-3 font-mono text-[--text-2]">{lpn.containerType}</td>
+                      <td className="py-3.5 px-3 font-mono text-[var(--text-2)]">{lpn.containerType}</td>
                       <td className="py-3.5 px-3">
                         {(lpn.contents || []).length === 0 ? (
-                          <span className="text-[--text-muted]">Boş Palet</span>
+                          <span className="text-[var(--text-muted)]">Boş Palet</span>
                         ) : (
                           lpn.contents.map((c: any) => (
-                            <div key={c.id} className="flex items-center gap-1.5 text-[--text-2]">
-                              <Package className="h-3 w-3 text-[--brand]" />
+                            <div key={c.id} className="flex items-center gap-1.5 text-[var(--text-2)]">
+                              <Package className="h-3 w-3 text-[var(--brand)]" />
                               <span>{c.sku || c.itemName}</span>
-                              <span className="font-mono text-[--brand] font-semibold">
+                              <span className="font-mono text-[var(--brand)] font-semibold">
                                 {safeNumber(c.quantity, 0)} {c.unit}
                               </span>
                               {c.lotNumber && (
-                                <span className="text-[10px] font-mono text-[--text-muted]">({c.lotNumber})</span>
+                                <span className="text-[10px] font-mono text-[var(--text-muted)]">({c.lotNumber})</span>
                               )}
                             </div>
                           ))
                         )}
                       </td>
-                      <td className="py-3.5 px-3 text-right font-mono text-[--text-2]">
+                      <td className="py-3.5 px-3 text-right font-mono text-[var(--text-2)]">
                         {safeNumber(Number(lpn.totalWeightKg || 0), 0).toFixed(1)} kg
                       </td>
                       <td className="py-3.5 px-3 text-center">
                         {ssccCheck.valid ? (
-                          <span className="inline-flex items-center gap-1 bg-[--ok-soft] text-[--ok] border border-[--ok-fill]/20 rounded-full px-2.5 py-0.5 text-[11px] font-medium">
+                          <span className="inline-flex items-center gap-1 bg-[var(--ok-soft)] text-[var(--ok)] border border-[var(--ok-fill)]/20 rounded-full px-2.5 py-0.5 text-[11px] font-medium">
                             <CheckCircle2 className="h-3 w-3" />
                             SSCC-18 Geçerli
                           </span>
                         ) : (
-                          <span className="inline-flex items-center bg-[--page] text-[--text-muted] border border-[--line] rounded-full px-2.5 py-0.5 text-[11px]">
+                          <span className="inline-flex items-center bg-[var(--page)] text-[var(--text-muted)] border border-[var(--line)] rounded-full px-2.5 py-0.5 text-[11px]">
                             Dahili LPN
                           </span>
                         )}
@@ -395,7 +395,7 @@ export function WmsPackagingAndSsccTab({
                           size="sm"
                           variant="outline"
                           onClick={() => setLabelTargetId(lpn.id)}
-                          className="h-8 px-3 text-xs border-[--line] bg-white hover:bg-[--brand-soft] hover:text-[--brand] text-[--text-2] rounded-full gap-1.5 cursor-pointer"
+                          className="h-8 px-3 text-xs border-[var(--line)] bg-white hover:bg-[var(--brand-soft)] hover:text-[var(--brand)] text-[var(--text-2)] rounded-full gap-1.5 cursor-pointer"
                         >
                           <QrCode className="h-3.5 w-3.5" />
                           <span>SSCC Etiketi</span>
@@ -412,41 +412,41 @@ export function WmsPackagingAndSsccTab({
 
       {/* Yeni SSCC-18 LPN Oluşturma Modalı */}
       <Dialog open={isNewLpnOpen} onOpenChange={setIsNewLpnOpen}>
-        <DialogContent className="sm:max-w-md bg-white border border-[--line] rounded-2xl text-[--text] p-6 shadow-2xl">
+        <DialogContent className="sm:max-w-md bg-white border border-[var(--line)] rounded-2xl text-[var(--text)] p-6 shadow-2xl">
           <DialogHeader>
-            <DialogTitle className="text-base font-semibold text-[--text]">
+            <DialogTitle className="text-base font-semibold text-[var(--text)]">
               Yeni GS1-128 SSCC-18 Palet / LPN Oluştur
             </DialogTitle>
-            <DialogDescription className="text-xs text-[--text-muted]">
+            <DialogDescription className="text-xs text-[var(--text-muted)]">
               Mod-10 check-digit ile benzersiz 18 haneli SSCC üretilir ve içerik stoğa bağlanır.
             </DialogDescription>
           </DialogHeader>
           <form onSubmit={handleCreateLpn} className="space-y-3.5 text-xs">
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-1">
-                <Label className="text-xs text-[--text-muted]">Depo</Label>
+                <Label className="text-xs text-[var(--text-muted)]">Depo</Label>
                 <select
                   value={lpnWhId}
                   onChange={(e) => setLpnWhId(e.target.value)}
-                  className="w-full h-9 text-xs bg-[--page] border border-[--line] text-[--text] rounded-xl px-2.5"
+                  className="w-full h-9 text-xs bg-[var(--page)] border border-[var(--line)] text-[var(--text)] rounded-xl px-2.5"
                 >
                   {warehouses.map((w) => (
-                    <option key={w.id} value={w.id} className="bg-white text-[--text]">
+                    <option key={w.id} value={w.id} className="bg-white text-[var(--text)]">
                       {w.name}
                     </option>
                   ))}
                 </select>
               </div>
               <div className="space-y-1">
-                <Label className="text-xs text-[--text-muted]">Bulunduğu Raf</Label>
+                <Label className="text-xs text-[var(--text-muted)]">Bulunduğu Raf</Label>
                 <select
                   value={lpnBinCode}
                   onChange={(e) => setLpnBinCode(e.target.value)}
-                  className="w-full h-9 text-xs bg-[--page] border border-[--line] text-[--text] rounded-xl px-2.5"
+                  className="w-full h-9 text-xs bg-[var(--page)] border border-[var(--line)] text-[var(--text)] rounded-xl px-2.5"
                 >
-                  <option value="" className="bg-white text-[--text]">Varsayılan Raf</option>
+                  <option value="" className="bg-white text-[var(--text)]">Varsayılan Raf</option>
                   {whBins.map((b) => (
-                    <option key={b.id} value={b.code} className="bg-white text-[--text]">
+                    <option key={b.id} value={b.code} className="bg-white text-[var(--text)]">
                       {b.code}
                     </option>
                   ))}
@@ -455,61 +455,61 @@ export function WmsPackagingAndSsccTab({
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-1">
-                <Label className="text-xs text-[--text-muted]">Kap / Palet Tipi</Label>
+                <Label className="text-xs text-[var(--text-muted)]">Kap / Palet Tipi</Label>
                 <select
                   value={containerType}
                   onChange={(e) => setContainerType(e.target.value)}
-                  className="w-full h-9 text-xs bg-[--page] border border-[--line] text-[--text] rounded-xl px-2.5"
+                  className="w-full h-9 text-xs bg-[var(--page)] border border-[var(--line)] text-[var(--text)] rounded-xl px-2.5"
                 >
-                  <option value="PALLET_EUR" className="bg-white text-[--text]">Euro Palet (80×120)</option>
-                  <option value="MASTER_CARTON" className="bg-white text-[--text]">Ana Koli</option>
-                  <option value="PLASTIC_TOTE" className="bg-white text-[--text]">Plastik Kasa / Sepet</option>
-                  <option value="ROLL_CAGE" className="bg-white text-[--text]">Roll Cage Çiçek Arabası</option>
+                  <option value="PALLET_EUR" className="bg-white text-[var(--text)]">Euro Palet (80×120)</option>
+                  <option value="MASTER_CARTON" className="bg-white text-[var(--text)]">Ana Koli</option>
+                  <option value="PLASTIC_TOTE" className="bg-white text-[var(--text)]">Plastik Kasa / Sepet</option>
+                  <option value="ROLL_CAGE" className="bg-white text-[var(--text)]">Roll Cage Çiçek Arabası</option>
                 </select>
               </div>
               <div className="space-y-1">
-                <Label className="text-xs text-[--text-muted]">RFID EPC (Opsiyonel)</Label>
+                <Label className="text-xs text-[var(--text-muted)]">RFID EPC (Opsiyonel)</Label>
                 <Input
                   value={rfidTagEpc}
                   onChange={(e) => setRfidTagEpc(e.target.value)}
                   placeholder="E2801170..."
-                  className="h-9 text-xs font-mono bg-[--page] border-[--line] text-[--text] rounded-xl"
+                  className="h-9 text-xs font-mono bg-[var(--page)] border-[var(--line)] text-[var(--text)] rounded-xl"
                 />
               </div>
             </div>
             <div className="grid grid-cols-3 gap-2">
               <div className="col-span-2 space-y-1">
-                <Label className="text-xs text-[--text-muted]">İçerik Ürünü</Label>
+                <Label className="text-xs text-[var(--text-muted)]">İçerik Ürünü</Label>
                 <select
                   value={lpnItemId}
                   onChange={(e) => setLpnItemId(e.target.value)}
-                  className="w-full h-9 text-xs bg-[--page] border border-[--line] text-[--text] rounded-xl px-2.5"
+                  className="w-full h-9 text-xs bg-[var(--page)] border border-[var(--line)] text-[var(--text)] rounded-xl px-2.5"
                 >
                   {items.map((it) => (
-                    <option key={it.id} value={it.id} className="bg-white text-[--text]">
+                    <option key={it.id} value={it.id} className="bg-white text-[var(--text)]">
                       {it.sku} — {it.name}
                     </option>
                   ))}
                 </select>
               </div>
               <div className="space-y-1">
-                <Label className="text-xs text-[--text-muted]">Miktar</Label>
+                <Label className="text-xs text-[var(--text-muted)]">Miktar</Label>
                 <Input
                   type="number"
                   min="1"
                   value={lpnQty}
                   onChange={(e) => setLpnQty(e.target.value)}
-                  className="h-9 text-xs font-mono bg-[--page] border-[--line] text-[--text] rounded-xl font-semibold"
+                  className="h-9 text-xs font-mono bg-[var(--page)] border-[var(--line)] text-[var(--text)] rounded-xl font-semibold"
                 />
               </div>
             </div>
             <div className="space-y-1">
-              <Label className="text-xs text-[--text-muted]">Lot / Parti Numarası (Opsiyonel)</Label>
+              <Label className="text-xs text-[var(--text-muted)]">Lot / Parti Numarası (Opsiyonel)</Label>
               <Input
                 value={lpnLot}
                 onChange={(e) => setLpnLot(e.target.value)}
                 placeholder="Örn: LOT-GUL-2026-11"
-                className="h-9 text-xs font-mono bg-[--page] border-[--line] text-[--text] rounded-xl"
+                className="h-9 text-xs font-mono bg-[var(--page)] border-[var(--line)] text-[var(--text)] rounded-xl"
               />
             </div>
             <DialogFooter className="gap-2 pt-2">
@@ -518,14 +518,14 @@ export function WmsPackagingAndSsccTab({
                 variant="outline"
                 size="sm"
                 onClick={() => setIsNewLpnOpen(false)}
-                className="text-xs border-[--line] bg-white text-[--text-2] hover:bg-[--muted-bg] rounded-full h-9 px-4 cursor-pointer"
+                className="text-xs border-[var(--line)] bg-white text-[var(--text-2)] hover:bg-[var(--muted-bg)] rounded-full h-9 px-4 cursor-pointer"
               >
                 Vazgeç
               </Button>
               <Button
                 type="submit"
                 disabled={submitting}
-                className="text-xs bg-[--brand] hover:bg-[--brand-hover] text-[var(--text)] font-semibold rounded-full h-9 px-4 shadow-sm cursor-pointer disabled:opacity-50"
+                className="text-xs bg-[var(--brand)] hover:bg-[var(--brand-hover)] text-white font-semibold rounded-full h-9 px-4 shadow-sm cursor-pointer disabled:opacity-50"
               >
                 {submitting ? "Üretiliyor..." : "SSCC-18 Üret & Kaydet"}
               </Button>

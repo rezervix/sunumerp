@@ -39,7 +39,7 @@ export function ContentAnalyticsPanel() {
 
   if (loading) return (
     <div className="flex items-center justify-center py-20">
-      <Loader2 size={28} className="animate-spin text-[--brand]" />
+      <Loader2 size={28} className="animate-spin text-[var(--brand)]" />
     </div>
   )
 
@@ -52,7 +52,7 @@ export function ContentAnalyticsPanel() {
   return (
     <div className="space-y-6 py-2">
       {/* Kutusuz Üst KPI Şeridi */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 py-3 border-b border-[--line]">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 py-3 border-b border-[var(--line)]">
         <div>
           <div className="flex items-center gap-1.5 text-[var(--text-muted)] text-[11px] uppercase tracking-wider">
             <Package size={13} className="text-[var(--text-muted)]" />
@@ -62,7 +62,7 @@ export function ContentAnalyticsPanel() {
             <span className="text-3xl font-light text-[var(--text)]">
               <AnimatedNumber value={data.totals.totalContent} />
             </span>
-            <span className="text-[11px] font-mono text-[var(--text-muted)] bg-white/[0.05] px-2 py-0.5 rounded-full border border-[--line]">
+            <span className="text-[11px] font-mono text-[var(--text-muted)] bg-[var(--muted-bg)] px-2 py-0.5 rounded-full border border-[var(--line)]">
               Varlık
             </span>
           </div>
@@ -77,7 +77,7 @@ export function ContentAnalyticsPanel() {
             <span className="text-3xl font-light text-[var(--text)]">
               <AnimatedNumber value={data.totals.totalViews} />
             </span>
-            <span className="text-[11px] font-mono text-sky-400 bg-sky-500/10 px-2 py-0.5 rounded-full border border-sky-500/20">
+            <span className="text-[11px] font-mono text-[var(--brand)] bg-sky-500/10 px-2 py-0.5 rounded-full border border-sky-500/20">
               Görüntüleme
             </span>
           </div>
@@ -92,7 +92,7 @@ export function ContentAnalyticsPanel() {
             <span className="text-3xl font-light text-[var(--text)]">
               <AnimatedNumber value={data.totals.totalDownloads} />
             </span>
-            <span className="text-[11px] font-mono text-[--brand] bg-[--brand]/10 px-2 py-0.5 rounded-full border border-[--brand-line]">
+            <span className="text-[11px] font-mono text-[var(--brand)] bg-[var(--brand)]/10 px-2 py-0.5 rounded-full border border-[var(--brand-line)]">
               İndirildi
             </span>
           </div>
@@ -102,9 +102,9 @@ export function ContentAnalyticsPanel() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Günlük Yükleme */}
         {data.dailyUploads.length > 0 && (
-          <div className="bg-[white]/90 backdrop-blur-xl border border-[--line] rounded-[20px] p-6 shadow-2xl">
+          <div className="bg-white/90 backdrop-blur-xl border border-[var(--line)] rounded-[20px] p-6 shadow-2xl">
             <h3 className="font-medium text-[var(--text)] text-sm mb-4 flex items-center gap-2">
-              <TrendingUp size={16} className="text-[--brand]" />
+              <TrendingUp size={16} className="text-[var(--brand)]" />
               Son 30 Gün Yükleme & Onay Eğilimi
             </h3>
             <div className="h-52">
@@ -120,16 +120,19 @@ export function ContentAnalyticsPanel() {
                       <stop offset="95%" stopColor="#1267E6" stopOpacity={0}/>
                     </linearGradient>
                   </defs>
-                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.04)" vertical={false} />
-                  <XAxis dataKey="date" stroke="#71717A" tick={{ fill: "#71717A", fontSize: 10 }} tickFormatter={v => v.slice(5)} />
-                  <YAxis stroke="#71717A" tick={{ fill: "#71717A", fontSize: 10 }} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#E3E8F0" vertical={false} />
+                  <XAxis dataKey="date" stroke="#5B6B82" tick={{ fill: "#5B6B82", fontSize: 10 }} tickFormatter={v => v.slice(5)} />
+                  <YAxis stroke="#5B6B82" tick={{ fill: "#5B6B82", fontSize: 10 }} />
                   <Tooltip
                     contentStyle={{
-                      backgroundColor: "white",
-                      borderColor: "rgba(255,255,255,0.1)",
+                      backgroundColor: "#FFFFFF",
+                      borderColor: "#E3E8F0",
                       borderRadius: "12px",
-                      color: "#fff",
+                      color: "#0B1B33",
+                      boxShadow: "0 8px 24px -12px rgba(11, 27, 51, 0.14)",
                     }}
+                    itemStyle={{ color: "#0B1B33" }}
+                    labelStyle={{ color: "#5B6B82", fontWeight: 600 }}
                     formatter={(val: any, name: string) => [val, name === "uploads" ? "Toplam Yükleme" : "Onaylanan"]}
                     labelFormatter={v => `Tarih: ${v}`}
                   />
@@ -143,27 +146,30 @@ export function ContentAnalyticsPanel() {
 
         {/* Niş Dağılımı */}
         {data.nicheStats.length > 0 && (
-          <div className="bg-[white]/90 backdrop-blur-xl border border-[--line] rounded-[20px] p-6 shadow-2xl">
+          <div className="bg-white/90 backdrop-blur-xl border border-[var(--line)] rounded-[20px] p-6 shadow-2xl">
             <h3 className="font-medium text-[var(--text)] text-sm mb-4 flex items-center gap-2">
-              <Package size={16} className="text-[--brand]" />
+              <Package size={16} className="text-[var(--brand)]" />
               Niş Bazlı Dağılım
             </h3>
             <div className="h-52">
               <ResponsiveContainer width="100%" height="100%">
                 <PieChart>
                   <Pie data={data.nicheStats} cx="50%" cy="50%" innerRadius={40} outerRadius={70} dataKey="count" nameKey="nicheName">
-                    {data.nicheStats.map((_, i) => <Cell key={i} fill={CHART_COLORS[i % CHART_COLORS.length]} stroke="rgba(0,0,0,0.5)" />)}
+                    {data.nicheStats.map((_, i) => <Cell key={i} fill={CHART_COLORS[i % CHART_COLORS.length]} stroke="#FFFFFF" />)}
                   </Pie>
                   <Tooltip
                     contentStyle={{
-                      backgroundColor: "white",
-                      borderColor: "rgba(255,255,255,0.1)",
+                      backgroundColor: "#FFFFFF",
+                      borderColor: "#E3E8F0",
                       borderRadius: "12px",
-                      color: "#fff",
+                      color: "#0B1B33",
+                      boxShadow: "0 8px 24px -12px rgba(11, 27, 51, 0.14)",
                     }}
+                    itemStyle={{ color: "#0B1B33" }}
+                    labelStyle={{ color: "#5B6B82", fontWeight: 600 }}
                     formatter={(val: any, name: string) => [`${val} içerik`, name]}
                   />
-                  <Legend verticalAlign="bottom" height={28} iconSize={8} iconType="circle" wrapperStyle={{ fontSize: 10, color: "#9CA3AF" }} />
+                  <Legend verticalAlign="bottom" height={28} iconSize={8} iconType="circle" wrapperStyle={{ fontSize: 10, color: "#5B6B82" }} />
                 </PieChart>
               </ResponsiveContainer>
             </div>

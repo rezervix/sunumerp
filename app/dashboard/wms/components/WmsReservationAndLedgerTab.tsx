@@ -175,15 +175,15 @@ export function WmsReservationAndLedgerTab({
   return (
     <div className="space-y-6">
       {/* 1. FEFO / FIFO LOT ÖNERİ SİMÜLATÖRÜ */}
-      <div className="bg-white/80 backdrop-blur-xl border border-[--line] rounded-2xl p-5 space-y-4 shadow-sm">
+      <div className="bg-white/80 backdrop-blur-xl border border-[var(--line)] rounded-2xl p-5 space-y-4 shadow-sm">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
-            <Sparkles className="h-4 w-4 text-[--brand]" />
+            <Sparkles className="h-4 w-4 text-[var(--brand)]" />
             <div>
-              <h3 className="text-sm font-semibold text-[--text]">
+              <h3 className="text-sm font-semibold text-[var(--text)]">
                 FEFO / FIFO Akıllı Lot &amp; Raf Toplama Önerisi
               </h3>
-              <p className="text-[11px] text-[--text-muted]">
+              <p className="text-[11px] text-[var(--text-muted)]">
                 Karantina/iade/bloklu rafları atlayarak SKT (FEFO) veya giriş (FIFO) sırasına göre en doğru lotları hesaplar.
               </p>
             </div>
@@ -192,10 +192,10 @@ export function WmsReservationAndLedgerTab({
             <select
               value={fefoItemId}
               onChange={(e) => setFefoItemId(e.target.value)}
-              className="h-9 text-xs bg-[--page] border border-[--line] text-[--text] rounded-xl px-2.5"
+              className="h-9 text-xs bg-[var(--page)] border border-[var(--line)] text-[var(--text)] rounded-xl px-2.5"
             >
               {items.map((it) => (
-                <option key={it.id} value={it.id} className="bg-white text-[--text]">
+                <option key={it.id} value={it.id} className="bg-white text-[var(--text)]">
                   {it.sku} — {it.name} ({it.pickPolicy || (it.trackExpiry ? "FEFO" : "FIFO")})
                 </option>
               ))}
@@ -205,12 +205,12 @@ export function WmsReservationAndLedgerTab({
               min="1"
               value={fefoQty}
               onChange={(e) => setFefoQty(e.target.value)}
-              className="h-9 w-20 text-xs font-mono bg-[--page] border-[--line] text-[--text]"
+              className="h-9 w-20 text-xs font-mono bg-[var(--page)] border-[var(--line)] text-[var(--text)]"
             />
             <Button
               size="sm"
               onClick={handleSimulateFefo}
-              className="h-9 px-4 text-xs bg-[--brand] hover:bg-[--brand-hover] text-[var(--text)] font-semibold rounded-full cursor-pointer shadow-sm"
+              className="h-9 px-4 text-xs bg-[var(--brand)] hover:bg-[var(--brand-hover)] text-white font-semibold rounded-full cursor-pointer shadow-sm"
             >
               Lot Sırası Hesapla
             </Button>
@@ -218,23 +218,23 @@ export function WmsReservationAndLedgerTab({
         </div>
 
         {fefoResult && (
-          <div className="bg-[--page] border border-[--line] rounded-xl p-3.5 space-y-2">
+          <div className="bg-[var(--page)] border border-[var(--line)] rounded-xl p-3.5 space-y-2">
             <div className="flex items-center justify-between text-xs">
-              <span className="font-semibold text-[--brand]">
+              <span className="font-semibold text-[var(--brand)]">
                 Uygulanan Politika: {WMS_PICK_POLICY_LABELS[fefoResult.policyUsed as "FEFO" | "FIFO"] || fefoResult.policyUsed}
               </span>
-              <span className="font-mono text-[--text-2]">
+              <span className="font-mono text-[var(--text-2)]">
                 Karşılanan: {fefoResult.allocatedQty} / {fefoResult.requestedQty} (Toplam Müsait: {fefoResult.totalAvailableQty})
               </span>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
               {(fefoResult.suggestions || []).map((s: any, idx: number) => (
-                <div key={idx} className="bg-white border border-[--line] rounded-lg p-2.5 text-xs shadow-xs">
+                <div key={idx} className="bg-white border border-[var(--line)] rounded-lg p-2.5 text-xs shadow-xs">
                   <div className="flex items-center justify-between font-mono">
-                    <span className="font-bold text-[--text]">#{idx + 1} · {s.binCode}</span>
-                    <span className="text-[--brand] font-semibold">{s.suggestedPickQty}</span>
+                    <span className="font-bold text-[var(--text)]">#{idx + 1} · {s.binCode}</span>
+                    <span className="text-[var(--brand)] font-semibold">{s.suggestedPickQty}</span>
                   </div>
-                  <div className="text-[11px] text-[--text-muted] font-mono mt-1">
+                  <div className="text-[11px] text-[var(--text-muted)] font-mono mt-1">
                     Lot: {s.lotNumber || "Lotsuz"} {s.expiryDate ? `· SKT: ${new Date(s.expiryDate).toLocaleDateString("tr-TR")}` : ""}
                   </div>
                 </div>
@@ -245,15 +245,15 @@ export function WmsReservationAndLedgerTab({
       </div>
 
       {/* 2. STOK REZERVASYONLARI & FİZİKSEL/AYRILMIŞ/KULLANILABİLİR AYRIMI */}
-      <div className="bg-white/80 backdrop-blur-xl border border-[--line] rounded-2xl p-5 space-y-4 shadow-sm">
+      <div className="bg-white/80 backdrop-blur-xl border border-[var(--line)] rounded-2xl p-5 space-y-4 shadow-sm">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
-            <Lock className="h-4 w-4 text-[--brand]" />
+            <Lock className="h-4 w-4 text-[var(--brand)]" />
             <div>
-              <h3 className="text-sm font-semibold text-[--text]">
+              <h3 className="text-sm font-semibold text-[var(--text)]">
                 Açık Stok Rezervasyonları &amp; Kullanılabilir Stok Dengesi
               </h3>
-              <p className="text-[11px] text-[--text-muted]">
+              <p className="text-[11px] text-[var(--text-muted)]">
                 Fiziksel bakiye, WMS sipariş/sevkiyat rezervasyonu ve Üretim İş Emri blokeleri ayrı ayrı izlenir.
               </p>
             </div>
@@ -261,7 +261,7 @@ export function WmsReservationAndLedgerTab({
           <Button
             size="sm"
             onClick={() => setIsNewResOpen(true)}
-            className="h-9 px-4 text-xs bg-[--brand] hover:bg-[--brand-hover] text-[var(--text)] font-semibold rounded-full gap-1.5 cursor-pointer shadow-sm"
+            className="h-9 px-4 text-xs bg-[var(--brand)] hover:bg-[var(--brand-hover)] text-white font-semibold rounded-full gap-1.5 cursor-pointer shadow-sm"
           >
             <Plus className="h-3.5 w-3.5" />
             <span>Stok Rezerve Et</span>
@@ -274,25 +274,25 @@ export function WmsReservationAndLedgerTab({
             {breakdown.slice(0, 6).map((row) => (
               <div
                 key={`${row.itemId}-${row.warehouseId}`}
-                className="bg-[--page] border border-[--line] rounded-xl p-3 text-xs space-y-1.5 shadow-xs"
+                className="bg-[var(--page)] border border-[var(--line)] rounded-xl p-3 text-xs space-y-1.5 shadow-xs"
               >
                 <div className="flex items-center justify-between">
-                  <span className="font-semibold text-[--text] truncate">{row.itemName}</span>
-                  <span className="font-mono text-[10px] text-[--text-muted]">{safeText(row.sku)}</span>
+                  <span className="font-semibold text-[var(--text)] truncate">{row.itemName}</span>
+                  <span className="font-mono text-[10px] text-[var(--text-muted)]">{safeText(row.sku)}</span>
                 </div>
-                <div className="text-[11px] text-[--text-muted] truncate">{row.warehouseName}</div>
+                <div className="text-[11px] text-[var(--text-muted)] truncate">{row.warehouseName}</div>
                 <div className="grid grid-cols-3 gap-1 pt-1 text-center font-mono text-[11px]">
-                  <div className="bg-white rounded-lg py-1 border border-[--line]">
-                    <div className="text-[9px] text-[--text-muted] uppercase">FİZİKSEL</div>
-                    <div className="text-[--text] font-semibold">{safeNumber(row.onHandQty, 0)}</div>
+                  <div className="bg-white rounded-lg py-1 border border-[var(--line)]">
+                    <div className="text-[9px] text-[var(--text-muted)] uppercase">FİZİKSEL</div>
+                    <div className="text-[var(--text)] font-semibold">{safeNumber(row.onHandQty, 0)}</div>
                   </div>
-                  <div className="bg-[--warn-soft] rounded-lg py-1 border border-[--warn-fill]/20">
-                    <div className="text-[9px] text-[--warn] uppercase">AYRILMIŞ</div>
-                    <div className="text-[--warn] font-semibold">{safeNumber(row.totalReservedQty, 0)}</div>
+                  <div className="bg-[var(--warn-soft)] rounded-lg py-1 border border-[var(--warn-fill)]/20">
+                    <div className="text-[9px] text-[var(--warn)] uppercase">AYRILMIŞ</div>
+                    <div className="text-[var(--warn)] font-semibold">{safeNumber(row.totalReservedQty, 0)}</div>
                   </div>
-                  <div className="bg-[--ok-soft] rounded-lg py-1 border border-[--ok-fill]/20">
-                    <div className="text-[9px] text-[--ok] uppercase">MÜSAİT</div>
-                    <div className="text-[--ok] font-semibold">{safeNumber(row.availableQty, 0)}</div>
+                  <div className="bg-[var(--ok-soft)] rounded-lg py-1 border border-[var(--ok-fill)]/20">
+                    <div className="text-[9px] text-[var(--ok)] uppercase">MÜSAİT</div>
+                    <div className="text-[var(--ok)] font-semibold">{safeNumber(row.availableQty, 0)}</div>
                   </div>
                 </div>
               </div>
@@ -300,10 +300,10 @@ export function WmsReservationAndLedgerTab({
           </div>
         )}
 
-        <div className="overflow-x-auto border border-[--line] rounded-xl">
+        <div className="overflow-x-auto border border-[var(--line)] rounded-xl">
           <table className="w-full text-xs text-left border-collapse">
             <thead>
-              <tr className="bg-[--page] border-b border-[--line] text-[11px] text-[--text-muted] uppercase font-semibold">
+              <tr className="bg-[var(--page)] border-b border-[var(--line)] text-[11px] text-[var(--text-muted)] uppercase font-semibold">
                 <th className="py-3 px-4">Rezervasyon No</th>
                 <th className="py-3 px-3">Kaynak</th>
                 <th className="py-3 px-3">Ürün &amp; Depo</th>
@@ -316,28 +316,28 @@ export function WmsReservationAndLedgerTab({
             <tbody>
               {reservations.length === 0 ? (
                 <tr>
-                  <td colSpan={7} className="py-8 text-center text-[--text-muted]">
+                  <td colSpan={7} className="py-8 text-center text-[var(--text-muted)]">
                     Kayıtlı WMS rezervasyonu bulunmuyor.
                   </td>
                 </tr>
               ) : (
                 reservations.map((r) => (
-                  <tr key={r.id} className="border-b border-[--line-soft] hover:bg-[--brand-soft]/30 transition-colors text-[--text-2]">
-                    <td className="py-3 px-4 font-mono font-semibold text-[--text]">{r.reservationNo}</td>
+                  <tr key={r.id} className="border-b border-[var(--line-soft)] hover:bg-[var(--brand-soft)]/30 transition-colors text-[var(--text-2)]">
+                    <td className="py-3 px-4 font-mono font-semibold text-[var(--text)]">{r.reservationNo}</td>
                     <td className="py-3 px-3">
-                      <span className="font-mono text-[--text] font-medium">{r.sourceType}</span>
-                      <div className="text-[11px] text-[--text-muted]">{r.sourceRefNo}</div>
+                      <span className="font-mono text-[var(--text)] font-medium">{r.sourceType}</span>
+                      <div className="text-[11px] text-[var(--text-muted)]">{r.sourceRefNo}</div>
                     </td>
                     <td className="py-3 px-3">
-                      <div className="text-[--text] font-medium">{r.itemName}</div>
-                      <div className="text-[11px] text-[--text-muted]">{r.warehouseName}</div>
+                      <div className="text-[var(--text)] font-medium">{r.itemName}</div>
+                      <div className="text-[11px] text-[var(--text-muted)]">{r.warehouseName}</div>
                     </td>
-                    <td className="py-3 px-3 font-mono text-[--text-muted]">{r.lotNumber || "-"}</td>
-                    <td className="py-3 px-3 text-right font-mono font-bold text-[--brand]">
+                    <td className="py-3 px-3 font-mono text-[var(--text-muted)]">{r.lotNumber || "-"}</td>
+                    <td className="py-3 px-3 text-right font-mono font-bold text-[var(--brand)]">
                       {safeNumber(r.reservedQty, 0)} {r.baseUnit}
                     </td>
                     <td className="py-3 px-3 text-center">
-                      <span className="rounded-full px-2.5 py-0.5 text-[11px] bg-[--page] border border-[--line] text-[--text-muted]">
+                      <span className="rounded-full px-2.5 py-0.5 text-[11px] bg-[var(--page)] border border-[var(--line)] text-[var(--text-muted)]">
                         {WMS_RESERVATION_STATUS_LABELS[r.status as WmsReservationStatus] || r.status}
                       </span>
                     </td>
@@ -348,7 +348,7 @@ export function WmsReservationAndLedgerTab({
                           variant="outline"
                           disabled={submitting}
                           onClick={() => handleReleaseReservation(r.id)}
-                          className="h-7 px-3 text-[11px] border-[--line] bg-white hover:bg-[--bad-soft] hover:text-[--bad] text-[--text-2] rounded-full gap-1 cursor-pointer"
+                          className="h-7 px-3 text-[11px] border-[var(--line)] bg-white hover:bg-[var(--bad-soft)] hover:text-[var(--bad)] text-[var(--text-2)] rounded-full gap-1 cursor-pointer"
                         >
                           <Unlock className="h-3 w-3" />
                           <span>Serbest Bırak</span>
@@ -364,15 +364,15 @@ export function WmsReservationAndLedgerTab({
       </div>
 
       {/* 3. KALICI STOK DEFTERİ (LEDGER) */}
-      <div className="bg-white/80 backdrop-blur-xl border border-[--line] rounded-2xl p-5 space-y-4 shadow-sm">
+      <div className="bg-white/80 backdrop-blur-xl border border-[var(--line)] rounded-2xl p-5 space-y-4 shadow-sm">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
-            <FileText className="h-4 w-4 text-[--brand]" />
+            <FileText className="h-4 w-4 text-[var(--brand)]" />
             <div>
-              <h3 className="text-sm font-semibold text-[--text]">
+              <h3 className="text-sm font-semibold text-[var(--text)]">
                 Değişmez Stok Hareketleri Defteri (Stock Ledger · {ledgerTotal} kayıt)
               </h3>
-              <p className="text-[11px] text-[--text-muted]">
+              <p className="text-[11px] text-[var(--text-muted)]">
                 Her hareket kullanıcı, zaman damgası, cihaz/yöntem (Web, El Terminali, Çevrimdışı, RFID) ve belge referansı ile kaydedilir.
               </p>
             </div>
@@ -380,7 +380,7 @@ export function WmsReservationAndLedgerTab({
 
           <div className="flex flex-wrap items-center gap-2">
             <div className="relative">
-              <Search className="h-3.5 w-3.5 text-[--text-muted] absolute left-3 top-2.5" />
+              <Search className="h-3.5 w-3.5 text-[var(--text-muted)] absolute left-3 top-2.5" />
               <Input
                 value={searchQuery}
                 onChange={(e) => {
@@ -388,7 +388,7 @@ export function WmsReservationAndLedgerTab({
                   setSearchQuery(e.target.value)
                 }}
                 placeholder="SKU, lot, raf veya belge ara..."
-                className="h-8.5 pl-8 w-52 text-xs bg-[--page] border-[--line] text-[--text]"
+                className="h-8.5 pl-8 w-52 text-xs bg-[var(--page)] border-[var(--line)] text-[var(--text)]"
               />
             </div>
             <select
@@ -397,17 +397,17 @@ export function WmsReservationAndLedgerTab({
                 setLedgerPage(1)
                 setMovementTypeFilter(e.target.value)
               }}
-              className="h-8.5 text-xs bg-[--page] border border-[--line] text-[--text] rounded-xl px-2.5"
+              className="h-8.5 text-xs bg-[var(--page)] border border-[var(--line)] text-[var(--text)] rounded-xl px-2.5"
             >
-              <option value="ALL" className="bg-white text-[--text]">Tüm Hareketler</option>
-              <option value="OPENING_BALANCE" className="bg-white text-[--text]">Açılış Bakiyesi</option>
-              <option value="RECEIPT" className="bg-white text-[--text]">Mal Kabul (RECEIPT)</option>
-              <option value="ISSUE" className="bg-white text-[--text]">Çıkış / Sevk (ISSUE)</option>
-              <option value="TRANSFER_OUT" className="bg-white text-[--text]">Transfer Çıkış</option>
-              <option value="TRANSFER_IN" className="bg-white text-[--text]">Transfer Giriş</option>
-              <option value="COUNT_ADJUSTMENT" className="bg-white text-[--text]">Sayım Düzeltme</option>
-              <option value="PRODUCTION_CONSUME" className="bg-white text-[--text]">Üretim/Kit Sarf</option>
-              <option value="PRODUCTION_OUTPUT" className="bg-white text-[--text]">Üretim/Kit Çıktı</option>
+              <option value="ALL" className="bg-white text-[var(--text)]">Tüm Hareketler</option>
+              <option value="OPENING_BALANCE" className="bg-white text-[var(--text)]">Açılış Bakiyesi</option>
+              <option value="RECEIPT" className="bg-white text-[var(--text)]">Mal Kabul (RECEIPT)</option>
+              <option value="ISSUE" className="bg-white text-[var(--text)]">Çıkış / Sevk (ISSUE)</option>
+              <option value="TRANSFER_OUT" className="bg-white text-[var(--text)]">Transfer Çıkış</option>
+              <option value="TRANSFER_IN" className="bg-white text-[var(--text)]">Transfer Giriş</option>
+              <option value="COUNT_ADJUSTMENT" className="bg-white text-[var(--text)]">Sayım Düzeltme</option>
+              <option value="PRODUCTION_CONSUME" className="bg-white text-[var(--text)]">Üretim/Kit Sarf</option>
+              <option value="PRODUCTION_OUTPUT" className="bg-white text-[var(--text)]">Üretim/Kit Çıktı</option>
             </select>
             <select
               value={methodFilter}
@@ -415,29 +415,29 @@ export function WmsReservationAndLedgerTab({
                 setLedgerPage(1)
                 setMethodFilter(e.target.value)
               }}
-              className="h-8.5 text-xs bg-[--page] border border-[--line] text-[--text] rounded-xl px-2.5"
+              className="h-8.5 text-xs bg-[var(--page)] border border-[var(--line)] text-[var(--text)] rounded-xl px-2.5"
             >
-              <option value="ALL" className="bg-white text-[--text]">Tüm Yöntemler</option>
-              <option value="WEB" className="bg-white text-[--text]">Web Paneli</option>
-              <option value="HANDHELD_CAMERA" className="bg-white text-[--text]">El Terminali (Kamera)</option>
-              <option value="OFFLINE_SYNC" className="bg-white text-[--text]">Çevrimdışı Kuyruk</option>
-              <option value="RFID" className="bg-white text-[--text]">RFID Portal</option>
+              <option value="ALL" className="bg-white text-[var(--text)]">Tüm Yöntemler</option>
+              <option value="WEB" className="bg-white text-[var(--text)]">Web Paneli</option>
+              <option value="HANDHELD_CAMERA" className="bg-white text-[var(--text)]">El Terminali (Kamera)</option>
+              <option value="OFFLINE_SYNC" className="bg-white text-[var(--text)]">Çevrimdışı Kuyruk</option>
+              <option value="RFID" className="bg-white text-[var(--text)]">RFID Portal</option>
             </select>
             <Button
               variant="outline"
               size="sm"
               onClick={loadData}
-              className="h-8.5 px-3 text-xs border-[--line] bg-white hover:bg-[--muted-bg] text-[--text-2] rounded-xl cursor-pointer"
+              className="h-8.5 px-3 text-xs border-[var(--line)] bg-white hover:bg-[var(--muted-bg)] text-[var(--text-2)] rounded-xl cursor-pointer"
             >
               <RefreshCw className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`} />
             </Button>
           </div>
         </div>
 
-        <div className="overflow-x-auto border border-[--line] rounded-xl">
+        <div className="overflow-x-auto border border-[var(--line)] rounded-xl">
           <table className="w-full text-xs text-left border-collapse">
             <thead>
-              <tr className="bg-[--page] border-b border-[--line] text-[11px] text-[--text-muted] uppercase font-semibold">
+              <tr className="bg-[var(--page)] border-b border-[var(--line)] text-[11px] text-[var(--text-muted)] uppercase font-semibold">
                 <th className="py-3 px-4">Tarih</th>
                 <th className="py-3 px-3">Tür &amp; Belge</th>
                 <th className="py-3 px-3">Ürün / SKU</th>
@@ -450,43 +450,43 @@ export function WmsReservationAndLedgerTab({
             <tbody>
               {ledgerEntries.length === 0 ? (
                 <tr>
-                  <td colSpan={7} className="py-8 text-center text-[--text-muted]">
+                  <td colSpan={7} className="py-8 text-center text-[var(--text-muted)]">
                     Filtrelere uyan stok hareketi bulunamadı.
                   </td>
                 </tr>
               ) : (
                 ledgerEntries.map((m) => (
-                  <tr key={m.id} className="border-b border-[--line-soft] hover:bg-[--brand-soft]/30 transition-colors text-[--text-2]">
-                    <td className="py-3 px-4 font-mono text-[11px] text-[--text-muted] whitespace-nowrap">
+                  <tr key={m.id} className="border-b border-[var(--line-soft)] hover:bg-[var(--brand-soft)]/30 transition-colors text-[var(--text-2)]">
+                    <td className="py-3 px-4 font-mono text-[11px] text-[var(--text-muted)] whitespace-nowrap">
                       {new Date(m.createdAt).toLocaleString("tr-TR")}
                     </td>
                     <td className="py-3 px-3">
-                      <div className="font-mono font-semibold text-[--text]">
+                      <div className="font-mono font-semibold text-[var(--text)]">
                         {m.movementType === "OPENING_BALANCE" ? "Açılış Bakiyesi" : m.movementType}
                       </div>
-                      <div className="text-[11px] text-[--text-muted] font-mono">{m.referenceDocNo || "-"}</div>
+                      <div className="text-[11px] text-[var(--text-muted)] font-mono">{m.referenceDocNo || "-"}</div>
                     </td>
                     <td className="py-3 px-3">
-                      <div className="text-[--text] font-medium">{m.itemName}</div>
-                      <div className="text-[11px] font-mono text-[--text-muted]">{safeText(m.sku)}</div>
+                      <div className="text-[var(--text)] font-medium">{m.itemName}</div>
+                      <div className="text-[11px] font-mono text-[var(--text-muted)]">{safeText(m.sku)}</div>
                     </td>
-                    <td className="py-3 px-3 font-mono text-[11px] text-[--text-2]">
+                    <td className="py-3 px-3 font-mono text-[11px] text-[var(--text-2)]">
                       <div>{m.warehouseName}</div>
-                      <div className="text-[--text-muted]">
+                      <div className="text-[var(--text-muted)]">
                         {m.fromBinCode || "-"} → {m.toBinCode || "-"} {m.lotNumber ? `· ${m.lotNumber}` : ""}
                       </div>
                     </td>
                     <td
-                      className={`py-3 px-3 text-right font-mono font-bold ${ Number(m.quantity) >= 0 ? "text-[--ok]" : "text-[--bad]" }`}
+                      className={`py-3 px-3 text-right font-mono font-bold ${ Number(m.quantity) >= 0 ? "text-[var(--ok)]" : "text-[var(--bad)]" }`}
                     >
                       {Number(m.quantity) > 0 ? `+${m.quantity}` : m.quantity} {m.unit}
                     </td>
-                    <td className="py-3 px-3 text-right font-mono text-[--text-2]">
+                    <td className="py-3 px-3 text-right font-mono text-[var(--text-2)]">
                       {m.balanceAfterQty !== null && m.balanceAfterQty !== undefined ? `${safeNumber(m.balanceAfterQty, 0)}` : "-"}
                     </td>
-                    <td className="py-3 px-4 text-[11px] text-[--text-muted]">
-                      <div className="text-[--text] font-medium">{m.performedBy || "Sistem"}</div>
-                      <div className="font-mono text-[--text-muted]">{m.method || "WEB"}</div>
+                    <td className="py-3 px-4 text-[11px] text-[var(--text-muted)]">
+                      <div className="text-[var(--text)] font-medium">{m.performedBy || "Sistem"}</div>
+                      <div className="font-mono text-[var(--text-muted)]">{m.method || "WEB"}</div>
                     </td>
                   </tr>
                 ))
@@ -495,7 +495,7 @@ export function WmsReservationAndLedgerTab({
           </table>
         </div>
 
-        <div className="flex items-center justify-between text-xs text-[--text-muted]">
+        <div className="flex items-center justify-between text-xs text-[var(--text-muted)]">
           <span>
             Sayfa {ledgerPage} / {ledgerTotalPages}
           </span>
@@ -505,7 +505,7 @@ export function WmsReservationAndLedgerTab({
               variant="outline"
               disabled={ledgerPage <= 1}
               onClick={() => setLedgerPage((p) => Math.max(1, p - 1))}
-              className="h-8 px-2.5 border-[--line] bg-white text-[--text-2] hover:bg-[--muted-bg] cursor-pointer"
+              className="h-8 px-2.5 border-[var(--line)] bg-white text-[var(--text-2)] hover:bg-[var(--muted-bg)] cursor-pointer"
             >
               <ChevronLeft className="h-3.5 w-3.5" />
             </Button>
@@ -514,7 +514,7 @@ export function WmsReservationAndLedgerTab({
               variant="outline"
               disabled={ledgerPage >= ledgerTotalPages}
               onClick={() => setLedgerPage((p) => Math.min(ledgerTotalPages, p + 1))}
-              className="h-8 px-2.5 border-[--line] bg-white text-[--text-2] hover:bg-[--muted-bg] cursor-pointer"
+              className="h-8 px-2.5 border-[var(--line)] bg-white text-[var(--text-2)] hover:bg-[var(--muted-bg)] cursor-pointer"
             >
               <ChevronRight className="h-3.5 w-3.5" />
             </Button>
@@ -524,54 +524,54 @@ export function WmsReservationAndLedgerTab({
 
       {/* Rezervasyon Modalı */}
       <Dialog open={isNewResOpen} onOpenChange={setIsNewResOpen}>
-        <DialogContent className="sm:max-w-md bg-white border border-[--line] rounded-2xl text-[--text] p-6 shadow-2xl">
+        <DialogContent className="sm:max-w-md bg-white border border-[var(--line)] rounded-2xl text-[var(--text)] p-6 shadow-2xl">
           <DialogHeader>
-            <DialogTitle className="text-base font-semibold text-[--text]">Yeni Stok Rezervasyonu</DialogTitle>
-            <DialogDescription className="text-xs text-[--text-muted]">
+            <DialogTitle className="text-base font-semibold text-[var(--text)]">Yeni Stok Rezervasyonu</DialogTitle>
+            <DialogDescription className="text-xs text-[var(--text-muted)]">
               Sipariş, sevkiyat veya transfer için kullanılabilir stok ayırın.
             </DialogDescription>
           </DialogHeader>
           <form onSubmit={handleCreateReservation} className="space-y-3 text-xs">
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-1">
-                <Label className="text-xs text-[--text-muted]">Depo</Label>
-                <select value={resWhId} onChange={(e) => setResWhId(e.target.value)} className="w-full h-9 text-xs bg-[--page] border border-[--line] text-[--text] rounded-xl px-2.5">
+                <Label className="text-xs text-[var(--text-muted)]">Depo</Label>
+                <select value={resWhId} onChange={(e) => setResWhId(e.target.value)} className="w-full h-9 text-xs bg-[var(--page)] border border-[var(--line)] text-[var(--text)] rounded-xl px-2.5">
                   {warehouses.map((w) => (
-                    <option key={w.id} value={w.id} className="bg-white text-[--text]">{w.name}</option>
+                    <option key={w.id} value={w.id} className="bg-white text-[var(--text)]">{w.name}</option>
                   ))}
                 </select>
               </div>
               <div className="space-y-1">
-                <Label className="text-xs text-[--text-muted]">Kaynak Türü</Label>
-                <select value={resSourceType} onChange={(e) => setResSourceType(e.target.value)} className="w-full h-9 text-xs bg-[--page] border border-[--line] text-[--text] rounded-xl px-2.5">
-                  <option value="ORDER" className="bg-white text-[--text]">Satış Siparişi</option>
-                  <option value="OMNICHANNEL" className="bg-white text-[--text]">E-Ticaret Siparişi</option>
-                  <option value="SHIPMENT" className="bg-white text-[--text]">Sevkiyat Dalgası</option>
-                  <option value="TRANSFER" className="bg-white text-[--text]">Depolar Arası Transfer</option>
+                <Label className="text-xs text-[var(--text-muted)]">Kaynak Türü</Label>
+                <select value={resSourceType} onChange={(e) => setResSourceType(e.target.value)} className="w-full h-9 text-xs bg-[var(--page)] border border-[var(--line)] text-[var(--text)] rounded-xl px-2.5">
+                  <option value="ORDER" className="bg-white text-[var(--text)]">Satış Siparişi</option>
+                  <option value="OMNICHANNEL" className="bg-white text-[var(--text)]">E-Ticaret Siparişi</option>
+                  <option value="SHIPMENT" className="bg-white text-[var(--text)]">Sevkiyat Dalgası</option>
+                  <option value="TRANSFER" className="bg-white text-[var(--text)]">Depolar Arası Transfer</option>
                 </select>
               </div>
             </div>
             <div className="grid grid-cols-3 gap-2">
               <div className="col-span-2 space-y-1">
-                <Label className="text-xs text-[--text-muted]">Ürün</Label>
-                <select value={resItemId} onChange={(e) => setResItemId(e.target.value)} className="w-full h-9 text-xs bg-[--page] border border-[--line] text-[--text] rounded-xl px-2.5">
+                <Label className="text-xs text-[var(--text-muted)]">Ürün</Label>
+                <select value={resItemId} onChange={(e) => setResItemId(e.target.value)} className="w-full h-9 text-xs bg-[var(--page)] border border-[var(--line)] text-[var(--text)] rounded-xl px-2.5">
                   {items.map((it) => (
-                    <option key={it.id} value={it.id} className="bg-white text-[--text]">{it.sku} — {it.name}</option>
+                    <option key={it.id} value={it.id} className="bg-white text-[var(--text)]">{it.sku} — {it.name}</option>
                   ))}
                 </select>
               </div>
               <div className="space-y-1">
-                <Label className="text-xs text-[--text-muted]">Miktar</Label>
-                <Input type="number" min="1" value={resQty} onChange={(e) => setResQty(e.target.value)} className="h-9 text-xs font-mono bg-[--page] border-[--line] text-[--text] font-semibold" />
+                <Label className="text-xs text-[var(--text-muted)]">Miktar</Label>
+                <Input type="number" min="1" value={resQty} onChange={(e) => setResQty(e.target.value)} className="h-9 text-xs font-mono bg-[var(--page)] border-[var(--line)] text-[var(--text)] font-semibold" />
               </div>
             </div>
             <div className="space-y-1">
-              <Label className="text-xs text-[--text-muted]">Referans Belge No</Label>
-              <Input value={resSourceRef} onChange={(e) => setResSourceRef(e.target.value)} required className="h-9 text-xs font-mono bg-[--page] border-[--line] text-[--text]" />
+              <Label className="text-xs text-[var(--text-muted)]">Referans Belge No</Label>
+              <Input value={resSourceRef} onChange={(e) => setResSourceRef(e.target.value)} required className="h-9 text-xs font-mono bg-[var(--page)] border-[var(--line)] text-[var(--text)]" />
             </div>
             <DialogFooter className="gap-2 pt-2">
-              <Button type="button" variant="outline" size="sm" onClick={() => setIsNewResOpen(false)} className="text-xs border-[--line] bg-white text-[--text-2] hover:bg-[--muted-bg] rounded-full h-9 px-4 cursor-pointer">Vazgeç</Button>
-              <Button type="submit" disabled={submitting} className="text-xs bg-[--brand] hover:bg-[--brand-hover] text-[var(--text)] font-semibold rounded-full h-9 px-4 cursor-pointer shadow-sm disabled:opacity-50">Rezerve Et</Button>
+              <Button type="button" variant="outline" size="sm" onClick={() => setIsNewResOpen(false)} className="text-xs border-[var(--line)] bg-white text-[var(--text-2)] hover:bg-[var(--muted-bg)] rounded-full h-9 px-4 cursor-pointer">Vazgeç</Button>
+              <Button type="submit" disabled={submitting} className="text-xs bg-[var(--brand)] hover:bg-[var(--brand-hover)] text-white font-semibold rounded-full h-9 px-4 cursor-pointer shadow-sm disabled:opacity-50">Rezerve Et</Button>
             </DialogFooter>
           </form>
         </DialogContent>

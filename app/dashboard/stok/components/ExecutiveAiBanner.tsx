@@ -90,9 +90,9 @@ export function ExecutiveAiBanner({ onQuickStockEntry, refreshTrigger }: Executi
 
   if (loading) {
     return (
-      <div className="bg-white/80 backdrop-blur-xl border border-[--line] rounded-2xl p-3 flex items-center gap-3">
-        <IconLoader size={16} className="text-[--brand] shrink-0" />
-        <span className="text-xs text-[--text-muted]">
+      <div className="bg-white/80 backdrop-blur-xl border border-[var(--line)] rounded-2xl p-3 flex items-center gap-3">
+        <IconLoader size={16} className="text-[var(--brand)] shrink-0" />
+        <span className="text-xs text-[var(--text-muted)]">
           Yapay Zekâ envanter hareketlerini, devir hızını ve kritik ROP seviyelerini analiz ediyor...
         </span>
       </div>

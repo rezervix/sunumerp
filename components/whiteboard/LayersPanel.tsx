@@ -189,7 +189,7 @@ export function LayersPanel({
                         disabled={idx === 0}
                         title="Yukarı taşı"
                         onClick={() => onMoveLayerOrder(layer.id, "up")}
-                        className="p-1 rounded hover:bg-white text-[var(--text-muted)] disabled:opacity-30 cursor-pointer"
+                        className="p-1 rounded hover:bg-white text-[var(--text-muted)] disabled:opacity-50 cursor-pointer"
                       >
                         <ArrowUp className="w-3 h-3" />
                       </button>
@@ -198,7 +198,7 @@ export function LayersPanel({
                         disabled={idx === sorted.length - 1}
                         title="Aşağı taşı"
                         onClick={() => onMoveLayerOrder(layer.id, "down")}
-                        className="p-1 rounded hover:bg-white text-[var(--text-muted)] disabled:opacity-30 cursor-pointer"
+                        className="p-1 rounded hover:bg-white text-[var(--text-muted)] disabled:opacity-50 cursor-pointer"
                       >
                         <ArrowDown className="w-3 h-3" />
                       </button>

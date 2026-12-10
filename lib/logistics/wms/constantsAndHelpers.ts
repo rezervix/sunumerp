@@ -57,10 +57,10 @@ export const WMS_BIN_ROLE_LABELS: Record<WmsBinRole, string> = {
 export const WMS_BIN_ROLE_BADGE_CLASSES: Record<WmsBinRole, string> = {
   NORMAL: "bg-[var(--muted-bg)]/10 text-[var(--text-2)] border-[var(--line-soft)]",
   COLD_STORAGE: "bg-[var(--brand-soft)] text-[var(--brand)] border-[var(--brand-line)]/25",
-  FAST_PICK: "bg-[--brand]/10 text-[#1267E6] border-[--brand]/25",
+  FAST_PICK: "bg-[var(--brand)]/10 text-[#1267E6] border-[var(--brand)]/25",
   QUARANTINE: "bg-[var(--warn-soft)] text-[var(--warn)] border-amber-500/25",
   RETURN_RMA: "bg-[var(--bad-soft)] text-[var(--bad)] border-rose-500/25",
-  SHIPPING: "bg-[var(--brand-soft)] text-indigo-300 border-indigo-500/25",
+  SHIPPING: "bg-[var(--brand-soft)] text-[var(--brand)] border-indigo-500/25",
   CROSS_DOCK: "bg-[var(--brand-soft)] text-[var(--brand)] border-[var(--brand-line)]/25",
 }
 

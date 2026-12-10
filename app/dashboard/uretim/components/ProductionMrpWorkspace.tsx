@@ -517,10 +517,10 @@ export function ProductionMrpWorkspace() {
   return (
     <div className="space-y-6">
       {/* Üst Bar: Başlık, Plan Seçici, MRP Çalıştır Butonu */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 p-4 rounded-xl bg-[var(--bg)] border border-[--line]">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 p-4 rounded-xl bg-[var(--bg)] border border-[var(--line)]">
         <div>
           <div className="flex items-center gap-2">
-            <span className="p-1.5 rounded-lg bg-[--brand]/10 text-[--brand] border border-[--brand-line]">
+            <span className="p-1.5 rounded-lg bg-[var(--brand)]/10 text-[var(--brand)] border border-[var(--brand-line)]">
               <Cpu className="w-5 h-5" />
             </span>
             <h1 className="text-xl font-semibold text-[var(--text)] tracking-tight">
@@ -567,7 +567,7 @@ export function ProductionMrpWorkspace() {
               })
               setIsRunMrpModalOpen(true)
             }}
-            className="h-9 text-xs bg-[--brand] hover:bg-[--brand] text-white shadow-lg shadow-sm"
+            className="h-9 text-xs bg-[var(--brand)] hover:bg-[var(--brand)] text-white shadow-lg shadow-sm"
           >
             <Play className="w-3.5 h-3.5 mr-1.5 fill-current" /> MRP Çalıştır
           </Button>
@@ -575,31 +575,31 @@ export function ProductionMrpWorkspace() {
       </div>
 
       {/* Sekme Butonları */}
-      <div className="flex items-center gap-2 border-b border-[--line] pb-3 overflow-x-auto">
+      <div className="flex items-center gap-2 border-b border-[var(--line)] pb-3 overflow-x-auto">
         <button
           onClick={() => setActiveTab("mps")}
-          className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all ${ activeTab === "mps" ? "bg-[--brand]/10 text-[--brand] border border-[--brand-line]" : "text-[var(--text-muted)] hover:text-[var(--brand)] hover:bg-[var(--muted-bg)]" }`}
+          className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all ${ activeTab === "mps" ? "bg-[var(--brand)]/10 text-[var(--brand)] border border-[var(--brand-line)]" : "text-[var(--text-muted)] hover:text-[var(--brand)] hover:bg-[var(--muted-bg)]" }`}
         >
           <Calendar className="w-4 h-4" /> Ana Üretim Çizelgesi (MPS Matrisi)
         </button>
 
         <button
           onClick={() => setActiveTab("mrp_run")}
-          className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all ${ activeTab === "mrp_run" ? "bg-[--brand]/10 text-[--brand] border border-[--brand-line]" : "text-[var(--text-muted)] hover:text-[var(--brand)] hover:bg-[var(--muted-bg)]" }`}
+          className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all ${ activeTab === "mrp_run" ? "bg-[var(--brand)]/10 text-[var(--brand)] border border-[var(--brand-line)]" : "text-[var(--text-muted)] hover:text-[var(--brand)] hover:bg-[var(--muted-bg)]" }`}
         >
           <Play className="w-4 h-4" /> MRP Koşuları & İlerleme ({mrpRuns.length})
         </button>
 
         <button
           onClick={() => setActiveTab("planned_orders")}
-          className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all ${ activeTab === "planned_orders" ? "bg-[--brand]/10 text-[--brand] border border-[--brand-line]" : "text-[var(--text-muted)] hover:text-[var(--brand)] hover:bg-[var(--muted-bg)]" }`}
+          className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all ${ activeTab === "planned_orders" ? "bg-[var(--brand)]/10 text-[var(--brand)] border border-[var(--brand-line)]" : "text-[var(--text-muted)] hover:text-[var(--brand)] hover:bg-[var(--muted-bg)]" }`}
         >
           <Package className="w-4 h-4" /> Planlanan Siparişler ({plannedOrders.length})
         </button>
 
         <button
           onClick={() => setActiveTab("action_messages")}
-          className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all ${ activeTab === "action_messages" ? "bg-[--brand]/10 text-[--brand] border border-[--brand-line]" : "text-[var(--text-muted)] hover:text-[var(--brand)] hover:bg-[var(--muted-bg)]" }`}
+          className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all ${ activeTab === "action_messages" ? "bg-[var(--brand)]/10 text-[var(--brand)] border border-[var(--brand-line)]" : "text-[var(--text-muted)] hover:text-[var(--brand)] hover:bg-[var(--muted-bg)]" }`}
         >
           <AlertTriangle className="w-4 h-4" /> Aksiyon Mesajları ({actionMessages.length})
         </button>
@@ -617,7 +617,7 @@ export function ProductionMrpWorkspace() {
                 <span className="font-semibold text-[var(--text)]">{selectedPlan.name}</span>
                 <span className="font-mono text-[var(--text-muted)]">({selectedPlan.code})</span>
                 <span
-                  className={`px-2 py-0.5 rounded text-[11px] font-medium ${ selectedPlan.status === "APPROVED" ? "bg-[--brand]/10 text-[--brand] border border-[--brand-line]" : selectedPlan.status === "OBSOLETE" ? "bg-[var(--muted-bg)] text-[var(--text-muted)]" : "bg-[var(--warn-soft)] text-[var(--warn)] border border-[var(--warn-line)]" }`}
+                  className={`px-2 py-0.5 rounded text-[11px] font-medium ${ selectedPlan.status === "APPROVED" ? "bg-[var(--brand)]/10 text-[var(--brand)] border border-[var(--brand-line)]" : selectedPlan.status === "OBSOLETE" ? "bg-[var(--muted-bg)] text-[var(--text-muted)]" : "bg-[var(--warn-soft)] text-[var(--warn)] border border-[var(--warn-line)]" }`}
                 >
                   {selectedPlan.status === "APPROVED"
                     ? "ONAYLANDI"
@@ -637,7 +637,7 @@ export function ProductionMrpWorkspace() {
                     size="sm"
                     variant="outline"
                     onClick={handleApprovePlan}
-                    className="h-8 text-xs border-[--brand-line] text-[--brand] hover:bg-[--brand]/10"
+                    className="h-8 text-xs border-[var(--brand-line)] text-[var(--brand)] hover:bg-[var(--brand)]/10"
                   >
                     <CheckCircle2 className="w-3.5 h-3.5 mr-1" /> Planı Onayla
                   </Button>
@@ -667,7 +667,7 @@ export function ProductionMrpWorkspace() {
           {/* MPS Grid Matrisi */}
           {loadingMps ? (
             <div className="p-8 text-center text-sm text-[var(--text-muted)]">
-              <RefreshCw className="w-5 h-5 animate-spin mx-auto mb-2 text-[--brand]" />
+              <RefreshCw className="w-5 h-5 animate-spin mx-auto mb-2 text-[var(--brand)]" />
               MPS Matrisi hesaplanıyor...
             </div>
           ) : mpsGridData?.grid?.length > 0 ? (
@@ -675,7 +675,7 @@ export function ProductionMrpWorkspace() {
               {mpsGridData.grid.map((entry: any) => (
                 <div
                   key={entry.item.id}
-                  className="rounded-xl border border-[--line] bg-[var(--bg)] overflow-hidden"
+                  className="rounded-xl border border-[var(--line)] bg-[var(--bg)] overflow-hidden"
                 >
                   <div className="p-3.5 bg-[var(--muted-bg)] border-b border-[var(--line-soft)] flex items-center justify-between">
                     <div className="flex items-center gap-2">
@@ -686,7 +686,7 @@ export function ProductionMrpWorkspace() {
                       <span>Mevcut Stok: <strong className="text-[var(--text)]">{entry.item.currentOnHand}</strong></span>
                       <span>Emniyet Stoku: <strong className="text-[var(--warn)]">{entry.item.safetyStockQty}</strong></span>
                       <span>Temin Süresi: <strong className="text-[var(--text)]">{entry.item.leadTimeDays} Gün</strong></span>
-                      <span>Lot Kuralı: <strong className="text-[--brand]">{entry.item.lotSizingRule}</strong></span>
+                      <span>Lot Kuralı: <strong className="text-[var(--brand)]">{entry.item.lotSizingRule}</strong></span>
                       <Button
                         size="sm"
                         variant="ghost"
@@ -716,9 +716,9 @@ export function ProductionMrpWorkspace() {
                           ))}
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-white/5 font-mono">
+                      <tbody className="divide-y divide-[var(--line-soft)] font-mono">
                         {/* Satış Tahmini */}
-                        <tr className="hover:bg-[--page]">
+                        <tr className="hover:bg-[var(--page)]">
                           <td className="p-2 pl-4 text-[var(--text-muted)] font-sans">Satış Tahmini (Forecast)</td>
                           {entry.matrix.map((c: any) => (
                             <td key={c.periodIndex} className="p-2 text-center text-[var(--text-2)]">
@@ -727,7 +727,7 @@ export function ProductionMrpWorkspace() {
                           ))}
                         </tr>
                         {/* Kesin Siparişler */}
-                        <tr className="hover:bg-[--page]">
+                        <tr className="hover:bg-[var(--page)]">
                           <td className="p-2 pl-4 text-[var(--text-muted)] font-sans">Müşteri Siparişleri (Sales)</td>
                           {entry.matrix.map((c: any) => (
                             <td key={c.periodIndex} className="p-2 text-center text-[var(--text-2)]">
@@ -736,7 +736,7 @@ export function ProductionMrpWorkspace() {
                           ))}
                         </tr>
                         {/* Brüt İhtiyaç */}
-                        <tr className="bg-white/[0.01] font-semibold">
+                        <tr className="bg-[var(--muted-bg)] font-semibold">
                           <td className="p-2 pl-4 text-[var(--text)] font-sans">Brüt İhtiyaç (Gross Req)</td>
                           {entry.matrix.map((c: any) => (
                             <td key={c.periodIndex} className="p-2 text-center text-[var(--text)]">
@@ -745,31 +745,31 @@ export function ProductionMrpWorkspace() {
                           ))}
                         </tr>
                         {/* Beklenen Girişler */}
-                        <tr className="hover:bg-[--page]">
+                        <tr className="hover:bg-[var(--page)]">
                           <td className="p-2 pl-4 text-[var(--text-muted)] font-sans">Beklenen Girişler (Supply)</td>
                           {entry.matrix.map((c: any) => (
-                            <td key={c.periodIndex} className="p-2 text-center text-blue-400">
+                            <td key={c.periodIndex} className="p-2 text-center text-[var(--brand)]">
                               {c.scheduledReceipts || 0}
                             </td>
                           ))}
                         </tr>
                         {/* MPS Üretim Planı */}
-                        <tr className="bg-[--brand]/[0.04] font-semibold border-y border-[--brand-line]">
-                          <td className="p-2 pl-4 text-[--brand] font-sans flex items-center gap-1.5">
-                            <span className="w-1.5 h-1.5 rounded-full bg-[--brand]" />
+                        <tr className="bg-[var(--brand)]/[0.04] font-semibold border-y border-[var(--brand-line)]">
+                          <td className="p-2 pl-4 text-[var(--brand)] font-sans flex items-center gap-1.5">
+                            <span className="w-1.5 h-1.5 rounded-full bg-[var(--brand)]" />
                             MPS Üretim Kararı
                           </td>
                           {entry.matrix.map((c: any) => (
                             <td
                               key={c.periodIndex}
-                              className={`p-2 text-center ${ c.plannedProductionQty > 0 ? "text-[--brand] font-bold bg-[--brand]/10" : "text-[var(--text-muted)]" }`}
+                              className={`p-2 text-center ${ c.plannedProductionQty > 0 ? "text-[var(--brand)] font-bold bg-[var(--brand)]/10" : "text-[var(--text-muted)]" }`}
                             >
                               {c.plannedProductionQty || "-"}
                             </td>
                           ))}
                         </tr>
                         {/* Projeksiyon Stoku */}
-                        <tr className="hover:bg-[--page]">
+                        <tr className="hover:bg-[var(--page)]">
                           <td className="p-2 pl-4 text-[var(--text-muted)] font-sans">Projeksiyon Stoku (On Hand)</td>
                           {entry.matrix.map((c: any) => (
                             <td
@@ -781,7 +781,7 @@ export function ProductionMrpWorkspace() {
                           ))}
                         </tr>
                         {/* Kullanılabilir Stok (ATP) */}
-                        <tr className="bg-[--page] font-semibold">
+                        <tr className="bg-[var(--page)] font-semibold">
                           <td className="p-2 pl-4 text-[var(--brand)] font-sans">Kullanılabilir Stok (ATP)</td>
                           {entry.matrix.map((c: any) => (
                             <td key={c.periodIndex} className="p-2 text-center text-[var(--brand)]">
@@ -796,7 +796,7 @@ export function ProductionMrpWorkspace() {
               ))}
             </div>
           ) : (
-            <div className="p-12 text-center border border-dashed border-[--line] rounded-xl">
+            <div className="p-12 text-center border border-dashed border-[var(--line)] rounded-xl">
               <Calendar className="w-8 h-8 text-zinc-600 mx-auto mb-2" />
               <p className="text-sm font-medium text-[var(--text)]">Henüz MPS Verisi Bulunmuyor</p>
               <p className="text-xs text-[var(--text-muted)] mt-1">
@@ -813,23 +813,23 @@ export function ProductionMrpWorkspace() {
       {activeTab === "mrp_run" && (
         <div className="space-y-4">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-            <div className="p-4 rounded-xl bg-[var(--bg)] border border-[--line]">
+            <div className="p-4 rounded-xl bg-[var(--bg)] border border-[var(--line)]">
               <div className="text-xs text-[var(--text-muted)]">Toplam Koşu</div>
               <div className="text-2xl font-bold text-[var(--text)] mt-1">{mrpRuns.length}</div>
             </div>
-            <div className="p-4 rounded-xl bg-[var(--bg)] border border-[--line]">
+            <div className="p-4 rounded-xl bg-[var(--bg)] border border-[var(--line)]">
               <div className="text-xs text-[var(--text-muted)]">Son Koşu Kodu</div>
-              <div className="text-sm font-mono font-bold text-[--brand] mt-2">
+              <div className="text-sm font-mono font-bold text-[var(--brand)] mt-2">
                 {mrpRuns[0]?.runCode || "Kayıt Yok"}
               </div>
             </div>
-            <div className="p-4 rounded-xl bg-[var(--bg)] border border-[--line]">
+            <div className="p-4 rounded-xl bg-[var(--bg)] border border-[var(--line)]">
               <div className="text-xs text-[var(--text-muted)]">Üretilen Sipariş Sayısı</div>
               <div className="text-2xl font-bold text-[var(--text)] mt-1">
                 {mrpRuns[0]?.totalOrdersGenerated || 0}
               </div>
             </div>
-            <div className="p-4 rounded-xl bg-[var(--bg)] border border-[--line]">
+            <div className="p-4 rounded-xl bg-[var(--bg)] border border-[var(--line)]">
               <div className="text-xs text-[var(--text-muted)]">Aksiyon Mesajı Sayısı</div>
               <div className="text-2xl font-bold text-[var(--warn)] mt-1">
                 {mrpRuns[0]?.totalActionMessages || 0}
@@ -837,7 +837,7 @@ export function ProductionMrpWorkspace() {
             </div>
           </div>
 
-          <div className="rounded-xl border border-[--line] bg-[var(--bg)] overflow-hidden">
+          <div className="rounded-xl border border-[var(--line)] bg-[var(--bg)] overflow-hidden">
             <Table>
               <TableHeader className="bg-[var(--muted-bg)] text-xs">
                 <TableRow className="border-[var(--line-soft)]">
@@ -856,19 +856,19 @@ export function ProductionMrpWorkspace() {
                   <TableRow
                     key={r.id}
                     onClick={() => setActiveRunId(r.id)}
-                    className={`cursor-pointer hover:bg-[--page] border-[var(--line-soft)] ${ activeRunId === r.id ? "bg-[--brand]/[0.04]" : "" }`}
+                    className={`cursor-pointer hover:bg-[var(--page)] border-[var(--line-soft)] ${ activeRunId === r.id ? "bg-[var(--brand)]/[0.04]" : "" }`}
                   >
                     <TableCell className="font-semibold text-[var(--text)]">{r.runCode}</TableCell>
                     <TableCell className="text-[var(--text-2)]">{r.runType}</TableCell>
                     <TableCell>
                       <span
-                        className={`px-2 py-0.5 rounded text-[10px] font-sans font-medium ${ r.status === "COMPLETED" ? "bg-[--brand]/10 text-[--brand] border border-[--brand-line]" : r.status === "RUNNING" ? "bg-blue-500/10 text-blue-400 border border-blue-500/20 animate-pulse" : "bg-[var(--bad-soft)] text-red-400 border border-[var(--bad-line)]" }`}
+                        className={`px-2 py-0.5 rounded text-[10px] font-sans font-medium ${ r.status === "COMPLETED" ? "bg-[var(--brand)]/10 text-[var(--brand)] border border-[var(--brand-line)]" : r.status === "RUNNING" ? "bg-blue-500/10 text-[var(--brand)] border border-blue-500/20 animate-pulse" : "bg-[var(--bad-soft)] text-[var(--bad)] border border-[var(--bad-line)]" }`}
                       >
                         {r.status}
                       </span>
                     </TableCell>
                     <TableCell className="text-[var(--text-2)]">{r.totalItemsPlanned}</TableCell>
-                    <TableCell className="text-[--brand]">{r.totalOrdersGenerated}</TableCell>
+                    <TableCell className="text-[var(--brand)]">{r.totalOrdersGenerated}</TableCell>
                     <TableCell className="text-[var(--warn)]">{r.totalActionMessages}</TableCell>
                     <TableCell className="text-[var(--text-muted)]">{r.executionTimeMs} ms</TableCell>
                     <TableCell className="text-[var(--text-muted)] font-sans">
@@ -926,7 +926,7 @@ export function ProductionMrpWorkspace() {
                 variant="outline"
                 disabled={selectedOrderIds.length === 0 || isConverting}
                 onClick={handleBulkConvert}
-                className="h-8 text-xs bg-[--brand]/10 border-[--brand-line] text-[--brand] hover:bg-[--brand]/20"
+                className="h-8 text-xs bg-[var(--brand)]/10 border-[var(--brand-line)] text-[var(--brand)] hover:bg-[var(--brand)]/20"
               >
                 <ShoppingCart className="w-3.5 h-3.5 mr-1" />
                 Seçilenleri Satınalma Talebine Dönüştür ({selectedOrderIds.length})
@@ -935,7 +935,7 @@ export function ProductionMrpWorkspace() {
           </div>
 
           {/* Tablo */}
-          <div className="rounded-xl border border-[--line] bg-[var(--bg)] overflow-hidden">
+          <div className="rounded-xl border border-[var(--line)] bg-[var(--bg)] overflow-hidden">
             <Table>
               <TableHeader className="bg-[var(--muted-bg)] text-xs">
                 <TableRow className="border-[var(--line-soft)]">
@@ -970,7 +970,7 @@ export function ProductionMrpWorkspace() {
               </TableHeader>
               <TableBody className="text-xs">
                 {plannedOrders.map((o) => (
-                  <TableRow key={o.id} className="border-[var(--line-soft)] hover:bg-[--page]">
+                  <TableRow key={o.id} className="border-[var(--line-soft)] hover:bg-[var(--page)]">
                     <TableCell>
                       {o.orderType === "PURCHASE" && o.orderStatus === "PLANNED" && (
                         <Checkbox
@@ -987,7 +987,7 @@ export function ProductionMrpWorkspace() {
                     </TableCell>
                     <TableCell>
                       <span
-                        className={`px-2 py-0.5 rounded text-[10px] font-medium ${ o.orderType === "PURCHASE" ? "bg-blue-500/10 text-blue-400 border border-blue-500/20" : "bg-[var(--brand-soft)] text-[var(--brand)] border border-[var(--brand-line)]" }`}
+                        className={`px-2 py-0.5 rounded text-[10px] font-medium ${ o.orderType === "PURCHASE" ? "bg-blue-500/10 text-[var(--brand)] border border-blue-500/20" : "bg-[var(--brand-soft)] text-[var(--brand)] border border-[var(--brand-line)]" }`}
                       >
                         {o.orderType === "PURCHASE" ? "SATINALMA" : "ÜRETİM"}
                       </span>
@@ -1002,12 +1002,12 @@ export function ProductionMrpWorkspace() {
                     <TableCell className="font-mono text-[var(--text-2)]">
                       {new Date(o.releaseDate).toISOString().split("T")[0]}
                     </TableCell>
-                    <TableCell className="font-mono text-[--brand] font-medium">
+                    <TableCell className="font-mono text-[var(--brand)] font-medium">
                       {new Date(o.dueDate).toISOString().split("T")[0]}
                     </TableCell>
                     <TableCell>
                       <span
-                        className={`px-2 py-0.5 rounded text-[10px] font-medium ${ o.orderStatus === "CONVERTED" ? "bg-[--brand]/10 text-[--brand] border border-[--brand-line]" : "bg-[var(--muted-bg)] text-[var(--text-2)]" }`}
+                        className={`px-2 py-0.5 rounded text-[10px] font-medium ${ o.orderStatus === "CONVERTED" ? "bg-[var(--brand)]/10 text-[var(--brand)] border border-[var(--brand-line)]" : "bg-[var(--muted-bg)] text-[var(--text-2)]" }`}
                       >
                         {o.orderStatus === "CONVERTED" ? "DÖNÜŞTÜRÜLDÜ" : "PLANLANDI"}
                       </span>
@@ -1019,7 +1019,7 @@ export function ProductionMrpWorkspace() {
                           variant="ghost"
                           disabled={isConverting}
                           onClick={() => handleConvertToPurchase(o.id)}
-                          className="h-7 text-xs text-[--brand] hover:text-[--brand] hover:bg-[--brand]/10"
+                          className="h-7 text-xs text-[var(--brand)] hover:text-[var(--brand)] hover:bg-[var(--brand)]/10"
                         >
                           Talebe Dönüştür
                         </Button>
@@ -1088,7 +1088,7 @@ export function ProductionMrpWorkspace() {
               >
                 <div className="flex items-start gap-3">
                   <span
-                    className={`p-2 rounded-lg mt-0.5 shrink-0 ${ msg.severity === "CRITICAL" ? "bg-[var(--bad-soft)] text-red-400" : msg.severity === "WARNING" ? "bg-[var(--warn-soft)] text-[var(--warn)]" : "bg-blue-500/10 text-blue-400" }`}
+                    className={`p-2 rounded-lg mt-0.5 shrink-0 ${ msg.severity === "CRITICAL" ? "bg-[var(--bad-soft)] text-[var(--bad)]" : msg.severity === "WARNING" ? "bg-[var(--warn-soft)] text-[var(--warn)]" : "bg-blue-500/10 text-[var(--brand)]" }`}
                   >
                     <AlertTriangle className="w-4 h-4" />
                   </span>
@@ -1096,7 +1096,7 @@ export function ProductionMrpWorkspace() {
                     <div className="flex items-center gap-2">
                       <span className="text-xs font-bold text-[var(--text)] font-mono">{msg.actionType}</span>
                       <span
-                        className={`text-[10px] px-1.5 py-0.5 rounded font-medium ${ msg.severity === "CRITICAL" ? "bg-[var(--bad-soft)] text-red-300" : msg.severity === "WARNING" ? "bg-[var(--warn-soft)] text-[var(--warn)]" : "bg-blue-500/20 text-blue-300" }`}
+                        className={`text-[10px] px-1.5 py-0.5 rounded font-medium ${ msg.severity === "CRITICAL" ? "bg-[var(--bad-soft)] text-[var(--bad)]" : msg.severity === "WARNING" ? "bg-[var(--warn-soft)] text-[var(--warn)]" : "bg-blue-500/20 text-[var(--brand)]" }`}
                       >
                         {msg.severity}
                       </span>
@@ -1120,7 +1120,7 @@ export function ProductionMrpWorkspace() {
                     onClick={() => handleResolveActionMessage(msg.id)}
                     className="h-8 text-xs border-[var(--line)] bg-[var(--muted-bg)] text-[var(--text-2)] hover:text-[var(--brand)] shrink-0"
                   >
-                    <Check className="w-3.5 h-3.5 mr-1 text-[--brand]" /> Çözüldü
+                    <Check className="w-3.5 h-3.5 mr-1 text-[var(--brand)]" /> Çözüldü
                   </Button>
                 )}
               </div>
@@ -1215,7 +1215,7 @@ export function ProductionMrpWorkspace() {
               >
                 İptal
               </Button>
-              <Button type="submit" className="bg-[--brand] hover:bg-[--brand] text-xs">
+              <Button type="submit" className="bg-[var(--brand)] hover:bg-[var(--brand)] text-xs">
                 Planı Oluştur
               </Button>
             </DialogFooter>
@@ -1273,7 +1273,7 @@ export function ProductionMrpWorkspace() {
               >
                 İptal
               </Button>
-              <Button type="submit" className="bg-[--brand] hover:bg-[--brand] text-xs">
+              <Button type="submit" className="bg-[var(--brand)] hover:bg-[var(--brand)] text-xs">
                 Senaryoyu Türet
               </Button>
             </DialogFooter>
@@ -1288,7 +1288,7 @@ export function ProductionMrpWorkspace() {
         <DialogContent className="bg-[var(--bg)] border-[var(--line)] text-[var(--text)] sm:max-w-md">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
-              <Play className="w-5 h-5 text-[--brand] fill-current" /> MRP Motorunu Çalıştır
+              <Play className="w-5 h-5 text-[var(--brand)] fill-current" /> MRP Motorunu Çalıştır
             </DialogTitle>
             <DialogDescription className="text-[var(--text-muted)] text-xs">
               Çok seviyeli BOM patlatımı, emniyet stoku kontrolü ve lot büyüklüğü optimizasyonu yapılacaktır.
@@ -1343,7 +1343,7 @@ export function ProductionMrpWorkspace() {
                 type="button"
                 disabled={isRunningMrp}
                 onClick={handleRunMrp}
-                className="bg-[--brand] hover:bg-[--brand] text-xs font-semibold text-[var(--text)]"
+                className="bg-[var(--brand)] hover:bg-[var(--brand)] text-xs font-semibold text-white"
               >
                 {isRunningMrp ? (
                   <RefreshCw className="w-3.5 h-3.5 mr-1.5 animate-spin" />
@@ -1393,7 +1393,7 @@ export function ProductionMrpWorkspace() {
                 size="sm"
                 onClick={handleCompareScenarios}
                 disabled={loadingComparison || !compareTargetPlanId}
-                className="bg-[--brand] hover:bg-[--brand] text-xs"
+                className="bg-[var(--brand)] hover:bg-[var(--brand)] text-xs"
               >
                 Karşılaştır
               </Button>
@@ -1405,7 +1405,7 @@ export function ProductionMrpWorkspace() {
                   <div className="p-3 rounded-lg bg-[var(--muted-bg)] border border-[var(--line-soft)]">
                     <div className="text-[11px] text-[var(--text-muted)]">Toplam Üretim Farkı</div>
                     <div
-                      className={`text-lg font-bold mt-1 ${ comparisonResult.totals.productionDelta >= 0 ? "text-[--brand]" : "text-red-400" }`}
+                      className={`text-lg font-bold mt-1 ${ comparisonResult.totals.productionDelta >= 0 ? "text-[var(--brand)]" : "text-[var(--bad)]" }`}
                     >
                       {comparisonResult.totals.productionDelta >= 0 ? "+" : ""}
                       {comparisonResult.totals.productionDelta} Adet
@@ -1447,7 +1447,7 @@ export function ProductionMrpWorkspace() {
                           </TableCell>
                           <TableCell
                             className={
-                              row.plannedProdDelta >= 0 ? "text-[--brand]" : "text-red-400"
+                              row.plannedProdDelta >= 0 ? "text-[var(--brand)]" : "text-[var(--bad)]"
                             }
                           >
                             {row.plannedProdDelta >= 0 ? "+" : ""}
@@ -1455,7 +1455,7 @@ export function ProductionMrpWorkspace() {
                           </TableCell>
                           <TableCell
                             className={
-                              row.scenarioStock < 0 ? "text-red-400 font-bold" : "text-[var(--text-2)]"
+                              row.scenarioStock < 0 ? "text-[var(--bad)] font-bold" : "text-[var(--text-2)]"
                             }
                           >
                             {row.scenarioStock}
@@ -1499,7 +1499,7 @@ export function ProductionMrpWorkspace() {
               {/* Pegging Ağacı */}
               <div className="space-y-2">
                 <h4 className="font-semibold text-[var(--text)] text-xs flex items-center gap-1.5">
-                  <Sliders className="w-3.5 h-3.5 text-[--brand]" />
+                  <Sliders className="w-3.5 h-3.5 text-[var(--brand)]" />
                   Pegging (Nihai Talep Kaynağı Takibi)
                 </h4>
                 {timePhasedData.peggingTree?.length > 0 ? (
@@ -1511,13 +1511,13 @@ export function ProductionMrpWorkspace() {
                       >
                         <div className="flex items-center justify-between font-mono">
                           <span className="font-semibold text-[var(--text)]">{peg.orderNumber}</span>
-                          <span className="text-[--brand]">{peg.quantity} Adet</span>
+                          <span className="text-[var(--brand)]">{peg.quantity} Adet</span>
                         </div>
                         <div className="text-[11px] text-[var(--text-muted)]">
                           Teslim Tarihi: {new Date(peg.dueDate).toISOString().split("T")[0]}
                         </div>
                         {peg.sources && peg.sources.length > 0 && (
-                          <div className="pl-3 mt-2 border-l border-[--brand-line] space-y-1">
+                          <div className="pl-3 mt-2 border-l border-[var(--brand-line)] space-y-1">
                             {peg.sources.map((s: any, sIdx: number) => (
                               <div key={sIdx} className="text-[11px] text-[var(--text-2)] font-mono">
                                 <span className="text-[var(--text-muted)]">└─</span> Kaynak: {s.demandType} (

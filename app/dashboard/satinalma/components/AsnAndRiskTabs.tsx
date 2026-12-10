@@ -121,15 +121,15 @@ export function AsnTrackingTab({
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[--line] bg-white/80 backdrop-blur-xl p-3.5 shadow-sm">
-        <div className="flex items-center gap-2 text-sm font-semibold text-[--text]">
-          <Truck className="size-4 text-[--brand]" />
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--line)] bg-white/80 backdrop-blur-xl p-3.5 shadow-sm">
+        <div className="flex items-center gap-2 text-sm font-semibold text-[var(--text)]">
+          <Truck className="size-4 text-[var(--brand)]" />
           <span>ASN Ön Sevkiyat İhbarları & WMS Mal Kabul Entegrasyonu</span>
         </div>
         <button
           type="button"
           onClick={() => setEdiOpen((v) => !v)}
-          className="inline-flex items-center gap-1.5 h-8 px-3.5 rounded-full border border-[--brand-line] bg-[--brand-soft] text-[--brand] text-xs font-semibold hover:bg-[--brand-soft]/80 transition cursor-pointer"
+          className="inline-flex items-center gap-1.5 h-8 px-3.5 rounded-full border border-[var(--brand-line)] bg-[var(--brand-soft)] text-[var(--brand)] text-xs font-semibold hover:bg-[var(--brand-soft)]/80 transition cursor-pointer"
         >
           <Webhook className="size-3.5" />
           EDI DESADV Al / İçe Aktar
@@ -139,14 +139,14 @@ export function AsnTrackingTab({
       {ediOpen && (
         <form
           onSubmit={handleIngestEdi}
-          className="rounded-2xl border border-[--brand-line] bg-white p-4 grid grid-cols-1 sm:grid-cols-5 gap-3 text-xs items-end shadow-md"
+          className="rounded-2xl border border-[var(--brand-line)] bg-white p-4 grid grid-cols-1 sm:grid-cols-5 gap-3 text-xs items-end shadow-md"
         >
           <div className="sm:col-span-2">
-            <label className="text-[--text-muted]">Eşleşecek PO</label>
+            <label className="text-[var(--text-muted)]">Eşleşecek PO</label>
             <select
               value={ediForm.poNumber}
               onChange={(e) => setEdiForm((f) => ({ ...f, poNumber: e.target.value }))}
-              className="mt-1 w-full h-9 px-3 rounded-xl border border-[--line] bg-white text-[--text] focus:border-[--brand] focus:ring-1 focus:ring-[--brand] focus:outline-none"
+              className="mt-1 w-full h-9 px-3 rounded-xl border border-[var(--line)] bg-white text-[var(--text)] focus:border-[var(--brand)] focus:ring-1 focus:ring-[var(--brand)] focus:outline-none"
             >
               {purchaseOrders.map((p) => (
                 <option key={p.id} value={p.poNumber}>
@@ -156,33 +156,33 @@ export function AsnTrackingTab({
             </select>
           </div>
           <div>
-            <label className="text-[--text-muted]">İrsaliye No</label>
+            <label className="text-[var(--text-muted)]">İrsaliye No</label>
             <input
               value={ediForm.waybillNo}
               onChange={(e) => setEdiForm((f) => ({ ...f, waybillNo: e.target.value }))}
-              className="mt-1 w-full h-9 px-3 rounded-xl border border-[--line] bg-white text-[--text] focus:border-[--brand] focus:ring-1 focus:ring-[--brand] focus:outline-none"
+              className="mt-1 w-full h-9 px-3 rounded-xl border border-[var(--line)] bg-white text-[var(--text)] focus:border-[var(--brand)] focus:ring-1 focus:ring-[var(--brand)] focus:outline-none"
             />
           </div>
           <div>
-            <label className="text-[--text-muted]">Araç Plaka</label>
+            <label className="text-[var(--text-muted)]">Araç Plaka</label>
             <input
               value={ediForm.vehiclePlate}
               onChange={(e) => setEdiForm((f) => ({ ...f, vehiclePlate: e.target.value }))}
-              className="mt-1 w-full h-9 px-3 rounded-xl border border-[--line] bg-white text-[--text] focus:border-[--brand] focus:ring-1 focus:ring-[--brand] focus:outline-none"
+              className="mt-1 w-full h-9 px-3 rounded-xl border border-[var(--line)] bg-white text-[var(--text)] focus:border-[var(--brand)] focus:ring-1 focus:ring-[var(--brand)] focus:outline-none"
             />
           </div>
           <button
             type="submit"
-            className="h-9 px-4 rounded-full bg-gradient-to-r from-[--brand] to-[--blue] text-[var(--text)] font-semibold shadow-sm hover:opacity-95 transition cursor-pointer"
+            className="h-9 px-4 rounded-full bg-gradient-to-r from-[var(--brand)] to-[var(--blue)] text-white font-semibold shadow-sm hover:opacity-95 transition cursor-pointer"
           >
             EDI DESADV İşle
           </button>
         </form>
       )}
 
-      <div className="overflow-x-auto rounded-2xl border border-[--line] bg-white shadow-sm">
+      <div className="overflow-x-auto rounded-2xl border border-[var(--line)] bg-white shadow-sm">
         <table className="w-full text-left text-xs border-collapse">
-          <thead className="border-b border-[--line] bg-[--muted-bg]/50 text-[11px] uppercase tracking-wider text-[--text-muted] font-medium">
+          <thead className="border-b border-[var(--line)] bg-[var(--muted-bg)]/50 text-[11px] uppercase tracking-wider text-[var(--text-muted)] font-medium">
             <tr>
               <th className="py-3 px-4">ASN / PO</th>
               <th className="py-3 px-3">Tedarikçi & Kanal</th>
@@ -192,39 +192,39 @@ export function AsnTrackingTab({
               <th className="py-3 px-4 text-right">WMS Mal Kabul Köprüsü</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[--line]">
+          <tbody className="divide-y divide-[var(--line)]">
             {(asns || []).map((a) => (
-              <tr key={a.id} className="hover:bg-[--brand-soft]/30 transition">
+              <tr key={a.id} className="hover:bg-[var(--brand-soft)]/30 transition">
                 <td className="py-3 px-4">
-                  <div className="font-mono font-bold text-[--brand]">{safeText(a.asnNumber)}</div>
-                  <div className="text-[11px] font-mono text-[--text-muted]">PO: {safeText(a.poNumber)}</div>
+                  <div className="font-mono font-bold text-[var(--brand)]">{safeText(a.asnNumber)}</div>
+                  <div className="text-[11px] font-mono text-[var(--text-muted)]">PO: {safeText(a.poNumber)}</div>
                 </td>
                 <td className="py-3 px-3">
-                  <div className="text-[--text] font-medium">{safeText(a.supplierName)}</div>
-                  <div className="text-[11px] text-[--text-muted]">
+                  <div className="text-[var(--text)] font-medium">{safeText(a.supplierName)}</div>
+                  <div className="text-[11px] text-[var(--text-muted)]">
                     Kanal: {safeText(a.sourceChannel)} · Depo: {safeText(a.warehouseName)}
                   </div>
                 </td>
                 <td className="py-3 px-3">
-                  <div className="text-[--text-2]">{safeText(a.carrierName, "-")}</div>
-                  <div className="text-[11px] font-mono text-[--text-muted]">
+                  <div className="text-[var(--text-2)]">{safeText(a.carrierName, "-")}</div>
+                  <div className="text-[11px] font-mono text-[var(--text-muted)]">
                     {safeText(a.vehiclePlate, "-")} · İrsaliye: {safeText(a.waybillNo, "-")}
                   </div>
                 </td>
                 <td className="py-3 px-3 text-right font-mono tabular-nums">
-                  <span className="text-[--text] font-semibold">{safeNumber(a.totalShippedQty)}</span>
-                  <span className="text-[--text-muted]"> / {safeNumber(a.totalReceivedQty)} Adet</span>
+                  <span className="text-[var(--text)] font-semibold">{safeNumber(a.totalShippedQty)}</span>
+                  <span className="text-[var(--text-muted)]"> / {safeNumber(a.totalReceivedQty)} Adet</span>
                 </td>
                 <td className="py-3 px-3">
                   <span
-                    className={`px-2 py-0.5 rounded-full text-[11px] font-medium border ${ a.status === "KABUL_TAMAM" ? "bg-[--ok-soft] text-[--ok] border-[--ok]/25" : a.status === "KAPI_GIRIS" ? "bg-[--brand-soft] text-[--brand] border-[--brand-line]" : "bg-[--warn-soft] text-[--warn] border-[--warn]/25" }`}
+                    className={`px-2 py-0.5 rounded-full text-[11px] font-medium border ${ a.status === "KABUL_TAMAM" ? "bg-[var(--ok-soft)] text-[var(--ok)] border-[var(--ok)]/25" : a.status === "KAPI_GIRIS" ? "bg-[var(--brand-soft)] text-[var(--brand)] border-[var(--brand-line)]" : "bg-[var(--warn-soft)] text-[var(--warn)] border-[var(--warn)]/25" }`}
                   >
                     {safeText(a.status)}
                   </span>
                 </td>
                 <td className="py-3 px-4 text-right">
                   {a.status === "KABUL_TAMAM" ? (
-                    <span className="text-[11px] font-mono text-[--ok] font-semibold">
+                    <span className="text-[11px] font-mono text-[var(--ok)] font-semibold">
                       WMS Görevi: {safeText(a.wmsTaskNo, "Tamam")}
                     </span>
                   ) : (
@@ -234,7 +234,7 @@ export function AsnTrackingTab({
                           type="button"
                           disabled={busyId === a.id}
                           onClick={() => handleAdvanceStatus(a.id, "KAPI_GIRIS")}
-                          className="h-7 px-2.5 rounded-full border border-[--line] bg-white text-[--text-2] text-[11px] font-medium hover:bg-[--muted-bg] transition cursor-pointer"
+                          className="h-7 px-2.5 rounded-full border border-[var(--line)] bg-white text-[var(--text-2)] text-[11px] font-medium hover:bg-[var(--muted-bg)] transition cursor-pointer"
                         >
                           Kapı Girişi
                         </button>
@@ -244,7 +244,7 @@ export function AsnTrackingTab({
                         disabled={busyId === a.id}
                         onClick={() => handleReceiveToWms(a.id)}
                         data-testid={`receive-asn-${a.asnNumber}`}
-                        className="inline-flex items-center gap-1 h-7 px-3 rounded-full bg-gradient-to-r from-[--brand] to-[--blue] hover:opacity-95 text-white text-[11px] font-semibold shadow-sm transition cursor-pointer"
+                        className="inline-flex items-center gap-1 h-7 px-3 rounded-full bg-gradient-to-r from-[var(--brand)] to-[var(--blue)] hover:opacity-95 text-white text-[11px] font-semibold shadow-sm transition cursor-pointer"
                       >
                         <PackageCheck className="size-3.5" />
                         {busyId === a.id ? "İşleniyor..." : "WMS Mal Kabule Al"}
@@ -306,34 +306,34 @@ export function SingleSourceRiskTab({
   return (
     <div className="space-y-4">
       <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
-        <div className="rounded-2xl border border-[--line] bg-white p-3.5 shadow-sm">
-          <div className="text-[11px] text-[--text-muted]">Çoklu Kaynak Güvencesi (≥2 Tedarikçi)</div>
-          <div className="text-xl font-bold text-[--ok] mt-1 tabular-nums">
+        <div className="rounded-2xl border border-[var(--line)] bg-white p-3.5 shadow-sm">
+          <div className="text-[11px] text-[var(--text-muted)]">Çoklu Kaynak Güvencesi (≥2 Tedarikçi)</div>
+          <div className="text-xl font-bold text-[var(--ok)] mt-1 tabular-nums">
             {safeNumber(singleSourceRisk?.multiSourceSafeCount, 0)} SKU
           </div>
         </div>
-        <div className="rounded-2xl border border-[--warn]/25 bg-[--warn-soft]/50 p-3.5 shadow-sm">
-          <div className="text-[11px] text-[--warn]">Tek Kaynak Riski Altındaki SKU</div>
-          <div className="text-xl font-bold text-[--warn] mt-1 tabular-nums">
+        <div className="rounded-2xl border border-[var(--warn)]/25 bg-[var(--warn-soft)]/50 p-3.5 shadow-sm">
+          <div className="text-[11px] text-[var(--warn)]">Tek Kaynak Riski Altındaki SKU</div>
+          <div className="text-xl font-bold text-[var(--warn)] mt-1 tabular-nums">
             {safeNumber(singleSourceRisk?.singleSourceRiskCount, 0)} SKU
           </div>
         </div>
-        <div className="rounded-2xl border border-[--bad]/25 bg-[--bad-soft]/50 p-3.5 shadow-sm">
-          <div className="text-[11px] text-[--bad]">Onaylı Tedarikçisiz / Engelli SKU</div>
-          <div className="text-xl font-bold text-[--bad] mt-1 tabular-nums">
+        <div className="rounded-2xl border border-[var(--bad)]/25 bg-[var(--bad-soft)]/50 p-3.5 shadow-sm">
+          <div className="text-[11px] text-[var(--bad)]">Onaylı Tedarikçisiz / Engelli SKU</div>
+          <div className="text-xl font-bold text-[var(--bad)] mt-1 tabular-nums">
             {safeNumber(singleSourceRisk?.noApprovedSupplierCount, 0)} SKU
           </div>
         </div>
-        <div className="rounded-2xl border border-[--line] bg-white p-3.5 shadow-sm">
-          <div className="text-[11px] text-[--text-muted]">Aktif Kalem Toplamı</div>
-          <div className="text-xl font-bold text-[--text] mt-1 tabular-nums">
+        <div className="rounded-2xl border border-[var(--line)] bg-white p-3.5 shadow-sm">
+          <div className="text-[11px] text-[var(--text-muted)]">Aktif Kalem Toplamı</div>
+          <div className="text-xl font-bold text-[var(--text)] mt-1 tabular-nums">
             {safeNumber(singleSourceRisk?.totalActiveItems, 0)} SKU
           </div>
         </div>
       </div>
 
       {riskItems.length === 0 ? (
-        <div className="rounded-2xl border border-[--ok]/25 bg-[--ok-soft]/50 p-8 text-center text-xs text-[--ok] font-medium shadow-sm">
+        <div className="rounded-2xl border border-[var(--ok)]/25 bg-[var(--ok-soft)]/50 p-8 text-center text-xs text-[var(--ok)] font-medium shadow-sm">
           Tüm aktif ürünlerde en az 2 onaylı alternatif tedarikçi tanımlı; tek-kaynak kesinti riski yok.
         </div>
       ) : (
@@ -341,24 +341,24 @@ export function SingleSourceRiskTab({
           {riskItems.map((item: any) => (
             <div
               key={item.itemId}
-              className="rounded-2xl border border-[--warn]/25 bg-white p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4 shadow-sm"
+              className="rounded-2xl border border-[var(--warn)]/25 bg-white p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4 shadow-sm"
             >
               <div className="space-y-1">
                 <div className="flex flex-wrap items-center gap-2">
                   <ShieldAlert
-                    className={`size-4 ${ item.approvedSupplierCount === 0 ? "text-[--bad]" : "text-[--warn]" }`}
+                    className={`size-4 ${ item.approvedSupplierCount === 0 ? "text-[var(--bad)]" : "text-[var(--warn)]" }`}
                   />
-                  <span className="font-semibold text-[--text] text-sm">{safeText(item.itemName)}</span>
-                  <span className="font-mono text-[11px] text-[--brand]">{safeText(item.sku)}</span>
+                  <span className="font-semibold text-[var(--text)] text-sm">{safeText(item.itemName)}</span>
+                  <span className="font-mono text-[11px] text-[var(--brand)]">{safeText(item.sku)}</span>
                   <span
-                    className={`px-2 py-0.5 rounded-full text-[10px] font-semibold border ${ item.approvedSupplierCount === 0 ? "bg-[--bad-soft] text-[--bad] border-[--bad]/25" : "bg-[--warn-soft] text-[--warn] border-[--warn]/25" }`}
+                    className={`px-2 py-0.5 rounded-full text-[10px] font-semibold border ${ item.approvedSupplierCount === 0 ? "bg-[var(--bad-soft)] text-[var(--bad)] border-[var(--bad)]/25" : "bg-[var(--warn-soft)] text-[var(--warn)] border-[var(--warn)]/25" }`}
                   >
                     {item.approvedSupplierCount === 0 ? "Tedarikçisiz Kritik Risk" : "Tek Kaynak Riski"}
                   </span>
                 </div>
-                <div className="text-xs text-[--text-muted]">
-                  Mevcut Stok: <strong className="text-[--text] font-mono">{safeNumber(item.availableQty)}</strong> · ROP:{" "}
-                  <strong className="text-[--text] font-mono">{safeNumber(item.reorderPoint)}</strong> · Aktif Bağlı:{" "}
+                <div className="text-xs text-[var(--text-muted)]">
+                  Mevcut Stok: <strong className="text-[var(--text)] font-mono">{safeNumber(item.availableQty)}</strong> · ROP:{" "}
+                  <strong className="text-[var(--text)] font-mono">{safeNumber(item.reorderPoint)}</strong> · Aktif Bağlı:{" "}
                   {item.currentSuppliers && item.currentSuppliers.length > 0
                     ? item.currentSuppliers.map((cs: any) => `${cs.name} (${cs.leadTimeDays}g)`).join(", ")
                     : "Yok"}
@@ -375,7 +375,7 @@ export function SingleSourceRiskTab({
                       disabled={linkingKey === key}
                       onClick={() => handleLinkAlternative(item, cand)}
                       data-testid={`link-alt-${item.sku}-${cand.code}`}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[--brand-line] bg-[--brand-soft] hover:bg-[--brand-soft]/80 text-xs text-[--brand] font-medium transition cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[var(--brand-line)] bg-[var(--brand-soft)] hover:bg-[var(--brand-soft)]/80 text-xs text-[var(--brand)] font-medium transition cursor-pointer"
                     >
                       <Plus className="size-3.5" />
                       <span>

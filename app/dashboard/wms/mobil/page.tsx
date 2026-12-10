@@ -462,12 +462,12 @@ export default function MobileFieldScannerPwaPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[--page] text-[--text] p-3 sm:p-5 flex flex-col justify-between max-w-md mx-auto select-none font-sans">
+    <div className="min-h-screen bg-[var(--page)] text-[var(--text)] p-3 sm:p-5 flex flex-col justify-between max-w-md mx-auto select-none font-sans">
       {/* 1. ÜST BAR: GERİ DÖNÜŞ, ÇEVRİMDIŞI MODU VE AYARLAR */}
       <div className="space-y-3">
         <div className="flex items-center justify-between">
           <Link href="/dashboard/wms">
-            <Button variant="ghost" size="sm" className="h-8 px-2.5 text-[--text-muted] hover:text-[--text] hover:bg-white text-xs gap-1.5 rounded-full cursor-pointer">
+            <Button variant="ghost" size="sm" className="h-8 px-2.5 text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-white text-xs gap-1.5 rounded-full cursor-pointer">
               <ArrowLeft className="h-4 w-4" />
               <span>WMS Panel</span>
             </Button>
@@ -478,7 +478,7 @@ export default function MobileFieldScannerPwaPage() {
               variant="ghost"
               size="sm"
               onClick={() => setIsSettingsOpen(true)}
-              className="h-8 px-2.5 text-[--text-muted] hover:text-[--text] hover:bg-white text-xs gap-1 rounded-full cursor-pointer"
+              className="h-8 px-2.5 text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-white text-xs gap-1 rounded-full cursor-pointer"
             >
               <SlidersHorizontal className="h-3.5 w-3.5" />
               <span>Ayarlar</span>
@@ -498,7 +498,7 @@ export default function MobileFieldScannerPwaPage() {
                   toast.success("Çevrimiçi Moda Dönüldü")
                 }
               }}
-              className={`h-8 px-3 rounded-full text-xs font-semibold cursor-pointer ${ isOfflineMode ? "bg-[--warn-soft] text-[--warn] border border-[--warn-fill]/30" : "bg-[--ok-soft] text-[--ok] border border-[--ok-fill]/20" }`}
+              className={`h-8 px-3 rounded-full text-xs font-semibold cursor-pointer ${ isOfflineMode ? "bg-[var(--warn-soft)] text-[var(--warn)] border border-[var(--warn-fill)]/30" : "bg-[var(--ok-soft)] text-[var(--ok)] border border-[var(--ok-fill)]/20" }`}
             >
               {isOfflineMode ? <WifiOff className="mr-1 h-3.5 w-3.5" /> : <Wifi className="mr-1 h-3.5 w-3.5" />}
               {isOfflineMode ? "Offline" : "Online"}
@@ -508,22 +508,22 @@ export default function MobileFieldScannerPwaPage() {
 
         {/* Çevrimdışı Bekleyen İşlem veya Sunucu Çakışması Uyarısı */}
         {conflictCount > 0 && (
-          <div className="bg-[--bad-soft] border border-[--bad-fill]/30 rounded-2xl p-3 space-y-2 text-xs text-[--bad]">
+          <div className="bg-[var(--bad-soft)] border border-[var(--bad-fill)]/30 rounded-2xl p-3 space-y-2 text-xs text-[var(--bad)]">
             <div className="flex items-center gap-2 font-semibold">
-              <AlertCircle className="h-4 w-4 text-[--bad] shrink-0" />
+              <AlertCircle className="h-4 w-4 text-[var(--bad)] shrink-0" />
               <span>{conflictCount} İşlemde Sunucu Çakışması (Conflict) Var!</span>
             </div>
             <div className="space-y-1.5 max-h-28 overflow-y-auto">
               {queue.filter(q => q.syncStatus === "CONFLICT").map(c => (
-                <div key={c.id} className="bg-white border border-[--bad-fill]/20 rounded-xl p-2 flex items-center justify-between gap-2 text-[11px]">
+                <div key={c.id} className="bg-white border border-[var(--bad-fill)]/20 rounded-xl p-2 flex items-center justify-between gap-2 text-[11px]">
                   <div className="min-w-0">
-                    <div className="font-mono text-[--text] font-semibold truncate">{c.sku} • {c.quantity} {c.unit}</div>
-                    <div className="text-[--bad] truncate">{c.conflictNote || "Görev/Stok çakışması"}</div>
+                    <div className="font-mono text-[var(--text)] font-semibold truncate">{c.sku} • {c.quantity} {c.unit}</div>
+                    <div className="text-[var(--bad)] truncate">{c.conflictNote || "Görev/Stok çakışması"}</div>
                   </div>
                   <button
                     type="button"
                     onClick={async () => setQueue(await removeOfflineOperation(c.id))}
-                    className="p-1 text-[--text-muted] hover:text-[--bad] shrink-0 cursor-pointer"
+                    className="p-1 text-[var(--text-muted)] hover:text-[var(--bad)] shrink-0 cursor-pointer"
                     title="Çakışan kaydı kaldır"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
@@ -535,16 +535,16 @@ export default function MobileFieldScannerPwaPage() {
         )}
 
         {pendingOfflineCount > 0 && (
-          <div className="bg-[--warn-soft] border border-[--warn-fill]/25 rounded-2xl p-3 flex items-center justify-between text-xs text-[--warn]">
+          <div className="bg-[var(--warn-soft)] border border-[var(--warn-fill)]/25 rounded-2xl p-3 flex items-center justify-between text-xs text-[var(--warn)]">
             <div className="flex items-center gap-2">
-              <AlertCircle className="h-4 w-4 text-[--warn] shrink-0" />
+              <AlertCircle className="h-4 w-4 text-[var(--warn)] shrink-0" />
               <span><strong>{pendingOfflineCount}</strong> çevrimdışı işlem senkron bekliyor.</span>
             </div>
             <Button
               size="sm"
               onClick={handleBatchSync}
               disabled={isSyncing}
-              className="h-7 px-3 bg-[--warn-fill] hover:bg-[--warn-fill]/90 text-[var(--text)] font-bold text-xs rounded-full cursor-pointer shadow-xs"
+              className="h-7 px-3 bg-[var(--warn-fill)] hover:bg-[var(--warn-fill)]/90 text-[var(--text)] font-bold text-xs rounded-full cursor-pointer shadow-xs"
             >
               <RefreshCw className={`mr-1 h-3 w-3 ${isSyncing ? "animate-spin" : ""}`} />
               Eşitle
@@ -554,17 +554,17 @@ export default function MobileFieldScannerPwaPage() {
 
         {/* ATANMIŞ CANLI GÖREV KUYRUĞU */}
         {liveTasks.length > 0 && (
-          <div className="bg-white border border-[--line] rounded-2xl p-3 space-y-2 shadow-sm">
-            <div className="flex items-center justify-between text-[11px] text-[--text-muted]">
-              <span className="flex items-center gap-1.5 font-semibold uppercase tracking-wider text-[--text]">
-                <ClipboardCheck className="w-3.5 h-3.5 text-[--brand]" />
+          <div className="bg-white border border-[var(--line)] rounded-2xl p-3 space-y-2 shadow-sm">
+            <div className="flex items-center justify-between text-[11px] text-[var(--text-muted)]">
+              <span className="flex items-center gap-1.5 font-semibold uppercase tracking-wider text-[var(--text)]">
+                <ClipboardCheck className="w-3.5 h-3.5 text-[var(--brand)]" />
                 Atanan Depo Görevleri ({liveTasks.length})
               </span>
               {activeTaskId && (
                 <button
                   type="button"
                   onClick={() => { setActiveTaskId(null); setActiveLineId(null) }}
-                  className="text-[10px] text-[--text-muted] hover:text-[--text] cursor-pointer"
+                  className="text-[10px] text-[var(--text-muted)] hover:text-[var(--text)] cursor-pointer"
                 >
                   Seçimi Temizle
                 </button>
@@ -579,11 +579,11 @@ export default function MobileFieldScannerPwaPage() {
                     key={t.id}
                     type="button"
                     onClick={() => handleSelectLiveTask(t)}
-                    className={`shrink-0 text-left px-3 py-2 rounded-xl border text-[11px] transition cursor-pointer ${ isSelected ? "bg-[--brand-soft] border-[--brand-line] text-[--brand] font-semibold" : "bg-[--page] border-[--line] text-[--text-2] hover:bg-white" }`}
+                    className={`shrink-0 text-left px-3 py-2 rounded-xl border text-[11px] transition cursor-pointer ${ isSelected ? "bg-[var(--brand-soft)] border-[var(--brand-line)] text-[var(--brand)] font-semibold" : "bg-[var(--page)] border-[var(--line)] text-[var(--text-2)] hover:bg-white" }`}
                   >
-                    <div className="font-mono font-semibold text-[--brand]">{t.taskNumber}</div>
-                    <div className="truncate max-w-[140px] text-[--text]">{fl?.itemName || t.workflowStage}</div>
-                    <div className="text-[10px] text-[--text-muted] font-mono">
+                    <div className="font-mono font-semibold text-[var(--brand)]">{t.taskNumber}</div>
+                    <div className="truncate max-w-[140px] text-[var(--text)]">{fl?.itemName || t.workflowStage}</div>
+                    <div className="text-[10px] text-[var(--text-muted)] font-mono">
                       {safeNumber(fl?.expectedQty, 0)} {fl?.unit || "Adet"} • {fl?.suggestedToBin || fl?.suggestedFromBin || "-"}
                     </div>
                   </button>
@@ -595,55 +595,55 @@ export default function MobileFieldScannerPwaPage() {
 
         {/* 2. DÖRT ANA OPERASYON BUTONU */}
         <div>
-          <span className="text-[10px] font-semibold uppercase tracking-wider text-[--text-muted] block mb-1.5 px-0.5">
+          <span className="text-[10px] font-semibold uppercase tracking-wider text-[var(--text-muted)] block mb-1.5 px-0.5">
             İşlem Modu Seçiniz:
           </span>
           <div className="grid grid-cols-2 gap-2.5">
             <button
               type="button"
               onClick={() => setSelectedAction("GOODS_RECEIPT")}
-              className={`p-3.5 rounded-2xl border text-left transition-all flex flex-col justify-between h-22 cursor-pointer ${ selectedAction === "GOODS_RECEIPT" ? "bg-[--brand] text-white border-[--brand] shadow-sm font-semibold" : "bg-white border-[--line] text-[--text-muted] hover:text-[--text] hover:border-[--brand-line]" }`}
+              className={`p-3.5 rounded-2xl border text-left transition-all flex flex-col justify-between h-22 cursor-pointer ${ selectedAction === "GOODS_RECEIPT" ? "bg-[var(--brand)] text-white border-[var(--brand)] shadow-sm font-semibold" : "bg-white border-[var(--line)] text-[var(--text-muted)] hover:text-[var(--text)] hover:border-[var(--brand-line)]" }`}
             >
-              <Truck className={`h-5 w-5 ${selectedAction === "GOODS_RECEIPT" ? "text-white" : "text-[--brand]"}`} />
+              <Truck className={`h-5 w-5 ${selectedAction === "GOODS_RECEIPT" ? "text-white" : "text-[var(--brand)]"}`} />
               <div>
                 <div className="font-semibold text-xs">1. Mal Kabul</div>
-                <div className={`text-[10px] ${selectedAction === "GOODS_RECEIPT" ? "text-blue-100" : "text-[--text-muted]"}`}>Rampa Girişi</div>
+                <div className={`text-[10px] ${selectedAction === "GOODS_RECEIPT" ? "text-blue-100" : "text-[var(--text-muted)]"}`}>Rampa Girişi</div>
               </div>
             </button>
 
             <button
               type="button"
               onClick={() => setSelectedAction("PUTAWAY_CONFIRM")}
-              className={`p-3.5 rounded-2xl border text-left transition-all flex flex-col justify-between h-22 cursor-pointer ${ selectedAction === "PUTAWAY_CONFIRM" ? "bg-[--brand] text-white border-[--brand] shadow-sm font-semibold" : "bg-white border-[--line] text-[--text-muted] hover:text-[--text] hover:border-[--brand-line]" }`}
+              className={`p-3.5 rounded-2xl border text-left transition-all flex flex-col justify-between h-22 cursor-pointer ${ selectedAction === "PUTAWAY_CONFIRM" ? "bg-[var(--brand)] text-white border-[var(--brand)] shadow-sm font-semibold" : "bg-white border-[var(--line)] text-[var(--text-muted)] hover:text-[var(--text)] hover:border-[var(--brand-line)]" }`}
             >
-              <MapPin className={`h-5 w-5 ${selectedAction === "PUTAWAY_CONFIRM" ? "text-white" : "text-[--brand]"}`} />
+              <MapPin className={`h-5 w-5 ${selectedAction === "PUTAWAY_CONFIRM" ? "text-white" : "text-[var(--brand)]"}`} />
               <div>
                 <div className="font-semibold text-xs">2. Rafa Yerleştir</div>
-                <div className={`text-[10px] ${selectedAction === "PUTAWAY_CONFIRM" ? "text-blue-100" : "text-[--text-muted]"}`}>Hücreye İstif</div>
+                <div className={`text-[10px] ${selectedAction === "PUTAWAY_CONFIRM" ? "text-blue-100" : "text-[var(--text-muted)]"}`}>Hücreye İstif</div>
               </div>
             </button>
 
             <button
               type="button"
               onClick={() => setSelectedAction("PICK_CONFIRM")}
-              className={`p-3.5 rounded-2xl border text-left transition-all flex flex-col justify-between h-22 cursor-pointer ${ selectedAction === "PICK_CONFIRM" ? "bg-[--brand] text-white border-[--brand] shadow-sm font-semibold" : "bg-white border-[--line] text-[--text-muted] hover:text-[--text] hover:border-[--brand-line]" }`}
+              className={`p-3.5 rounded-2xl border text-left transition-all flex flex-col justify-between h-22 cursor-pointer ${ selectedAction === "PICK_CONFIRM" ? "bg-[var(--brand)] text-white border-[var(--brand)] shadow-sm font-semibold" : "bg-white border-[var(--line)] text-[var(--text-muted)] hover:text-[var(--text)] hover:border-[var(--brand-line)]" }`}
             >
-              <PackageCheck className={`h-5 w-5 ${selectedAction === "PICK_CONFIRM" ? "text-white" : "text-[--brand]"}`} />
+              <PackageCheck className={`h-5 w-5 ${selectedAction === "PICK_CONFIRM" ? "text-white" : "text-[var(--brand)]"}`} />
               <div>
                 <div className="font-semibold text-xs">3. Sipariş Topla</div>
-                <div className={`text-[10px] ${selectedAction === "PICK_CONFIRM" ? "text-blue-100" : "text-[--text-muted]"}`}>Raftan Çıkış</div>
+                <div className={`text-[10px] ${selectedAction === "PICK_CONFIRM" ? "text-blue-100" : "text-[var(--text-muted)]"}`}>Raftan Çıkış</div>
               </div>
             </button>
 
             <button
               type="button"
               onClick={() => setSelectedAction("BLIND_COUNT_ENTRY")}
-              className={`p-3.5 rounded-2xl border text-left transition-all flex flex-col justify-between h-22 cursor-pointer ${ selectedAction === "BLIND_COUNT_ENTRY" ? "bg-[--brand] text-white border-[--brand] shadow-sm font-semibold" : "bg-white border-[--line] text-[--text-muted] hover:text-[--text] hover:border-[--brand-line]" }`}
+              className={`p-3.5 rounded-2xl border text-left transition-all flex flex-col justify-between h-22 cursor-pointer ${ selectedAction === "BLIND_COUNT_ENTRY" ? "bg-[var(--brand)] text-white border-[var(--brand)] shadow-sm font-semibold" : "bg-white border-[var(--line)] text-[var(--text-muted)] hover:text-[var(--text)] hover:border-[var(--brand-line)]" }`}
             >
-              <ClipboardCheck className={`h-5 w-5 ${selectedAction === "BLIND_COUNT_ENTRY" ? "text-white" : "text-[--brand]"}`} />
+              <ClipboardCheck className={`h-5 w-5 ${selectedAction === "BLIND_COUNT_ENTRY" ? "text-white" : "text-[var(--brand)]"}`} />
               <div>
                 <div className="font-semibold text-xs">4. Hücre Sayımı</div>
-                <div className={`text-[10px] ${selectedAction === "BLIND_COUNT_ENTRY" ? "text-blue-100" : "text-[--text-muted]"}`}>Kör Sayım</div>
+                <div className={`text-[10px] ${selectedAction === "BLIND_COUNT_ENTRY" ? "text-blue-100" : "text-[var(--text-muted)]"}`}>Kör Sayım</div>
               </div>
             </button>
           </div>
@@ -651,10 +651,10 @@ export default function MobileFieldScannerPwaPage() {
             <button
               type="button"
               onClick={() => setSelectedAction("SSCC_SCAN")}
-              className={`w-full p-2.5 rounded-2xl border text-left transition-all flex items-center justify-between cursor-pointer ${ selectedAction === "SSCC_SCAN" ? "bg-[--brand] text-white border-[--brand] font-semibold shadow-sm" : "bg-white border-[--line] text-[--text-muted] hover:text-[--text]" }`}
+              className={`w-full p-2.5 rounded-2xl border text-left transition-all flex items-center justify-between cursor-pointer ${ selectedAction === "SSCC_SCAN" ? "bg-[var(--brand)] text-white border-[var(--brand)] font-semibold shadow-sm" : "bg-white border-[var(--line)] text-[var(--text-muted)] hover:text-[var(--text)]" }`}
             >
               <div className="flex items-center gap-1.5 min-w-0">
-                <QrCode className={`h-4 w-4 shrink-0 ${selectedAction === "SSCC_SCAN" ? "text-white" : "text-[--brand]"}`} />
+                <QrCode className={`h-4 w-4 shrink-0 ${selectedAction === "SSCC_SCAN" ? "text-white" : "text-[var(--brand)]"}`} />
                 <span className="text-[11px] font-semibold truncate">5. SSCC-18 Palet</span>
               </div>
               <span className="text-[9px] font-mono shrink-0 opacity-80">AI(00)</span>
@@ -667,10 +667,10 @@ export default function MobileFieldScannerPwaPage() {
                 if (targetBinCode === "A-01-01") setTargetBinCode("Q-01-01")
               }}
               data-testid="mobile-action-rma-receipt"
-              className={`w-full p-2.5 rounded-2xl border text-left transition-all flex items-center justify-between cursor-pointer ${ selectedAction === "RMA_RETURN_RECEIPT" ? "bg-[--warn-fill] text-white border-[--warn-fill] font-semibold shadow-sm" : "bg-white border-[--line] text-[--text-muted] hover:text-[--text]" }`}
+              className={`w-full p-2.5 rounded-2xl border text-left transition-all flex items-center justify-between cursor-pointer ${ selectedAction === "RMA_RETURN_RECEIPT" ? "bg-[var(--warn)] text-white border-[var(--warn)] font-semibold shadow-sm" : "bg-white border-[var(--line)] text-[var(--text-muted)] hover:text-[var(--text)]" }`}
             >
               <div className="flex items-center gap-1.5 min-w-0">
-                <RotateCcw className={`h-4 w-4 shrink-0 ${selectedAction === "RMA_RETURN_RECEIPT" ? "text-white" : "text-[--warn]"}`} />
+                <RotateCcw className={`h-4 w-4 shrink-0 ${selectedAction === "RMA_RETURN_RECEIPT" ? "text-white" : "text-[var(--warn)]"}`} />
                 <span className="text-[11px] font-semibold truncate">6. İade Kabul (RMA)</span>
               </div>
               <span className="text-[9px] font-mono shrink-0 opacity-80">Karantina</span>
@@ -680,10 +680,10 @@ export default function MobileFieldScannerPwaPage() {
 
         {/* AÇIK İADE (RMA) BEKLEYEN PAKETLER */}
         {(selectedAction === "RMA_RETURN_RECEIPT" || openRmas.length > 0) && openRmas.length > 0 && (
-          <div className="bg-white border border-[--warn-fill]/30 rounded-2xl p-3 space-y-2 shadow-sm">
-            <div className="flex items-center justify-between text-[11px] text-[--warn]">
+          <div className="bg-white border border-[var(--warn-fill)]/30 rounded-2xl p-3 space-y-2 shadow-sm">
+            <div className="flex items-center justify-between text-[11px] text-[var(--warn)]">
               <span className="flex items-center gap-1.5 font-semibold uppercase tracking-wider">
-                <RotateCcw className="w-3.5 h-3.5 text-[--warn]" />
+                <RotateCcw className="w-3.5 h-3.5 text-[var(--warn)]" />
                 Teslim Bekleyen İade (RMA) ({openRmas.length})
               </span>
               {activeRmaId && (
@@ -693,7 +693,7 @@ export default function MobileFieldScannerPwaPage() {
                     setActiveRmaId(null)
                     setActiveRmaNumber(null)
                   }}
-                  className="text-[10px] text-[--text-muted] hover:text-[--text] cursor-pointer"
+                  className="text-[10px] text-[var(--text-muted)] hover:text-[var(--text)] cursor-pointer"
                 >
                   Temizle
                 </button>
@@ -716,11 +716,11 @@ export default function MobileFieldScannerPwaPage() {
                       setBarcodeInput(r.labelCode || r.rmaNumber)
                       toast.success(`İade seçildi: ${r.rmaNumber}`)
                     }}
-                    className={`shrink-0 text-left px-3 py-2 rounded-xl border text-[11px] transition cursor-pointer ${ isSel ? "bg-[--warn-soft] border-[--warn-fill]/50 text-[--warn] font-semibold" : "bg-[--page] border-[--line] text-[--text-2] hover:bg-white" }`}
+                    className={`shrink-0 text-left px-3 py-2 rounded-xl border text-[11px] transition cursor-pointer ${ isSel ? "bg-[var(--warn-soft)] border-[var(--warn-fill)]/50 text-[var(--warn)] font-semibold" : "bg-[var(--page)] border-[var(--line)] text-[var(--text-2)] hover:bg-white" }`}
                   >
-                    <div className="font-mono font-semibold text-[--warn]">{r.rmaNumber}</div>
-                    <div className="truncate max-w-[145px] text-[--text]">{r.customerName}</div>
-                    <div className="text-[10px] text-[--text-muted] font-mono">
+                    <div className="font-mono font-semibold text-[var(--warn)]">{r.rmaNumber}</div>
+                    <div className="truncate max-w-[145px] text-[var(--text)]">{r.customerName}</div>
+                    <div className="text-[10px] text-[var(--text-muted)] font-mono">
                       {safeText(r.sku)} • {safeNumber(r.returnQty, 1)} Adet • {r.returnTrackingNo || "Etiketsiz"}
                     </div>
                   </button>
@@ -734,7 +734,7 @@ export default function MobileFieldScannerPwaPage() {
         <div className="space-y-2">
           <div className="flex gap-2">
             <div className="relative flex-1">
-              <Barcode className="absolute left-3.5 top-1/2 -translate-y-1/2 h-5 w-5 text-[--text-muted]" />
+              <Barcode className="absolute left-3.5 top-1/2 -translate-y-1/2 h-5 w-5 text-[var(--text-muted)]" />
               <Input
                 id="mobile-barcode-input"
                 ref={barcodeInputRef}
@@ -748,13 +748,13 @@ export default function MobileFieldScannerPwaPage() {
                   }
                 }}
                 placeholder={selectedAction === "RMA_RETURN_RECEIPT" ? "RMA|... / RMA No / Kargo Takip okutun..." : "Barkod / QR / SSCC okutun..."}
-                className="pl-11 pr-20 h-12 text-sm bg-white border-[--line] text-[--text] placeholder:text-[--text-muted] rounded-2xl focus-visible:ring-[--brand] font-mono shadow-sm"
+                className="pl-11 pr-20 h-12 text-sm bg-white border-[var(--line)] text-[var(--text)] placeholder:text-[var(--text-muted)] rounded-2xl focus-visible:ring-[var(--brand)] font-mono shadow-sm"
               />
               <Button
                 size="sm"
                 disabled={isLoadingLookup}
                 onClick={() => handleLookupAndExecute(barcodeInput, "USB")}
-                className="absolute right-1.5 top-1/2 -translate-y-1/2 h-9 px-3 bg-[--brand] hover:bg-[--brand-hover] text-[var(--text)] font-semibold text-xs rounded-xl cursor-pointer shadow-xs disabled:opacity-50"
+                className="absolute right-1.5 top-1/2 -translate-y-1/2 h-9 px-3 bg-[var(--brand)] hover:bg-[var(--brand-hover)] text-white font-semibold text-xs rounded-xl cursor-pointer shadow-xs disabled:opacity-50"
               >
                 {isLoadingLookup ? <RefreshCw className="h-3.5 w-3.5 animate-spin" /> : "İşle"}
               </Button>
@@ -762,7 +762,7 @@ export default function MobileFieldScannerPwaPage() {
             <Button
               type="button"
               onClick={() => setIsCameraOpen(true)}
-              className="h-12 px-3.5 bg-white hover:bg-[--brand-soft] border border-[--line] text-[--brand] rounded-2xl flex items-center gap-1.5 shrink-0 cursor-pointer shadow-xs"
+              className="h-12 px-3.5 bg-white hover:bg-[var(--brand-soft)] border border-[var(--line)] text-[var(--brand)] rounded-2xl flex items-center gap-1.5 shrink-0 cursor-pointer shadow-xs"
               title="Kamera ile QR / Barkod Tara"
             >
               <Camera className="h-5 w-5" />
@@ -772,29 +772,29 @@ export default function MobileFieldScannerPwaPage() {
 
           {/* Hızlı Parametre Çubuğu (Hedef Raf, Sağlam & Hasarlı Miktar) */}
           <div className="flex items-center gap-2 text-xs">
-            <div className="flex-1 bg-white border border-[--line] rounded-xl px-3 py-2 flex items-center justify-between shadow-xs">
-              <span className="text-[--text-muted] text-[11px]">Hedef Raf:</span>
-              <span className="font-mono font-semibold text-[--brand]">{targetBinCode}</span>
+            <div className="flex-1 bg-white border border-[var(--line)] rounded-xl px-3 py-2 flex items-center justify-between shadow-xs">
+              <span className="text-[var(--text-muted)] text-[11px]">Hedef Raf:</span>
+              <span className="font-mono font-semibold text-[var(--brand)]">{targetBinCode}</span>
             </div>
-            <div className="w-24 bg-white border border-[--line] rounded-xl px-2.5 py-2 flex items-center justify-between shadow-xs">
-              <span className="text-[--text-muted] text-[11px]">{selectedAction === "RMA_RETURN_RECEIPT" ? "Sağlam:" : "Miktar:"}</span>
+            <div className="w-24 bg-white border border-[var(--line)] rounded-xl px-2.5 py-2 flex items-center justify-between shadow-xs">
+              <span className="text-[var(--text-muted)] text-[11px]">{selectedAction === "RMA_RETURN_RECEIPT" ? "Sağlam:" : "Miktar:"}</span>
               <input
                 type="number"
                 min="0"
                 value={quantity}
                 onChange={e => setQuantity(e.target.value)}
-                className="w-9 bg-transparent text-right font-semibold text-[--text] focus:outline-none"
+                className="w-9 bg-transparent text-right font-semibold text-[var(--text)] focus:outline-none"
               />
             </div>
             {selectedAction === "RMA_RETURN_RECEIPT" && (
-              <div className="w-24 bg-white border border-[--warn-fill]/30 rounded-xl px-2.5 py-2 flex items-center justify-between shadow-xs">
-                <span className="text-[--warn] text-[11px]">Hasarlı:</span>
+              <div className="w-24 bg-white border border-[var(--warn-fill)]/30 rounded-xl px-2.5 py-2 flex items-center justify-between shadow-xs">
+                <span className="text-[var(--warn)] text-[11px]">Hasarlı:</span>
                 <input
                   type="number"
                   min="0"
                   value={damagedQty}
                   onChange={e => setDamagedQty(e.target.value)}
-                  className="w-8 bg-transparent text-right font-semibold text-[--warn] focus:outline-none"
+                  className="w-8 bg-transparent text-right font-semibold text-[var(--warn)] focus:outline-none"
                 />
               </div>
             )}
@@ -802,12 +802,12 @@ export default function MobileFieldScannerPwaPage() {
         </div>
 
         {/* 4. DONANIM BARKOD TABANCASI BİLGİLENDİRMESİ */}
-        <div className="rounded-2xl border border-dashed border-[--brand-line] bg-white p-4 text-center space-y-2 shadow-xs">
-          <div className="flex items-center justify-center gap-2 text-[--brand]">
+        <div className="rounded-2xl border border-dashed border-[var(--brand-line)] bg-white p-4 text-center space-y-2 shadow-xs">
+          <div className="flex items-center justify-center gap-2 text-[var(--brand)]">
             <ScanLine className="h-5 w-5 animate-pulse" />
             <span className="text-xs font-semibold">USB / Lazer Barkod Okuyucu Aktif</span>
           </div>
-          <p className="text-[11px] text-[--text-muted] max-w-xs mx-auto">
+          <p className="text-[11px] text-[var(--text-muted)] max-w-xs mx-auto">
             El terminali veya Bluetooth barkod tabancasını okutunuz. Otomatik algılanır ve anında veritabanına işlenir.
           </p>
 
@@ -816,21 +816,21 @@ export default function MobileFieldScannerPwaPage() {
             <button
               type="button"
               onClick={() => handleLookupAndExecute("8690001001")}
-              className="text-[10px] bg-[--page] hover:bg-white text-[--text-2] px-2.5 py-1 rounded-lg font-mono border border-[--line] cursor-pointer"
+              className="text-[10px] bg-[var(--page)] hover:bg-white text-[var(--text-2)] px-2.5 py-1 rounded-lg font-mono border border-[var(--line)] cursor-pointer"
             >
               Gül (8690001001)
             </button>
             <button
               type="button"
               onClick={() => handleLookupAndExecute("8690001002")}
-              className="text-[10px] bg-[--page] hover:bg-white text-[--text-2] px-2.5 py-1 rounded-lg font-mono border border-[--line] cursor-pointer"
+              className="text-[10px] bg-[var(--page)] hover:bg-white text-[var(--text-2)] px-2.5 py-1 rounded-lg font-mono border border-[var(--line)] cursor-pointer"
             >
               Lilyum (8690001002)
             </button>
             <button
               type="button"
               onClick={() => handleLookupAndExecute("8690001003")}
-              className="text-[10px] bg-[--page] hover:bg-white text-[--text-2] px-2.5 py-1 rounded-lg font-mono border border-[--line] cursor-pointer"
+              className="text-[10px] bg-[var(--page)] hover:bg-white text-[var(--text-2)] px-2.5 py-1 rounded-lg font-mono border border-[var(--line)] cursor-pointer"
             >
               Vazo (8690001003)
             </button>
@@ -839,25 +839,25 @@ export default function MobileFieldScannerPwaPage() {
 
         {/* 5. SON TARANAN ÜRÜN CANLI BİLGİ KARTI */}
         {scannedProduct && (
-          <div className="rounded-2xl border border-[--brand-line] bg-[--brand-soft] p-4 space-y-2 shadow-xs">
+          <div className="rounded-2xl border border-[var(--brand-line)] bg-[var(--brand-soft)] p-4 space-y-2 shadow-xs">
             <div className="flex items-start justify-between">
               <div>
-                <div className="flex items-center gap-1.5 text-[--brand] text-xs font-semibold">
+                <div className="flex items-center gap-1.5 text-[var(--brand)] text-xs font-semibold">
                   <CheckCircle2 className="h-4 w-4" />
                   <span>{scannedProduct.actionLabel} Tamamlandı</span>
                 </div>
-                <div className="font-semibold text-sm text-[--text] mt-1">{scannedProduct.name}</div>
-                <div className="text-[11px] text-[--text-muted] font-mono">SKU: {safeText(scannedProduct.sku)}</div>
+                <div className="font-semibold text-sm text-[var(--text)] mt-1">{scannedProduct.name}</div>
+                <div className="text-[11px] text-[var(--text-muted)] font-mono">SKU: {safeText(scannedProduct.sku)}</div>
               </div>
-              <Badge variant="outline" className="border-[--brand-line] bg-white text-[--brand] font-bold">
+              <Badge variant="outline" className="border-[var(--brand-line)] bg-white text-[var(--brand)] font-bold">
                 {safeNumber(scannedProduct.processedQty, 0)} {scannedProduct.unit}
               </Badge>
             </div>
 
             {scannedProduct.bins.length > 0 && (
-              <div className="pt-2 border-t border-[--brand-line]/40 text-[11px] text-[--text-2] flex items-center justify-between">
+              <div className="pt-2 border-t border-[var(--brand-line)]/40 text-[11px] text-[var(--text-2)] flex items-center justify-between">
                 <span>Mevcut Raf Dağılımı:</span>
-                <span className="font-mono text-[--brand] font-semibold">
+                <span className="font-mono text-[var(--brand)] font-semibold">
                   {scannedProduct.bins.map(b => `${b.binCode} (${b.onHandQty})`).join(", ")}
                 </span>
               </div>
@@ -867,18 +867,18 @@ export default function MobileFieldScannerPwaPage() {
       </div>
 
       {/* 6. ALT BİLGİ: KUYRUK SAYACI VE HIZLI SENKRON */}
-      <div className="pt-3 border-t border-[--line] flex items-center justify-between text-[11px] text-[--text-muted]">
+      <div className="pt-3 border-t border-[var(--line)] flex items-center justify-between text-[11px] text-[var(--text-muted)]">
         <div>
-          Cihaz: <span className="text-[--text] font-mono font-semibold">{deviceId}</span>
+          Cihaz: <span className="text-[var(--text)] font-mono font-semibold">{deviceId}</span>
         </div>
         <div className="flex items-center gap-2">
-          <span>Kuyruk: <strong className="text-[--text]">{queue.length}</strong></span>
+          <span>Kuyruk: <strong className="text-[var(--text)]">{queue.length}</strong></span>
           <Button
             size="sm"
             variant="outline"
             onClick={handleBatchSync}
             disabled={isSyncing}
-            className="h-7 px-3 text-[10px] bg-white border-[--line] text-[--text-2] hover:bg-[--muted-bg] rounded-full cursor-pointer"
+            className="h-7 px-3 text-[10px] bg-white border-[var(--line)] text-[var(--text-2)] hover:bg-[var(--muted-bg)] rounded-full cursor-pointer"
           >
             <RefreshCw className={`mr-1 h-3 w-3 ${isSyncing ? "animate-spin" : ""}`} />
             Senkronize Et
@@ -888,31 +888,31 @@ export default function MobileFieldScannerPwaPage() {
 
       {/* KAMERA QR / BARKOD OKUYUCU MODALI (@zxing/browser) */}
       {isCameraOpen && (
-        <div className="fixed inset-0 z-50 bg-[--navy]/60 backdrop-blur-md flex flex-col items-center justify-center p-4">
-          <div className="w-full max-w-sm bg-white border border-[--line] rounded-3xl overflow-hidden shadow-2xl text-[--text]">
-            <div className="flex items-center justify-between px-4 py-3 border-b border-[--line]">
-              <div className="flex items-center gap-2 text-xs font-semibold text-[--brand]">
+        <div className="fixed inset-0 z-50 bg-[var(--navy)]/60 backdrop-blur-md flex flex-col items-center justify-center p-4">
+          <div className="w-full max-w-sm bg-white border border-[var(--line)] rounded-3xl overflow-hidden shadow-2xl text-[var(--text)]">
+            <div className="flex items-center justify-between px-4 py-3 border-b border-[var(--line)]">
+              <div className="flex items-center gap-2 text-xs font-semibold text-[var(--brand)]">
                 <Camera className="w-4 h-4" />
                 Kamera QR / Barkod Okuyucu
               </div>
               <button
                 type="button"
                 onClick={() => setIsCameraOpen(false)}
-                className="text-[--text-muted] hover:text-[--text] p-1 cursor-pointer"
+                className="text-[var(--text-muted)] hover:text-[var(--text)] p-1 cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
             <div className="relative bg-black aspect-[4/3] flex items-center justify-center">
               <video ref={videoRef} className="w-full h-full object-cover" autoPlay muted playsInline />
-              <div className="pointer-events-none absolute inset-8 border-2 border-[--brand] rounded-2xl" />
+              <div className="pointer-events-none absolute inset-8 border-2 border-[var(--brand)] rounded-2xl" />
             </div>
             {cameraError && (
-              <div className="p-3 bg-[--bad-soft] border-t border-[--bad-fill]/30 text-xs text-[--bad] font-medium">
+              <div className="p-3 bg-[var(--bad-soft)] border-t border-[var(--bad-fill)]/30 text-xs text-[var(--bad)] font-medium">
                 {cameraError}
               </div>
             )}
-            <div className="p-3 text-center text-[11px] text-[--text-muted]">
+            <div className="p-3 text-center text-[11px] text-[var(--text-muted)]">
               Kamerayı ürün barkodu, raf QR veya GS1-128 SSCC etiketine doğrultun.
             </div>
           </div>
@@ -921,54 +921,54 @@ export default function MobileFieldScannerPwaPage() {
 
       {/* AYARLAR ÇEKMECESİ (SHEET) */}
       <Sheet open={isSettingsOpen} onOpenChange={setIsSettingsOpen}>
-        <SheetContent side="bottom" className="bg-white text-[--text] border-t border-[--line] rounded-t-3xl max-w-md mx-auto p-6 shadow-2xl">
+        <SheetContent side="bottom" className="bg-white text-[var(--text)] border-t border-[var(--line)] rounded-t-3xl max-w-md mx-auto p-6 shadow-2xl">
           <SheetHeader>
-            <SheetTitle className="text-[--text] text-base font-semibold">Terminal Parametreleri</SheetTitle>
-            <SheetDescription className="text-[--text-muted] text-xs">
+            <SheetTitle className="text-[var(--text)] text-base font-semibold">Terminal Parametreleri</SheetTitle>
+            <SheetDescription className="text-[var(--text-muted)] text-xs">
               Saha cihazı ve varsayılan işlem hedeflerini yapılandırın.
             </SheetDescription>
           </SheetHeader>
 
           <div className="space-y-3.5 py-4 text-xs">
             <div className="space-y-1">
-              <Label className="text-[--text-muted] text-xs">Varsayılan Hedef Raf (Bin Code)</Label>
+              <Label className="text-[var(--text-muted)] text-xs">Varsayılan Hedef Raf (Bin Code)</Label>
               <Input
                 value={targetBinCode}
                 onChange={e => setTargetBinCode(e.target.value)}
-                className="bg-[--page] border-[--line] text-[--text] font-mono rounded-xl h-9.5"
+                className="bg-[var(--page)] border-[var(--line)] text-[var(--text)] font-mono rounded-xl h-9.5"
               />
             </div>
 
             <div className="space-y-1">
-              <Label className="text-[--text-muted] text-xs">Cihaz Kimliği (Device ID)</Label>
+              <Label className="text-[var(--text-muted)] text-xs">Cihaz Kimliği (Device ID)</Label>
               <Input
                 value={deviceId}
                 onChange={e => setDeviceId(e.target.value)}
-                className="bg-[--page] border-[--line] text-[--text] font-mono rounded-xl h-9.5"
+                className="bg-[var(--page)] border-[var(--line)] text-[var(--text)] font-mono rounded-xl h-9.5"
               />
             </div>
 
             <div className="space-y-1">
-              <Label className="text-[--text-muted] text-xs">Operatör Adı</Label>
+              <Label className="text-[var(--text-muted)] text-xs">Operatör Adı</Label>
               <Input
                 value={operatorName}
                 onChange={e => setOperatorName(e.target.value)}
-                className="bg-[--page] border-[--line] text-[--text] rounded-xl h-9.5"
+                className="bg-[var(--page)] border-[var(--line)] text-[var(--text)] rounded-xl h-9.5"
               />
             </div>
 
             <div className="space-y-1">
-              <Label className="text-[--text-muted] text-xs">Parti / Lot Numarası (Opsiyonel)</Label>
+              <Label className="text-[var(--text-muted)] text-xs">Parti / Lot Numarası (Opsiyonel)</Label>
               <Input
                 value={lotNumber}
                 onChange={e => setLotNumber(e.target.value)}
                 placeholder="Örn: LOT-2026-11"
-                className="bg-[--page] border-[--line] text-[--text] font-mono rounded-xl h-9.5"
+                className="bg-[var(--page)] border-[var(--line)] text-[var(--text)] font-mono rounded-xl h-9.5"
               />
             </div>
 
             <Button
-              className="w-full bg-[--brand] hover:bg-[--brand-hover] text-[var(--text)] font-semibold rounded-full mt-2 h-9 cursor-pointer shadow-sm"
+              className="w-full bg-[var(--brand)] hover:bg-[var(--brand-hover)] text-white font-semibold rounded-full mt-2 h-9 cursor-pointer shadow-sm"
               onClick={() => {
                 setIsSettingsOpen(false)
                 toast.success("Terminal ayarları kaydedildi.")

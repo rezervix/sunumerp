@@ -242,32 +242,32 @@ export default function UsersPage() {
   return (
     <div className="space-y-8">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[--line]">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[var(--line)]">
         <div>
-          <h1 className="text-2xl lg:text-3xl font-semibold text-[--text] tracking-tight flex items-center gap-2">
-            <Users size={24} className="text-[--brand]" /> Kullanıcı Yönetimi
+          <h1 className="text-2xl lg:text-3xl font-semibold text-[var(--text)] tracking-tight flex items-center gap-2">
+            <Users size={24} className="text-[var(--brand)]" /> Kullanıcı Yönetimi
           </h1>
-          <p className="text-sm text-[--text-muted] mt-1">{users.length} kullanıcı • {users.filter(u=>u.isActive).length} aktif hesap</p>
+          <p className="text-sm text-[var(--text-muted)] mt-1">{users.length} kullanıcı • {users.filter(u=>u.isActive).length} aktif hesap</p>
         </div>
         <div className="flex flex-wrap gap-2.5 max-sm:w-full">
           <div className="relative max-sm:w-full">
-            <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[--text-muted]" />
+            <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--text-muted)]" />
             <input
               value={search}
               onChange={e=>setSearch(e.target.value)}
               placeholder={tText("common.search", "Kullanıcı ara...")}
-              className="pl-9 pr-4 py-2 text-xs border border-[--line] rounded-full bg-white text-[--text] placeholder:text-[--text-muted] focus:outline-none focus:border-[--brand] w-56 max-sm:w-full transition-all shadow-xs"
+              className="pl-9 pr-4 py-2 text-xs border border-[var(--line)] rounded-full bg-white text-[var(--text)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--brand)] w-56 max-sm:w-full transition-all shadow-xs"
             />
           </div>
           <button
             onClick={() => router.push("/dashboard/users/roles")}
-            className="flex items-center justify-center gap-1.5 px-4 py-2 border border-[--line] bg-white hover:bg-[--muted-bg] text-[--text-2] text-xs font-medium rounded-full transition-colors cursor-pointer max-sm:flex-1 shadow-xs"
+            className="flex items-center justify-center gap-1.5 px-4 py-2 border border-[var(--line)] bg-white hover:bg-[var(--muted-bg)] text-[var(--text-2)] text-xs font-medium rounded-full transition-colors cursor-pointer max-sm:flex-1 shadow-xs"
           >
-            <Shield size={14} className="text-[--brand]" /> <span>Rol Yönetimi</span>
+            <Shield size={14} className="text-[var(--brand)]" /> <span>Rol Yönetimi</span>
           </button>
           <button
             onClick={openCreate}
-            className="flex items-center justify-center gap-1.5 px-4 py-2 bg-gradient-to-r from-[--brand] to-[--blue] hover:opacity-90 text-white text-xs font-medium rounded-full transition-all shadow-sm cursor-pointer max-sm:flex-1"
+            className="flex items-center justify-center gap-1.5 px-4 py-2 bg-gradient-to-r from-[var(--brand)] to-[var(--blue)] hover:opacity-90 text-white text-xs font-medium rounded-full transition-all shadow-sm cursor-pointer max-sm:flex-1"
           >
             <Plus size={15} /> <span>Yeni Kullanıcı</span>
           </button>
@@ -275,42 +275,42 @@ export default function UsersPage() {
       </div>
 
       {/* Table */}
-      <div className="bg-white/80 backdrop-blur-xl border border-[--line] rounded-[20px] shadow-sm overflow-hidden">
+      <div className="bg-white/80 backdrop-blur-xl border border-[var(--line)] rounded-[20px] shadow-sm overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-sm text-left border-collapse">
-            <thead className="bg-[--muted-bg] border-b border-[--line]">
+            <thead className="bg-[var(--muted-bg)] border-b border-[var(--line)]">
               <tr>
                 {["Kullanıcı","Kullanıcı Adı","Departman / Pozisyon","Şube & Rol","Durum","İşlemler"].map(h=>(
-                  <th key={h} className="px-5 py-4 text-[11px] font-semibold text-[--text-muted] uppercase tracking-[0.12em]">{h}</th>
+                  <th key={h} className="px-5 py-4 text-[11px] font-semibold text-[var(--text-muted)] uppercase tracking-[0.12em]">{h}</th>
                 ))}
               </tr>
             </thead>
-            <tbody className="divide-y divide-[--line]">
+            <tbody className="divide-y divide-[var(--line)]">
               {filtered.length === 0 ? (
-                <tr><td colSpan={6} className="px-5 py-12 text-center text-[--text-muted]">
+                <tr><td colSpan={6} className="px-5 py-12 text-center text-[var(--text-muted)]">
                   <Users size={40} className="mx-auto mb-3 opacity-30" />
-                  <p className="text-[--text] text-sm">Kullanıcı bulunamadı</p>
+                  <p className="text-[var(--text)] text-sm">Kullanıcı bulunamadı</p>
                 </td></tr>
               ) : filtered.map(u => (
-                <tr key={u.id} className="hover:bg-[--brand-soft]/30 transition-colors group">
+                <tr key={u.id} className="hover:bg-[var(--brand-soft)]/30 transition-colors group">
                   <td className="px-5 py-4">
                     <div className="flex items-center gap-3">
-                      <div className="size-9 rounded-full bg-[--brand-soft] text-[--brand] flex items-center justify-center text-xs font-semibold shrink-0 border border-[--brand-line]">
+                      <div className="size-9 rounded-full bg-[var(--brand-soft)] text-[var(--brand)] flex items-center justify-center text-xs font-semibold shrink-0 border border-[var(--brand-line)]">
                         {u.fullName.substring(0,2).toUpperCase()}
                       </div>
-                      <span className="font-semibold text-[--navy] text-sm">{safeText(u.fullName, "Kullanıcı")}</span>
+                      <span className="font-semibold text-[var(--navy)] text-sm">{safeText(u.fullName, "Kullanıcı")}</span>
                     </div>
                   </td>
-                  <td className="px-5 py-4 text-[--text-muted] font-mono text-xs">@{u.username}</td>
+                  <td className="px-5 py-4 text-[var(--text-muted)] font-mono text-xs">@{u.username}</td>
                   <td className="px-5 py-4">
-                    <div className="text-xs font-medium text-[--text]">{u.department||"—"}</div>
-                    <div className="text-[11px] text-[--text-muted]">{u.position||""}</div>
+                    <div className="text-xs font-medium text-[var(--text)]">{u.department||"—"}</div>
+                    <div className="text-[11px] text-[var(--text-muted)]">{u.position||""}</div>
                   </td>
                   <td className="px-5 py-4">
                     <div className="flex flex-wrap gap-1.5">
-                      {u.branches.length === 0 ? <span className="text-xs text-[--text-muted] italic">Atanmamış</span>
+                      {u.branches.length === 0 ? <span className="text-xs text-[var(--text-muted)] italic">Atanmamış</span>
                         : u.branches.map((b,i) => (
-                          <span key={i} className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-medium border border-[--brand-line] bg-[--brand-soft] text-[--brand]">
+                          <span key={i} className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-medium border border-[var(--brand-line)] bg-[var(--brand-soft)] text-[var(--brand)]">
                             <Shield size={11} />{b.branchName}: {b.roleName}
                           </span>
                         ))}
@@ -320,17 +320,17 @@ export default function UsersPage() {
                     <button
                       onClick={() => handleToggleActive(u)}
                       title={u.isActive ? "Pasif yap" : "Aktif yap"}
-                      className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-medium transition-colors cursor-pointer ${ u.isActive ? "bg-[--ok-soft] text-[--ok] border border-[--ok-soft]" : "bg-[--muted-bg] text-[--text-muted] border border-[--line]" }`}
+                      className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-medium transition-colors cursor-pointer ${ u.isActive ? "bg-[var(--ok-soft)] text-[var(--ok)] border border-[var(--ok-soft)]" : "bg-[var(--muted-bg)] text-[var(--text-muted)] border border-[var(--line)]" }`}
                     >
                       {u.isActive ? <><ToggleRight size={13}/>Aktif</> : <><ToggleLeft size={13}/>Pasif</>}
                     </button>
                   </td>
                   <td className="px-5 py-4">
                     <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 max-lg:opacity-100 transition-opacity">
-                      <button onClick={() => openView(u)} title="Görüntüle" className="p-1.5 rounded-full text-[--text-muted] hover:text-[--text] hover:bg-[--muted-bg] transition-colors cursor-pointer"><Eye size={15}/></button>
-                      <button onClick={() => openEdit(u)} title="Düzenle" className="p-1.5 rounded-full text-[--text-muted] hover:text-[--brand] hover:bg-[--brand-soft] transition-colors cursor-pointer"><Edit2 size={15}/></button>
-                      <button onClick={() => openAssignRole(u)} title="Rol ata" className="p-1.5 rounded-full text-[--text-muted] hover:text-[--brand] hover:bg-[--brand-soft] transition-colors cursor-pointer"><ShieldCheck size={15}/></button>
-                      <button onClick={() => openResetPw(u)} title="Şifre sıfırla" className="p-1.5 rounded-full text-[--text-muted] hover:text-[--warn] hover:bg-[--warn-soft] transition-colors cursor-pointer"><Key size={15}/></button>
+                      <button onClick={() => openView(u)} title="Görüntüle" className="p-1.5 rounded-full text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--muted-bg)] transition-colors cursor-pointer"><Eye size={15}/></button>
+                      <button onClick={() => openEdit(u)} title="Düzenle" className="p-1.5 rounded-full text-[var(--text-muted)] hover:text-[var(--brand)] hover:bg-[var(--brand-soft)] transition-colors cursor-pointer"><Edit2 size={15}/></button>
+                      <button onClick={() => openAssignRole(u)} title="Rol ata" className="p-1.5 rounded-full text-[var(--text-muted)] hover:text-[var(--brand)] hover:bg-[var(--brand-soft)] transition-colors cursor-pointer"><ShieldCheck size={15}/></button>
+                      <button onClick={() => openResetPw(u)} title="Şifre sıfırla" className="p-1.5 rounded-full text-[var(--text-muted)] hover:text-[var(--warn)] hover:bg-[var(--warn-soft)] transition-colors cursor-pointer"><Key size={15}/></button>
                     </div>
                   </td>
                 </tr>
@@ -344,60 +344,60 @@ export default function UsersPage() {
       {modalMode === "view" && selectedUser && (
         <ModalWrapper title="Kullanıcı Detayları" onClose={() => setModalMode(null)}>
           <div className="flex flex-col h-full bg-white">
-            <div className="p-6 bg-[--page] border-b border-[--line] flex items-center gap-5">
-              <div className="size-14 rounded-full bg-[--brand-soft] text-[--brand] flex items-center justify-center text-lg font-semibold border border-[--brand-line] shrink-0 shadow-xs">
+            <div className="p-6 bg-[var(--page)] border-b border-[var(--line)] flex items-center gap-5">
+              <div className="size-14 rounded-full bg-[var(--brand-soft)] text-[var(--brand)] flex items-center justify-center text-lg font-semibold border border-[var(--brand-line)] shrink-0 shadow-xs">
                 {selectedUser.fullName.substring(0,2).toUpperCase()}
               </div>
               <div className="flex-1">
-                <h2 className="text-lg font-semibold text-[--navy]">{selectedUser.fullName}</h2>
-                <p className="text-[--text-muted] font-mono text-xs mt-0.5">@{selectedUser.username}</p>
+                <h2 className="text-lg font-semibold text-[var(--navy)]">{selectedUser.fullName}</h2>
+                <p className="text-[var(--text-muted)] font-mono text-xs mt-0.5">@{selectedUser.username}</p>
                 <div className="mt-2 flex items-center gap-2">
-                  <span className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-medium ${selectedUser.isActive ? "bg-[--ok-soft] text-[--ok] border border-[--ok-soft]" : "bg-[--muted-bg] text-[--text-muted]"}`}>
+                  <span className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-medium ${selectedUser.isActive ? "bg-[var(--ok-soft)] text-[var(--ok)] border border-[var(--ok-soft)]" : "bg-[var(--muted-bg)] text-[var(--text-muted)]"}`}>
                     {selectedUser.isActive ? "Aktif Hesap" : "Pasif Hesap"}
                   </span>
                 </div>
               </div>
             </div>
 
-            <div className="px-6 pt-3 border-b border-[--line] flex gap-6 bg-white">
-              <button onClick={() => setViewTab("info")} className={`pb-3 text-xs font-semibold transition-colors border-b-2 ${viewTab==="info"?"border-[--brand] text-[--brand]":"border-transparent text-[--text-muted] hover:text-[--text]"}`}>Profil Bilgileri</button>
-              <button onClick={() => setViewTab("roles")} className={`pb-3 text-xs font-semibold transition-colors border-b-2 ${viewTab==="roles"?"border-[--brand] text-[--brand]":"border-transparent text-[--text-muted] hover:text-[--text]"}`}>Şube ve Yetkiler</button>
+            <div className="px-6 pt-3 border-b border-[var(--line)] flex gap-6 bg-white">
+              <button onClick={() => setViewTab("info")} className={`pb-3 text-xs font-semibold transition-colors border-b-2 ${viewTab==="info"?"border-[var(--brand)] text-[var(--brand)]":"border-transparent text-[var(--text-muted)] hover:text-[var(--text)]"}`}>Profil Bilgileri</button>
+              <button onClick={() => setViewTab("roles")} className={`pb-3 text-xs font-semibold transition-colors border-b-2 ${viewTab==="roles"?"border-[var(--brand)] text-[var(--brand)]":"border-transparent text-[var(--text-muted)] hover:text-[var(--text)]"}`}>Şube ve Yetkiler</button>
             </div>
 
             <div className="p-6 overflow-y-auto max-h-[50vh]">
               {viewTab === "info" && (
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div className="p-4 bg-[--page] border border-[--line] rounded-[20px]">
-                    <span className="text-[11px] text-[--text-muted] font-medium uppercase tracking-wider block mb-1">E-Posta</span>
-                    <span className="text-sm text-[--text] font-medium flex items-center gap-2"><Mail size={14} className="text-[--brand]"/>{selectedUser.email || "Belirtilmemiş"}</span>
+                  <div className="p-4 bg-[var(--page)] border border-[var(--line)] rounded-[20px]">
+                    <span className="text-[11px] text-[var(--text-muted)] font-medium uppercase tracking-wider block mb-1">E-Posta</span>
+                    <span className="text-sm text-[var(--text)] font-medium flex items-center gap-2"><Mail size={14} className="text-[var(--brand)]"/>{selectedUser.email || "Belirtilmemiş"}</span>
                   </div>
-                  <div className="p-4 bg-[--page] border border-[--line] rounded-[20px]">
-                    <span className="text-[11px] text-[--text-muted] font-medium uppercase tracking-wider block mb-1">Telefon</span>
-                    <span className="text-sm text-[--text] font-medium flex items-center gap-2"><Phone size={14} className="text-[--brand]"/>{selectedUser.phone || "Belirtilmemiş"}</span>
+                  <div className="p-4 bg-[var(--page)] border border-[var(--line)] rounded-[20px]">
+                    <span className="text-[11px] text-[var(--text-muted)] font-medium uppercase tracking-wider block mb-1">Telefon</span>
+                    <span className="text-sm text-[var(--text)] font-medium flex items-center gap-2"><Phone size={14} className="text-[var(--brand)]"/>{selectedUser.phone || "Belirtilmemiş"}</span>
                   </div>
-                  <div className="p-4 bg-[--page] border border-[--line] rounded-[20px]">
-                    <span className="text-[11px] text-[--text-muted] font-medium uppercase tracking-wider block mb-1">Departman</span>
-                    <span className="text-sm text-[--text] font-medium flex items-center gap-2"><Briefcase size={14} className="text-[--brand]"/>{selectedUser.department || "Belirtilmemiş"}</span>
+                  <div className="p-4 bg-[var(--page)] border border-[var(--line)] rounded-[20px]">
+                    <span className="text-[11px] text-[var(--text-muted)] font-medium uppercase tracking-wider block mb-1">Departman</span>
+                    <span className="text-sm text-[var(--text)] font-medium flex items-center gap-2"><Briefcase size={14} className="text-[var(--brand)]"/>{selectedUser.department || "Belirtilmemiş"}</span>
                   </div>
-                  <div className="p-4 bg-[--page] border border-[--line] rounded-[20px]">
-                    <span className="text-[11px] text-[--text-muted] font-medium uppercase tracking-wider block mb-1">Pozisyon</span>
-                    <span className="text-sm text-[--text] font-medium flex items-center gap-2"><User size={14} className="text-[--brand]"/>{selectedUser.position || "Belirtilmemiş"}</span>
+                  <div className="p-4 bg-[var(--page)] border border-[var(--line)] rounded-[20px]">
+                    <span className="text-[11px] text-[var(--text-muted)] font-medium uppercase tracking-wider block mb-1">Pozisyon</span>
+                    <span className="text-sm text-[var(--text)] font-medium flex items-center gap-2"><User size={14} className="text-[var(--brand)]"/>{selectedUser.position || "Belirtilmemiş"}</span>
                   </div>
                 </div>
               )}
 
               {viewTab === "roles" && (
                 <div className="space-y-3">
-                  {selectedUser.branches.length === 0 ? <p className="text-xs text-[--text-muted] italic">Kullanıcıya atanmış şube yetkisi bulunmuyor.</p>
+                  {selectedUser.branches.length === 0 ? <p className="text-xs text-[var(--text-muted)] italic">Kullanıcıya atanmış şube yetkisi bulunmuyor.</p>
                     : selectedUser.branches.map((b, i) => (
-                      <div key={i} className="flex items-center justify-between p-4 bg-[--page] border border-[--line] rounded-[20px]">
+                      <div key={i} className="flex items-center justify-between p-4 bg-[var(--page)] border border-[var(--line)] rounded-[20px]">
                         <div className="flex items-center gap-3">
-                          <div className="size-9 rounded-xl flex items-center justify-center shrink-0 bg-[--brand-soft] border border-[--brand-line] text-[--brand]">
+                          <div className="size-9 rounded-xl flex items-center justify-center shrink-0 bg-[var(--brand-soft)] border border-[var(--brand-line)] text-[var(--brand)]">
                             <Building2 size={16}/>
                           </div>
                           <div>
-                            <h4 className="text-xs font-semibold text-[--navy]">{b.branchName}</h4>
-                            <p className="text-[11px] text-[--text-muted] mt-0.5">Rol: <span className="font-semibold text-[--brand]">{b.roleName}</span></p>
+                            <h4 className="text-xs font-semibold text-[var(--navy)]">{b.branchName}</h4>
+                            <p className="text-[11px] text-[var(--text-muted)] mt-0.5">Rol: <span className="font-semibold text-[var(--brand)]">{b.roleName}</span></p>
                           </div>
                         </div>
                       </div>
@@ -406,8 +406,8 @@ export default function UsersPage() {
               )}
             </div>
 
-            <div className="p-4 bg-[--page] border-t border-[--line] mt-auto flex justify-end">
-              <button onClick={() => setModalMode(null)} className="px-4 py-2 text-xs font-medium text-[--text-2] border border-[--line] rounded-full hover:bg-[--muted-bg] transition-colors shadow-xs">Kapat</button>
+            <div className="p-4 bg-[var(--page)] border-t border-[var(--line)] mt-auto flex justify-end">
+              <button onClick={() => setModalMode(null)} className="px-4 py-2 text-xs font-medium text-[var(--text-2)] border border-[var(--line)] rounded-full hover:bg-[var(--muted-bg)] transition-colors shadow-xs">Kapat</button>
             </div>
           </div>
         </ModalWrapper>
@@ -430,10 +430,10 @@ export default function UsersPage() {
               <Field label="Departman"><input className={inp} value={form.department} onChange={e=>setForm(f=>({...f,department:e.target.value}))} placeholder="Muhasebe"/></Field>
               <Field label="Pozisyon"><input className={inp} value={form.position} onChange={e=>setForm(f=>({...f,position:e.target.value}))} placeholder="Uzman"/></Field>
             </div>
-            <div className="p-4 bg-[--page] rounded-[20px] space-y-4 border border-[--line]">
-              <div className="flex items-center gap-2 border-b border-[--line] pb-2">
-                <ShieldCheck size={16} className="text-[--brand]"/>
-                <p className="text-xs font-semibold text-[--navy]">Başlangıç Yetkisi <span className="text-[--text-muted] font-normal">(Opsiyonel)</span></p>
+            <div className="p-4 bg-[var(--page)] rounded-[20px] space-y-4 border border-[var(--line)]">
+              <div className="flex items-center gap-2 border-b border-[var(--line)] pb-2">
+                <ShieldCheck size={16} className="text-[var(--brand)]"/>
+                <p className="text-xs font-semibold text-[var(--navy)]">Başlangıç Yetkisi <span className="text-[var(--text-muted)] font-normal">(Opsiyonel)</span></p>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <Field label="Şube">
@@ -479,8 +479,8 @@ export default function UsersPage() {
       {modalMode === "reset-password" && selectedUser && (
         <ModalWrapper title={`Şifre Sıfırla: ${selectedUser.fullName}`} onClose={() => setModalMode(null)}>
           <div className="p-6 space-y-4 bg-white">
-            <div className="p-4 bg-[--warn-soft] border border-[--warn-soft] rounded-[20px] flex gap-3 text-[--warn]">
-              <Key size={18} className="shrink-0 mt-0.5 text-[--warn]" />
+            <div className="p-4 bg-[var(--warn-soft)] border border-[var(--warn-soft)] rounded-[20px] flex gap-3 text-[var(--warn)]">
+              <Key size={18} className="shrink-0 mt-0.5 text-[var(--warn)]" />
               <p className="text-xs leading-relaxed">Kullanıcı için yeni şifre belirleyin (en az 6 karakter). Şifre sıfırlandıktan sonra kullanıcının mevcut oturumları kapatılacaktır.</p>
             </div>
             <Field label="Yeni Şifre">
@@ -498,14 +498,14 @@ export default function UsersPage() {
             
             {selectedUser.branches.length > 0 && (
               <div className="space-y-2">
-                <label className="text-[11px] font-medium text-[--text-muted] uppercase tracking-wider">Mevcut Roller</label>
+                <label className="text-[11px] font-medium text-[var(--text-muted)] uppercase tracking-wider">Mevcut Roller</label>
                 <div className="grid gap-2">
                   {selectedUser.branches.map((b, i) => (
-                    <div key={i} className="flex items-center justify-between p-3 bg-[--page] border border-[--line] rounded-xl">
+                    <div key={i} className="flex items-center justify-between p-3 bg-[var(--page)] border border-[var(--line)] rounded-xl">
                       <div className="flex items-center gap-3">
-                        <Building2 size={15} className="text-[--brand]"/>
-                        <span className="text-xs font-semibold text-[--navy]">{b.branchName}</span>
-                        <span className="text-[10px] font-medium px-2 py-0.5 bg-[--brand-soft] text-[--brand] border border-[--brand-line] rounded-full">{b.roleName}</span>
+                        <Building2 size={15} className="text-[var(--brand)]"/>
+                        <span className="text-xs font-semibold text-[var(--navy)]">{b.branchName}</span>
+                        <span className="text-[10px] font-medium px-2 py-0.5 bg-[var(--brand-soft)] text-[var(--brand)] border border-[var(--brand-line)] rounded-full">{b.roleName}</span>
                       </div>
                     </div>
                   ))}
@@ -513,8 +513,8 @@ export default function UsersPage() {
               </div>
             )}
 
-            <div className="p-4 border border-[--line] rounded-[20px] bg-[--page] space-y-4">
-              <h3 className="text-xs font-semibold text-[--navy] border-b border-[--line] pb-2">Yeni Rol Ata</h3>
+            <div className="p-4 border border-[var(--line)] rounded-[20px] bg-[var(--page)] space-y-4">
+              <h3 className="text-xs font-semibold text-[var(--navy)] border-b border-[var(--line)] pb-2">Yeni Rol Ata</h3>
               <Field label="Şube">
                 <select className={inp} value={form.branchId} onChange={e=>setForm(f=>({...f,branchId:e.target.value}))}>
                   <option value="">Şube Seçin</option>
@@ -538,12 +538,12 @@ export default function UsersPage() {
   )
 }
 
-const inp = "w-full px-3.5 py-2 text-xs border border-[--line] rounded-xl bg-white text-[--text] placeholder:text-[--text-muted] focus:outline-none focus:border-[--brand] transition-all shadow-xs"
+const inp = "w-full px-3.5 py-2 text-xs border border-[var(--line)] rounded-xl bg-white text-[var(--text)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--brand)] transition-all shadow-xs"
 
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="space-y-1.5 flex flex-col">
-      <label className="text-[11px] font-medium text-[--text-2] uppercase tracking-wider ml-1">{label}</label>
+      <label className="text-[11px] font-medium text-[var(--text-2)] uppercase tracking-wider ml-1">{label}</label>
       {children}
     </div>
   )
@@ -552,10 +552,10 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
 function ModalWrapper({ title, onClose, children }: { title: string; onClose: ()=>void; children: React.ReactNode }) {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0B1B33]/40 backdrop-blur-sm">
-      <div className="bg-white border border-[--line] text-[--text] rounded-[24px] shadow-2xl w-full max-w-2xl overflow-hidden flex flex-col max-h-[90vh] animate-in zoom-in-95 duration-200">
-        <div className="flex items-center justify-between px-6 py-4 border-b border-[--line] bg-[--page] shrink-0">
-          <h2 className="text-base font-semibold text-[--navy]">{title}</h2>
-          <button onClick={onClose} className="p-1.5 rounded-full hover:bg-[--muted-bg] text-[--text-muted] hover:text-[--text] transition-colors cursor-pointer"><X size={18}/></button>
+      <div className="bg-white border border-[var(--line)] text-[var(--text)] rounded-[24px] shadow-2xl w-full max-w-2xl overflow-hidden flex flex-col max-h-[90vh] animate-in zoom-in-95 duration-200">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-[var(--line)] bg-[var(--page)] shrink-0">
+          <h2 className="text-base font-semibold text-[var(--navy)]">{title}</h2>
+          <button onClick={onClose} className="p-1.5 rounded-full hover:bg-[var(--muted-bg)] text-[var(--text-muted)] hover:text-[var(--text)] transition-colors cursor-pointer"><X size={18}/></button>
         </div>
         <div className="flex-1 overflow-hidden flex flex-col">{children}</div>
       </div>
@@ -566,9 +566,9 @@ function ModalWrapper({ title, onClose, children }: { title: string; onClose: ()
 function ModalFooter({ onCancel, onSave, saving, saveLabel, disabled }: { onCancel:()=>void; onSave:()=>void; saving:boolean; saveLabel:string; disabled?:boolean }) {
   const { tText } = useLanguage()
   return (
-    <div className="px-6 py-4 border-t border-[--line] bg-[--page] flex justify-end gap-2.5 shrink-0">
-      <button onClick={onCancel} className="px-4 py-2 text-xs font-medium text-[--text-2] border border-[--line] rounded-full hover:bg-[--muted-bg] transition-colors cursor-pointer shadow-xs">{tText("common.cancel", "İptal")}</button>
-      <button onClick={onSave} disabled={saving||disabled} className="px-4 py-2 text-xs font-medium text-[var(--text)] bg-gradient-to-r from-[--brand] to-[--blue] hover:opacity-90 rounded-full transition-all disabled:opacity-50 disabled:cursor-not-allowed shadow-sm cursor-pointer">
+    <div className="px-6 py-4 border-t border-[var(--line)] bg-[var(--page)] flex justify-end gap-2.5 shrink-0">
+      <button onClick={onCancel} className="px-4 py-2 text-xs font-medium text-[var(--text-2)] border border-[var(--line)] rounded-full hover:bg-[var(--muted-bg)] transition-colors cursor-pointer shadow-xs">{tText("common.cancel", "İptal")}</button>
+      <button onClick={onSave} disabled={saving||disabled} className="px-4 py-2 text-xs font-medium text-white bg-gradient-to-r from-[var(--brand)] to-[var(--blue)] hover:opacity-90 rounded-full transition-all disabled:opacity-50 disabled:cursor-not-allowed shadow-sm cursor-pointer">
         {saving ? "İşleniyor..." : saveLabel}
       </button>
     </div>
@@ -577,15 +577,15 @@ function ModalFooter({ onCancel, onSave, saving, saveLabel, disabled }: { onCanc
 
 function CustomPermsGrid({ perms, onToggle }: { perms: Record<string,string[]>; onToggle:(r:string,a:string)=>void }) {
   return (
-    <div className="mt-4 border border-[--line] rounded-[20px] overflow-hidden bg-white shadow-xs">
-      <div className="bg-[--muted-bg] px-4 py-2.5 grid grid-cols-5 gap-2 border-b border-[--line]">
-        <span className="text-[11px] font-semibold text-[--text-muted] uppercase tracking-wider">Modül</span>
-        {ACTIONS.map(a=><span key={a} className="text-[11px] font-semibold text-center text-[--text-muted] uppercase tracking-wider">{a}</span>)}
+    <div className="mt-4 border border-[var(--line)] rounded-[20px] overflow-hidden bg-white shadow-xs">
+      <div className="bg-[var(--muted-bg)] px-4 py-2.5 grid grid-cols-5 gap-2 border-b border-[var(--line)]">
+        <span className="text-[11px] font-semibold text-[var(--text-muted)] uppercase tracking-wider">Modül</span>
+        {ACTIONS.map(a=><span key={a} className="text-[11px] font-semibold text-center text-[var(--text-muted)] uppercase tracking-wider">{a}</span>)}
       </div>
-      <div className="divide-y divide-[--line] max-h-[300px] overflow-y-auto">
+      <div className="divide-y divide-[var(--line)] max-h-[300px] overflow-y-auto">
         {ALL_RESOURCES.map(r => (
-          <div key={r.key} className="px-4 py-2.5 grid grid-cols-5 gap-2 items-center hover:bg-[--brand-soft]/30 transition-colors">
-            <span className="text-xs font-medium text-[--text] truncate">{r.label}</span>
+          <div key={r.key} className="px-4 py-2.5 grid grid-cols-5 gap-2 items-center hover:bg-[var(--brand-soft)]/30 transition-colors">
+            <span className="text-xs font-medium text-[var(--text)] truncate">{r.label}</span>
             {ACTIONS.map(a => {
               const has = (perms[r.key]||[]).includes(a)
               return (
@@ -594,7 +594,7 @@ function CustomPermsGrid({ perms, onToggle }: { perms: Record<string,string[]>; 
                     key={a}
                     type="button"
                     onClick={()=>onToggle(r.key,a)}
-                    className={`w-9 h-5 rounded-full transition-all duration-300 p-0.5 flex items-center cursor-pointer ${ has ? "bg-[--brand] justify-end" : "bg-[--line] justify-start" }`}
+                    className={`w-9 h-5 rounded-full transition-all duration-300 p-0.5 flex items-center cursor-pointer ${ has ? "bg-[var(--brand)] justify-end" : "bg-[var(--line)] justify-start" }`}
                   >
                     <span className="size-4 rounded-full bg-white shadow-xs" />
                   </button>

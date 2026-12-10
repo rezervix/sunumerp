@@ -132,7 +132,7 @@ export function TourProfitabilityAndExpensesTab({
             </div>
             <div className="rounded-xl border border-[var(--line)] bg-[var(--bg)] shadow-sm p-3.5">
               <div className="text-[11px] text-[var(--text-muted)]">Yolcu Başı Net Kâr</div>
-              <div className="mt-1 text-lg font-bold text-sky-300">
+              <div className="mt-1 text-lg font-bold text-[var(--brand)]">
                 {Number(prof.profitPerPassengerTry).toLocaleString('tr-TR')} ₺
               </div>
               <div className="text-[10px] text-[var(--text-muted)]">{prof.confirmedPassengers} yolcu</div>
@@ -191,7 +191,7 @@ export function TourProfitabilityAndExpensesTab({
               <button
                 type="submit"
                 disabled={busy}
-                className="flex w-full items-center justify-center gap-1 rounded-lg bg-[var(--brand)] py-2 text-xs font-semibold text-[var(--text)]"
+                className="flex w-full items-center justify-center gap-1 rounded-lg bg-[var(--brand)] py-2 text-xs font-semibold text-white"
               >
                 <Plus className="h-3.5 w-3.5" /> Gider Ekle
               </button>
@@ -200,7 +200,7 @@ export function TourProfitabilityAndExpensesTab({
 
           <div className="overflow-x-auto rounded-xl border border-[var(--line)] bg-[var(--bg)] shadow-sm">
             <table className="w-full min-w-[680px] text-left text-xs">
-              <thead className="border-b border-[--line] bg-[var(--muted-bg)] text-[var(--text-muted)]">
+              <thead className="border-b border-[var(--line)] bg-[var(--muted-bg)] text-[var(--text-muted)]">
                 <tr>
                   <th className="px-3 py-2">Kategori</th>
                   <th className="px-3 py-2">Açıklama</th>
@@ -209,7 +209,7 @@ export function TourProfitabilityAndExpensesTab({
                   <th className="px-3 py-2">Kaynak</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/[0.05]">
+              <tbody className="divide-y divide-[var(--line-soft)]">
                 {(tour.expenses || []).map((ex: any) => (
                   <tr key={ex.id}>
                     <td className="px-3 py-2 text-[var(--text-2)]">
@@ -323,7 +323,7 @@ export function TourAgenciesAndGuidesTab({
                 );
                 setAgName('');
               }}
-              className="rounded-lg bg-[var(--brand)] text-xs font-semibold text-[var(--text)]"
+              className="rounded-lg bg-[var(--brand)] text-xs font-semibold text-white"
             >
               Acenta Ekle
             </button>
@@ -395,7 +395,7 @@ export function TourAgenciesAndGuidesTab({
                 setGdName('');
                 setGdLicense('');
               }}
-              className="rounded-lg bg-[var(--brand)] text-xs font-semibold text-[var(--text)]"
+              className="rounded-lg bg-[var(--brand)] text-xs font-semibold text-white"
             >
               Rehber Ekle
             </button>
@@ -459,13 +459,13 @@ export function TourAnalyticsAndReportsTab({
         <div className="flex gap-2">
           <a
             href={exportUrl('xlsx')}
-            className="flex items-center gap-1.5 rounded-lg bg-[var(--brand)] px-3 py-2 text-xs font-semibold text-[var(--text)] hover:bg-[--brand-hover]"
+            className="flex items-center gap-1.5 rounded-lg bg-[var(--brand)] px-3 py-2 text-xs font-semibold text-white hover:bg-[var(--brand-hover)]"
           >
             <FileSpreadsheet className="h-3.5 w-3.5" /> Excel (.xlsx)
           </a>
           <a
             href={exportUrl('pdf')}
-            className="flex items-center gap-1.5 rounded-lg border border-[var(--line)] bg-[var(--muted-bg)] px-3 py-2 text-xs text-[var(--text)] hover:bg-white/[0.08]"
+            className="flex items-center gap-1.5 rounded-lg border border-[var(--line)] bg-[var(--muted-bg)] px-3 py-2 text-xs text-[var(--text)] hover:bg-[var(--muted-bg)]"
           >
             <FileText className="h-3.5 w-3.5" /> PDF (.pdf)
           </a>
@@ -496,7 +496,7 @@ export function TourAnalyticsAndReportsTab({
         </div>
         <div className="rounded-xl border border-[var(--line)] bg-[var(--bg)] shadow-sm p-4">
           <div className="text-xs text-[var(--text-muted)]">Tamamlanan / İptal Tur</div>
-          <div className="mt-1 text-2xl font-bold text-sky-300">
+          <div className="mt-1 text-2xl font-bold text-[var(--brand)]">
             {s.completedTours ?? 0} / {s.cancelledTours ?? 0}
           </div>
           <div className="text-[11px] text-[var(--text-muted)]">Toplam {s.totalTours ?? 0} tur</div>
@@ -509,7 +509,7 @@ export function TourAnalyticsAndReportsTab({
           Tur Bazlı Gelir, Gider, Komisyon & Net Kâr Karşılaştırması
         </h4>
         <table className="w-full min-w-[800px] text-left text-xs">
-          <thead className="border-b border-[--line] text-[var(--text-muted)]">
+          <thead className="border-b border-[var(--line)] text-[var(--text-muted)]">
             <tr>
               <th className="py-2">Tur</th>
               <th className="py-2 text-right">Yolcu / Doluluk</th>
@@ -519,7 +519,7 @@ export function TourAnalyticsAndReportsTab({
               <th className="py-2 text-right">Yolcu Başı Kâr</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-white/[0.05]">
+          <tbody className="divide-y divide-[var(--line-soft)]">
             {profRows.map((r: any) => (
               <tr key={r.tourId}>
                 <td className="py-2">
@@ -539,7 +539,7 @@ export function TourAnalyticsAndReportsTab({
                 >
                   {Number(r.netProfitTry).toLocaleString('tr-TR')}
                 </td>
-                <td className="py-2 text-right font-mono text-sky-300">
+                <td className="py-2 text-right font-mono text-[var(--brand)]">
                   {Number(r.profitPerPassengerTry).toLocaleString('tr-TR')} ₺
                 </td>
               </tr>

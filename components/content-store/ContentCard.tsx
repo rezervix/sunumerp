@@ -141,7 +141,7 @@ export function ContentCard({
   return (
     <>
       <div
-        className={`group relative flex flex-col rounded-[20px] border bg-[white]/90 text-card-foreground shadow-2xl transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_10px_30px_rgba(0,0,0,0.5)] overflow-hidden ${ isSelected ? "border-[--brand]/60 ring-2 ring-[--brand-line]" : "border-[--line] hover:border-[var(--line)]" }`}
+        className={`group relative flex flex-col rounded-[20px] border bg-white/90 text-card-foreground shadow-2xl transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_10px_30px_rgba(0,0,0,0.5)] overflow-hidden ${ isSelected ? "border-[var(--brand)]/60 ring-2 ring-[var(--brand-line)]" : "border-[var(--line)] hover:border-[var(--line)]" }`}
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => {
           setIsHovered(false)
@@ -155,12 +155,12 @@ export function ContentCard({
               e.stopPropagation()
               onToggleSelect(item.id)
             }}
-            className="absolute top-2 left-2 z-30 p-0.5 rounded text-white drop-shadow animate-in fade-in duration-200"
+            className="absolute top-2 left-2 z-30 p-0.5 rounded-md bg-white/90 text-[var(--text-2)] hover:text-[var(--brand)] border border-[var(--line)] shadow-xs animate-in fade-in duration-200 cursor-pointer"
           >
             {isSelected ? (
-              <CheckSquare size={20} className="text-primary fill-primary" />
+              <CheckSquare size={18} className="text-[var(--brand)]" />
             ) : (
-              <Square size={20} className="text-white/80 drop-shadow" />
+              <Square size={18} className="text-[var(--text-muted)]" />
             )}
           </button>
         )}
@@ -203,7 +203,7 @@ export function ContentCard({
           )}
 
           {/* Niche Badge */}
-          <span className="absolute top-2 right-2 inline-flex items-center rounded-full bg-black/60 backdrop-blur-xs px-2.5 py-0.5 text-xs font-semibold text-[var(--text)] border border-[--line]">
+          <span className="absolute top-2 right-2 inline-flex items-center rounded-full bg-black/60 backdrop-blur-xs px-2.5 py-0.5 text-xs font-semibold text-[var(--text)] border border-[var(--line)]">
             {item.niche.name}
           </span>
 
@@ -231,7 +231,7 @@ export function ContentCard({
           {/* Duplicate Indicator */}
           {item.duplicateOfContentId && (
             <span
-              className="absolute bottom-2 left-2 z-10 size-6 bg-amber-500 text-white border border-[--line] rounded-full flex items-center justify-center shadow"
+              className="absolute bottom-2 left-2 z-10 size-6 bg-amber-500 text-white border border-[var(--line)] rounded-full flex items-center justify-center shadow"
               title="Mükerrer dosya (Yeni kayıt olarak yüklendi)"
             >
               <AlertTriangle size={12} />
@@ -259,7 +259,7 @@ export function ContentCard({
                 href={previewUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="bg-black/60 hover:bg-black/80 text-white border border-[--line] rounded-lg p-2.5 shadow-lg flex items-center justify-center transition-all hover:scale-105"
+                className="bg-black/60 hover:bg-black/80 text-white border border-[var(--line)] rounded-lg p-2.5 shadow-lg flex items-center justify-center transition-all hover:scale-105"
                 title="Yeni Sekmede Aç"
               >
                 <ExternalLink size={15} />
@@ -320,7 +320,7 @@ export function ContentCard({
                     <>
                       <button
                         onClick={handleApprove}
-                        className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-md text-xs hover:bg-[--brand]/10 text-[--brand] text-left transition-colors font-semibold"
+                        className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-md text-xs hover:bg-[var(--brand)]/10 text-[var(--brand)] text-left transition-colors font-semibold"
                       >
                         <CheckCircle size={13} />
                         Onayla

@@ -250,7 +250,7 @@ export function ProductionConsolidatedWorkspace() {
   return (
     <div className="space-y-6">
       {/* Üst Konsolide Başlık & Rol Seçimi */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 p-5 rounded-2xl bg-[--page] border border-[--line] backdrop-blur-md">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 p-5 rounded-2xl bg-[var(--page)] border border-[var(--line)] backdrop-blur-md">
         <div>
           <div className="flex items-center gap-2">
             <div className="p-2 rounded-xl bg-[var(--brand-soft)] text-[var(--brand)] border border-[var(--brand-line)]">
@@ -266,13 +266,13 @@ export function ProductionConsolidatedWorkspace() {
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
-          <div className="flex items-center gap-1.5 bg-white p-1 rounded-xl border border-[--line]">
+          <div className="flex items-center gap-1.5 bg-white p-1 rounded-xl border border-[var(--line)]">
             <span className="text-xs text-[var(--text-muted)] pl-2 pr-1">Rol Görünümü:</span>
             <Select value={roleView} onValueChange={(val: any) => setRoleView(val)}>
               <SelectTrigger className="h-8 border-none bg-transparent text-xs font-semibold text-[var(--brand)]">
                 <SelectValue />
               </SelectTrigger>
-              <SelectContent className="bg-[var(--bg)] border-[--line] text-[var(--text-2)]">
+              <SelectContent className="bg-[var(--bg)] border-[var(--line)] text-[var(--text-2)]">
                 <SelectItem value="FABRIKA_MUDURU">Fabrika Müdürü (Finansal & Genel)</SelectItem>
                 <SelectItem value="PLANLAMA_MUDURU">Planlama Müdürü (MRP & Kapasite)</SelectItem>
                 <SelectItem value="ATOLYE_SEFI">Atölye Şefi (İş Emirleri & İcra)</SelectItem>
@@ -286,7 +286,7 @@ export function ProductionConsolidatedWorkspace() {
             size="sm"
             onClick={fetchDashboardData}
             disabled={loading}
-            className="border-[--line] hover:bg-[var(--muted-bg)] text-[var(--text-2)] h-9"
+            className="border-[var(--line)] hover:bg-[var(--muted-bg)] text-[var(--text-2)] h-9"
           >
             <RefreshCw className={`w-3.5 h-3.5 mr-1.5 ${loading ? "animate-spin" : ""}`} />
             Yenile
@@ -306,10 +306,10 @@ export function ProductionConsolidatedWorkspace() {
       {/* Ana KPI Kartları (Rol Duyarlı) */}
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
         {/* OTD */}
-        <div className="p-4 rounded-xl bg-[--page] border border-[--line]">
+        <div className="p-4 rounded-xl bg-[var(--page)] border border-[var(--line)]">
           <div className="flex items-center justify-between text-xs text-[var(--text-muted)] mb-1">
             <span>Zamanında Teslim (OTD)</span>
-            <CheckCircle2 className="w-4 h-4 text-[--brand]" />
+            <CheckCircle2 className="w-4 h-4 text-[var(--brand)]" />
           </div>
           <div className="text-2xl font-bold text-[var(--text)]">
             %{dashboardData?.kpis?.onTimeDeliveryPct ?? "95.5"}
@@ -320,10 +320,10 @@ export function ProductionConsolidatedWorkspace() {
         </div>
 
         {/* Schedule Adherence */}
-        <div className="p-4 rounded-xl bg-[--page] border border-[--line]">
+        <div className="p-4 rounded-xl bg-[var(--page)] border border-[var(--line)]">
           <div className="flex items-center justify-between text-xs text-[var(--text-muted)] mb-1">
             <span>Çizelge Uyumu</span>
-            <Clock className="w-4 h-4 text-blue-400" />
+            <Clock className="w-4 h-4 text-[var(--brand)]" />
           </div>
           <div className="text-2xl font-bold text-[var(--text)]">
             %{dashboardData?.kpis?.scheduleAdherencePct ?? "92.0"}
@@ -334,7 +334,7 @@ export function ProductionConsolidatedWorkspace() {
         </div>
 
         {/* OEE */}
-        <div className="p-4 rounded-xl bg-[--page] border border-[--line]">
+        <div className="p-4 rounded-xl bg-[var(--page)] border border-[var(--line)]">
           <div className="flex items-center justify-between text-xs text-[var(--text-muted)] mb-1">
             <span>Fabrika OEE</span>
             <Activity className="w-4 h-4 text-[var(--brand)]" />
@@ -348,12 +348,12 @@ export function ProductionConsolidatedWorkspace() {
         </div>
 
         {/* Ret / Fire */}
-        <div className="p-4 rounded-xl bg-[--page] border border-[--line]">
+        <div className="p-4 rounded-xl bg-[var(--page)] border border-[var(--line)]">
           <div className="flex items-center justify-between text-xs text-[var(--text-muted)] mb-1">
             <span>Ret / Fire Oranı</span>
-            <AlertOctagon className="w-4 h-4 text-red-400" />
+            <AlertOctagon className="w-4 h-4 text-[var(--bad)]" />
           </div>
-          <div className="text-2xl font-bold text-red-400">
+          <div className="text-2xl font-bold text-[var(--bad)]">
             %{dashboardData?.kpis?.scrapRatePct ?? "1.8"}
           </div>
           <div className="text-[11px] text-[var(--text-muted)] mt-1">
@@ -362,7 +362,7 @@ export function ProductionConsolidatedWorkspace() {
         </div>
 
         {/* Kapasite Doluluk */}
-        <div className="p-4 rounded-xl bg-[--page] border border-[--line]">
+        <div className="p-4 rounded-xl bg-[var(--page)] border border-[var(--line)]">
           <div className="flex items-center justify-between text-xs text-[var(--text-muted)] mb-1">
             <span>Kapasite Doluluk</span>
             <Layers className="w-4 h-4 text-[var(--brand)]" />
@@ -376,7 +376,7 @@ export function ProductionConsolidatedWorkspace() {
         </div>
 
         {/* Kritik Malzeme Açığı */}
-        <div className="p-4 rounded-xl bg-[--page] border border-[--line]">
+        <div className="p-4 rounded-xl bg-[var(--page)] border border-[var(--line)]">
           <div className="flex items-center justify-between text-xs text-[var(--text-muted)] mb-1">
             <span>Kritik Stok Açığı</span>
             <Package className="w-4 h-4 text-[var(--warn)]" />
@@ -391,7 +391,7 @@ export function ProductionConsolidatedWorkspace() {
       </div>
 
       {/* Sekmeler */}
-      <div className="flex border-b border-[--line] overflow-x-auto gap-2">
+      <div className="flex border-b border-[var(--line)] overflow-x-auto gap-2">
         <button
           onClick={() => setActiveTab("dashboard")}
           className={`flex items-center gap-2 px-4 py-2.5 text-sm font-medium border-b-2 transition-all whitespace-nowrap ${ activeTab === "dashboard" ? "border-[var(--brand-line)] text-[var(--brand)]" : "border-transparent text-[var(--text-muted)] hover:text-[var(--text-2)]" }`}
@@ -428,7 +428,7 @@ export function ProductionConsolidatedWorkspace() {
           onClick={() => setActiveTab("e2e_scenarios")}
           className={`flex items-center gap-2 px-4 py-2.5 text-sm font-medium border-b-2 transition-all whitespace-nowrap ${ activeTab === "e2e_scenarios" ? "border-[var(--brand-line)] text-[var(--brand)]" : "border-transparent text-[var(--text-muted)] hover:text-[var(--text-2)]" }`}
         >
-          <Play className="w-4 h-4 text-[--brand]" />
+          <Play className="w-4 h-4 text-[var(--brand)]" />
           Uçtan Uca Entegrasyon Senaryoları
         </button>
       </div>
@@ -438,13 +438,13 @@ export function ProductionConsolidatedWorkspace() {
         <div className="space-y-6">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
             {/* Süreç Entegrasyon Akışı */}
-            <div className="p-5 rounded-xl border border-[--line] bg-white/[0.01] space-y-4">
+            <div className="p-5 rounded-xl border border-[var(--line)] bg-[var(--muted-bg)] space-y-4">
               <h3 className="text-sm font-semibold text-[var(--text)] flex items-center gap-2">
                 <Layers className="w-4 h-4 text-[var(--brand)]" />
                 Uçtan Uca Üretim Akış Durumu
               </h3>
               <div className="grid grid-cols-2 gap-3 text-xs">
-                <div className="p-3 rounded-lg bg-[--page] border border-[var(--line-soft)]">
+                <div className="p-3 rounded-lg bg-[var(--page)] border border-[var(--line-soft)]">
                   <span className="text-[var(--text-muted)]">Aktif İş Emirleri:</span>
                   <div className="text-lg font-bold text-[var(--text)] mt-1">
                     {dashboardData?.counts?.activeWorkOrders ?? 0} Adet
@@ -452,15 +452,15 @@ export function ProductionConsolidatedWorkspace() {
                   <span className="text-[11px] text-[var(--brand)]">Atölyede İcrada</span>
                 </div>
 
-                <div className="p-3 rounded-lg bg-[--page] border border-[var(--line-soft)]">
+                <div className="p-3 rounded-lg bg-[var(--page)] border border-[var(--line-soft)]">
                   <span className="text-[var(--text-muted)]">Geciken İşler:</span>
-                  <div className="text-lg font-bold text-red-400 mt-1">
+                  <div className="text-lg font-bold text-[var(--bad)] mt-1">
                     {dashboardData?.counts?.delayedWorkOrders ?? 0} Adet
                   </div>
-                  <span className="text-[11px] text-red-400/80">Termin Aşımı</span>
+                  <span className="text-[11px] text-[var(--bad)]/80">Termin Aşımı</span>
                 </div>
 
-                <div className="p-3 rounded-lg bg-[--page] border border-[var(--line-soft)]">
+                <div className="p-3 rounded-lg bg-[var(--page)] border border-[var(--line-soft)]">
                   <span className="text-[var(--text-muted)]">Arızalı Ekipman:</span>
                   <div className="text-lg font-bold text-[var(--warn)] mt-1">
                     {dashboardData?.counts?.downMachines ?? 0} Tezgah
@@ -468,12 +468,12 @@ export function ProductionConsolidatedWorkspace() {
                   <span className="text-[11px] text-[var(--warn)]/80">Duruş Halinde</span>
                 </div>
 
-                <div className="p-3 rounded-lg bg-[--page] border border-[var(--line-soft)]">
+                <div className="p-3 rounded-lg bg-[var(--page)] border border-[var(--line-soft)]">
                   <span className="text-[var(--text-muted)]">Muayene Sayısı:</span>
-                  <div className="text-lg font-bold text-[--brand] mt-1">
+                  <div className="text-lg font-bold text-[var(--brand)] mt-1">
                     {dashboardData?.counts?.totalInspections ?? 0} Muayene
                   </div>
-                  <span className="text-[11px] text-[--brand]/80">Kalite Kontrolü</span>
+                  <span className="text-[11px] text-[var(--brand)]/80">Kalite Kontrolü</span>
                 </div>
               </div>
 
@@ -484,7 +484,7 @@ export function ProductionConsolidatedWorkspace() {
             </div>
 
             {/* Son Olaylar ve Alarmlar */}
-            <div className="p-5 rounded-xl border border-[--line] bg-white/[0.01] space-y-3">
+            <div className="p-5 rounded-xl border border-[var(--line)] bg-[var(--muted-bg)] space-y-3">
               <h3 className="text-sm font-semibold text-[var(--text)] flex items-center gap-2">
                 <Bell className="w-4 h-4 text-[var(--warn)]" />
                 Son Üretim Alarmları ve Bildirimler
@@ -498,10 +498,10 @@ export function ProductionConsolidatedWorkspace() {
                   dashboardData.recentAlerts.map((n: any) => (
                     <div
                       key={n.id}
-                      className="p-3 rounded-lg border border-[var(--line-soft)] bg-[--page] flex items-start gap-2.5 text-xs"
+                      className="p-3 rounded-lg border border-[var(--line-soft)] bg-[var(--page)] flex items-start gap-2.5 text-xs"
                     >
                       {n.type === "error" ? (
-                        <AlertOctagon className="w-4 h-4 text-red-400 shrink-0 mt-0.5" />
+                        <AlertOctagon className="w-4 h-4 text-[var(--bad)] shrink-0 mt-0.5" />
                       ) : (
                         <AlertTriangle className="w-4 h-4 text-[var(--warn)] shrink-0 mt-0.5" />
                       )}
@@ -524,13 +524,13 @@ export function ProductionConsolidatedWorkspace() {
       {/* SEKME 2: RAPOR SETİ */}
       {activeTab === "reports" && (
         <div className="space-y-5">
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 p-4 rounded-xl bg-[--page] border border-[--line]">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 p-4 rounded-xl bg-[var(--page)] border border-[var(--line)]">
             <div className="flex items-center gap-3">
               <Select value={selectedReport} onValueChange={setSelectedReport}>
-                <SelectTrigger className="w-[260px] bg-white border-[--line] text-[var(--text)] text-xs">
+                <SelectTrigger className="w-[260px] bg-white border-[var(--line)] text-[var(--text)] text-xs">
                   <SelectValue />
                 </SelectTrigger>
-                <SelectContent className="bg-[var(--bg)] border-[--line] text-[var(--text-2)]">
+                <SelectContent className="bg-[var(--bg)] border-[var(--line)] text-[var(--text-2)]">
                   <SelectItem value="work_order_cost">İş Emri Maliyet Analizi Raporu</SelectItem>
                   <SelectItem value="material_variance">Malzeme Tüketim & Sapma Raporu</SelectItem>
                   <SelectItem value="machine_efficiency">Makine Verimlilik & OEE Raporu</SelectItem>
@@ -542,7 +542,7 @@ export function ProductionConsolidatedWorkspace() {
                 size="sm"
                 onClick={() => fetchReportData(selectedReport)}
                 disabled={reportLoading}
-                className="border-[--line] text-[var(--text-2)]"
+                className="border-[var(--line)] text-[var(--text-2)]"
               >
                 <RefreshCw className={`w-3 h-3 mr-1 ${reportLoading ? "animate-spin" : ""}`} />
                 Yenile
@@ -552,17 +552,17 @@ export function ProductionConsolidatedWorkspace() {
             <Button
               size="sm"
               onClick={handleExportCsv}
-              className="bg-[--brand] hover:bg-[--brand] text-white"
+              className="bg-[var(--brand)] hover:bg-[var(--brand)] text-white"
             >
               <Download className="w-3.5 h-3.5 mr-1.5" />
               Excel / CSV Olarak İndir
             </Button>
           </div>
 
-          <div className="rounded-xl border border-[--line] overflow-hidden bg-white/[0.01]">
+          <div className="rounded-xl border border-[var(--line)] overflow-hidden bg-[var(--muted-bg)]">
             <Table>
               <TableHeader className="bg-white">
-                <TableRow className="border-[--line]">
+                <TableRow className="border-[var(--line)]">
                   {selectedReport === "work_order_cost" && (
                     <>
                       <TableHead className="text-[var(--text-muted)]">İş Emri No</TableHead>
@@ -619,13 +619,13 @@ export function ProductionConsolidatedWorkspace() {
                   </TableRow>
                 ) : (
                   reportData.map((row: any, idx: number) => (
-                    <TableRow key={idx} className="border-[var(--line-soft)] hover:bg-[--page]">
+                    <TableRow key={idx} className="border-[var(--line-soft)] hover:bg-[var(--page)]">
                       {selectedReport === "work_order_cost" && (
                         <>
                           <TableCell className="font-mono text-xs font-semibold text-[var(--brand)]">{row.workOrderNumber}</TableCell>
                           <TableCell className="font-mono text-xs text-[var(--text-2)]">₺{(row.totalPlannedCost || 0).toLocaleString("tr-TR")}</TableCell>
                           <TableCell className="font-mono text-xs text-[var(--text-2)]">₺{(row.totalActualCost || 0).toLocaleString("tr-TR")}</TableCell>
-                          <TableCell className={`font-mono text-xs font-bold ${row.varianceAmount > 0 ? "text-red-400" : "text-[--brand]"}`}>
+                          <TableCell className={`font-mono text-xs font-bold ${row.varianceAmount > 0 ? "text-[var(--bad)]" : "text-[var(--brand)]"}`}>
                             {row.varianceAmount > 0 ? `+₺${row.varianceAmount}` : `₺${row.varianceAmount}`}
                           </TableCell>
                           <TableCell className="font-mono text-xs text-[var(--text-2)]">%{row.variancePercentage}</TableCell>
@@ -639,7 +639,7 @@ export function ProductionConsolidatedWorkspace() {
                           <TableCell className="text-sm text-[var(--text-2)]">{row.itemName}</TableCell>
                           <TableCell className="font-mono text-xs text-[var(--text-muted)]">{row.plannedQuantity} {row.unit}</TableCell>
                           <TableCell className="font-mono text-xs text-[var(--text-2)] font-semibold">{row.actualQuantity} {row.unit}</TableCell>
-                          <TableCell className={`font-mono text-xs ${row.varianceQuantity > 0 ? "text-red-400" : "text-[--brand]"}`}>
+                          <TableCell className={`font-mono text-xs ${row.varianceQuantity > 0 ? "text-[var(--bad)]" : "text-[var(--brand)]"}`}>
                             {row.varianceQuantity > 0 ? `+${row.varianceQuantity}` : row.varianceQuantity}
                           </TableCell>
                           <TableCell className="font-mono text-xs text-[var(--text-2)]">%{row.variancePercentage}</TableCell>
@@ -651,15 +651,15 @@ export function ProductionConsolidatedWorkspace() {
                           <TableCell className="font-mono text-xs text-[var(--brand)]">{row.machineCode}</TableCell>
                           <TableCell className="text-sm text-[var(--text)] font-medium">{row.machineName}</TableCell>
                           <TableCell>
-                            <span className="px-2 py-0.5 text-xs rounded-full bg-[var(--muted-bg)] border border-[--line] font-bold">
+                            <span className="px-2 py-0.5 text-xs rounded-full bg-[var(--muted-bg)] border border-[var(--line)] font-bold">
                               {row.criticality}
                             </span>
                           </TableCell>
                           <TableCell className="font-mono text-xs text-[var(--text-2)]">{row.operatingHours} saat</TableCell>
-                          <TableCell className="font-mono text-xs text-red-400">{row.totalDowntimeMinutes} dk</TableCell>
-                          <TableCell className="font-mono text-xs text-blue-400">{row.mtbfHours} saat</TableCell>
+                          <TableCell className="font-mono text-xs text-[var(--bad)]">{row.totalDowntimeMinutes} dk</TableCell>
+                          <TableCell className="font-mono text-xs text-[var(--brand)]">{row.mtbfHours} saat</TableCell>
                           <TableCell className="font-mono text-xs text-[var(--warn)]">{row.mttrMinutes} dk</TableCell>
-                          <TableCell className="font-mono text-xs font-bold text-[--brand]">%{row.oeePct}</TableCell>
+                          <TableCell className="font-mono text-xs font-bold text-[var(--brand)]">%{row.oeePct}</TableCell>
                         </>
                       )}
                       {selectedReport === "maintenance_cost" && (
@@ -702,10 +702,10 @@ export function ProductionConsolidatedWorkspace() {
             </Button>
           </div>
 
-          <div className="rounded-xl border border-[--line] overflow-hidden bg-white/[0.01]">
+          <div className="rounded-xl border border-[var(--line)] overflow-hidden bg-[var(--muted-bg)]">
             <Table>
               <TableHeader className="bg-white">
-                <TableRow className="border-[--line]">
+                <TableRow className="border-[var(--line)]">
                   <TableHead className="text-[var(--text-muted)]">Kural Adı</TableHead>
                   <TableHead className="text-[var(--text-muted)]">Olay Türü</TableHead>
                   <TableHead className="text-[var(--text-muted)]">Önem Derecesi</TableHead>
@@ -723,12 +723,12 @@ export function ProductionConsolidatedWorkspace() {
                   </TableRow>
                 ) : (
                   notificationRules.map((rule) => (
-                    <TableRow key={rule.id} className="border-[var(--line-soft)] hover:bg-[--page]">
+                    <TableRow key={rule.id} className="border-[var(--line-soft)] hover:bg-[var(--page)]">
                       <TableCell className="text-sm font-semibold text-[var(--text)]">{rule.name}</TableCell>
                       <TableCell className="font-mono text-xs text-[var(--brand)]">{rule.eventType}</TableCell>
                       <TableCell>
                         <span
-                          className={`px-2 py-0.5 text-xs rounded-full font-bold ${ rule.severity === "CRITICAL" ? "bg-[var(--bad-soft)] text-red-400 border border-[var(--bad-line)]" : rule.severity === "WARNING" ? "bg-[var(--warn-soft)] text-[var(--warn)] border border-[var(--warn-line)]" : "bg-blue-500/20 text-blue-400 border border-blue-500/30" }`}
+                          className={`px-2 py-0.5 text-xs rounded-full font-bold ${ rule.severity === "CRITICAL" ? "bg-[var(--bad-soft)] text-[var(--bad)] border border-[var(--bad-line)]" : rule.severity === "WARNING" ? "bg-[var(--warn-soft)] text-[var(--warn)] border border-[var(--warn-line)]" : "bg-blue-500/20 text-[var(--brand)] border border-blue-500/30" }`}
                         >
                           {rule.severity}
                         </span>
@@ -739,7 +739,7 @@ export function ProductionConsolidatedWorkspace() {
                       </TableCell>
                       <TableCell>
                         {rule.isActive ? (
-                          <span className="text-xs text-[--brand] font-medium">Aktif</span>
+                          <span className="text-xs text-[var(--brand)] font-medium">Aktif</span>
                         ) : (
                           <span className="text-xs text-[var(--text-muted)]">Pasif</span>
                         )}
@@ -763,24 +763,24 @@ export function ProductionConsolidatedWorkspace() {
                 placeholder="İşlem, kaynak veya detay ara..."
                 value={auditSearch}
                 onChange={(e) => setAuditSearch(e.target.value)}
-                className="pl-9 bg-[--page] border-[--line] text-[var(--text)] placeholder:text-[var(--text-muted)]"
+                className="pl-9 bg-[var(--page)] border-[var(--line)] text-[var(--text)] placeholder:text-[var(--text-muted)]"
               />
             </div>
             <Button
               variant="outline"
               size="sm"
               onClick={fetchAuditLogs}
-              className="border-[--line] text-[var(--text-2)]"
+              className="border-[var(--line)] text-[var(--text-2)]"
             >
               <RefreshCw className="w-3.5 h-3.5 mr-1" />
               Yenile
             </Button>
           </div>
 
-          <div className="rounded-xl border border-[--line] overflow-hidden bg-white/[0.01]">
+          <div className="rounded-xl border border-[var(--line)] overflow-hidden bg-[var(--muted-bg)]">
             <Table>
               <TableHeader className="bg-white">
-                <TableRow className="border-[--line]">
+                <TableRow className="border-[var(--line)]">
                   <TableHead className="text-[var(--text-muted)]">Tarih</TableHead>
                   <TableHead className="text-[var(--text-muted)]">Kullanıcı</TableHead>
                   <TableHead className="text-[var(--text-muted)]">Kaynak (Resource)</TableHead>
@@ -797,7 +797,7 @@ export function ProductionConsolidatedWorkspace() {
                   </TableRow>
                 ) : (
                   auditLogs.map((log) => (
-                    <TableRow key={log.id} className="border-[var(--line-soft)] hover:bg-[--page]">
+                    <TableRow key={log.id} className="border-[var(--line-soft)] hover:bg-[var(--page)]">
                       <TableCell className="font-mono text-xs text-[var(--text-muted)]">
                         {new Date(log.createdAt).toLocaleString("tr-TR")}
                       </TableCell>
@@ -808,7 +808,7 @@ export function ProductionConsolidatedWorkspace() {
                         {log.resource}
                       </TableCell>
                       <TableCell>
-                        <span className="px-2 py-0.5 text-xs rounded-full bg-[var(--muted-bg)] border border-[--line] text-[var(--text-2)]">
+                        <span className="px-2 py-0.5 text-xs rounded-full bg-[var(--muted-bg)] border border-[var(--line)] text-[var(--text-2)]">
                           {log.action}
                         </span>
                       </TableCell>
@@ -829,7 +829,7 @@ export function ProductionConsolidatedWorkspace() {
         <div className="space-y-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             {/* SENARYO A */}
-            <div className="p-5 rounded-xl border border-[--line] bg-white/[0.01] space-y-3">
+            <div className="p-5 rounded-xl border border-[var(--line)] bg-[var(--muted-bg)] space-y-3">
               <div className="flex items-center justify-between">
                 <span className="px-2.5 py-0.5 text-xs rounded-full font-bold bg-[var(--brand-soft)] text-[var(--brand)] border border-[var(--brand-line)]">
                   Senaryo A
@@ -853,7 +853,7 @@ export function ProductionConsolidatedWorkspace() {
             </div>
 
             {/* SENARYO B */}
-            <div className="p-5 rounded-xl border border-[--line] bg-white/[0.01] space-y-3">
+            <div className="p-5 rounded-xl border border-[var(--line)] bg-[var(--muted-bg)] space-y-3">
               <div className="flex items-center justify-between">
                 <span className="px-2.5 py-0.5 text-xs rounded-full font-bold bg-[var(--warn-soft)] text-[var(--warn)] border border-[var(--warn-line)]">
                   Senaryo B
@@ -882,9 +882,9 @@ export function ProductionConsolidatedWorkspace() {
             <motion.div
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              className="p-5 rounded-xl border border-[--brand-line] bg-[--brand]/[0.03] space-y-3"
+              className="p-5 rounded-xl border border-[var(--brand-line)] bg-[var(--brand)]/[0.03] space-y-3"
             >
-              <div className="flex items-center gap-2 text-[--brand] font-bold text-sm">
+              <div className="flex items-center gap-2 text-[var(--brand)] font-bold text-sm">
                 <CheckCircle2 className="w-5 h-5" />
                 Uçtan Uca Senaryo {lastScenarioResult.scenario} Başarıyla Tamamlandı!
               </div>
@@ -901,11 +901,11 @@ export function ProductionConsolidatedWorkspace() {
                     </div>
                     <div className="p-3 rounded-lg bg-black/30 border border-[var(--line-soft)]">
                       <span className="text-[var(--text-muted)]">Kalite Muayenesi:</span>
-                      <div className="font-mono font-bold text-[--brand] mt-0.5">KABUL (#{lastScenarioResult.inspectionNumber})</div>
+                      <div className="font-mono font-bold text-[var(--brand)] mt-0.5">KABUL (#{lastScenarioResult.inspectionNumber})</div>
                     </div>
                     <div className="p-3 rounded-lg bg-black/30 border border-[var(--line-soft)]">
                       <span className="text-[var(--text-muted)]">Zamanında Teslim:</span>
-                      <div className="font-mono font-bold text-[--brand] mt-0.5">%{lastScenarioResult.otdPercentage} OTD</div>
+                      <div className="font-mono font-bold text-[var(--brand)] mt-0.5">%{lastScenarioResult.otdPercentage} OTD</div>
                     </div>
                   </>
                 )}
@@ -925,7 +925,7 @@ export function ProductionConsolidatedWorkspace() {
                     </div>
                     <div className="p-3 rounded-lg bg-black/30 border border-[var(--line-soft)]">
                       <span className="text-[var(--text-muted)]">Yeni Makine Durumu:</span>
-                      <div className="font-mono font-bold text-[--brand] mt-0.5">{lastScenarioResult.finalMachineStatus}</div>
+                      <div className="font-mono font-bold text-[var(--brand)] mt-0.5">{lastScenarioResult.finalMachineStatus}</div>
                     </div>
                   </>
                 )}
@@ -937,7 +937,7 @@ export function ProductionConsolidatedWorkspace() {
 
       {/* MODAL: YENİ BİLDİRİM KURALI */}
       <Dialog open={isRuleModalOpen} onOpenChange={setIsRuleModalOpen}>
-        <DialogContent className="bg-[var(--bg)] border border-[--line] text-[var(--text)] max-w-md">
+        <DialogContent className="bg-[var(--bg)] border border-[var(--line)] text-[var(--text)] max-w-md">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
               <Bell className="w-5 h-5 text-[var(--brand)]" />
@@ -955,7 +955,7 @@ export function ProductionConsolidatedWorkspace() {
                 placeholder="Örn: 24 Saati Aşan İş Emri Gecikme Uyarısı"
                 value={ruleForm.name}
                 onChange={(e) => setRuleForm({ ...ruleForm, name: e.target.value })}
-                className="mt-1 bg-[--page] border-[--line] text-[var(--text)]"
+                className="mt-1 bg-[var(--page)] border-[var(--line)] text-[var(--text)]"
               />
             </div>
 
@@ -966,10 +966,10 @@ export function ProductionConsolidatedWorkspace() {
                   value={ruleForm.eventType}
                   onValueChange={(val) => setRuleForm({ ...ruleForm, eventType: val })}
                 >
-                  <SelectTrigger className="mt-1 bg-[--page] border-[--line] text-[var(--text-2)]">
+                  <SelectTrigger className="mt-1 bg-[var(--page)] border-[var(--line)] text-[var(--text-2)]">
                     <SelectValue />
                   </SelectTrigger>
-                  <SelectContent className="bg-[var(--bg)] border-[--line] text-[var(--text-2)]">
+                  <SelectContent className="bg-[var(--bg)] border-[var(--line)] text-[var(--text-2)]">
                     <SelectItem value="WORK_ORDER_DELAY">İş Emri Gecikmesi</SelectItem>
                     <SelectItem value="CAPACITY_OVERLOAD">Kapasite Aşımı</SelectItem>
                     <SelectItem value="QUALITY_REJECTION">Kalite Muayene Ret / NCR</SelectItem>
@@ -986,10 +986,10 @@ export function ProductionConsolidatedWorkspace() {
                   value={ruleForm.severity}
                   onValueChange={(val: any) => setRuleForm({ ...ruleForm, severity: val })}
                 >
-                  <SelectTrigger className="mt-1 bg-[--page] border-[--line] text-[var(--text-2)]">
+                  <SelectTrigger className="mt-1 bg-[var(--page)] border-[var(--line)] text-[var(--text-2)]">
                     <SelectValue />
                   </SelectTrigger>
-                  <SelectContent className="bg-[var(--bg)] border-[--line] text-[var(--text-2)]">
+                  <SelectContent className="bg-[var(--bg)] border-[var(--line)] text-[var(--text-2)]">
                     <SelectItem value="INFO">Bilgi (Info)</SelectItem>
                     <SelectItem value="WARNING">Uyarı (Warning)</SelectItem>
                     <SelectItem value="CRITICAL">Kritik (Critical)</SelectItem>
@@ -1004,10 +1004,10 @@ export function ProductionConsolidatedWorkspace() {
                 value={ruleForm.channel}
                 onValueChange={(val: any) => setRuleForm({ ...ruleForm, channel: val })}
               >
-                <SelectTrigger className="mt-1 bg-[--page] border-[--line] text-[var(--text-2)]">
+                <SelectTrigger className="mt-1 bg-[var(--page)] border-[var(--line)] text-[var(--text-2)]">
                   <SelectValue />
                 </SelectTrigger>
-                <SelectContent className="bg-[var(--bg)] border-[--line] text-[var(--text-2)]">
+                <SelectContent className="bg-[var(--bg)] border-[var(--line)] text-[var(--text-2)]">
                   <SelectItem value="IN_APP">Uygulama İçi (In-App)</SelectItem>
                   <SelectItem value="EMAIL">E-Posta</SelectItem>
                   <SelectItem value="SMS">SMS</SelectItem>
@@ -1022,7 +1022,7 @@ export function ProductionConsolidatedWorkspace() {
                 placeholder="Kural tetiklenme şartları..."
                 value={ruleForm.description}
                 onChange={(e) => setRuleForm({ ...ruleForm, description: e.target.value })}
-                className="mt-1 bg-[--page] border-[--line] text-[var(--text)]"
+                className="mt-1 bg-[var(--page)] border-[var(--line)] text-[var(--text)]"
               />
             </div>
 
@@ -1031,7 +1031,7 @@ export function ProductionConsolidatedWorkspace() {
                 type="button"
                 variant="outline"
                 onClick={() => setIsRuleModalOpen(false)}
-                className="border-[--line] text-[var(--text-2)]"
+                className="border-[var(--line)] text-[var(--text-2)]"
               >
                 İptal
               </Button>

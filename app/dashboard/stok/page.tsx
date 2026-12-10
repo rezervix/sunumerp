@@ -111,7 +111,7 @@ export default function StockDashboardPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2.5">
-            <h1 className="text-2xl font-semibold tracking-tight text-[--text]">
+            <h1 className="text-2xl font-semibold tracking-tight text-[var(--text)]">
               Stok Kartları & Envanter Yönetimi
             </h1>
             <Button
@@ -119,13 +119,13 @@ export default function StockDashboardPage() {
               size="sm"
               onClick={() => fetchInventory(true)}
               disabled={loading || refreshing}
-              className="h-8 w-8 p-0 text-[--text-muted] hover:text-[--text] hover:bg-[--muted-bg] rounded-full cursor-pointer"
+              className="h-8 w-8 p-0 text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--muted-bg)] rounded-full cursor-pointer"
               title="Verileri Yenile"
             >
-              <IconRefresh size={15} className={refreshing ? "animate-spin text-[--brand]" : ""} />
+              <IconRefresh size={15} className={refreshing ? "animate-spin text-[var(--brand)]" : ""} />
             </Button>
           </div>
-          <p className="text-xs sm:text-sm text-[--text-muted] mt-1">
+          <p className="text-xs sm:text-sm text-[var(--text-muted)] mt-1">
             Gerçek zamanlı depo bakiyeleri, FIFO maliyet katmanları ve parti izlenebilirliği
           </p>
         </div>
@@ -150,7 +150,7 @@ export default function StockDashboardPage() {
             onClick={() => handleOpenQuickMove("IN")}
             className="h-9 px-3.5 gap-1.5 rounded-xl cursor-pointer"
           >
-            <IconArrowDownLeft size={15} className="text-[--brand]" />
+            <IconArrowDownLeft size={15} className="text-[var(--brand)]" />
             Hızlı Stok Girişi
           </Button>
 
@@ -161,7 +161,7 @@ export default function StockDashboardPage() {
             onClick={() => handleOpenQuickMove("OUT")}
             className="h-9 px-3.5 gap-1.5 rounded-xl cursor-pointer"
           >
-            <IconArrowUpRight size={15} className="text-[--text-muted]" />
+            <IconArrowUpRight size={15} className="text-[var(--text-muted)]" />
             Hızlı Stok Çıkışı
           </Button>
         </div>

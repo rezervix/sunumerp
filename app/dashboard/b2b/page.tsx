@@ -136,7 +136,7 @@ export default function B2BPage() {
             </StaggerItem>
 
             {/* Borderless KPI Strip */}
-            <StaggerItem className="grid grid-cols-2 md:grid-cols-4 gap-8 py-4 border-b border-[--line]">
+            <StaggerItem className="grid grid-cols-2 md:grid-cols-4 gap-8 py-4 border-b border-[var(--line)]">
                 <div>
                     <div className="flex items-center gap-2 text-[11px] uppercase tracking-wider text-[var(--text-muted)] font-medium mb-2">
                         <span className="material-symbols-outlined text-[15px] text-[var(--text-muted)]">inventory_2</span>
@@ -146,7 +146,7 @@ export default function B2BPage() {
                         <span className="text-4xl font-light text-[var(--text)] tracking-tight">
                             <AnimatedNumber value={products.length} />
                         </span>
-                        <span className="bg-[--brand]/10 text-[--brand] text-xs px-2 py-0.5 rounded-full whitespace-nowrap font-medium">
+                        <span className="bg-[var(--brand)]/10 text-[var(--brand)] text-xs px-2 py-0.5 rounded-full whitespace-nowrap font-medium">
                             Katalog
                         </span>
                     </div>
@@ -154,14 +154,14 @@ export default function B2BPage() {
 
                 <div>
                     <div className="flex items-center gap-2 text-[11px] uppercase tracking-wider text-[var(--text-muted)] font-medium mb-2">
-                        <span className="material-symbols-outlined text-[15px] text-[--brand]">check_circle</span>
+                        <span className="material-symbols-outlined text-[15px] text-[var(--brand)]">check_circle</span>
                         <span>AKTİF ÜRÜN</span>
                     </div>
                     <div className="flex items-baseline gap-3">
                         <span className="text-4xl font-light text-[var(--text)] tracking-tight">
                             <AnimatedNumber value={products.filter(p => p.isActive).length} />
                         </span>
-                        <span className="bg-[--brand]/10 text-[--brand] text-xs px-2 py-0.5 rounded-full whitespace-nowrap font-medium">
+                        <span className="bg-[var(--brand)]/10 text-[var(--brand)] text-xs px-2 py-0.5 rounded-full whitespace-nowrap font-medium">
                             Siparişe Açık
                         </span>
                     </div>
@@ -176,7 +176,7 @@ export default function B2BPage() {
                         <span className="text-4xl font-light text-[var(--text)] tracking-tight">
                             <AnimatedNumber value={requests.filter(r => r.status === "pending").length} />
                         </span>
-                        <span className="bg-[--muted-bg] text-[var(--text-2)] text-xs px-2 py-0.5 rounded-full whitespace-nowrap font-medium">
+                        <span className="bg-[var(--muted-bg)] text-[var(--text-2)] text-xs px-2 py-0.5 rounded-full whitespace-nowrap font-medium">
                             İnceleniyor
                         </span>
                     </div>
@@ -191,7 +191,7 @@ export default function B2BPage() {
                         <span className="text-4xl font-light text-[var(--text)] tracking-tight">
                             <AnimatedNumber value={requests.length} />
                         </span>
-                        <span className="bg-[--brand]/10 text-[--brand] text-xs px-2 py-0.5 rounded-full whitespace-nowrap font-medium">
+                        <span className="bg-[var(--brand)]/10 text-[var(--brand)] text-xs px-2 py-0.5 rounded-full whitespace-nowrap font-medium">
                             Kayıtlı
                         </span>
                     </div>
@@ -204,7 +204,7 @@ export default function B2BPage() {
                     {isSuperAdmin && (
                         <button
                             onClick={() => setActiveTab("products")}
-                            className={`relative px-4 py-2 text-sm font-medium rounded-full transition-colors ${activeTab === "products" ? "text-white" : "text-[var(--text-muted)] hover:text-[var(--brand)]"}`}
+                            className={`relative px-4 py-2 text-sm font-medium rounded-full transition-colors ${activeTab === "products" ? "text-[var(--brand)] font-semibold" : "text-[var(--text-muted)] hover:text-[var(--brand)]"}`}
                         >
                             {activeTab === "products" && (
                                 <motion.span
@@ -218,7 +218,7 @@ export default function B2BPage() {
                     )}
                     <button
                         onClick={() => setActiveTab("requests")}
-                        className={`relative px-4 py-2 text-sm font-medium rounded-full transition-colors ${activeTab === "requests" ? "text-white" : "text-[var(--text-muted)] hover:text-[var(--brand)]"}`}
+                        className={`relative px-4 py-2 text-sm font-medium rounded-full transition-colors ${activeTab === "requests" ? "text-[var(--brand)] font-semibold" : "text-[var(--text-muted)] hover:text-[var(--brand)]"}`}
                     >
                         {activeTab === "requests" && (
                             <motion.span
@@ -232,7 +232,7 @@ export default function B2BPage() {
                     {!isSuperAdmin && (
                         <button
                             onClick={() => setActiveTab("catalog")}
-                            className={`relative px-4 py-2 text-sm font-medium rounded-full transition-colors ${activeTab === "catalog" ? "text-white" : "text-[var(--text-muted)] hover:text-[var(--brand)]"}`}
+                            className={`relative px-4 py-2 text-sm font-medium rounded-full transition-colors ${activeTab === "catalog" ? "text-[var(--brand)] font-semibold" : "text-[var(--text-muted)] hover:text-[var(--brand)]"}`}
                         >
                             {activeTab === "catalog" && (
                                 <motion.span
@@ -247,7 +247,7 @@ export default function B2BPage() {
                     {!isSuperAdmin && (
                         <button
                             onClick={() => setActiveTab("services")}
-                            className={`relative px-4 py-2 text-sm font-medium rounded-full transition-colors ${activeTab === "services" ? "text-white" : "text-[var(--text-muted)] hover:text-[var(--brand)]"}`}
+                            className={`relative px-4 py-2 text-sm font-medium rounded-full transition-colors ${activeTab === "services" ? "text-[var(--brand)] font-semibold" : "text-[var(--text-muted)] hover:text-[var(--brand)]"}`}
                         >
                             {activeTab === "services" && (
                                 <motion.span
@@ -288,19 +288,19 @@ export default function B2BPage() {
                                 </thead>
                                 <tbody>
                                     {products.map(p => (
-                                        <tr key={p.id} className="border-b border-[var(--line-soft)] border-l-2 border-l-transparent hover:border-l-[--brand] hover:bg-[var(--brand-soft)] transition-all group">
+                                        <tr key={p.id} className="border-b border-[var(--line-soft)] border-l-2 border-l-transparent hover:border-l-[var(--brand)] hover:bg-[var(--brand-soft)] transition-all group">
                                             <td className="px-6 py-4 font-medium text-[var(--text)]">{p.name}</td>
                                             <td className="px-6 py-4 text-[var(--text-muted)]">{p.description || "-"}</td>
                                             <td className="px-6 py-4 text-[var(--text-2)]">{p.unit}</td>
                                             <td className="px-6 py-4">
-                                                <span className={`inline-flex px-3 py-0.5 rounded-full text-xs font-medium ${p.isActive ? "bg-[--brand]/15 text-[--brand] border border-[--brand-line]" : "bg-[var(--muted-bg)]/15 text-[var(--text-muted)] border border-[var(--line)]"}`}>
+                                                <span className={`inline-flex px-3 py-0.5 rounded-full text-xs font-medium ${p.isActive ? "bg-[var(--brand)]/15 text-[var(--brand)] border border-[var(--brand-line)]" : "bg-[var(--muted-bg)]/15 text-[var(--text-muted)] border border-[var(--line)]"}`}>
                                                     {p.isActive ? "Aktif" : "Pasif"}
                                                 </span>
                                             </td>
                                             <td className="px-6 py-4 text-right">
                                                 <button
                                                     onClick={() => openEditProduct(p)}
-                                                    className="w-8 h-8 inline-flex items-center justify-center rounded-lg text-[var(--text-muted)] hover:text-[--brand] hover:bg-[--brand]/15 transition-colors"
+                                                    className="w-8 h-8 inline-flex items-center justify-center rounded-lg text-[var(--text-muted)] hover:text-[var(--brand)] hover:bg-[var(--brand)]/15 transition-colors"
                                                     title="Düzenle"
                                                 >
                                                     <span className="material-symbols-outlined text-[18px]">edit</span>
@@ -352,10 +352,10 @@ export default function B2BPage() {
                                     {requests.map(r => {
                                         const cfg = reqStatusConfig[r.status as keyof typeof reqStatusConfig]
                                         return (
-                                            <tr key={r.id} className="border-b border-[var(--line-soft)] border-l-2 border-l-transparent hover:border-l-[--brand] hover:bg-[var(--brand-soft)] transition-all group">
+                                            <tr key={r.id} className="border-b border-[var(--line-soft)] border-l-2 border-l-transparent hover:border-l-[var(--brand)] hover:bg-[var(--brand-soft)] transition-all group">
                                                 <td className="px-6 py-4 font-medium text-[var(--text)]">
                                                     {r.product?.name || r.customProduct}
-                                                    {!r.product && r.customProduct && <span className="ml-2 text-[10px] bg-[--brand]/15 text-[--brand] border border-[--brand-line] px-2 py-0.5 rounded-full uppercase font-semibold">Özel İletim</span>}
+                                                    {!r.product && r.customProduct && <span className="ml-2 text-[10px] bg-[var(--brand)]/15 text-[var(--brand)] border border-[var(--brand-line)] px-2 py-0.5 rounded-full uppercase font-semibold">Özel İletim</span>}
                                                 </td>
                                                 {isSuperAdmin && <td className="px-6 py-4 text-[var(--text-2)]">{r.branch?.name}</td>}
                                                 <td className="px-6 py-4 text-[var(--text-2)]">{r.quantity} {r.product?.unit || "Adet"}</td>
@@ -371,7 +371,7 @@ export default function B2BPage() {
                                                     <td className="px-6 py-4 text-right space-x-2">
                                                         {r.status === "pending" && (
                                                             <>
-                                                                <button onClick={() => handleApprove(r.id, "approved")} className="px-3 py-1.5 bg-[--brand]/15 text-[--brand] border border-[--brand-line] hover:bg-[--brand]/25 rounded-full text-xs font-medium transition-colors">Onayla</button>
+                                                                <button onClick={() => handleApprove(r.id, "approved")} className="px-3 py-1.5 bg-[var(--brand)]/15 text-[var(--brand)] border border-[var(--brand-line)] hover:bg-[var(--brand)]/25 rounded-full text-xs font-medium transition-colors">Onayla</button>
                                                                 <button onClick={() => handleApprove(r.id, "rejected")} className="px-3 py-1.5 bg-[var(--bad-soft)] text-[var(--bad)] border border-[var(--bad-line)] hover:bg-rose-500/25 rounded-full text-xs font-medium transition-colors">Reddet</button>
                                                             </>
                                                         )}
@@ -402,17 +402,17 @@ export default function B2BPage() {
                             className="bg-[var(--bg)] shadow-sm/90 backdrop-blur-xl border border-[var(--line)] rounded-[20px] shadow-2xl overflow-hidden group flex flex-col"
                         >
                             {/* Top Visual / Icon Header Area with Unit/Price Badge */}
-                            <div className="relative h-32 bg-gradient-to-br from-[--brand-soft] via-[--page] to-[--brand-soft] border-b border-[--line] flex items-center justify-center overflow-hidden">
-                                <div className="w-14 h-14 rounded-2xl bg-[--muted-bg] backdrop-blur-md border border-[var(--line)] text-[--brand] flex items-center justify-center group-hover:scale-110 transition-transform shadow-lg">
+                            <div className="relative h-32 bg-gradient-to-br from-[var(--brand-soft)] via-[var(--page)] to-[var(--brand-soft)] border-b border-[var(--line)] flex items-center justify-center overflow-hidden">
+                                <div className="w-14 h-14 rounded-2xl bg-[var(--muted-bg)] backdrop-blur-md border border-[var(--line)] text-[var(--brand)] flex items-center justify-center group-hover:scale-110 transition-transform shadow-lg">
                                     <span className="material-symbols-outlined text-3xl">inventory_2</span>
                                 </div>
-                                <span className="absolute top-3 right-3 px-3 py-1 rounded-full text-xs font-medium bg-[--brand]/15 text-[--brand] border border-[--brand-line] backdrop-blur-md">
+                                <span className="absolute top-3 right-3 px-3 py-1 rounded-full text-xs font-medium bg-[var(--brand)]/15 text-[var(--brand)] border border-[var(--brand-line)] backdrop-blur-md">
                                     {p.price ? `${Number(p.price).toLocaleString("tr-TR")} ₺ / ${p.unit}` : `Birim: ${p.unit}`}
                                 </span>
                             </div>
 
                             <div className="p-5 flex-1 flex flex-col">
-                                <h3 className="text-lg font-semibold text-[var(--text)] group-hover:text-[--brand] transition-colors">{p.name}</h3>
+                                <h3 className="text-lg font-semibold text-[var(--text)] group-hover:text-[var(--brand)] transition-colors">{p.name}</h3>
                                 {p.description && <p className="text-sm text-[var(--text-muted)] mt-1.5 line-clamp-2">{p.description}</p>}
                                 <div className="mt-auto pt-4 flex items-center justify-between text-xs text-[var(--text-muted)]">
                                     <span>Stok Birimi</span>
@@ -420,10 +420,10 @@ export default function B2BPage() {
                                 </div>
                             </div>
 
-                            <div className="p-4 border-t border-[--line] bg-white/[0.01]">
+                            <div className="p-4 border-t border-[var(--line)] bg-[var(--muted-bg)]">
                                 <button
                                     onClick={() => { setRequestForm({ ...requestForm, productId: p.id, customProduct: "" }); setIsRequestOpen(true) }}
-                                    className="w-full py-2.5 bg-[--muted-bg] border border-[var(--line)] hover:bg-[--brand]/15 hover:border-[--brand-line] hover:text-[--brand] text-[var(--text)] rounded-full text-sm font-medium transition-all flex items-center justify-center gap-2"
+                                    className="w-full py-2.5 bg-[var(--muted-bg)] border border-[var(--line)] hover:bg-[var(--brand)]/15 hover:border-[var(--brand-line)] hover:text-[var(--brand)] text-[var(--text)] rounded-full text-sm font-medium transition-all flex items-center justify-center gap-2"
                                 >
                                     <span className="material-symbols-outlined text-[18px]">shopping_bag</span>
                                     Talep Et
@@ -442,7 +442,7 @@ export default function B2BPage() {
                         whileHover={{ y: -4 }}
                         className="bg-[var(--bg)] shadow-sm/90 backdrop-blur-xl border border-[var(--line)] rounded-[20px] shadow-2xl p-6 group"
                     >
-                        <div className="w-12 h-12 rounded-2xl bg-[--brand]/10 border border-[--brand-line] text-[--brand] flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <div className="w-12 h-12 rounded-2xl bg-[var(--brand)]/10 border border-[var(--brand-line)] text-[var(--brand)] flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
                             <span className="material-symbols-outlined text-[24px]">language</span>
                         </div>
                         <h3 className="text-xl font-semibold text-[var(--text)] mb-2">Web Tasarım & Yazılım</h3>
@@ -450,9 +450,9 @@ export default function B2BPage() {
                             İşletmenize özel, modern, mobil uyumlu ve SEO dostu web siteleri tasarlıyoruz. E-ticaret, kurumsal siteler ve özel yazılım çözümleri.
                         </p>
                         <ul className="text-sm text-[var(--text-2)] space-y-2 mb-6">
-                            <li className="flex items-center gap-2"><span className="material-symbols-outlined text-[16px] text-[--brand]">check</span> Kurumsal Web Sitesi</li>
-                            <li className="flex items-center gap-2"><span className="material-symbols-outlined text-[16px] text-[--brand]">check</span> E-Ticaret Sistemleri</li>
-                            <li className="flex items-center gap-2"><span className="material-symbols-outlined text-[16px] text-[--brand]">check</span> Özel Web Uygulamaları</li>
+                            <li className="flex items-center gap-2"><span className="material-symbols-outlined text-[16px] text-[var(--brand)]">check</span> Kurumsal Web Sitesi</li>
+                            <li className="flex items-center gap-2"><span className="material-symbols-outlined text-[16px] text-[var(--brand)]">check</span> E-Ticaret Sistemleri</li>
+                            <li className="flex items-center gap-2"><span className="material-symbols-outlined text-[16px] text-[var(--brand)]">check</span> Özel Web Uygulamaları</li>
                         </ul>
                     </motion.div>
 
@@ -469,9 +469,9 @@ export default function B2BPage() {
                             Markanızın dijital dünyadaki sesini güçlendiriyoruz. Stratejik içerik planlaması, görsel tasarım ve etkileşim yönetimi.
                         </p>
                         <ul className="text-sm text-[var(--text-2)] space-y-2 mb-6">
-                            <li className="flex items-center gap-2"><span className="material-symbols-outlined text-[16px] text-[--brand]">check</span> İçerik Üretimi</li>
-                            <li className="flex items-center gap-2"><span className="material-symbols-outlined text-[16px] text-[--brand]">check</span> Sayfa Yönetimi</li>
-                            <li className="flex items-center gap-2"><span className="material-symbols-outlined text-[16px] text-[--brand]">check</span> Reklam Optimizasyonu</li>
+                            <li className="flex items-center gap-2"><span className="material-symbols-outlined text-[16px] text-[var(--brand)]">check</span> İçerik Üretimi</li>
+                            <li className="flex items-center gap-2"><span className="material-symbols-outlined text-[16px] text-[var(--brand)]">check</span> Sayfa Yönetimi</li>
+                            <li className="flex items-center gap-2"><span className="material-symbols-outlined text-[16px] text-[var(--brand)]">check</span> Reklam Optimizasyonu</li>
                         </ul>
                     </motion.div>
 
@@ -480,7 +480,7 @@ export default function B2BPage() {
                         whileHover={{ y: -4 }}
                         className="bg-[var(--bg)] shadow-sm/90 backdrop-blur-xl border border-[var(--line)] rounded-[20px] shadow-2xl p-6 group"
                     >
-                        <div className="w-12 h-12 rounded-2xl bg-[--brand]/10 border border-[--brand-line] text-[--brand] flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <div className="w-12 h-12 rounded-2xl bg-[var(--brand)]/10 border border-[var(--brand-line)] text-[var(--brand)] flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
                             <span className="material-symbols-outlined text-[24px]">trending_up</span>
                         </div>
                         <h3 className="text-xl font-semibold text-[var(--text)] mb-2">Dijital Pazarlama & SEO</h3>
@@ -488,9 +488,9 @@ export default function B2BPage() {
                             Arama motorlarında üst sıralara çıkın. Veriye dayalı Google Ads, Meta Ads ve SEO stratejileri ile satışlarınızı artırın.
                         </p>
                         <ul className="text-sm text-[var(--text-2)] space-y-2 mb-6">
-                            <li className="flex items-center gap-2"><span className="material-symbols-outlined text-[16px] text-[--brand]">check</span> SEO Danışmanlığı</li>
-                            <li className="flex items-center gap-2"><span className="material-symbols-outlined text-[16px] text-[--brand]">check</span> Google / Meta Reklamları</li>
-                            <li className="flex items-center gap-2"><span className="material-symbols-outlined text-[16px] text-[--brand]">check</span> Dönüşüm Optimizasyonu</li>
+                            <li className="flex items-center gap-2"><span className="material-symbols-outlined text-[16px] text-[var(--brand)]">check</span> SEO Danışmanlığı</li>
+                            <li className="flex items-center gap-2"><span className="material-symbols-outlined text-[16px] text-[var(--brand)]">check</span> Google / Meta Reklamları</li>
+                            <li className="flex items-center gap-2"><span className="material-symbols-outlined text-[16px] text-[var(--brand)]">check</span> Dönüşüm Optimizasyonu</li>
                         </ul>
                     </motion.div>
                 </StaggerItem>
@@ -500,7 +500,7 @@ export default function B2BPage() {
             {isProductOpen && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-md">
                     <div className="backdrop-blur-xl bg-[var(--bg)] shadow-sm border border-[var(--line)] rounded-[20px] w-full max-w-md overflow-hidden shadow-2xl">
-                        <div className="px-6 py-4 border-b border-[--line] bg-white/[0.01] flex items-center justify-between">
+                        <div className="px-6 py-4 border-b border-[var(--line)] bg-[var(--page)]/60 flex items-center justify-between">
                             <h3 className="text-lg font-semibold text-[var(--text)]">{editProduct ? "Ürün Düzenle" : "Yeni Ürün"}</h3>
                             <button onClick={() => setIsProductOpen(false)} className="p-1.5 text-[var(--text-muted)] hover:text-[var(--brand)] hover:bg-[var(--brand-soft)] rounded-lg transition-colors">
                                 <span className="material-symbols-outlined">close</span>
@@ -526,9 +526,9 @@ export default function B2BPage() {
                                 </select>
                             </div>
                         </div>
-                        <div className="px-6 py-4 border-t border-[--line] bg-white/[0.01] flex justify-end gap-3">
-                            <button onClick={() => setIsProductOpen(false)} className="px-4 py-2 text-sm font-medium text-[var(--text-2)] bg-[--muted-bg] border border-[var(--line)] hover:bg-[var(--brand-soft)] hover:text-[var(--brand)] rounded-full transition-colors">{tText("common.cancel", "İptal")}</button>
-                            <button onClick={handleSaveProduct} disabled={loading || !productForm.name} className="px-5 py-2 text-sm font-medium text-[var(--text)] bg-[var(--brand)] hover:bg-[var(--brand)] rounded-full transition-all disabled:opacity-50 disabled:cursor-not-allowed">
+                        <div className="px-6 py-4 border-t border-[var(--line)] bg-[var(--muted-bg)] flex justify-end gap-3">
+                            <button onClick={() => setIsProductOpen(false)} className="px-4 py-2 text-sm font-medium text-[var(--text-2)] bg-[var(--muted-bg)] border border-[var(--line)] hover:bg-[var(--brand-soft)] hover:text-[var(--brand)] rounded-full transition-colors">{tText("common.cancel", "İptal")}</button>
+                            <button onClick={handleSaveProduct} disabled={loading || !productForm.name} className="px-5 py-2 text-sm font-medium text-white bg-[var(--brand)] hover:bg-[var(--brand-hover)] rounded-full transition-all disabled:opacity-50 disabled:cursor-not-allowed">
                                 {loading ? "Kaydediliyor..." : "Kaydet"}
                             </button>
                         </div>
@@ -540,7 +540,7 @@ export default function B2BPage() {
             {isRequestOpen && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-md">
                     <div className="backdrop-blur-xl bg-[var(--bg)] shadow-sm border border-[var(--line)] rounded-[20px] w-full max-w-md overflow-hidden shadow-2xl">
-                        <div className="px-6 py-4 border-b border-[--line] bg-white/[0.01] flex items-center justify-between">
+                        <div className="px-6 py-4 border-b border-[var(--line)] bg-[var(--page)]/60 flex items-center justify-between">
                             <div>
                                 <h3 className="text-lg font-semibold text-[var(--text)]">Stok / Hizmet Talebi Oluştur</h3>
                                 <p className="text-sm text-[var(--text-muted)]">Talep etmek istediğiniz ürün veya hizmeti seçin</p>
@@ -588,9 +588,9 @@ export default function B2BPage() {
                                 <textarea value={requestForm.notes} onChange={e => setRequestForm({ ...requestForm, notes: e.target.value })} rows={2} placeholder="Ek bilgi..." className="glass-input w-full px-4 py-2.5 text-sm focus:outline-none transition-all resize-none" />
                             </div>
                         </div>
-                        <div className="px-6 py-4 border-t border-[--line] bg-white/[0.01] flex justify-end gap-3">
-                            <button onClick={() => setIsRequestOpen(false)} className="px-4 py-2 text-sm font-medium text-[var(--text-2)] bg-[--muted-bg] border border-[var(--line)] hover:bg-[var(--brand-soft)] hover:text-[var(--brand)] rounded-full transition-colors">{tText("common.cancel", "İptal")}</button>
-                            <button onClick={handleCreateRequest} disabled={loading || (!requestForm.productId && !requestForm.customProduct)} className="px-5 py-2 text-sm font-medium text-[var(--text)] bg-[var(--brand)] hover:bg-[var(--brand)] rounded-full transition-all disabled:opacity-50 disabled:cursor-not-allowed">
+                        <div className="px-6 py-4 border-t border-[var(--line)] bg-[var(--muted-bg)] flex justify-end gap-3">
+                            <button onClick={() => setIsRequestOpen(false)} className="px-4 py-2 text-sm font-medium text-[var(--text-2)] bg-[var(--muted-bg)] border border-[var(--line)] hover:bg-[var(--brand-soft)] hover:text-[var(--brand)] rounded-full transition-colors">{tText("common.cancel", "İptal")}</button>
+                            <button onClick={handleCreateRequest} disabled={loading || (!requestForm.productId && !requestForm.customProduct)} className="px-5 py-2 text-sm font-medium text-white bg-[var(--brand)] hover:bg-[var(--brand)] rounded-full transition-all disabled:opacity-50 disabled:cursor-not-allowed">
                                 {loading ? "Gönderiliyor..." : "Talep Gönder"}
                             </button>
                         </div>

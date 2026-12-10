@@ -66,19 +66,19 @@ export function FleetMaintenanceTab({
       <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
         {[
           { label: 'MTBF (Arızalar Arası)', val: `${kpis.mtbfHours ?? 0} sa`, color: 'text-[#1267E6]' },
-          { label: 'MTTR (Ort. Onarım)', val: `${kpis.mttrMinutes ?? 0} dk`, color: 'text-sky-300' },
+          { label: 'MTTR (Ort. Onarım)', val: `${kpis.mttrMinutes ?? 0} dk`, color: 'text-[var(--brand)]' },
           { label: 'Vadesi Gelen / Geçen Plan', val: `${kpis.dueOrOverduePlanCount ?? 0} / ${kpis.soonPlanCount ?? 0}`, color: 'text-[var(--warn)]' },
           { label: 'Açık İş Emri / Arıza', val: `${kpis.openWorkOrderCount ?? 0} / ${kpis.openFaultCount ?? 0}`, color: 'text-[var(--bad)]' },
           { label: 'Toplam Bakım Maliyeti', val: `₺${Number(kpis.totalMaintenanceCostTry || 0).toLocaleString('tr-TR')}`, color: 'text-[var(--text)]' },
         ].map((card) => (
-          <div key={card.label} className="bg-[white]/90 border border-[--line] rounded-[20px] p-4">
+          <div key={card.label} className="bg-white/90 border border-[var(--line)] rounded-[20px] p-4">
             <div className="text-[11px] text-[var(--text-muted)]">{card.label}</div>
             <div className={`text-xl font-bold font-mono mt-1 ${card.color}`}>{card.val}</div>
           </div>
         ))}
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-2 bg-[white]/90 border border-[--line] rounded-[20px] p-3">
+      <div className="flex flex-wrap items-center justify-between gap-2 bg-white/90 border border-[var(--line)] rounded-[20px] p-3">
         <div className="flex flex-wrap gap-1.5">
           {[
             { id: 'orders', label: `Bakım İş Emirleri (${workOrders.length})` },
@@ -90,7 +90,7 @@ export function FleetMaintenanceTab({
               key={t.id}
               type="button"
               onClick={() => setSubTab(t.id as any)}
-              className={`px-3.5 py-1.5 rounded-full text-xs font-medium cursor-pointer transition ${ subTab === t.id ? 'bg-[--brand]/15 text-[#1267E6] border border-[--brand-line]' : 'bg-white text-[var(--text-muted)] border border-[--line]' }`}
+              className={`px-3.5 py-1.5 rounded-full text-xs font-medium cursor-pointer transition ${ subTab === t.id ? 'bg-[var(--brand)]/15 text-[#1267E6] border border-[var(--brand-line)]' : 'bg-white text-[var(--text-muted)] border border-[var(--line)]' }`}
             >
               {t.label}
             </button>
@@ -119,7 +119,7 @@ export function FleetMaintenanceTab({
                   toast.error(err.message);
                 }
               }}
-              className="bg-[white]/90 border border-[--line] rounded-[20px] p-4 space-y-2.5"
+              className="bg-white/90 border border-[var(--line)] rounded-[20px] p-4 space-y-2.5"
             >
               <div className="text-xs font-semibold text-[var(--text)] flex items-center gap-1.5"><Plus className="w-3.5 h-3.5 text-[#1267E6]" /> Yeni Araç Bakım İş Emri</div>
               <div className="grid grid-cols-2 gap-2">
@@ -154,7 +154,7 @@ export function FleetMaintenanceTab({
                   toast.error(err.message);
                 }
               }}
-              className="bg-[white]/90 border border-[--line] rounded-[20px] p-4 space-y-2.5"
+              className="bg-white/90 border border-[var(--line)] rounded-[20px] p-4 space-y-2.5"
             >
               <div className="text-xs font-semibold text-[var(--text)] flex items-center gap-1.5"><Settings className="w-3.5 h-3.5 text-[#1267E6]" /> İş Emrine Yedek Parça Sarfiyatı (Mevcut Stoktan)</div>
               <div className="grid grid-cols-2 gap-2">
@@ -172,14 +172,14 @@ export function FleetMaintenanceTab({
                 </select>
                 <input type="number" step="0.01" placeholder="Miktar" value={spareQty} onChange={(e) => setSpareQty(e.target.value)} className="bg-[var(--bg)] border border-[var(--line)] rounded-xl px-3 py-1.5 text-xs text-[var(--text)]" />
               </div>
-              <button type="submit" className="w-full py-2 rounded-full bg-white/[0.08] hover:bg-white/[0.14] border border-[var(--line)] text-[var(--text)] text-xs font-semibold cursor-pointer">Parça Düş &amp; Maliyete Ekle</button>
+              <button type="submit" className="w-full py-2 rounded-full bg-[var(--muted-bg)] hover:bg-[var(--muted-bg)] border border-[var(--line)] text-[var(--text)] text-xs font-semibold cursor-pointer">Parça Düş &amp; Maliyete Ekle</button>
             </form>
           </div>
 
-          <div className="bg-[white]/90 border border-[--line] rounded-[20px] overflow-hidden">
+          <div className="bg-white/90 border border-[var(--line)] rounded-[20px] overflow-hidden">
             <table className="w-full text-left border-collapse text-xs">
               <thead>
-                <tr className="bg-[--page] border-b border-[--line] text-[11px] uppercase text-[var(--text-muted)]">
+                <tr className="bg-[var(--page)] border-b border-[var(--line)] text-[11px] uppercase text-[var(--text-muted)]">
                   <th className="py-3 px-4">İş Emri / Araç</th>
                   <th className="py-3 px-4">Tür &amp; Başlık</th>
                   <th className="py-3 px-4">Parça / Duruş</th>
@@ -187,7 +187,7 @@ export function FleetMaintenanceTab({
                   <th className="py-3 px-4">Durum &amp; Aksiyon</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/[0.05]">
+              <tbody className="divide-y divide-[var(--line-soft)]">
                 {workOrders.map((wo: any) => (
                   <tr key={wo.id}>
                     <td className="py-3 px-4">
@@ -203,14 +203,14 @@ export function FleetMaintenanceTab({
                     </td>
                     <td className="py-3 px-4 font-mono text-[var(--text-2)]">₺{Number(wo.totalCostTry || 0).toLocaleString('tr-TR')}</td>
                     <td className="py-3 px-4 flex flex-wrap items-center gap-1.5">
-                      <span className="px-2 py-0.5 rounded-full text-[10px] bg-white/[0.05] border border-[var(--line)] text-[var(--text-2)]">
+                      <span className="px-2 py-0.5 rounded-full text-[10px] bg-[var(--muted-bg)] border border-[var(--line)] text-[var(--text-2)]">
                         {FLEET_MAINT_STATUS_LABELS[wo.status as FleetMaintWorkOrderStatus] || wo.status}
                       </span>
                       {wo.status === 'REQUESTED' && (
-                        <button type="button" onClick={() => postAction({ action: 'update_maint_wo_status', workOrderId: wo.id, nextStatus: 'IN_PROGRESS' })} className="px-2.5 py-1 rounded-full bg-sky-500/20 text-sky-300 text-[10px] cursor-pointer">Servise Al</button>
+                        <button type="button" onClick={() => postAction({ action: 'update_maint_wo_status', workOrderId: wo.id, nextStatus: 'IN_PROGRESS' })} className="px-2.5 py-1 rounded-full bg-sky-500/20 text-[var(--brand)] text-[10px] cursor-pointer">Servise Al</button>
                       )}
                       {wo.status === 'IN_PROGRESS' && (
-                        <button type="button" onClick={() => postAction({ action: 'update_maint_wo_status', workOrderId: wo.id, nextStatus: 'COMPLETED', downtimeMinutes: 90, laborHours: 2 })} className="px-2.5 py-1 rounded-full bg-[#1267E6] text-[var(--text)] font-semibold text-[10px] cursor-pointer">Tamamla &amp; Finansa İşle</button>
+                        <button type="button" onClick={() => postAction({ action: 'update_maint_wo_status', workOrderId: wo.id, nextStatus: 'COMPLETED', downtimeMinutes: 90, laborHours: 2 })} className="px-2.5 py-1 rounded-full bg-[#1267E6] text-white font-semibold text-[10px] cursor-pointer">Tamamla &amp; Finansa İşle</button>
                       )}
                     </td>
                   </tr>
@@ -238,7 +238,7 @@ export function FleetMaintenanceTab({
                 toast.error(err.message);
               }
             }}
-            className="bg-[white]/90 border border-[--line] rounded-[20px] p-4 grid grid-cols-1 md:grid-cols-5 gap-2"
+            className="bg-white/90 border border-[var(--line)] rounded-[20px] p-4 grid grid-cols-1 md:grid-cols-5 gap-2"
           >
             <select required value={planForm.vehicleId} onChange={(e) => setPlanForm({ ...planForm, vehicleId: e.target.value })} className="bg-[var(--bg)] border border-[var(--line)] rounded-xl px-3 py-2 text-xs text-[var(--text)]">
               <option value="">Araç Seçin</option>
@@ -256,7 +256,7 @@ export function FleetMaintenanceTab({
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             {plans.map((p: any) => (
-              <div key={p.id} className="bg-[white]/90 border border-[--line] rounded-2xl p-4 flex items-center justify-between text-xs">
+              <div key={p.id} className="bg-white/90 border border-[var(--line)] rounded-2xl p-4 flex items-center justify-between text-xs">
                 <div>
                   <div className="font-semibold text-[var(--text)]">{p.plate || 'Genel'} · {p.name}</div>
                   <div className="text-[11px] text-[var(--text-muted)] mt-0.5">
@@ -264,7 +264,7 @@ export function FleetMaintenanceTab({
                   </div>
                   {p.reason && <div className="text-[11px] text-[var(--warn)] mt-1">{p.reason}</div>}
                 </div>
-                <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-semibold border ${ p.isDue ? 'bg-[var(--bad-soft)] text-[var(--bad)] border-[var(--bad-line)]' : p.isSoon ? 'bg-[var(--warn-soft)] text-[var(--warn)] border-[var(--warn-line)]' : 'bg-[--brand]/15 text-[#1267E6] border-[--brand-line]' }`}>
+                <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-semibold border ${ p.isDue ? 'bg-[var(--bad-soft)] text-[var(--bad)] border-[var(--bad-line)]' : p.isSoon ? 'bg-[var(--warn-soft)] text-[var(--warn)] border-[var(--warn-line)]' : 'bg-[var(--brand)]/15 text-[#1267E6] border-[var(--brand-line)]' }`}>
                   {p.isDue ? 'Bakım Vadesi Geldi/Geçti' : p.isSoon ? 'Yaklaşıyor' : 'Normal'}
                 </span>
               </div>
@@ -285,7 +285,7 @@ export function FleetMaintenanceTab({
                 toast.error(err.message);
               }
             }}
-            className="bg-[white]/90 border border-[--line] rounded-[20px] p-4 grid grid-cols-1 md:grid-cols-5 gap-2"
+            className="bg-white/90 border border-[var(--line)] rounded-[20px] p-4 grid grid-cols-1 md:grid-cols-5 gap-2"
           >
             <select required value={faultForm.vehicleId} onChange={(e) => setFaultForm({ ...faultForm, vehicleId: e.target.value })} className="bg-[var(--bg)] border border-[var(--line)] rounded-xl px-3 py-2 text-xs text-[var(--text)]">
               <option value="">Araç Seçin</option>
@@ -302,12 +302,12 @@ export function FleetMaintenanceTab({
 
           <div className="space-y-2">
             {faultLogs.map((f: any) => (
-              <div key={f.id} className="bg-[white]/90 border border-[--line] rounded-2xl p-3.5 flex items-center justify-between text-xs">
+              <div key={f.id} className="bg-white/90 border border-[var(--line)] rounded-2xl p-3.5 flex items-center justify-between text-xs">
                 <div>
                   <div className="font-semibold text-[var(--text)]"><span className="font-mono text-[var(--text-muted)]">{f.faultCode}</span> · {f.plate} — {f.title}</div>
                   <div className="text-[11px] text-[var(--text-muted)]">{f.category} · Öncelik: {f.severity} · {Number(f.odometerKm).toLocaleString('tr-TR')} km</div>
                 </div>
-                <span className="px-2.5 py-0.5 rounded-full text-[10px] bg-white/[0.05] text-[var(--text-2)] border border-[var(--line)]">{f.status}</span>
+                <span className="px-2.5 py-0.5 rounded-full text-[10px] bg-[var(--muted-bg)] text-[var(--text-2)] border border-[var(--line)]">{f.status}</span>
               </div>
             ))}
           </div>
@@ -325,7 +325,7 @@ export function FleetMaintenanceTab({
                 toast.error(err.message);
               }
             }}
-            className="bg-[white]/90 border border-[--line] rounded-[20px] p-4 grid grid-cols-1 md:grid-cols-6 gap-2"
+            className="bg-white/90 border border-[var(--line)] rounded-[20px] p-4 grid grid-cols-1 md:grid-cols-6 gap-2"
           >
             <select required value={tireForm.vehicleId} onChange={(e) => setTireForm({ ...tireForm, vehicleId: e.target.value })} className="bg-[var(--bg)] border border-[var(--line)] rounded-xl px-3 py-2 text-xs text-[var(--text)]">
               <option value="">Araç Seçin</option>
@@ -342,7 +342,7 @@ export function FleetMaintenanceTab({
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
             {tires.map((t: any) => (
-              <div key={t.id} className="bg-[white]/90 border border-[--line] rounded-2xl p-3.5 text-xs flex items-center justify-between">
+              <div key={t.id} className="bg-white/90 border border-[var(--line)] rounded-2xl p-3.5 text-xs flex items-center justify-between">
                 <div>
                   <div className="font-semibold text-[var(--text)]">{t.plate} · {TIRE_POSITION_LABELS[t.position as TirePosition] || t.position}</div>
                   <div className="text-[11px] text-[var(--text-muted)]">{t.brandModel} ({t.sizeCode}) · <span className="font-mono">{t.serialOrDot}</span></div>
@@ -445,7 +445,7 @@ export function FleetFuelTab({
   return (
     <div className="space-y-4">
       {anomalyLogs.length > 0 && (
-        <div className="bg-[var(--bad-soft)] border border-[var(--bad-line)] rounded-2xl p-3.5 text-xs text-rose-200 flex items-start gap-2.5">
+        <div className="bg-[var(--bad-soft)] border border-[var(--bad-line)] rounded-2xl p-3.5 text-xs text-[var(--bad)] flex items-start gap-2.5">
           <AlertTriangle className="w-4 h-4 text-[var(--bad)] shrink-0 mt-0.5" />
           <div>
             <strong>Anormal Tüketim Tespit Edildi ({anomalyLogs.length} kayıt):</strong>{' '}
@@ -455,7 +455,7 @@ export function FleetFuelTab({
       )}
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <form onSubmit={handleSaveFuel} className="bg-[white]/90 border border-[--line] rounded-[20px] p-4 space-y-2.5">
+        <form onSubmit={handleSaveFuel} className="bg-white/90 border border-[var(--line)] rounded-[20px] p-4 space-y-2.5">
           <div className="text-xs font-semibold text-[var(--text)] flex items-center gap-1.5"><CreditCard className="w-3.5 h-3.5 text-[#1267E6]" /> Elle Yakıt Alımı Kaydet</div>
           <div className="grid grid-cols-2 gap-2">
             <select required value={form.vehicleId} onChange={(e) => setForm({ ...form, vehicleId: e.target.value })} className="bg-[var(--bg)] border border-[var(--line)] rounded-xl px-3 py-1.5 text-xs text-[var(--text)]">
@@ -471,7 +471,7 @@ export function FleetFuelTab({
           <button type="submit" className="w-full py-2 rounded-full bg-[#1267E6] text-white text-xs font-semibold cursor-pointer">Yakıt Kaydet &amp; Finansa Bağla</button>
         </form>
 
-        <div className="bg-[white]/90 border border-[--line] rounded-[20px] p-4 space-y-2.5">
+        <div className="bg-white/90 border border-[var(--line)] rounded-[20px] p-4 space-y-2.5">
           <div className="text-xs font-semibold text-[var(--text)] flex items-center gap-1.5"><Upload className="w-3.5 h-3.5 text-[#1267E6]" /> Yakıt Kartı Ekstresi İçe Aktar (CSV)</div>
           <textarea
             rows={4}
@@ -480,20 +480,20 @@ export function FleetFuelTab({
             placeholder="plaka,tarih,km,litre,tutar,faturaNo,faturaLitre,faturaTutar&#10;34 SNR 808,2026-11-15,91420,82,3690,FAT-8812,82,3690"
             className="w-full bg-[var(--bg)] border border-[var(--line)] rounded-xl p-2.5 text-[11px] font-mono text-[var(--text-2)]"
           />
-          <button type="button" onClick={handleImportCsv} disabled={!csvText.trim()} className="w-full py-2 rounded-full bg-white/[0.08] hover:bg-white/[0.14] border border-[var(--line)] text-[var(--text)] text-xs font-semibold cursor-pointer">
+          <button type="button" onClick={handleImportCsv} disabled={!csvText.trim()} className="w-full py-2 rounded-full bg-[var(--muted-bg)] hover:bg-[var(--muted-bg)] border border-[var(--line)] text-[var(--text)] text-xs font-semibold cursor-pointer">
             Ekstreyi İçe Aktar &amp; Mutabakat Yap
           </button>
         </div>
       </div>
 
-      <div className="bg-[white]/90 border border-[--line] rounded-[20px] overflow-hidden">
-        <div className="p-4 border-b border-[--line] text-sm font-semibold text-[var(--text)]">
+      <div className="bg-white/90 border border-[var(--line)] rounded-[20px] overflow-hidden">
+        <div className="p-4 border-b border-[var(--line)] text-sm font-semibold text-[var(--text)]">
           Araç Bazlı Tüketim (L/100km) &amp; Kart Fatura Mutabakatı
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-xs">
             <thead>
-              <tr className="bg-[--page] border-b border-[--line] text-[11px] uppercase text-[var(--text-muted)]">
+              <tr className="bg-[var(--page)] border-b border-[var(--line)] text-[11px] uppercase text-[var(--text-muted)]">
                 <th className="py-3 px-4">Araç</th>
                 <th className="py-3 px-4">Mesafe (km)</th>
                 <th className="py-3 px-4">Ort. Tüketim</th>
@@ -502,7 +502,7 @@ export function FleetFuelTab({
                 <th className="py-3 px-4">Mutabakat</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/[0.05]">
+            <tbody className="divide-y divide-[var(--line-soft)]">
               {summaries.map((s: any) => (
                 <tr key={s.vehicleId}>
                   <td className="py-3 px-4">
@@ -523,7 +523,7 @@ export function FleetFuelTab({
                     ₺{Number(s.totalInvoiceAmountTry || 0).toLocaleString('tr-TR')} (Fark: ₺{s.amountVarianceTry})
                   </td>
                   <td className="py-3 px-4">
-                    <span className={`px-2 py-0.5 rounded-full text-[10px] font-semibold border ${ s.reconciliationStatus === 'VARIANCE_WARNING' ? 'bg-[var(--bad-soft)] text-[var(--bad)] border-[var(--bad-line)]' : s.reconciliationStatus === 'MATCHED' ? 'bg-[--brand]/15 text-[#1267E6] border-[--brand-line]' : 'bg-[var(--muted-bg)]/15 text-[var(--text-muted)] border-[--line]' }`}>
+                    <span className={`px-2 py-0.5 rounded-full text-[10px] font-semibold border ${ s.reconciliationStatus === 'VARIANCE_WARNING' ? 'bg-[var(--bad-soft)] text-[var(--bad)] border-[var(--bad-line)]' : s.reconciliationStatus === 'MATCHED' ? 'bg-[var(--brand)]/15 text-[#1267E6] border-[var(--brand-line)]' : 'bg-[var(--muted-bg)]/15 text-[var(--text-muted)] border-[var(--line)]' }`}>
                       {s.reconciliationStatus === 'VARIANCE_WARNING' ? 'Fark Uyarısı' : s.reconciliationStatus === 'MATCHED' ? 'Mutabık' : 'Fatura Bekliyor'}
                     </span>
                   </td>
@@ -534,11 +534,11 @@ export function FleetFuelTab({
         </div>
       </div>
 
-      <div className="bg-[white]/90 border border-[--line] rounded-[20px] p-4">
+      <div className="bg-white/90 border border-[var(--line)] rounded-[20px] p-4">
         <div className="text-xs font-semibold text-[var(--text)] mb-2">Son Yakıt İşlemleri ({logs.length})</div>
         <div className="space-y-1.5 max-h-60 overflow-y-auto text-xs">
           {logs.slice(0, 25).map((l: any) => (
-            <div key={l.id} className="bg-[--page] border border-[var(--line-soft)] rounded-xl px-3 py-2 flex items-center justify-between">
+            <div key={l.id} className="bg-[var(--page)] border border-[var(--line-soft)] rounded-xl px-3 py-2 flex items-center justify-between">
               <div>
                 <span className="font-semibold text-[var(--text)]">{l.plate}</span> · {new Date(l.fuelDate).toLocaleDateString('tr-TR')} · {l.stationName || 'İstasyon'}
                 {l.isAnomaly && <span className="ml-2 px-2 py-0.5 rounded-full text-[10px] bg-[var(--bad-soft)] text-[var(--bad)]">Anormal Tüketim</span>}

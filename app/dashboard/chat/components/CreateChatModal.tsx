@@ -162,19 +162,19 @@ export function CreateChatModal({
         <div className="flex px-6 pt-2 border-b border-[var(--line-soft)] gap-4">
           <button
             onClick={() => setActiveTab("dm")}
-            className={`pb-3 text-sm font-semibold border-b-2 transition-all ${ activeTab === "dm" ? "border-primary text-primary" : "border-transparent text-[var(--text-muted)] hover:text-gray-600 :text-[var(--text-2)]" }`}
+            className={`pb-3 text-sm font-semibold border-b-2 transition-all ${ activeTab === "dm" ? "border-primary text-primary" : "border-transparent text-[var(--text-muted)] hover:text-gray-600" }`}
           >
             Bireysel Sohbet (DM)
           </button>
           <button
             onClick={() => setActiveTab("group")}
-            className={`pb-3 text-sm font-semibold border-b-2 transition-all ${ activeTab === "group" ? "border-primary text-primary" : "border-transparent text-[var(--text-muted)] hover:text-gray-600 :text-[var(--text-2)]" }`}
+            className={`pb-3 text-sm font-semibold border-b-2 transition-all ${ activeTab === "group" ? "border-primary text-primary" : "border-transparent text-[var(--text-muted)] hover:text-gray-600" }`}
           >
             Grup Oluştur
           </button>
           <button
             onClick={() => setActiveTab("broadcast")}
-            className={`pb-3 text-sm font-semibold border-b-2 transition-all ${ activeTab === "broadcast" ? "border-primary text-primary" : "border-transparent text-[var(--text-muted)] hover:text-gray-600 :text-[var(--text-2)]" }`}
+            className={`pb-3 text-sm font-semibold border-b-2 transition-all ${ activeTab === "broadcast" ? "border-primary text-primary" : "border-transparent text-[var(--text-muted)] hover:text-gray-600" }`}
           >
             Yayın Listesi (Broadcast)
           </button>
@@ -215,7 +215,7 @@ export function CreateChatModal({
                       key={u.id}
                       onClick={() => handleCreateDM(u)}
                       disabled={submitting}
-                      className="w-full flex items-center gap-3 p-3 rounded-2xl hover:bg-gray-50 :bg-[var(--muted-bg)] transition-all text-left group"
+                      className="w-full flex items-center gap-3 p-3 rounded-2xl hover:bg-gray-50 transition-all text-left group"
                     >
                       <Avatar className="w-10 h-10 ring-2 ring-transparent group-hover:ring-primary/20 transition-all">
                         <AvatarImage src={u.avatarUrl} />
@@ -293,7 +293,7 @@ export function CreateChatModal({
                     <button
                       key={u.id}
                       onClick={() => handleToggleSelect(u.id)}
-                      className={`w-full flex items-center gap-3 p-2.5 rounded-2xl transition-all text-left ${ isSelected ? "bg-primary/5 border border-primary/20" : "hover:bg-gray-50 :bg-[var(--muted-bg)] border border-transparent" }`}
+                      className={`w-full flex items-center gap-3 p-2.5 rounded-2xl transition-all text-left ${ isSelected ? "bg-primary/5 border border-primary/20" : "hover:bg-gray-50 border border-transparent" }`}
                     >
                       <Avatar className="w-9 h-9">
                         <AvatarImage src={u.avatarUrl} />
@@ -322,7 +322,7 @@ export function CreateChatModal({
               <div className="pt-4 border-t border-[var(--line-soft)] flex justify-end gap-3 shrink-0">
                 <button
                   onClick={onClose}
-                  className="px-4 py-2 rounded-xl text-sm font-semibold bg-[var(--muted-bg)] text-gray-600 (--text-2)] hover:bg-gray-100 :bg-[var(--muted-bg)]"
+                  className="px-4 py-2 rounded-xl text-sm font-semibold bg-[var(--muted-bg)] text-gray-600 hover:bg-gray-100"
                 >
                   İptal
                 </button>

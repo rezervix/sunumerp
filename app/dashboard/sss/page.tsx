@@ -87,7 +87,7 @@ export default function SssPage() {
           onClick={() => {
             window.dispatchEvent(new CustomEvent("relaunch-onboarding", { detail: { guideId: "welcome-overview" } }))
           }}
-          className="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-[--brand] to-[--blue] hover:from-[--brand-hover] hover:to-[--brand] text-white shadow-sm rounded-full text-xs font-medium shadow-sm transition-all shrink-0 cursor-pointer"
+          className="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-[var(--brand)] to-[var(--blue)] hover:from-[var(--brand-hover)] hover:to-[var(--brand)] text-white shadow-sm rounded-full text-xs font-medium shadow-sm transition-all shrink-0 cursor-pointer"
         >
           <HelpCircle size={15} />
           <span>Platform Rehberini Başlat</span>
@@ -95,9 +95,9 @@ export default function SssPage() {
       </div>
 
       {Object.keys(faqsByCategory).length === 0 ? (
-        <Card className="bg-white/80 backdrop-blur-xl border-[--line] rounded-[20px] shadow-2xl">
+        <Card className="bg-white/80 backdrop-blur-xl border-[var(--line)] rounded-[20px] shadow-2xl">
           <CardContent className="flex flex-col items-center justify-center py-12 text-center text-[var(--text-muted)]">
-            <HelpCircle className="h-12 w-12 text-zinc-600 mb-3" />
+            <HelpCircle className="h-12 w-12 text-[var(--text-muted)] mb-3" />
             <p className="text-base font-medium text-[var(--text-2)]">Henüz soru eklenmemiş</p>
             <p className="text-xs text-[var(--text-muted)] mt-1">Şu anda gösterilecek SSS kaydı bulunmamaktadır.</p>
           </CardContent>
@@ -105,16 +105,16 @@ export default function SssPage() {
       ) : (
         <div className="space-y-6">
           {Object.entries(faqsByCategory).map(([category, items]) => (
-            <Card key={category} className="bg-white/80 backdrop-blur-xl border-[--line] rounded-[20px] shadow-2xl overflow-hidden">
-              <CardHeader className="border-b border-[--line] pb-4">
-                <CardTitle className="text-lg font-light text-white tracking-tight">{category}</CardTitle>
+            <Card key={category} className="bg-white/80 backdrop-blur-xl border-[var(--line)] rounded-[20px] shadow-2xl overflow-hidden">
+              <CardHeader className="border-b border-[var(--line)] pb-4">
+                <CardTitle className="text-lg font-medium text-[var(--text)] tracking-tight">{category}</CardTitle>
                 <CardDescription className="text-xs text-[var(--text-muted)]">{category} ile ilgili sıkça sorulan sorular</CardDescription>
               </CardHeader>
               <CardContent className="pt-4">
                 <Accordion type="single" collapsible className="w-full">
                   {items.map((faq) => (
-                    <AccordionItem key={faq.id} value={faq.id} className="border-[--line]">
-                      <AccordionTrigger className="text-left font-medium text-sm text-[var(--text-2)] hover:text-[--brand] transition-colors">
+                    <AccordionItem key={faq.id} value={faq.id} className="border-[var(--line)]">
+                      <AccordionTrigger className="text-left font-medium text-sm text-[var(--text-2)] hover:text-[var(--brand)] transition-colors">
                         {faq.question}
                       </AccordionTrigger>
                       <AccordionContent className="text-[var(--text-muted)] text-xs leading-relaxed">

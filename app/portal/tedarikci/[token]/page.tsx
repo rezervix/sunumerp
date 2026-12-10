@@ -66,7 +66,7 @@ export default function SupplierPortalInviteTokenPage() {
 
   return (
     <div className="flex-1 overflow-y-auto bg-[#F6F8FB] text-[var(--text)] flex items-center justify-center p-6">
-      <div className="w-full max-w-md rounded-2xl border border-[--line] bg-[white] p-6 space-y-5 shadow-2xl">
+      <div className="w-full max-w-md rounded-2xl border border-[var(--line)] bg-white p-6 space-y-5 shadow-2xl">
         {verifying ? (
           <div className="py-6 text-center space-y-3">
             <RefreshCw className="size-7 text-[#1267E6] animate-spin mx-auto" />
@@ -83,7 +83,7 @@ export default function SupplierPortalInviteTokenPage() {
             </div>
             <a
               href="/tedarikci-portali"
-              className="inline-flex items-center gap-1.5 h-9 px-4 rounded-xl border border-[--line] bg-white/[0.05] text-xs text-[var(--text)]"
+              className="inline-flex items-center gap-1.5 h-9 px-4 rounded-xl border border-[var(--line)] bg-[var(--muted-bg)] text-xs text-[var(--text)]"
             >
               Tedarikçi Giriş Sayfasına Git
             </a>
@@ -94,7 +94,7 @@ export default function SupplierPortalInviteTokenPage() {
               <ShieldCheck className="size-4" />
               <span>İmzalı Tedarikçi Portal Daveti Doğrulandı</span>
             </div>
-            <div className="rounded-xl border border-[--line] bg-[var(--bg)] p-4 space-y-1.5">
+            <div className="rounded-xl border border-[var(--line)] bg-[var(--bg)] p-4 space-y-1.5">
               <div className="text-base font-bold text-[var(--text)]">{inviteInfo.supplier?.name}</div>
               <div className="text-xs font-mono text-[var(--text-muted)]">
                 Kod: {inviteInfo.supplier?.code} · Amaç: {inviteInfo.invite?.purpose}

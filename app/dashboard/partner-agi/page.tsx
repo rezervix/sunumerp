@@ -123,10 +123,10 @@ export default function PartnerAgiDashboardPage() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <div className="flex items-center gap-2">
-            <Globe className="h-5 w-5 text-[--brand]" />
+            <Globe className="h-5 w-5 text-[var(--brand)]" />
             <h1 className="text-xl font-bold tracking-tight text-[var(--text)]">B2B Partner Ağı</h1>
             {data?.activeCompany && (
-              <span className="rounded-full border border-sky-500/30 bg-sky-500/10 px-2.5 py-0.5 text-xs font-medium text-sky-300">
+              <span className="rounded-full border border-sky-500/30 bg-sky-500/10 px-2.5 py-0.5 text-xs font-medium text-[var(--brand)]">
                 Aktif Firma: {data.activeCompany.name}
               </span>
             )}
@@ -141,7 +141,7 @@ export default function PartnerAgiDashboardPage() {
             <button
               type="button"
               onClick={() => setShowGuide((v) => !v)}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-sky-500/40 bg-sky-500/10 px-3 py-1.5 text-xs text-sky-300 hover:bg-sky-500/20"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-sky-500/40 bg-sky-500/10 px-3 py-1.5 text-xs text-[var(--brand)] hover:bg-sky-500/20"
             >
               <HelpCircle className="h-3.5 w-3.5" /> Bu ekranda neler yapabilirsiniz?
             </button>
@@ -159,9 +159,9 @@ export default function PartnerAgiDashboardPage() {
 
       {/* MADDE J: DEMO "FİRMA PERSPEKTİFİ" GEÇİŞ ÇUBUĞU (Yalnızca Demo Modunda Görünür) */}
       {data?.isDemoMode && perspectiveList.length > 0 && (
-        <div className="rounded-xl border border-[--brand-line] bg-[--brand-soft] p-3.5 space-y-2">
+        <div className="rounded-xl border border-[var(--brand-line)] bg-[var(--brand-soft)] p-3.5 space-y-2">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-2 text-xs font-semibold text-[--brand]">
+            <div className="flex items-center gap-2 text-xs font-semibold text-[var(--brand)]">
               <Building2 className="h-4 w-4" />
               <span>Demo Kolaylığı — Firma Perspektifi (Kısıtlı Tek-Firma İzolasyonu)</span>
             </div>
@@ -178,7 +178,7 @@ export default function PartnerAgiDashboardPage() {
                   type="button"
                   disabled={loading || busy}
                   onClick={() => switchDemoPerspective(comp.id)}
-                  className={`rounded-lg border px-3 py-1.5 text-xs transition ${ isSelected ? "border-[--brand] bg-[--brand] text-[var(--text)] font-semibold" : "border-[var(--line)] bg-[var(--bg)] text-[var(--text-2)] hover:border-[--brand-line] hover:text-[var(--text)]" }`}
+                  className={`rounded-lg border px-3 py-1.5 text-xs transition ${ isSelected ? "border-[var(--brand)] bg-[var(--brand)] text-white font-semibold" : "border-[var(--line)] bg-[var(--bg)] text-[var(--text-2)] hover:border-[var(--brand-line)] hover:text-[var(--text)]" }`}
                 >
                   {comp.name}
                   <span className="ml-1.5 text-[10px] opacity-75">
@@ -195,7 +195,7 @@ export default function PartnerAgiDashboardPage() {
       {data?.isDemoMode && showGuide && (
         <div className="rounded-xl border border-sky-500/30 bg-[var(--bg)] p-4 text-xs text-[var(--text-2)] space-y-2">
           <div className="flex items-center justify-between">
-            <strong className="text-sky-300">Hızlı Demo Senaryoları (2 Dakikada Çift Taraflı B2B Akışı)</strong>
+            <strong className="text-[var(--brand)]">Hızlı Demo Senaryoları (2 Dakikada Çift Taraflı B2B Akışı)</strong>
             <button type="button" onClick={() => setShowGuide(false)} className="text-[var(--text-muted)] hover:text-[var(--text)]">
               <X className="h-4 w-4" />
             </button>
@@ -218,7 +218,7 @@ export default function PartnerAgiDashboardPage() {
 
       {/* UYARI / BİLGİ BANNERLARI */}
       {errorMsg && (
-        <div className="flex items-center justify-between gap-2 rounded-xl border border-[var(--bad-line)] bg-[var(--bad-soft)] px-4 py-2.5 text-xs text-rose-200">
+        <div className="flex items-center justify-between gap-2 rounded-xl border border-[var(--bad-line)] bg-[var(--bad-soft)] px-4 py-2.5 text-xs text-[var(--bad)]">
           <div className="flex items-center gap-2">
             <AlertTriangle className="h-4 w-4 shrink-0 text-[var(--bad)]" />
             <span>{errorMsg}</span>
@@ -227,9 +227,9 @@ export default function PartnerAgiDashboardPage() {
         </div>
       )}
       {noticeMsg && (
-        <div className="flex items-center justify-between gap-2 rounded-xl border border-[--brand-line] bg-[--brand]/10 px-4 py-2.5 text-xs text-[--text]">
+        <div className="flex items-center justify-between gap-2 rounded-xl border border-[var(--brand-line)] bg-[var(--brand)]/10 px-4 py-2.5 text-xs text-[var(--text)]">
           <div className="flex items-center gap-2">
-            <CheckCircle2 className="h-4 w-4 shrink-0 text-[--brand]" />
+            <CheckCircle2 className="h-4 w-4 shrink-0 text-[var(--brand)]" />
             <span>{noticeMsg}</span>
           </div>
           <button type="button" onClick={() => setNoticeMsg(null)}><X className="h-3.5 w-3.5" /></button>
@@ -246,11 +246,11 @@ export default function PartnerAgiDashboardPage() {
         </div>
         <div className="rounded-xl border border-[var(--line)] bg-[var(--bg)]/70 p-3.5">
           <div className="text-[11px] text-[var(--text-muted)]">Erişilebilir Partner Kaynağı</div>
-          <div className="text-lg font-bold text-[--brand] mt-1">{analytics.visiblePartnerResourceCount ?? 0}</div>
+          <div className="text-lg font-bold text-[var(--brand)] mt-1">{analytics.visiblePartnerResourceCount ?? 0}</div>
         </div>
         <div className="rounded-xl border border-[var(--line)] bg-[var(--bg)]/70 p-3.5">
           <div className="text-[11px] text-[var(--text-muted)]">Çapraz Rezervasyon</div>
-          <div className="text-lg font-bold text-sky-300 mt-1">
+          <div className="text-lg font-bold text-[var(--brand)] mt-1">
             {analytics.totalCrossReservationCount ?? 0}
             {analytics.pendingApprovalCount > 0 && (
               <span className="ml-1.5 text-xs font-normal text-[var(--warn)]">({analytics.pendingApprovalCount} onay bekliyor)</span>
@@ -260,7 +260,7 @@ export default function PartnerAgiDashboardPage() {
         <div className="rounded-xl border border-[var(--line)] bg-[var(--bg)]/70 p-3.5">
           <div className="text-[11px] text-[var(--text-muted)]">Açık Alacak / Borç</div>
           <div className="text-sm font-bold mt-1">
-            <span className="text-[--brand]">{formatTryB2b(analytics.openReceivableTry)}</span>
+            <span className="text-[var(--brand)]">{formatTryB2b(analytics.openReceivableTry)}</span>
             <span className="text-[var(--text-muted)] mx-1">/</span>
             <span className="text-[var(--bad)]">{formatTryB2b(analytics.openPayableTry)}</span>
           </div>
@@ -290,7 +290,7 @@ export default function PartnerAgiDashboardPage() {
             key={key}
             type="button"
             onClick={() => setActiveTab(key)}
-            className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-medium transition ${ activeTab === key ? "bg-[--brand] text-white" : "text-[var(--text-muted)] hover:bg-[var(--bg)] hover:text-[var(--text)]" }`}
+            className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-medium transition ${ activeTab === key ? "bg-[var(--brand)] text-white" : "text-[var(--text-muted)] hover:bg-[var(--bg)] hover:text-[var(--text)]" }`}
           >
             <Icon className="h-3.5 w-3.5" />
             {label}

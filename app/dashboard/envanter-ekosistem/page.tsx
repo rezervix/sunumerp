@@ -192,7 +192,7 @@ export default function EcosystemApiMigrationAndSaasPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2.5">
-            <h1 className="text-2xl font-semibold tracking-tight text-[--text]">
+            <h1 className="text-2xl font-semibold tracking-tight text-[var(--text)]">
               Envanter Ekosistemi & Entegrasyonlar
             </h1>
             <Button
@@ -200,13 +200,13 @@ export default function EcosystemApiMigrationAndSaasPage() {
               size="sm"
               onClick={fetchEcosystem}
               disabled={loading}
-              className="h-8 w-8 p-0 text-[--text-muted] hover:text-[--text] hover:bg-[--muted-bg] rounded-full cursor-pointer"
+              className="h-8 w-8 p-0 text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--muted-bg)] rounded-full cursor-pointer"
               title="Ekosistemi Yenile"
             >
-              <IconRefresh size={15} className={loading ? "animate-spin text-[--brand]" : ""} />
+              <IconRefresh size={15} className={loading ? "animate-spin text-[var(--brand)]" : ""} />
             </Button>
           </div>
-          <p className="text-xs sm:text-sm text-[--text-muted] mt-1">
+          <p className="text-xs sm:text-sm text-[var(--text-muted)] mt-1">
             Dış sistemler için REST API & Webhook uç noktaları, eklenti mağazası, ERP veri aktarım sihirbazı ve lisans kotaları
           </p>
         </div>
@@ -214,31 +214,31 @@ export default function EcosystemApiMigrationAndSaasPage() {
 
       {/* 2. ORTA BÖLGE: SEKMELER */}
       <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
-        <TabsList className="bg-[--muted-bg] border border-[--line] p-1 rounded-2xl h-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-1">
+        <TabsList className="bg-[var(--muted-bg)] border border-[var(--line)] p-1 rounded-2xl h-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-1">
           <TabsTrigger
             value="api-webhooks"
-            className="flex items-center gap-2 py-2 px-3.5 rounded-xl text-xs sm:text-sm font-medium transition data-[state=active]:bg-white data-[state=active]:text-[--brand] data-[state=active]:shadow-xs"
+            className="flex items-center gap-2 py-2 px-3.5 rounded-xl text-xs sm:text-sm font-medium transition data-[state=active]:bg-white data-[state=active]:text-[var(--brand)] data-[state=active]:shadow-xs"
           >
             <Webhook className="h-4 w-4" />
             1. Açık REST API & Webhook
           </TabsTrigger>
           <TabsTrigger
             value="plugin-marketplace"
-            className="flex items-center gap-2 py-2 px-3.5 rounded-xl text-xs sm:text-sm font-medium transition data-[state=active]:bg-white data-[state=active]:text-[--brand] data-[state=active]:shadow-xs"
+            className="flex items-center gap-2 py-2 px-3.5 rounded-xl text-xs sm:text-sm font-medium transition data-[state=active]:bg-white data-[state=active]:text-[var(--brand)] data-[state=active]:shadow-xs"
           >
             <Puzzle className="h-4 w-4" />
             2. Eklenti Mağazası
           </TabsTrigger>
           <TabsTrigger
             value="migration-training"
-            className="flex items-center gap-2 py-2 px-3.5 rounded-xl text-xs sm:text-sm font-medium transition data-[state=active]:bg-white data-[state=active]:text-[--brand] data-[state=active]:shadow-xs"
+            className="flex items-center gap-2 py-2 px-3.5 rounded-xl text-xs sm:text-sm font-medium transition data-[state=active]:bg-white data-[state=active]:text-[var(--brand)] data-[state=active]:shadow-xs"
           >
             <Database className="h-4 w-4" />
             3. ERP Veri Geçiş Sihirbazı
           </TabsTrigger>
           <TabsTrigger
             value="saas-licensing"
-            className="flex items-center gap-2 py-2 px-3.5 rounded-xl text-xs sm:text-sm font-medium transition data-[state=active]:bg-white data-[state=active]:text-[--brand] data-[state=active]:shadow-xs"
+            className="flex items-center gap-2 py-2 px-3.5 rounded-xl text-xs sm:text-sm font-medium transition data-[state=active]:bg-white data-[state=active]:text-[var(--brand)] data-[state=active]:shadow-xs"
           >
             <ShieldCheck className="h-4 w-4" />
             4. Kapasite & Kota Yönetimi
@@ -249,36 +249,36 @@ export default function EcosystemApiMigrationAndSaasPage() {
         <TabsContent value="api-webhooks" className="space-y-6 focus-visible:outline-none">
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
             {/* SOL KART: REST API ANAHTARLARI */}
-            <div className="bg-white/80 backdrop-blur-xl border border-[--line] rounded-[20px] p-6 lg:col-span-6 space-y-4 shadow-card">
+            <div className="bg-white/80 backdrop-blur-xl border border-[var(--line)] rounded-[20px] p-6 lg:col-span-6 space-y-4 shadow-card">
               <div>
-                <h3 className="text-sm font-semibold text-[--text] flex items-center gap-2">
-                  <KeyRound className="h-4 w-4 text-[--brand]" />
+                <h3 className="text-sm font-semibold text-[var(--text)] flex items-center gap-2">
+                  <KeyRound className="h-4 w-4 text-[var(--brand)]" />
                   Dış Sistemler & Barkod Terminalleri İçin REST API Anahtarları
                 </h3>
-                <p className="text-xs text-[--text-muted] mt-1">
+                <p className="text-xs text-[var(--text-muted)] mt-1">
                   B2B portal, 3PL kargo ve el terminalleri için yetkilendirme anahtarları.
                 </p>
               </div>
 
               <div className="space-y-3">
                 {(ecoData.apiKeys || []).map((ak: any) => (
-                  <div key={ak.id} className="rounded-xl border border-[--line] bg-[--page]/60 p-3.5 space-y-2">
+                  <div key={ak.id} className="rounded-xl border border-[var(--line)] bg-[var(--page)]/60 p-3.5 space-y-2">
                     <div className="flex items-center justify-between">
-                      <span className="font-medium text-xs sm:text-sm text-[--text]">{safeText(ak.name)}</span>
+                      <span className="font-medium text-xs sm:text-sm text-[var(--text)]">{safeText(ak.name)}</span>
                       <Badge variant="brand" size="sm">
                         {safeText(ak.iotOrSystemType)}
                       </Badge>
                     </div>
-                    <div className="font-mono text-xs bg-white px-2.5 py-1.5 rounded-lg text-[--text-2] border border-[--line]">
+                    <div className="font-mono text-xs bg-white px-2.5 py-1.5 rounded-lg text-[var(--text-2)] border border-[var(--line)]">
                       {safeText(ak.maskedKey)}
                     </div>
                   </div>
                 ))}
 
                 {/* Canlı /api/v1/inventory Test Konsolu */}
-                <div className="rounded-xl bg-[--muted-bg]/60 border border-[--line] p-4 space-y-3">
+                <div className="rounded-xl bg-[var(--muted-bg)]/60 border border-[var(--line)] p-4 space-y-3">
                   <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2 text-xs font-mono text-[--brand] font-semibold">
+                    <div className="flex items-center gap-2 text-xs font-mono text-[var(--brand)] font-semibold">
                       <Terminal className="h-4 w-4" />
                       GET /api/v1/inventory
                     </div>
@@ -294,7 +294,7 @@ export default function EcosystemApiMigrationAndSaasPage() {
                     </Button>
                   </div>
                   {apiTestResponse && (
-                    <pre className="text-[11px] font-mono text-[--text] overflow-x-auto max-h-48 bg-white p-3 rounded-lg border border-[--line]">
+                    <pre className="text-[11px] font-mono text-[var(--text)] overflow-x-auto max-h-48 bg-white p-3 rounded-lg border border-[var(--line)]">
                       {apiTestResponse}
                     </pre>
                   )}
@@ -303,27 +303,27 @@ export default function EcosystemApiMigrationAndSaasPage() {
             </div>
 
             {/* SAĞ KART: WEBHOOK ABONELİKLERİ */}
-            <div className="bg-white/80 backdrop-blur-xl border border-[--line] rounded-[20px] p-6 lg:col-span-6 space-y-4 shadow-card">
+            <div className="bg-white/80 backdrop-blur-xl border border-[var(--line)] rounded-[20px] p-6 lg:col-span-6 space-y-4 shadow-card">
               <div>
-                <h3 className="text-sm font-semibold text-[--text] flex items-center gap-2">
-                  <Webhook className="h-4 w-4 text-[--brand]" />
+                <h3 className="text-sm font-semibold text-[var(--text)] flex items-center gap-2">
+                  <Webhook className="h-4 w-4 text-[var(--brand)]" />
                   Gerçek Zamanlı Webhook Abonelikleri
                 </h3>
-                <p className="text-xs text-[--text-muted] mt-1">
+                <p className="text-xs text-[var(--text-muted)] mt-1">
                   Stok değişimi, düşük stok uyarısı ve sevkiyat olaylarını dış sistemlere anlık ileten uç noktalar.
                 </p>
               </div>
 
               <div className="space-y-3">
                 {(ecoData.webhooks || []).map((whk: any) => (
-                  <div key={whk.id} className="rounded-xl border border-[--line] bg-[--page]/60 p-3.5 space-y-2">
+                  <div key={whk.id} className="rounded-xl border border-[var(--line)] bg-[var(--page)]/60 p-3.5 space-y-2">
                     <div className="flex items-center justify-between">
-                      <span className="font-medium text-xs sm:text-sm text-[--text]">{safeText(whk.name)}</span>
+                      <span className="font-medium text-xs sm:text-sm text-[var(--text)]">{safeText(whk.name)}</span>
                       <Badge variant="ok" size="sm">
                         HTTP {whk.lastStatusCode} OK
                       </Badge>
                     </div>
-                    <div className="font-mono text-xs text-[--text-muted] break-all bg-white p-2 rounded-lg border border-[--line]">
+                    <div className="font-mono text-xs text-[var(--text-muted)] break-all bg-white p-2 rounded-lg border border-[var(--line)]">
                       {safeText(whk.targetUrl)}
                     </div>
                   </div>
@@ -339,24 +339,24 @@ export default function EcosystemApiMigrationAndSaasPage() {
             {(ecoData.plugins || []).map((plg: any) => (
               <div
                 key={plg.id}
-                className="bg-white/80 backdrop-blur-xl border border-[--line] rounded-[20px] p-6 flex flex-col justify-between space-y-4 shadow-card hover:border-[--brand-line] transition-colors"
+                className="bg-white/80 backdrop-blur-xl border border-[var(--line)] rounded-[20px] p-6 flex flex-col justify-between space-y-4 shadow-card hover:border-[var(--brand-line)] transition-colors"
               >
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
                     <Badge variant="neutral" size="sm" className="font-mono">
                       {safeText(plg.category)}
                     </Badge>
-                    <span className="text-xs font-medium text-[--warn]">★ {plg.rating}</span>
+                    <span className="text-xs font-medium text-[var(--warn)]">★ {plg.rating}</span>
                   </div>
-                  <h3 className="text-sm font-semibold text-[--text] mt-1.5">{safeText(plg.name)}</h3>
-                  <p className="text-xs text-[--text-muted]">
-                    Geliştirici: <strong className="text-[--text] font-medium">{safeText(plg.vendor)}</strong> • v{safeText(plg.version)}
+                  <h3 className="text-sm font-semibold text-[var(--text)] mt-1.5">{safeText(plg.name)}</h3>
+                  <p className="text-xs text-[var(--text-muted)]">
+                    Geliştirici: <strong className="text-[var(--text)] font-medium">{safeText(plg.vendor)}</strong> • v{safeText(plg.version)}
                   </p>
-                  <p className="text-xs text-[--text-muted] leading-relaxed pt-1">{safeText(plg.description)}</p>
+                  <p className="text-xs text-[var(--text-muted)] leading-relaxed pt-1">{safeText(plg.description)}</p>
                 </div>
 
-                <div className="pt-3 border-t border-[--line-soft] flex items-center justify-between">
-                  <span className="font-semibold text-[--text] text-xs">{safeText(plg.pricingTier)}</span>
+                <div className="pt-3 border-t border-[var(--line-soft)] flex items-center justify-between">
+                  <span className="font-semibold text-[var(--text)] text-xs">{safeText(plg.pricingTier)}</span>
                   <Button
                     size="sm"
                     variant={plg.isInstalled ? "secondary" : "primary"}
@@ -374,13 +374,13 @@ export default function EcosystemApiMigrationAndSaasPage() {
         {/* 3. SEKME: ERP VERİ GEÇİŞ SİHİRBAZI & EĞİTİM */}
         <TabsContent value="migration-training" className="space-y-6 focus-visible:outline-none">
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-            <div className="bg-white/80 backdrop-blur-xl border border-[--line] rounded-[20px] p-6 lg:col-span-7 space-y-4 shadow-card">
+            <div className="bg-white/80 backdrop-blur-xl border border-[var(--line)] rounded-[20px] p-6 lg:col-span-7 space-y-4 shadow-card">
               <div>
-                <h3 className="text-sm font-semibold text-[--text] flex items-center gap-2">
-                  <Database className="h-4 w-4 text-[--brand]" />
+                <h3 className="text-sm font-semibold text-[var(--text)] flex items-center gap-2">
+                  <Database className="h-4 w-4 text-[var(--brand)]" />
                   Otomatik ERP Veri Geçiş (Migration) Sihirbazı
                 </h3>
-                <p className="text-xs text-[--text-muted] mt-1">
+                <p className="text-xs text-[var(--text-muted)] mt-1">
                   Logo Tiger/Wings, Nebim V3, SAP Business One, Odoo ve Zoho Inventory tablolarını içe aktarın.
                 </p>
               </div>
@@ -392,10 +392,10 @@ export default function EcosystemApiMigrationAndSaasPage() {
                       value={selectedSourceErp}
                       onValueChange={v => setSelectedSourceErp(v as any)}
                     >
-                      <SelectTrigger className="bg-white border-[--line] rounded-xl text-[--text] focus:border-[--brand]">
+                      <SelectTrigger className="bg-white border-[var(--line)] rounded-xl text-[var(--text)] focus:border-[var(--brand)]">
                         <SelectValue />
                       </SelectTrigger>
-                      <SelectContent className="bg-white border border-[--line] text-[--text] shadow-lg">
+                      <SelectContent className="bg-white border border-[var(--line)] text-[var(--text)] shadow-lg">
                         {ERP_MIGRATION_PRESETS.map(p => (
                           <SelectItem key={p.sourceSystem} value={p.sourceSystem}>
                             {p.displayName}
@@ -418,28 +418,28 @@ export default function EcosystemApiMigrationAndSaasPage() {
                   {(ecoData.migrationJobs || []).map((job: any) => (
                     <div
                       key={job.id}
-                      className="rounded-xl border border-[--line] bg-[--page]/60 p-3 text-xs space-y-1"
+                      className="rounded-xl border border-[var(--line)] bg-[var(--page)]/60 p-3 text-xs space-y-1"
                     >
                       <div className="flex items-center justify-between">
-                        <strong className="text-[--text] font-medium">{safeText(job.jobName)}</strong>
+                        <strong className="text-[var(--text)] font-medium">{safeText(job.jobName)}</strong>
                         <Badge variant="ok" size="sm">
                           {job.migratedRecords} Kayıt Aktarıldı
                         </Badge>
                       </div>
-                      <div className="text-[--text-muted]">{safeText(job.validationNotes?.[0])}</div>
+                      <div className="text-[var(--text-muted)]">{safeText(job.validationNotes?.[0])}</div>
                     </div>
                   ))}
                 </div>
               </div>
             </div>
 
-            <div className="bg-white/80 backdrop-blur-xl border border-[--line] rounded-[20px] p-6 lg:col-span-5 space-y-4 shadow-card">
+            <div className="bg-white/80 backdrop-blur-xl border border-[var(--line)] rounded-[20px] p-6 lg:col-span-5 space-y-4 shadow-card">
               <div>
-                <h3 className="text-sm font-semibold text-[--text] flex items-center gap-2">
-                  <GraduationCap className="h-5 w-5 text-[--brand]" />
+                <h3 className="text-sm font-semibold text-[var(--text)] flex items-center gap-2">
+                  <GraduationCap className="h-5 w-5 text-[var(--brand)]" />
                   Operatör Eğitim Senaryoları
                 </h3>
-                <p className="text-xs text-[--text-muted] mt-1">
+                <p className="text-xs text-[var(--text-muted)] mt-1">
                   Envanter ve depo süreçlerini canlı adımlarla test edin.
                 </p>
               </div>
@@ -450,9 +450,9 @@ export default function EcosystemApiMigrationAndSaasPage() {
                     <div
                       key={sc.id}
                       onClick={() => setActiveSimId(sc.id)}
-                      className={`cursor-pointer rounded-xl border p-3.5 space-y-2.5 transition-all ${ activeSimId === sc.id ? "border-[--brand] ring-1 ring-[--brand]/20 bg-[--brand-soft]/30" : "border-[--line] bg-[--page]/40 hover:bg-white" }`}
+                      className={`cursor-pointer rounded-xl border p-3.5 space-y-2.5 transition-all ${ activeSimId === sc.id ? "border-[var(--brand)] ring-1 ring-[var(--brand)]/20 bg-[var(--brand-soft)]/30" : "border-[var(--line)] bg-[var(--page)]/40 hover:bg-white" }`}
                     >
-                      <div className="font-medium text-xs sm:text-sm text-[--text]">{sc.title}</div>
+                      <div className="font-medium text-xs sm:text-sm text-[var(--text)]">{sc.title}</div>
                       <Button
                         size="sm"
                         variant={isDone ? "secondary" : "primary"}
@@ -481,26 +481,26 @@ export default function EcosystemApiMigrationAndSaasPage() {
               return (
                 <div
                   key={tier.id}
-                  className={`bg-white/80 backdrop-blur-xl border rounded-[20px] p-6 space-y-4 transition-all shadow-card ${ isCurrent ? "border-[--brand] ring-2 ring-[--brand]/20 shadow-md" : "border-[--line]" }`}
+                  className={`bg-white/80 backdrop-blur-xl border rounded-[20px] p-6 space-y-4 transition-all shadow-card ${ isCurrent ? "border-[var(--brand)] ring-2 ring-[var(--brand)]/20 shadow-md" : "border-[var(--line)]" }`}
                 >
                   <div className="space-y-1">
                     <div className="flex items-center justify-between">
-                      <h3 className="text-base font-semibold text-[--text]">{tier.name}</h3>
+                      <h3 className="text-base font-semibold text-[var(--text)]">{tier.name}</h3>
                       {isCurrent && (
                         <Badge variant="brand" size="sm">
                           Aktif Lisans
                         </Badge>
                       )}
                     </div>
-                    <p className="text-xs text-[--text-muted]">
+                    <p className="text-xs text-[var(--text-muted)]">
                       ₺{tier.monthlyPriceTry.toLocaleString("tr-TR")} / Ay
                     </p>
                   </div>
                   <div className="space-y-3 text-xs">
                     <div className="space-y-1.5">
                       {tier.includedModules.map((m, i) => (
-                        <div key={i} className="flex items-center gap-1.5 text-[--text-2]">
-                          <IconCheck size={14} className="text-[--brand] shrink-0" />
+                        <div key={i} className="flex items-center gap-1.5 text-[var(--text-2)]">
+                          <IconCheck size={14} className="text-[var(--brand)] shrink-0" />
                           <span>{m}</span>
                         </div>
                       ))}

@@ -236,9 +236,9 @@ export default function OmnichannelLogisticsAndEDocumentPage() {
 
   if (loading) {
     return (
-      <div className="flex flex-col items-center justify-center min-h-[500px] space-y-4 bg-white/80 backdrop-blur-xl border border-[--line] rounded-[20px] m-6">
-        <RefreshCw className="w-8 h-8 text-[--brand] animate-spin" />
-        <p className="text-sm font-medium text-[--text-muted]">
+      <div className="flex flex-col items-center justify-center min-h-[500px] space-y-4 bg-white/80 backdrop-blur-xl border border-[var(--line)] rounded-[20px] m-6">
+        <RefreshCw className="w-8 h-8 text-[var(--brand)] animate-spin" />
+        <p className="text-sm font-medium text-[var(--text-muted)]">
           Omnichannel Satış ve Lojistik Motoru Yükleniyor...
         </p>
       </div>
@@ -259,12 +259,12 @@ export default function OmnichannelLogisticsAndEDocumentPage() {
       />
 
       {/* Durum & Araç Çubuğu */}
-      <div className="flex items-center justify-between text-xs text-[--text-muted] bg-white/80 backdrop-blur-xl border border-[--line] px-4 py-2.5 rounded-[20px] shadow-sm">
+      <div className="flex items-center justify-between text-xs text-[var(--text-muted)] bg-white/80 backdrop-blur-xl border border-[var(--line)] px-4 py-2.5 rounded-[20px] shadow-sm">
         <div className="flex items-center gap-2">
-          <span className="inline-block w-2 h-2 rounded-full bg-[--ok] animate-ping" />
-          <span className="text-[--text]">Prisma / PostgreSQL Bağlantısı Aktif</span>
+          <span className="inline-block w-2 h-2 rounded-full bg-[var(--ok)] animate-ping" />
+          <span className="text-[var(--text)]">Prisma / PostgreSQL Bağlantısı Aktif</span>
           {refreshing && (
-            <span className="text-[--brand] font-medium flex items-center gap-1">
+            <span className="text-[var(--brand)] font-medium flex items-center gap-1">
               <RefreshCw className="w-3 h-3 animate-spin" /> Güncelleniyor...
             </span>
           )}
@@ -273,15 +273,15 @@ export default function OmnichannelLogisticsAndEDocumentPage() {
         <div className="flex items-center gap-3">
           <button
             onClick={() => fetchOmnichannelData()}
-            className="flex items-center gap-1.5 text-[--text-muted] hover:text-[--text] transition cursor-pointer"
+            className="flex items-center gap-1.5 text-[var(--text-muted)] hover:text-[var(--text)] transition cursor-pointer"
           >
             <RefreshCw className="w-3.5 h-3.5" />
             Yenile
           </button>
-          <span className="text-[--line]">•</span>
+          <span className="text-[var(--line)]">•</span>
           <button
             onClick={handleResetSeed}
-            className="flex items-center gap-1.5 text-[--text-muted] hover:text-[--bad] transition cursor-pointer"
+            className="flex items-center gap-1.5 text-[var(--text-muted)] hover:text-[var(--bad)] transition cursor-pointer"
           >
             <ResetIcon className="w-3.5 h-3.5" />
             Örnek Verileri Sıfırla
@@ -291,44 +291,44 @@ export default function OmnichannelLogisticsAndEDocumentPage() {
 
       {/* 2. MODÜLER TAB YAPISI */}
       <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
-        <TabsList className="grid grid-cols-2 lg:grid-cols-4 bg-white/80 backdrop-blur-xl border border-[--line] p-1.5 rounded-[20px] h-auto shadow-sm">
+        <TabsList className="grid grid-cols-2 lg:grid-cols-4 bg-white/80 backdrop-blur-xl border border-[var(--line)] p-1.5 rounded-[20px] h-auto shadow-sm">
           <TabsTrigger
             value="orders"
-            className="flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-medium text-[--text-muted] hover:text-[--text] transition data-[state=active]:bg-[--brand-soft] data-[state=active]:text-[--brand] data-[state=active]:border data-[state=active]:border-[--brand-line] data-[state=active]:shadow-sm"
+            className="flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-medium text-[var(--text-muted)] hover:text-[var(--text)] transition data-[state=active]:bg-[var(--brand-soft)] data-[state=active]:text-[var(--brand)] data-[state=active]:border data-[state=active]:border-[var(--brand-line)] data-[state=active]:shadow-sm"
           >
-            <ShoppingBag className="w-4 h-4 text-[--brand]" />
+            <ShoppingBag className="w-4 h-4 text-[var(--brand)]" />
             Sipariş Karşılama ({orders.length})
           </TabsTrigger>
 
           <TabsTrigger
             value="rma"
-            className="flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-medium text-[--text-muted] hover:text-[--text] transition data-[state=active]:bg-[--brand-soft] data-[state=active]:text-[--brand] data-[state=active]:border data-[state=active]:border-[--brand-line] data-[state=active]:shadow-sm"
+            className="flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-medium text-[var(--text-muted)] hover:text-[var(--text)] transition data-[state=active]:bg-[var(--brand-soft)] data-[state=active]:text-[var(--brand)] data-[state=active]:border data-[state=active]:border-[var(--brand-line)] data-[state=active]:shadow-sm"
           >
-            <RotateCcw className="w-4 h-4 text-[--brand]" />
+            <RotateCcw className="w-4 h-4 text-[var(--brand)]" />
             İade & RMA Muayenesi ({rmaReturns.length})
           </TabsTrigger>
 
           <TabsTrigger
             value="channels"
-            className="flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-medium text-[--text-muted] hover:text-[--text] transition data-[state=active]:bg-[--brand-soft] data-[state=active]:text-[--brand] data-[state=active]:border data-[state=active]:border-[--brand-line] data-[state=active]:shadow-sm"
+            className="flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-medium text-[var(--text-muted)] hover:text-[var(--text)] transition data-[state=active]:bg-[var(--brand-soft)] data-[state=active]:text-[var(--brand)] data-[state=active]:border data-[state=active]:border-[var(--brand-line)] data-[state=active]:shadow-sm"
           >
-            <Globe className="w-4 h-4 text-[--brand]" />
+            <Globe className="w-4 h-4 text-[var(--brand)]" />
             Pazaryerleri & Webhook ({channels.length})
           </TabsTrigger>
 
           <TabsTrigger
             value="edoc"
-            className="flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-medium text-[--text-muted] hover:text-[--text] transition data-[state=active]:bg-[--brand-soft] data-[state=active]:text-[--brand] data-[state=active]:border data-[state=active]:border-[--brand-line] data-[state=active]:shadow-sm"
+            className="flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-medium text-[var(--text-muted)] hover:text-[var(--text)] transition data-[state=active]:bg-[var(--brand-soft)] data-[state=active]:text-[var(--brand)] data-[state=active]:border data-[state=active]:border-[var(--brand-line)] data-[state=active]:shadow-sm"
           >
-            <FileText className="w-4 h-4 text-[--brand]" />
+            <FileText className="w-4 h-4 text-[var(--brand)]" />
             GİB E-İrsaliye & Fatura ({eDocuments.length})
           </TabsTrigger>
 
           <TabsTrigger
             value="notes_tasks"
-            className="flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-medium text-[--text-muted] hover:text-[--text] transition data-[state=active]:bg-[--brand-soft] data-[state=active]:text-[--brand] data-[state=active]:border data-[state=active]:border-[--brand-line] data-[state=active]:shadow-sm"
+            className="flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-medium text-[var(--text-muted)] hover:text-[var(--text)] transition data-[state=active]:bg-[var(--brand-soft)] data-[state=active]:text-[var(--brand)] data-[state=active]:border data-[state=active]:border-[var(--brand-line)] data-[state=active]:shadow-sm"
           >
-            <FileText className="w-4 h-4 text-[--brand]" />
+            <FileText className="w-4 h-4 text-[var(--brand)]" />
             Notlar, Görevler & Etkinlik
           </TabsTrigger>
         </TabsList>

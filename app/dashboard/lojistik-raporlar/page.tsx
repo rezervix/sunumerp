@@ -131,13 +131,13 @@ function LojistikRaporlarContent() {
   return (
     <div className="p-4 sm:p-6 max-w-7xl mx-auto space-y-6">
       {/* Üst Başlık & Dışa Aktarma Aksiyonları */}
-      <div className="bg-[white] border border-[--line] rounded-[20px] p-6 flex flex-wrap items-start justify-between gap-4">
+      <div className="bg-white border border-[var(--line)] rounded-[20px] p-6 flex flex-wrap items-start justify-between gap-4">
         <div>
           <p className="text-[11px] uppercase tracking-[0.12em] text-[var(--text-muted)] font-medium">
             Lojistik &amp; Tedarik Zinciri Analitiği
           </p>
-          <h1 className="text-2xl font-light text-[--text] tracking-tight mt-1 flex items-center gap-2.5">
-            <BarChart3 className="w-6 h-6 text-[--brand]" />
+          <h1 className="text-2xl font-light text-[var(--text)] tracking-tight mt-1 flex items-center gap-2.5">
+            <BarChart3 className="w-6 h-6 text-[var(--brand)]" />
             Lojistik Raporları
           </h1>
           <p className="text-xs text-[var(--text-muted)] mt-1">
@@ -150,7 +150,7 @@ function LojistikRaporlarContent() {
             type="button"
             onClick={() => fetchReport()}
             disabled={loading}
-            className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full bg-white/[0.04] hover:bg-[--muted-bg] border border-[--line] text-xs text-[var(--text-2)] transition-colors cursor-pointer disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full bg-[var(--muted-bg)] hover:bg-[var(--muted-bg)] border border-[var(--line)] text-xs text-[var(--text-2)] transition-colors cursor-pointer disabled:opacity-50"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? "animate-spin" : ""}`} />
             Yenile
@@ -164,7 +164,7 @@ function LojistikRaporlarContent() {
               downloadLogisticsReportExcel(report)
               toast.success("Excel (.xlsx) raporu indirildi.")
             }}
-            className="inline-flex items-center gap-1.5 h-9 px-4 rounded-full bg-[--brand-soft] hover:bg-[--brand-soft] border border-[--brand-line] text-xs font-medium text-[--brand] transition-colors cursor-pointer disabled:opacity-40"
+            className="inline-flex items-center gap-1.5 h-9 px-4 rounded-full bg-[var(--brand-soft)] hover:bg-[var(--brand-soft)] border border-[var(--brand-line)] text-xs font-medium text-[var(--brand)] transition-colors cursor-pointer disabled:opacity-40"
           >
             <FileSpreadsheet className="w-3.5 h-3.5" />
             Excel (.xlsx)
@@ -178,7 +178,7 @@ function LojistikRaporlarContent() {
               downloadLogisticsReportPdf(report)
               toast.success("PDF raporu indirildi.")
             }}
-            className="inline-flex items-center gap-1.5 h-9 px-4 rounded-full bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/30 text-xs font-medium text-sky-300 transition-colors cursor-pointer disabled:opacity-40"
+            className="inline-flex items-center gap-1.5 h-9 px-4 rounded-full bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/30 text-xs font-medium text-[var(--brand)] transition-colors cursor-pointer disabled:opacity-40"
           >
             <Download className="w-3.5 h-3.5" />
             PDF İndir
@@ -202,7 +202,7 @@ function LojistikRaporlarContent() {
                 role="tab"
                 aria-selected={isSelected}
                 onClick={() => handleModuleSwitch(mod.key)}
-                className={`px-4 py-2 rounded-full text-xs font-medium border transition-colors cursor-pointer ${isSelected ? "bg-[--brand-soft] text-[--brand] border-[--brand-line]" : "bg-[white] text-[var(--text-muted)] hover:text-[--text] border-[--line]" }`}
+                className={`px-4 py-2 rounded-full text-xs font-medium border transition-colors cursor-pointer ${isSelected ? "bg-[var(--brand-soft)] text-[var(--brand)] border-[var(--brand-line)]" : "bg-white text-[var(--text-muted)] hover:text-[var(--text)] border-[var(--line)]" }`}
               >
                 {mod.shortTitle}
               </button>
@@ -212,7 +212,7 @@ function LojistikRaporlarContent() {
           {activeDef && (
             <Link
               href={activeDef.primaryHref}
-              className="ml-auto inline-flex items-center gap-1 text-xs text-[var(--text-muted)] hover:text-[--brand] transition-colors"
+              className="ml-auto inline-flex items-center gap-1 text-xs text-[var(--text-muted)] hover:text-[var(--brand)] transition-colors"
             >
               Modüle Git
               <ArrowRight className="w-3.5 h-3.5" />
@@ -223,9 +223,9 @@ function LojistikRaporlarContent() {
 
       {/* Erişim Yetkisi Bilgilendirmesi */}
       {errorMessage && (
-        <div className="bg-[white] border border-[var(--warn-line)] rounded-[20px] p-8 flex flex-col items-center text-center gap-3">
+        <div className="bg-white border border-[var(--warn-line)] rounded-[20px] p-8 flex flex-col items-center text-center gap-3">
           <ShieldAlert className="w-8 h-8 text-[var(--warn)]" />
-          <p className="text-sm font-medium text-[--text]">{errorMessage}</p>
+          <p className="text-sm font-medium text-[var(--text)]">{errorMessage}</p>
           <p className="text-xs text-[var(--text-muted)] max-w-md">
             Bu raporları görüntülemek için hesabınızda en az bir lojistik okuma yetkisi bulunduğundan emin olun.
           </p>
@@ -236,14 +236,14 @@ function LojistikRaporlarContent() {
       {report && (
         <div className="space-y-6">
           {/* Filtre Çubuğu */}
-          <div className="bg-[white] border border-[--line] rounded-[20px] p-4 flex flex-wrap items-end gap-3">
+          <div className="bg-white border border-[var(--line)] rounded-[20px] p-4 flex flex-wrap items-end gap-3">
             <div className="space-y-1">
               <label className="block text-[11px] text-[var(--text-muted)]">Başlangıç Tarihi</label>
               <input
                 type="date"
                 value={filters.dateFrom || ""}
                 onChange={(e) => handleFilterChange({ dateFrom: e.target.value || undefined })}
-                className="bg-[var(--bg)] border border-[var(--line)] rounded-xl px-3 py-1.5 text-xs text-[--text]"
+                className="bg-[var(--bg)] border border-[var(--line)] rounded-xl px-3 py-1.5 text-xs text-[var(--text)]"
               />
             </div>
 
@@ -253,7 +253,7 @@ function LojistikRaporlarContent() {
                 type="date"
                 value={filters.dateTo || ""}
                 onChange={(e) => handleFilterChange({ dateTo: e.target.value || undefined })}
-                className="bg-[var(--bg)] border border-[var(--line)] rounded-xl px-3 py-1.5 text-xs text-[--text]"
+                className="bg-[var(--bg)] border border-[var(--line)] rounded-xl px-3 py-1.5 text-xs text-[var(--text)]"
               />
             </div>
 
@@ -263,7 +263,7 @@ function LojistikRaporlarContent() {
                 <select
                   value={filters.warehouseId || ""}
                   onChange={(e) => handleFilterChange({ warehouseId: e.target.value || undefined })}
-                  className="bg-[var(--bg)] border border-[var(--line)] rounded-xl px-3 py-1.5 text-xs text-[--text] min-w-[180px]"
+                  className="bg-[var(--bg)] border border-[var(--line)] rounded-xl px-3 py-1.5 text-xs text-[var(--text)] min-w-[180px]"
                 >
                   <option value="">Tüm Depolar</option>
                   {report.filterOptions.warehouses.map((w) => (
@@ -281,7 +281,7 @@ function LojistikRaporlarContent() {
                 <select
                   value={filters.vehicleId || ""}
                   onChange={(e) => handleFilterChange({ vehicleId: e.target.value || undefined })}
-                  className="bg-[var(--bg)] border border-[var(--line)] rounded-xl px-3 py-1.5 text-xs text-[--text] min-w-[180px]"
+                  className="bg-[var(--bg)] border border-[var(--line)] rounded-xl px-3 py-1.5 text-xs text-[var(--text)] min-w-[180px]"
                 >
                   <option value="">Tüm Araçlar</option>
                   {report.filterOptions.vehicles.map((v) => (
@@ -299,7 +299,7 @@ function LojistikRaporlarContent() {
                 <select
                   value={filters.supplierId || ""}
                   onChange={(e) => handleFilterChange({ supplierId: e.target.value || undefined })}
-                  className="bg-[var(--bg)] border border-[var(--line)] rounded-xl px-3 py-1.5 text-xs text-[--text] min-w-[180px]"
+                  className="bg-[var(--bg)] border border-[var(--line)] rounded-xl px-3 py-1.5 text-xs text-[var(--text)] min-w-[180px]"
                 >
                   <option value="">Tüm Tedarikçiler</option>
                   {report.filterOptions.suppliers.map((s) => (
@@ -317,7 +317,7 @@ function LojistikRaporlarContent() {
                 <select
                   value={filters.channelCode || ""}
                   onChange={(e) => handleFilterChange({ channelCode: e.target.value || undefined })}
-                  className="bg-[var(--bg)] border border-[var(--line)] rounded-xl px-3 py-1.5 text-xs text-[--text] min-w-[160px]"
+                  className="bg-[var(--bg)] border border-[var(--line)] rounded-xl px-3 py-1.5 text-xs text-[var(--text)] min-w-[160px]"
                 >
                   <option value="">Tüm Kanallar</option>
                   {report.filterOptions.channels.map((ch) => (
@@ -332,7 +332,7 @@ function LojistikRaporlarContent() {
             <button
               type="button"
               onClick={handleResetFilters}
-              className="ml-auto h-8 px-3 rounded-xl bg-white/[0.04] hover:bg-[--muted-bg] border border-[--line] text-xs text-[var(--text-2)] cursor-pointer"
+              className="ml-auto h-8 px-3 rounded-xl bg-[var(--muted-bg)] hover:bg-[var(--muted-bg)] border border-[var(--line)] text-xs text-[var(--text-2)] cursor-pointer"
             >
               Filtreleri Sıfırla
             </button>
@@ -343,10 +343,10 @@ function LojistikRaporlarContent() {
             {report.summaryCards.map((card, i) => (
               <div
                 key={i}
-                className="bg-[white] border border-[--line] rounded-[20px] p-4 space-y-1"
+                className="bg-white border border-[var(--line)] rounded-[20px] p-4 space-y-1"
               >
                 <p className="text-[11px] text-[var(--text-muted)]">{card.label}</p>
-                <p className="text-xl font-light text-[--text] tabular-nums">{card.value}</p>
+                <p className="text-xl font-light text-[var(--text)] tabular-nums">{card.value}</p>
                 {card.hint && <p className="text-[11px] text-[var(--text-muted)]">{card.hint}</p>}
               </div>
             ))}
@@ -354,9 +354,9 @@ function LojistikRaporlarContent() {
 
           {/* Grafik Önizlemesi (Recharts) */}
           {report.chartData.length > 0 && (
-            <div className="bg-[white] border border-[--line] rounded-[20px] p-5 space-y-3">
+            <div className="bg-white border border-[var(--line)] rounded-[20px] p-5 space-y-3">
               <div className="flex items-center justify-between gap-2">
-                <h2 className="text-sm font-medium text-[--text]">{report.chartTitle}</h2>
+                <h2 className="text-sm font-medium text-[var(--text)]">{report.chartTitle}</h2>
                 <span className="text-[11px] text-[var(--text-muted)]">
                   Oluşturulma: {formatReportDateTr(report.generatedAt)}
                 </span>
@@ -367,24 +367,27 @@ function LojistikRaporlarContent() {
                     data={report.chartData}
                     margin={{ top: 10, right: 16, left: 0, bottom: 8 }}
                   >
-                    <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#E3E8F0" vertical={false} />
                     <XAxis
                       dataKey="name"
-                      tick={{ fill: "#a1a1aa", fontSize: 11 }}
-                      axisLine={{ stroke: "rgba(255,255,255,0.1)" }}
+                      tick={{ fill: "#5B6B82", fontSize: 11 }}
+                      axisLine={{ stroke: "#E3E8F0" }}
                     />
                     <YAxis
-                      tick={{ fill: "#a1a1aa", fontSize: 11 }}
-                      axisLine={{ stroke: "rgba(255,255,255,0.1)" }}
+                      tick={{ fill: "#5B6B82", fontSize: 11 }}
+                      axisLine={{ stroke: "#E3E8F0" }}
                     />
                     <Tooltip
                       contentStyle={{
-                        backgroundColor: "white",
-                        borderColor: "rgba(255,255,255,0.12)",
+                        backgroundColor: "#FFFFFF",
+                        borderColor: "#E3E8F0",
                         borderRadius: "12px",
-                        color: "#fff",
+                        color: "#0B1B33",
                         fontSize: "12px",
+                        boxShadow: "0 8px 24px -12px rgba(11, 27, 51, 0.14)",
                       }}
+                      itemStyle={{ color: "#0B1B33" }}
+                      labelStyle={{ color: "#5B6B82", fontWeight: 600 }}
                     />
                     <Legend wrapperStyle={{ fontSize: "12px" }} />
                     <Bar
@@ -408,10 +411,10 @@ function LojistikRaporlarContent() {
           )}
 
           {/* Veri Önizleme Tablosu */}
-          <div className="bg-[white] border border-[--line] rounded-[20px] overflow-hidden">
-            <div className="px-5 py-3.5 border-b border-[--line] flex items-center justify-between">
-              <div className="flex items-center gap-2 text-xs font-medium text-[--text]">
-                <FileText className="w-4 h-4 text-[--brand]" />
+          <div className="bg-white border border-[var(--line)] rounded-[20px] overflow-hidden">
+            <div className="px-5 py-3.5 border-b border-[var(--line)] flex items-center justify-between">
+              <div className="flex items-center gap-2 text-xs font-medium text-[var(--text)]">
+                <FileText className="w-4 h-4 text-[var(--brand)]" />
                 <span>
                   {report.title} ({report.rows.length} kayıt)
                 </span>
@@ -427,7 +430,7 @@ function LojistikRaporlarContent() {
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse text-xs">
                   <thead>
-                    <tr className="bg-white/[0.02] border-b border-[--line] text-[11px] text-[var(--text-muted)]">
+                    <tr className="bg-[var(--muted-bg)] border-b border-[var(--line)] text-[11px] text-[var(--text-muted)]">
                       {report.columns.map((col) => (
                         <th key={col.key} className="py-3 px-4 font-medium whitespace-nowrap">
                           {col.label}
@@ -435,9 +438,9 @@ function LojistikRaporlarContent() {
                       ))}
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-white/[0.05]">
+                  <tbody className="divide-y divide-[var(--line-soft)]">
                     {report.rows.map((row, idx) => (
-                      <tr key={idx} className="hover:bg-white/[0.02] transition-colors">
+                      <tr key={idx} className="hover:bg-[var(--muted-bg)] transition-colors">
                         {report.columns.map((col) => (
                           <td
                             key={col.key}

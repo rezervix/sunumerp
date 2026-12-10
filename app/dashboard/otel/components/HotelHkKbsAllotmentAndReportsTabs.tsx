@@ -91,7 +91,7 @@ export function HotelHousekeepingSupervisionTab({
         </div>
         <Link
           href="/dashboard/otel/housekeeping"
-          className="flex items-center gap-1.5 rounded-lg bg-[var(--brand)] px-3 py-2 text-xs font-semibold text-[var(--text)] hover:bg-[--brand-hover]"
+          className="flex items-center gap-1.5 rounded-lg bg-[var(--brand)] px-3 py-2 text-xs font-semibold text-white hover:bg-[var(--brand-hover)]"
         >
           <Smartphone className="h-3.5 w-3.5" /> Mobil Housekeeping Ekranını Aç
         </Link>
@@ -150,7 +150,7 @@ export function HotelHousekeepingSupervisionTab({
                 'Temizlik görevi oluşturuldu ve atandı.'
               )
             }
-            className="flex items-center gap-1.5 rounded-lg bg-[--brand]/20 px-3 py-1.5 text-xs font-medium text-[var(--brand)] hover:bg-[--brand]/30"
+            className="flex items-center gap-1.5 rounded-lg bg-[var(--brand)]/20 px-3 py-1.5 text-xs font-medium text-[var(--brand)] hover:bg-[var(--brand)]/30"
           >
             <Plus className="h-3.5 w-3.5" /> Görevi Oluştur
           </button>
@@ -225,7 +225,7 @@ export function HotelHousekeepingSupervisionTab({
       {/* Görev Listesi */}
       <div className="overflow-x-auto rounded-xl border border-[var(--line)] bg-[var(--bg)] shadow-sm">
         <table className="w-full min-w-[840px] text-left text-xs">
-          <thead className="border-b border-[--line] bg-[var(--muted-bg)] text-[var(--text-muted)]">
+          <thead className="border-b border-[var(--line)] bg-[var(--muted-bg)] text-[var(--text-muted)]">
             <tr>
               <th className="px-3 py-2.5">Görev No / Oda</th>
               <th className="px-3 py-2.5">Tür / Öncelik</th>
@@ -235,9 +235,9 @@ export function HotelHousekeepingSupervisionTab({
               <th className="px-3 py-2.5 text-right">Aşamalar</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-white/[0.05]">
+          <tbody className="divide-y divide-[var(--line-soft)]">
             {tasks.map((t) => (
-              <tr key={t.id} className="hover:bg-[--page]">
+              <tr key={t.id} className="hover:bg-[var(--page)]">
                 <td className="px-3 py-2.5">
                   <div className="font-mono font-semibold text-[var(--text)]">
                     Oda {t.roomNumber} · {t.taskNo}
@@ -253,7 +253,7 @@ export function HotelHousekeepingSupervisionTab({
                 <td className="px-3 py-2.5 text-[var(--text-2)]">{t.assignedToName || 'Atanmadı'}</td>
                 <td className="px-3 py-2.5">
                   <span
-                    className={`inline-flex rounded-full border px-2 py-0.5 text-[10px] font-medium ${HOTEL_HK_STATUS_BADGES[t.status] || 'border-[--line] text-[var(--text-2)]' }`}
+                    className={`inline-flex rounded-full border px-2 py-0.5 text-[10px] font-medium ${HOTEL_HK_STATUS_BADGES[t.status] || 'border-[var(--line)] text-[var(--text-2)]' }`}
                   >
                     {HOTEL_HK_STATUS_LABELS[t.status] || t.status}
                   </span>
@@ -273,7 +273,7 @@ export function HotelHousekeepingSupervisionTab({
                             `Oda ${t.roomNumber} temizlik başlatıldı.`
                           )
                         }
-                        className="rounded bg-sky-500/20 px-2 py-1 text-[10px] text-sky-300 hover:bg-sky-500/35"
+                        className="rounded bg-sky-500/20 px-2 py-1 text-[10px] text-[var(--brand)] hover:bg-sky-500/35"
                       >
                         Başlat
                       </button>
@@ -303,7 +303,7 @@ export function HotelHousekeepingSupervisionTab({
                             `Oda ${t.roomNumber} denetlendi ve Satışa Hazır oldu.`
                           )
                         }
-                        className="rounded bg-[--brand]/25 px-2 py-1 text-[10px] font-semibold text-[var(--brand)] hover:bg-[--brand]/40"
+                        className="rounded bg-[var(--brand)]/25 px-2 py-1 text-[10px] font-semibold text-[var(--brand)] hover:bg-[var(--brand)]/40"
                       >
                         Denetim Onayla
                       </button>
@@ -431,7 +431,7 @@ export function HotelAllotmentsTab({
           <button
             type="submit"
             disabled={busy}
-            className="w-full rounded-lg bg-[var(--brand)] px-3 py-2 text-xs font-semibold text-[var(--text)] hover:bg-[--brand-hover]"
+            className="w-full rounded-lg bg-[var(--brand)] px-3 py-2 text-xs font-semibold text-white hover:bg-[var(--brand-hover)]"
           >
             Kontenjan Ekle
           </button>
@@ -442,7 +442,7 @@ export function HotelAllotmentsTab({
         {allotments.map((al) => (
           <div
             key={al.id}
-            className={`rounded-xl border p-4 ${al.status === 'EXHAUSTED' ? 'border-[var(--bad-line)] bg-rose-500/5' : al.isNearLimit || al.status === 'NEAR_LIMIT' ? 'border-[var(--warn-line)] bg-amber-500/5' : 'border-[--line] bg-[var(--bg)] shadow-sm' }`}
+            className={`rounded-xl border p-4 ${al.status === 'EXHAUSTED' ? 'border-[var(--bad-line)] bg-rose-500/5' : al.isNearLimit || al.status === 'NEAR_LIMIT' ? 'border-[var(--warn-line)] bg-amber-500/5' : 'border-[var(--line)] bg-[var(--bg)] shadow-sm' }`}
           >
             <div className="flex items-start justify-between gap-2">
               <div>
@@ -454,7 +454,7 @@ export function HotelAllotmentsTab({
                 </p>
               </div>
               <span
-                className={`rounded-full px-2.5 py-0.5 text-[10px] font-semibold ${al.status === 'EXHAUSTED' ? 'bg-[var(--bad-soft)] text-[var(--bad)]' : al.isNearLimit || al.status === 'NEAR_LIMIT' ? 'bg-[var(--warn-soft)] text-[var(--warn)]' : 'bg-[--brand]/15 text-[var(--brand)]' }`}
+                className={`rounded-full px-2.5 py-0.5 text-[10px] font-semibold ${al.status === 'EXHAUSTED' ? 'bg-[var(--bad-soft)] text-[var(--bad)]' : al.isNearLimit || al.status === 'NEAR_LIMIT' ? 'bg-[var(--warn-soft)] text-[var(--warn)]' : 'bg-[var(--brand)]/15 text-[var(--brand)]' }`}
               >
                 {al.status} (%{al.usagePct})
               </span>
@@ -467,7 +467,7 @@ export function HotelAllotmentsTab({
                 </span>
                 <span>Kalan: {al.remainingRoomNights} oda-gece</span>
               </div>
-              <div className="h-2 w-full overflow-hidden rounded-full bg-white/[0.08]">
+              <div className="h-2 w-full overflow-hidden rounded-full bg-[var(--muted-bg)]">
                 <div
                   className={`h-full rounded-full ${al.usagePct >= 95 ? 'bg-rose-500' : al.usagePct >= 80 ? 'bg-amber-400' : 'bg-[var(--brand)]' }`}
                   style={{ width: `${Math.min(100, al.usagePct)}%` }}
@@ -475,7 +475,7 @@ export function HotelAllotmentsTab({
               </div>
             </div>
 
-            <div className="mt-3 flex flex-wrap justify-between gap-2 border-t border-[--line] pt-2 text-[11px] text-[var(--text-muted)]">
+            <div className="mt-3 flex flex-wrap justify-between gap-2 border-t border-[var(--line)] pt-2 text-[11px] text-[var(--text-muted)]">
               <span>
                 Dönem: {String(al.validFrom).slice(0, 10)} → {String(al.validTo).slice(0, 10)}
               </span>
@@ -576,9 +576,9 @@ export function HotelKbsPreparationTab({
     <div className="space-y-4">
       <div className="rounded-xl border border-sky-500/30 bg-sky-500/5 p-4 text-xs text-[var(--text-2)]">
         <div className="flex items-start gap-2.5">
-          <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-sky-400" />
+          <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[var(--brand)]" />
           <div className="space-y-1">
-            <strong className="text-sky-300">
+            <strong className="text-[var(--brand)]">
               KBS Kimlik Bildirimi Hazırlık ve Kurum Dışa Aktarma Altyapısı (Canlı Bağlantı Kurulmaz)
             </strong>
             <p className="text-[var(--text-muted)]">
@@ -605,7 +605,7 @@ export function HotelKbsPreparationTab({
             type="button"
             disabled={busy}
             onClick={() => handleExport('XML_SABLON')}
-            className="flex items-center gap-1.5 rounded-lg bg-[var(--brand)] px-3 py-1.5 text-xs font-semibold text-[var(--text)] hover:bg-[--brand-hover]"
+            className="flex items-center gap-1.5 rounded-lg bg-[var(--brand)] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[var(--brand-hover)]"
           >
             <Download className="h-3.5 w-3.5" /> XML Şablon İndir
           </button>
@@ -613,7 +613,7 @@ export function HotelKbsPreparationTab({
             type="button"
             disabled={busy}
             onClick={() => handleExport('CSV')}
-            className="flex items-center gap-1.5 rounded-lg border border-[var(--line)] bg-[var(--muted-bg)] px-3 py-1.5 text-xs text-[var(--text)] hover:bg-white/[0.08]"
+            className="flex items-center gap-1.5 rounded-lg border border-[var(--line)] bg-[var(--muted-bg)] px-3 py-1.5 text-xs text-[var(--text)] hover:bg-[var(--muted-bg)]"
           >
             <FileSpreadsheet className="h-3.5 w-3.5" /> CSV İndir
           </button>
@@ -621,7 +621,7 @@ export function HotelKbsPreparationTab({
             type="button"
             disabled={busy}
             onClick={() => handleExport('JSON_PAKET')}
-            className="flex items-center gap-1.5 rounded-lg border border-[var(--line)] bg-[var(--muted-bg)] px-3 py-1.5 text-xs text-[var(--text)] hover:bg-white/[0.08]"
+            className="flex items-center gap-1.5 rounded-lg border border-[var(--line)] bg-[var(--muted-bg)] px-3 py-1.5 text-xs text-[var(--text)] hover:bg-[var(--muted-bg)]"
           >
             <FileText className="h-3.5 w-3.5" /> JSON Paket
           </button>
@@ -630,7 +630,7 @@ export function HotelKbsPreparationTab({
 
       <div className="overflow-x-auto rounded-xl border border-[var(--line)] bg-[var(--bg)] shadow-sm">
         <table className="w-full min-w-[840px] text-left text-xs">
-          <thead className="border-b border-[--line] bg-[var(--muted-bg)] text-[var(--text-muted)]">
+          <thead className="border-b border-[var(--line)] bg-[var(--muted-bg)] text-[var(--text-muted)]">
             <tr>
               <th className="px-3 py-2.5">KBS Ref / Oda</th>
               <th className="px-3 py-2.5">Bildirim Tipi</th>
@@ -639,9 +639,9 @@ export function HotelKbsPreparationTab({
               <th className="px-3 py-2.5">Doğrulama / Hata Notu</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-white/[0.05]">
+          <tbody className="divide-y divide-[var(--line-soft)]">
             {kbsRecords.map((k) => (
-              <tr key={k.id} className="hover:bg-[--page]">
+              <tr key={k.id} className="hover:bg-[var(--page)]">
                 <td className="px-3 py-2.5 font-mono text-[11px]">
                   <div className="font-semibold text-[var(--text)]">{k.kbsRefNo}</div>
                   <div className="text-[var(--text-muted)]">Oda {k.roomNumber}</div>
@@ -658,7 +658,7 @@ export function HotelKbsPreparationTab({
                 </td>
                 <td className="px-3 py-2.5">
                   <span
-                    className={`inline-flex rounded-full border px-2 py-0.5 text-[10px] font-medium ${HOTEL_KBS_STATUS_BADGES[k.preparationStatus] || 'border-[--line] text-[var(--text-2)]' }`}
+                    className={`inline-flex rounded-full border px-2 py-0.5 text-[10px] font-medium ${HOTEL_KBS_STATUS_BADGES[k.preparationStatus] || 'border-[var(--line)] text-[var(--text-2)]' }`}
                   >
                     {HOTEL_KBS_STATUS_LABELS[k.preparationStatus] || k.preparationStatus}
                   </span>
@@ -761,7 +761,7 @@ export function HotelRoomTypesTariffsPolicyTab({
           Sezon × Oda Tipi × Pansiyon Fiyat Tarifeleri ({tariffs.length})
         </h3>
         <table className="w-full min-w-[740px] text-left text-xs">
-          <thead className="border-b border-[--line] text-[var(--text-muted)]">
+          <thead className="border-b border-[var(--line)] text-[var(--text-muted)]">
             <tr>
               <th className="py-2">Tarife Kodu / Adı</th>
               <th className="py-2">Sezon</th>
@@ -770,7 +770,7 @@ export function HotelRoomTypesTariffsPolicyTab({
               <th className="py-2 text-right">Ek Yetişkin / Çocuk</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-white/[0.05]">
+          <tbody className="divide-y divide-[var(--line-soft)]">
             {tariffs.map((trf) => (
               <tr key={trf.id}>
                 <td className="py-2">
@@ -856,7 +856,7 @@ export function HotelRoomTypesTariffsPolicyTab({
           <button
             type="submit"
             disabled={busy}
-            className="rounded-lg bg-[var(--brand)] px-4 py-2 text-xs font-semibold text-[var(--text)] hover:bg-[--brand-hover]"
+            className="rounded-lg bg-[var(--brand)] px-4 py-2 text-xs font-semibold text-white hover:bg-[var(--brand-hover)]"
           >
             Politika Ayarlarını Kaydet
           </button>
@@ -903,13 +903,13 @@ export function HotelAnalyticsAndReportsTab({
         <div className="flex gap-2">
           <a
             href={exportUrl('xlsx')}
-            className="flex items-center gap-1.5 rounded-lg bg-[var(--brand)] px-3 py-2 text-xs font-semibold text-[var(--text)] hover:bg-[--brand-hover]"
+            className="flex items-center gap-1.5 rounded-lg bg-[var(--brand)] px-3 py-2 text-xs font-semibold text-white hover:bg-[var(--brand-hover)]"
           >
             <FileSpreadsheet className="h-3.5 w-3.5" /> Excel (.xlsx) İndir
           </a>
           <a
             href={exportUrl('pdf')}
-            className="flex items-center gap-1.5 rounded-lg border border-[var(--line)] bg-[var(--muted-bg)] px-3 py-2 text-xs font-medium text-[var(--text)] hover:bg-white/[0.08]"
+            className="flex items-center gap-1.5 rounded-lg border border-[var(--line)] bg-[var(--muted-bg)] px-3 py-2 text-xs font-medium text-[var(--text)] hover:bg-[var(--muted-bg)]"
           >
             <FileText className="h-3.5 w-3.5" /> PDF (.pdf) İndir
           </a>
@@ -930,7 +930,7 @@ export function HotelAnalyticsAndReportsTab({
         </div>
         <div className="rounded-xl border border-[var(--line)] bg-[var(--bg)] shadow-sm p-4">
           <div className="text-xs text-[var(--text-muted)]">ADR (Ortalama Günlük Oda Fiyatı)</div>
-          <div className="mt-1 text-2xl font-bold text-sky-300">
+          <div className="mt-1 text-2xl font-bold text-[var(--brand)]">
             {Number(kpis.adrTry || 0).toLocaleString('tr-TR')} ₺
           </div>
           <div className="mt-1 text-[11px] text-[var(--text-muted)]">
@@ -969,7 +969,7 @@ export function HotelAnalyticsAndReportsTab({
                     {Number(ch.revenueTry).toLocaleString('tr-TR')} ₺ ({ch.roomNights} gece)
                   </span>
                 </div>
-                <div className="h-1.5 w-full rounded-full bg-white/[0.08]">
+                <div className="h-1.5 w-full rounded-full bg-[var(--muted-bg)]">
                   <div
                     className="h-full rounded-full bg-[var(--brand)]"
                     style={{
@@ -990,7 +990,7 @@ export function HotelAnalyticsAndReportsTab({
             <h4 className="text-sm font-semibold text-[var(--text)]">
               Anonimleştirilmiş Misafir Uyruk İstatistikleri
             </h4>
-            <span className="rounded bg-[--brand]/15 px-2 py-0.5 text-[10px] text-[var(--brand)]">
+            <span className="rounded bg-[var(--brand)]/15 px-2 py-0.5 text-[10px] text-[var(--brand)]">
               KVKK · Kişisel Veri İçermez
             </span>
           </div>
@@ -1011,7 +1011,7 @@ export function HotelAnalyticsAndReportsTab({
           <div className="mt-3 rounded-lg bg-[var(--bg)] p-2.5 text-[11px] text-[var(--text-muted)]">
             Günlük Özet ({daily.reportDate}):{' '}
             <strong className="text-[var(--text)]">{daily.inHouseCount}</strong> konaklayan ·{' '}
-            <strong className="text-sky-300">{daily.arrivalsToday}</strong> bugün giriş ·{' '}
+            <strong className="text-[var(--brand)]">{daily.arrivalsToday}</strong> bugün giriş ·{' '}
             <strong className="text-[var(--warn)]">{daily.departuresToday}</strong> bugün çıkış ·{' '}
             <strong className="text-[var(--brand)]">{daily.cleanVacantCount}</strong> temiz boş
           </div>
@@ -1024,7 +1024,7 @@ export function HotelAnalyticsAndReportsTab({
           Oda Tipi Bazlı Doluluk, ADR ve RevPAR Tablosu
         </h4>
         <table className="w-full min-w-[700px] text-left text-xs">
-          <thead className="border-b border-[--line] text-[var(--text-muted)]">
+          <thead className="border-b border-[var(--line)] text-[var(--text-muted)]">
             <tr>
               <th className="py-2">Oda Tipi</th>
               <th className="py-2 text-right">Oda Adedi</th>
@@ -1035,7 +1035,7 @@ export function HotelAnalyticsAndReportsTab({
               <th className="py-2 text-right">Oda Geliri (₺)</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-white/[0.05]">
+          <tbody className="divide-y divide-[var(--line-soft)]">
             {roomTypes.map((rt: any) => (
               <tr key={rt.roomTypeId}>
                 <td className="py-2 font-medium text-[var(--text)]">

@@ -240,7 +240,7 @@ export function DetailPanel({
         <h3 className="font-bold text-[var(--text)]">Detaylar</h3>
         <button
           onClick={onClose}
-          className="w-8 h-8 rounded-full flex items-center justify-center hover:bg-gray-50 :bg-[var(--muted-bg)] text-[var(--text-muted)]"
+          className="w-8 h-8 rounded-full flex items-center justify-center hover:bg-gray-50 text-[var(--text-muted)]"
         >
           <span className="material-symbols-outlined text-[20px]">close</span>
         </button>
@@ -274,7 +274,7 @@ export function DetailPanel({
             <span className="text-[10px] font-bold text-[var(--text-muted)] select-none uppercase tracking-wide">
               Grup Açıklaması
             </span>
-            <p className="text-xs leading-relaxed text-gray-600 (--text-2)]">
+            <p className="text-xs leading-relaxed text-gray-600">
               {conversation.description}
             </p>
           </div>
@@ -288,19 +288,19 @@ export function DetailPanel({
           <div className="flex flex-wrap gap-2">
             <button
               onClick={() => handleMuteToggle("8h")}
-              className="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-white (--muted-bg)] border border-[var(--line)] hover:bg-gray-100"
+              className="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-white border border-[var(--line)] hover:bg-gray-100"
             >
               8 Saat
             </button>
             <button
               onClick={() => handleMuteToggle("1w")}
-              className="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-white (--muted-bg)] border border-[var(--line)] hover:bg-gray-100"
+              className="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-white border border-[var(--line)] hover:bg-gray-100"
             >
               1 Hafta
             </button>
             <button
               onClick={() => handleMuteToggle("forever")}
-              className="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-white (--muted-bg)] border border-[var(--line)] hover:bg-gray-100"
+              className="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-white border border-[var(--line)] hover:bg-gray-100"
             >
               Kalıcı
             </button>
@@ -352,7 +352,7 @@ export function DetailPanel({
           <div className="space-y-3">
             <button
               onClick={handleBlockToggle}
-              className={`w-full py-2.5 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 border ${ isBlocked ? "bg-red-50 border-red-200 text-red-500 hover:bg-red-100" : "bg-white (--muted-bg)] border-gray-250 text-red-500 hover:bg-red-50 :bg-red-500/5" }`}
+              className={`w-full py-2.5 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 border ${ isBlocked ? "bg-red-50 border-red-200 text-red-500 hover:bg-red-100" : "bg-white border-gray-250 text-red-500 hover:bg-red-50" }`}
             >
               <span className="material-symbols-outlined text-[18px]">block</span>
               {isBlocked ? "Engeli Kaldır" : "Kullanıcıyı Engelle"}
@@ -385,7 +385,7 @@ export function DetailPanel({
                 return (
                   <div
                     key={p.id}
-                    className="flex items-center justify-between p-2 rounded-xl hover:bg-gray-50 :bg-[var(--muted-bg)] transition"
+                    className="flex items-center justify-between p-2 rounded-xl hover:bg-gray-50 transition"
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
                       <Avatar className="w-8 h-8">
@@ -478,7 +478,7 @@ export function DetailPanel({
                   <button
                     key={u.id}
                     onClick={() => handleToggleAddSelect(u.id)}
-                    className={`w-full flex items-center gap-3 p-2.5 rounded-2xl transition-all text-left ${ isSelected ? "bg-primary/5 border border-primary/20" : "hover:bg-gray-50 :bg-[var(--muted-bg)] border border-transparent" }`}
+                    className={`w-full flex items-center gap-3 p-2.5 rounded-2xl transition-all text-left ${ isSelected ? "bg-primary/5 border border-primary/20" : "hover:bg-gray-50 border border-transparent" }`}
                   >
                     <Avatar className="w-8.5 h-8.5">
                       <AvatarImage src={u.avatarUrl} />
@@ -506,7 +506,7 @@ export function DetailPanel({
           <div className="mt-4 flex justify-end gap-3 border-t border-[var(--line-soft)] pt-3">
             <button
               onClick={() => setIsAddMemberOpen(false)}
-              className="px-4 py-2 rounded-xl text-sm font-semibold bg-[var(--muted-bg)] text-gray-600 (--text-2)] hover:bg-gray-100 :bg-[var(--muted-bg)]"
+              className="px-4 py-2 rounded-xl text-sm font-semibold bg-[var(--muted-bg)] text-gray-600 hover:bg-gray-100"
             >
               İptal
             </button>

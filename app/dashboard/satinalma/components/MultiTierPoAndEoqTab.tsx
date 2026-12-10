@@ -133,16 +133,16 @@ export function MultiTierPoTab({
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[--line] bg-white/80 backdrop-blur-xl p-3.5 shadow-sm">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--line)] bg-white/80 backdrop-blur-xl p-3.5 shadow-sm">
         <div className="flex flex-wrap items-center gap-2">
-          <ClipboardCheck className="size-4 text-[--brand]" />
-          <span className="text-sm font-semibold text-[--text]">
+          <ClipboardCheck className="size-4 text-[var(--brand)]" />
+          <span className="text-sm font-semibold text-[var(--text)]">
             Çok Kademeli Satın Alma Emirleri (PO) & Tedarikçi Yanıtları
           </span>
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="h-8 rounded-xl border border-[--line] bg-white px-2.5 text-xs text-[--text] focus:border-[--brand] focus:ring-1 focus:ring-[--brand] focus:outline-none"
+            className="h-8 rounded-xl border border-[var(--line)] bg-white px-2.5 text-xs text-[var(--text)] focus:border-[var(--brand)] focus:ring-1 focus:ring-[var(--brand)] focus:outline-none"
           >
             <option value="ALL">Tüm Durumlar ({purchaseOrders.length})</option>
             <option value="ONAY_BEKLIYOR">Onay Bekliyor</option>
@@ -157,7 +157,7 @@ export function MultiTierPoTab({
           type="button"
           onClick={() => setCreateOpen((v) => !v)}
           data-testid="new-po-btn"
-          className="inline-flex items-center gap-1.5 h-8 px-3.5 rounded-full bg-gradient-to-r from-[--brand] to-[--blue] hover:opacity-95 text-white text-xs font-semibold shadow-sm shadow-[--brand]/20 transition cursor-pointer"
+          className="inline-flex items-center gap-1.5 h-8 px-3.5 rounded-full bg-gradient-to-r from-[var(--brand)] to-[var(--blue)] hover:opacity-95 text-white text-xs font-semibold shadow-sm shadow-[var(--brand)]/20 transition cursor-pointer"
         >
           <Plus className="size-3.5" />
           Yeni PO Oluştur
@@ -167,14 +167,14 @@ export function MultiTierPoTab({
       {createOpen && (
         <form
           onSubmit={handleCreatePo}
-          className="rounded-2xl border border-[--brand-line] bg-white p-4 grid grid-cols-1 sm:grid-cols-6 gap-3 text-xs items-end shadow-md"
+          className="rounded-2xl border border-[var(--brand-line)] bg-white p-4 grid grid-cols-1 sm:grid-cols-6 gap-3 text-xs items-end shadow-md"
         >
           <div className="sm:col-span-2">
-            <label className="text-[--text-muted]">Onaylı Tedarikçi</label>
+            <label className="text-[var(--text-muted)]">Onaylı Tedarikçi</label>
             <select
               value={form.supplierId}
               onChange={(e) => setForm((f) => ({ ...f, supplierId: e.target.value }))}
-              className="mt-1 w-full h-9 px-3 rounded-xl border border-[--line] bg-white text-[--text] focus:border-[--brand] focus:ring-1 focus:ring-[--brand] focus:outline-none"
+              className="mt-1 w-full h-9 px-3 rounded-xl border border-[var(--line)] bg-white text-[var(--text)] focus:border-[var(--brand)] focus:ring-1 focus:ring-[var(--brand)] focus:outline-none"
             >
               {activeSuppliers.map((s) => (
                 <option key={s.id} value={s.id}>
@@ -184,11 +184,11 @@ export function MultiTierPoTab({
             </select>
           </div>
           <div>
-            <label className="text-[--text-muted]">Teslim Depo</label>
+            <label className="text-[var(--text-muted)]">Teslim Depo</label>
             <select
               value={form.warehouseId}
               onChange={(e) => setForm((f) => ({ ...f, warehouseId: e.target.value }))}
-              className="mt-1 w-full h-9 px-3 rounded-xl border border-[--line] bg-white text-[--text] focus:border-[--brand] focus:ring-1 focus:ring-[--brand] focus:outline-none"
+              className="mt-1 w-full h-9 px-3 rounded-xl border border-[var(--line)] bg-white text-[var(--text)] focus:border-[var(--brand)] focus:ring-1 focus:ring-[var(--brand)] focus:outline-none"
             >
               {warehouses.map((w) => (
                 <option key={w.id} value={w.id}>
@@ -198,11 +198,11 @@ export function MultiTierPoTab({
             </select>
           </div>
           <div>
-            <label className="text-[--text-muted]">Ürün</label>
+            <label className="text-[var(--text-muted)]">Ürün</label>
             <select
               value={form.itemId}
               onChange={(e) => setForm((f) => ({ ...f, itemId: e.target.value }))}
-              className="mt-1 w-full h-9 px-3 rounded-xl border border-[--line] bg-white text-[--text] focus:border-[--brand] focus:ring-1 focus:ring-[--brand] focus:outline-none"
+              className="mt-1 w-full h-9 px-3 rounded-xl border border-[var(--line)] bg-white text-[var(--text)] focus:border-[var(--brand)] focus:ring-1 focus:ring-[var(--brand)] focus:outline-none"
             >
               {items.map((it) => (
                 <option key={it.id} value={it.id}>
@@ -212,14 +212,14 @@ export function MultiTierPoTab({
             </select>
           </div>
           <div>
-            <label className="text-[--text-muted]">Miktar / Birim (₺)</label>
+            <label className="text-[var(--text-muted)]">Miktar / Birim (₺)</label>
             <div className="mt-1 flex gap-1.5">
               <input
                 type="number"
                 min={1}
                 value={form.orderedQty}
                 onChange={(e) => setForm((f) => ({ ...f, orderedQty: e.target.value }))}
-                className="w-1/2 h-9 px-2 rounded-xl border border-[--line] bg-white text-[--text] font-bold focus:border-[--brand] focus:ring-1 focus:ring-[--brand] focus:outline-none"
+                className="w-1/2 h-9 px-2 rounded-xl border border-[var(--line)] bg-white text-[var(--text)] font-bold focus:border-[var(--brand)] focus:ring-1 focus:ring-[var(--brand)] focus:outline-none"
               />
               <input
                 type="number"
@@ -227,13 +227,13 @@ export function MultiTierPoTab({
                 placeholder="Oto ₺"
                 value={form.agreedUnitPrice}
                 onChange={(e) => setForm((f) => ({ ...f, agreedUnitPrice: e.target.value }))}
-                className="w-1/2 h-9 px-2 rounded-xl border border-[--line] bg-white text-[--text] focus:border-[--brand] focus:ring-1 focus:ring-[--brand] focus:outline-none"
+                className="w-1/2 h-9 px-2 rounded-xl border border-[var(--line)] bg-white text-[var(--text)] focus:border-[var(--brand)] focus:ring-1 focus:ring-[var(--brand)] focus:outline-none"
               />
             </div>
           </div>
           <button
             type="submit"
-            className="h-9 px-4 rounded-full bg-gradient-to-r from-[--brand] to-[--blue] text-[var(--text)] font-semibold shadow-sm hover:opacity-95 transition cursor-pointer"
+            className="h-9 px-4 rounded-full bg-gradient-to-r from-[var(--brand)] to-[var(--blue)] text-white font-semibold shadow-sm hover:opacity-95 transition cursor-pointer"
           >
             PO Onaya Gönder
           </button>
@@ -247,35 +247,35 @@ export function MultiTierPoTab({
             <div
               key={po.id}
               data-testid={`po-card-${po.poNumber}`}
-              className={`rounded-2xl border p-4 space-y-3 shadow-sm transition ${ isRedFlag ? "border-[--bad]/30 bg-[--bad-soft]/30" : "border-[--line] bg-white hover:border-[--brand-line]" }`}
+              className={`rounded-2xl border p-4 space-y-3 shadow-sm transition ${ isRedFlag ? "border-[var(--bad)]/30 bg-[var(--bad-soft)]/30" : "border-[var(--line)] bg-white hover:border-[var(--brand-line)]" }`}
             >
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-mono text-sm font-bold text-[--brand]">{safeText(po.poNumber)}</span>
-                    <span className="text-sm font-semibold text-[--text]">{safeText(po.supplierName)}</span>
+                    <span className="font-mono text-sm font-bold text-[var(--brand)]">{safeText(po.poNumber)}</span>
+                    <span className="text-sm font-semibold text-[var(--text)]">{safeText(po.supplierName)}</span>
                     <span
-                      className={`px-2 py-0.5 rounded-full text-[11px] font-medium border ${ isRedFlag ? "bg-[--bad-soft] text-[--bad] border-[--bad]/25" : po.status === "TESLIM_ALINDI" || po.status === "TEDARIKCI_ONAYLADI" ? "bg-[--ok-soft] text-[--ok] border-[--ok]/25" : po.status === "ONAY_BEKLIYOR" ? "bg-[--warn-soft] text-[--warn] border-[--warn]/25" : "bg-[--brand-soft] text-[--brand] border-[--brand-line]" }`}
+                      className={`px-2 py-0.5 rounded-full text-[11px] font-medium border ${ isRedFlag ? "bg-[var(--bad-soft)] text-[var(--bad)] border-[var(--bad)]/25" : po.status === "TESLIM_ALINDI" || po.status === "TEDARIKCI_ONAYLADI" ? "bg-[var(--ok-soft)] text-[var(--ok)] border-[var(--ok)]/25" : po.status === "ONAY_BEKLIYOR" ? "bg-[var(--warn-soft)] text-[var(--warn)] border-[var(--warn)]/25" : "bg-[var(--brand-soft)] text-[var(--brand)] border-[var(--brand-line)]" }`}
                     >
                       {PO_STATUS_LABELS[po.status] || safeText(po.status)}
                     </span>
-                    <span className="text-[11px] text-[--text-muted]">
+                    <span className="text-[11px] text-[var(--text-muted)]">
                       Kaynak: {safeText(po.sourceType)} · Depo: {safeText(po.warehouseName)}
                     </span>
                   </div>
-                  <div className="text-[11px] text-[--text-muted] mt-1">
+                  <div className="text-[11px] text-[var(--text-muted)] mt-1">
                     Beklenen Teslim:{" "}
-                    <span className="text-[--text] font-mono">
+                    <span className="text-[var(--text)] font-mono">
                       {safeDate(po.expectedDeliveryDate)}
                     </span>{" "}
                     · Tedarikçi Yanıtı:{" "}
-                    <span className="text-[--text]">
+                    <span className="text-[var(--text)]">
                       {SUPPLIER_RESPONSE_LABELS[po.supplierResponseStatus] || safeText(po.supplierResponseStatus)}
                     </span>
                     {po.dispatchedChannel ? ` · Kanal: ${po.dispatchedChannel}` : ""}
                   </div>
                   {po.redFlagReason && (
-                    <div className="mt-1.5 inline-flex items-center gap-1.5 text-xs text-[--bad] bg-[--bad-soft] border border-[--bad]/25 px-2.5 py-1 rounded-lg">
+                    <div className="mt-1.5 inline-flex items-center gap-1.5 text-xs text-[var(--bad)] bg-[var(--bad-soft)] border border-[var(--bad)]/25 px-2.5 py-1 rounded-lg">
                       <AlertTriangle className="size-3.5" />
                       <span>Kırmızı Bayrak: {safeText(po.redFlagReason)}</span>
                     </div>
@@ -283,22 +283,22 @@ export function MultiTierPoTab({
                 </div>
 
                 <div className="text-right">
-                  <div className="text-base font-bold font-mono text-[--text] tabular-nums">
+                  <div className="text-base font-bold font-mono text-[var(--text)] tabular-nums">
                     {safeCurrency(po.agreedTotalAmount)}
                   </div>
-                  <div className="text-[11px] text-[--text-muted] font-mono tabular-nums">
+                  <div className="text-[11px] text-[var(--text-muted)] font-mono tabular-nums">
                     {safeNumber(po.totalReceivedQty)}/{safeNumber(po.totalOrderedQty)} Teslim · {safeNumber(po.asnCount)} ASN
                   </div>
                 </div>
               </div>
 
               {/* Çok Kademeli Onay Şeridi */}
-              <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[--line]">
+              <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--line)]">
                 <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
                   {(po.approvals || []).map((st: any) => (
                     <span
                       key={st.id}
-                      className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-lg border ${ st.status === "ONAYLANDI" ? "bg-[--ok-soft] text-[--ok] border-[--ok]/25" : st.status === "REDDEDILDI" ? "bg-[--bad-soft] text-[--bad] border-[--bad]/25" : po.currentApprovalStep === st.stepOrder ? "bg-[--warn-soft] text-[--warn] border-[--warn]/25 font-semibold" : "bg-[--muted-bg] text-[--text-muted] border-[--line]" }`}
+                      className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-lg border ${ st.status === "ONAYLANDI" ? "bg-[var(--ok-soft)] text-[var(--ok)] border-[var(--ok)]/25" : st.status === "REDDEDILDI" ? "bg-[var(--bad-soft)] text-[var(--bad)] border-[var(--bad)]/25" : po.currentApprovalStep === st.stepOrder ? "bg-[var(--warn-soft)] text-[var(--warn)] border-[var(--warn)]/25 font-semibold" : "bg-[var(--muted-bg)] text-[var(--text-muted)] border-[var(--line)]" }`}
                     >
                       <span>
                         Kademe {safeNumber(st.stepOrder)}: {safeText(st.approverRole)}
@@ -316,7 +316,7 @@ export function MultiTierPoTab({
                         disabled={busyId === po.id}
                         onClick={() => handleApproveStep(po.id, "ONAYLA")}
                         data-testid={`approve-po-${po.poNumber}`}
-                        className="inline-flex items-center gap-1 h-7 px-3 rounded-full bg-gradient-to-r from-[--brand] to-[--blue] hover:opacity-95 text-white text-xs font-semibold disabled:opacity-50 transition cursor-pointer"
+                        className="inline-flex items-center gap-1 h-7 px-3 rounded-full bg-gradient-to-r from-[var(--brand)] to-[var(--blue)] hover:opacity-95 text-white text-xs font-semibold disabled:opacity-50 transition cursor-pointer"
                       >
                         <CheckCircle2 className="size-3.5" />
                         Kademe {safeNumber(po.currentApprovalStep)}/{safeNumber(po.requiredApprovalSteps)} Onayla
@@ -325,7 +325,7 @@ export function MultiTierPoTab({
                         type="button"
                         disabled={busyId === po.id}
                         onClick={() => handleApproveStep(po.id, "REDDET")}
-                        className="h-7 px-2.5 rounded-full border border-[--bad]/30 bg-[--bad-soft] text-[--bad] text-xs font-medium hover:bg-[--bad-soft]/80 transition cursor-pointer"
+                        className="h-7 px-2.5 rounded-full border border-[var(--bad)]/30 bg-[var(--bad-soft)] text-[var(--bad)] text-xs font-medium hover:bg-[var(--bad-soft)]/80 transition cursor-pointer"
                       >
                         Reddet
                       </button>
@@ -336,7 +336,7 @@ export function MultiTierPoTab({
                       type="button"
                       disabled={busyId === po.id}
                       onClick={() => handleDispatch(po.id, "EDI")}
-                      className="inline-flex items-center gap-1 h-7 px-2.5 rounded-full border border-[--line] bg-white text-[--text-2] text-xs font-medium hover:bg-[--muted-bg] transition cursor-pointer"
+                      className="inline-flex items-center gap-1 h-7 px-2.5 rounded-full border border-[var(--line)] bg-white text-[var(--text-2)] text-xs font-medium hover:bg-[var(--muted-bg)] transition cursor-pointer"
                     >
                       <Send className="size-3" />
                       EDI / Tekrar İlet
@@ -409,14 +409,14 @@ export function EoqSuggestionsPanel({
   }
 
   return (
-    <div className="rounded-2xl border border-[--line] bg-white/80 backdrop-blur-xl p-4 space-y-3 shadow-sm">
+    <div className="rounded-2xl border border-[var(--line)] bg-white/80 backdrop-blur-xl p-4 space-y-3 shadow-sm">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <div className="flex items-center gap-2 text-sm font-semibold text-[--text]">
-            <Calculator className="size-4 text-[--brand]" />
+          <div className="flex items-center gap-2 text-sm font-semibold text-[var(--text)]">
+            <Calculator className="size-4 text-[var(--brand)]" />
             <span>EOQ (Ekonomik Sipariş Miktarı) & ROP Otomatik İkmal Motoru</span>
           </div>
-          <p className="text-[11px] text-[--text-muted] mt-0.5">
+          <p className="text-[11px] text-[var(--text-muted)] mt-0.5">
             Net stok pozisyonu (Mevcut + Yoldaki PO) yeniden sipariş noktasının (ROP) altına düştüğünde EOQ formülüyle otomatik PO önerir.
           </p>
         </div>
@@ -424,7 +424,7 @@ export function EoqSuggestionsPanel({
           type="button"
           disabled={recalcBusy}
           onClick={handleRecalculate}
-          className="inline-flex items-center gap-1.5 h-8 px-3 rounded-full border border-[--line] bg-white hover:bg-[--muted-bg] text-xs text-[--text-2] font-medium transition cursor-pointer"
+          className="inline-flex items-center gap-1.5 h-8 px-3 rounded-full border border-[var(--line)] bg-white hover:bg-[var(--muted-bg)] text-xs text-[var(--text-2)] font-medium transition cursor-pointer"
         >
           <RefreshCw className={`size-3.5 ${recalcBusy ? "animate-spin" : ""}`} />
           EOQ / ROP Canlı Hesapla
@@ -433,7 +433,7 @@ export function EoqSuggestionsPanel({
 
       <div className="overflow-x-auto">
         <table className="w-full text-left text-xs border-collapse">
-          <thead className="border-b border-[--line] bg-[--muted-bg]/50 text-[11px] uppercase tracking-wider text-[--text-muted] font-medium">
+          <thead className="border-b border-[var(--line)] bg-[var(--muted-bg)]/50 text-[11px] uppercase tracking-wider text-[var(--text-muted)] font-medium">
             <tr>
               <th className="py-2.5 pr-3 pl-3">Ürün / Depo</th>
               <th className="py-2.5 px-2">Tedarikçi</th>
@@ -444,37 +444,37 @@ export function EoqSuggestionsPanel({
               <th className="py-2.5 pl-3 pr-3 text-right">PO Dönüşüm</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[--line]">
+          <tbody className="divide-y divide-[var(--line)]">
             {(eoqPolicies || []).map((pol) => (
-              <tr key={pol.id} className="hover:bg-[--brand-soft]/30 transition">
+              <tr key={pol.id} className="hover:bg-[var(--brand-soft)]/30 transition">
                 <td className="py-2.5 pr-3 pl-3">
-                  <div className="font-medium text-[--text]">{safeText(pol.itemName)}</div>
-                  <div className="text-[11px] font-mono text-[--brand]">
+                  <div className="font-medium text-[var(--text)]">{safeText(pol.itemName)}</div>
+                  <div className="text-[11px] font-mono text-[var(--brand)]">
                     {safeText(pol.sku)} · {safeText(pol.warehouseName)}
                   </div>
                 </td>
-                <td className="py-2.5 px-2 text-[--text-2]">{safeText(pol.supplierName)}</td>
+                <td className="py-2.5 px-2 text-[var(--text-2)]">{safeText(pol.supplierName)}</td>
                 <td className="py-2.5 px-2 text-right font-mono tabular-nums">
-                  <span className={pol.needsReorder ? "text-[--warn] font-semibold" : "text-[--text]"}>
+                  <span className={pol.needsReorder ? "text-[var(--warn)] font-semibold" : "text-[var(--text)]"}>
                     {safeNumber(pol.netPosition)}
                   </span>{" "}
-                  <span className="text-[10px] text-[--text-muted]">
+                  <span className="text-[10px] text-[var(--text-muted)]">
                     ({safeNumber(pol.availableQty)}+{safeNumber(pol.onOrderQty)})
                   </span>
                 </td>
-                <td className="py-2.5 px-2 text-right font-mono tabular-nums text-[--text-2]">
-                  {safeNumber(pol.safetyStock)} / <strong className="text-[--text]">{safeNumber(pol.rop)}</strong>
+                <td className="py-2.5 px-2 text-right font-mono tabular-nums text-[var(--text-2)]">
+                  {safeNumber(pol.safetyStock)} / <strong className="text-[var(--text)]">{safeNumber(pol.rop)}</strong>
                 </td>
-                <td className="py-2.5 px-2 text-right font-mono tabular-nums text-[--brand] font-semibold">
+                <td className="py-2.5 px-2 text-right font-mono tabular-nums text-[var(--brand)] font-semibold">
                   {safeNumber(pol.eoq)}
                 </td>
                 <td className="py-2.5 px-2 text-right font-mono tabular-nums">
                   {pol.needsReorder ? (
-                    <span className="px-2 py-0.5 rounded-full bg-[--warn-soft] text-[--warn] font-semibold border border-[--warn]/25">
+                    <span className="px-2 py-0.5 rounded-full bg-[var(--warn-soft)] text-[var(--warn)] font-semibold border border-[var(--warn)]/25">
                       {safeNumber(pol.suggestedOrderQty)} {safeText(pol.baseUnit)} ({safeCurrency(pol.estimatedOrderCostTry)})
                     </span>
                   ) : (
-                    <span className="text-[--text-muted]">Yeterli</span>
+                    <span className="text-[var(--text-muted)]">Yeterli</span>
                   )}
                 </td>
                 <td className="py-2.5 pl-3 pr-3 text-right">
@@ -483,7 +483,7 @@ export function EoqSuggestionsPanel({
                     disabled={convertingId === pol.id}
                     onClick={() => handleConvertPo(pol)}
                     data-testid={`eoq-convert-po-${pol.sku}`}
-                    className={`inline-flex items-center gap-1 h-7 px-3 rounded-full text-[11px] font-semibold transition cursor-pointer ${ pol.needsReorder ? "bg-gradient-to-r from-[--brand] to-[--blue] text-white shadow-sm hover:opacity-95" : "border border-[--line] bg-white text-[--text-muted] hover:bg-[--muted-bg]" }`}
+                    className={`inline-flex items-center gap-1 h-7 px-3 rounded-full text-[11px] font-semibold transition cursor-pointer ${ pol.needsReorder ? "bg-gradient-to-r from-[var(--brand)] to-[var(--blue)] text-white shadow-sm hover:opacity-95" : "border border-[var(--line)] bg-white text-[var(--text-muted)] hover:bg-[var(--muted-bg)]" }`}
                   >
                     <ShoppingCart className="size-3" />
                     {convertingId === pol.id ? "Açılıyor..." : "EOQ'dan PO Aç"}

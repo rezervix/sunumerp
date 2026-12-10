@@ -1066,7 +1066,7 @@ export const ObjectRenderer = memo(function ObjectRenderer({
                 )
               }
               placeholder="Not başlığı..."
-              className="w-full bg-white/50 rounded px-1 text-[13px] font-semibold outline-none"
+              className="w-full bg-[var(--muted-bg)]0 rounded px-1 text-[13px] font-semibold outline-none"
             />
           ) : (
             <div className="text-[13px] font-semibold leading-tight line-clamp-2">
@@ -1101,7 +1101,7 @@ export const ObjectRenderer = memo(function ObjectRenderer({
             }
             onBlur={onEndEdit}
             placeholder="Not açıklaması yazın..."
-            className="flex-1 w-full bg-white/50 rounded p-1 text-xs outline-none resize-none leading-snug"
+            className="flex-1 w-full bg-[var(--muted-bg)]0 rounded p-1 text-xs outline-none resize-none leading-snug"
           />
         ) : (
           <p className="text-[12px] opacity-85 whitespace-pre-wrap break-words leading-snug overflow-hidden flex-1">

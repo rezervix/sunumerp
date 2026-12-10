@@ -1449,7 +1449,7 @@ export function TaskDetailDrawer({
                                   type="button"
                                   disabled={idx === 0}
                                   onClick={() => handleMoveChecklistItem(cl, idx, -1)}
-                                  className="rounded p-0.5 text-[var(--text-muted)] disabled:opacity-30 hover:bg-[var(--muted-bg)]"
+                                  className="rounded p-0.5 text-[var(--text-muted)] disabled:opacity-50 hover:bg-[var(--muted-bg)]"
                                 >
                                   <ArrowUpIcon className="h-3 w-3" />
                                 </button>
@@ -1457,7 +1457,7 @@ export function TaskDetailDrawer({
                                   type="button"
                                   disabled={idx === cl.items.length - 1}
                                   onClick={() => handleMoveChecklistItem(cl, idx, 1)}
-                                  className="rounded p-0.5 text-[var(--text-muted)] disabled:opacity-30 hover:bg-[var(--muted-bg)]"
+                                  className="rounded p-0.5 text-[var(--text-muted)] disabled:opacity-50 hover:bg-[var(--muted-bg)]"
                                 >
                                   <ArrowDownIcon className="h-3 w-3" />
                                 </button>

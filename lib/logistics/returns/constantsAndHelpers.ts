@@ -67,12 +67,12 @@ export const RMA_STATUS_LABELS: Record<RmaWorkflowStatus, string> = {
 
 export const RMA_STATUS_BADGE_CLASSES: Record<RmaWorkflowStatus, string> = {
   TALEP: "bg-[var(--warn-soft)] text-[var(--warn)] border-amber-500/25",
-  ONAYLANDI: "bg-sky-500/10 text-sky-300 border-sky-500/25",
-  YOLDA: "bg-[var(--brand-soft)] text-indigo-300 border-indigo-500/25",
+  ONAYLANDI: "bg-sky-500/10 text-[var(--brand)] border-sky-500/25",
+  YOLDA: "bg-[var(--brand-soft)] text-[var(--brand)] border-indigo-500/25",
   TESLIM_ALINDI: "bg-[var(--brand-soft)] text-[var(--brand)] border-[var(--brand-line)]/25",
-  INCELEMEDE: "bg-[var(--warn-soft)] text-orange-300 border-orange-500/25",
+  INCELEMEDE: "bg-[var(--warn-soft)] text-[var(--warn)] border-orange-500/25",
   KARARA_BAGLANDI: "bg-[var(--brand-soft)] text-[var(--brand)] border-[var(--brand-line)]/25",
-  KAPANDI: "bg-[--brand]/10 text-[#1267E6] border-[--brand]/25",
+  KAPANDI: "bg-[var(--brand)]/10 text-[#1267E6] border-[var(--brand)]/25",
   REDDEDILDI: "bg-[var(--bad-soft)] text-[var(--bad)] border-rose-500/25",
   IPTAL: "bg-[var(--muted-bg)]/10 text-[var(--text-muted)] border-[var(--line)]",
 }
@@ -96,9 +96,9 @@ export const RMA_DECISION_LABELS: Record<RmaQualityDecision, string> = {
 }
 
 export const RMA_DECISION_BADGE_CLASSES: Record<RmaQualityDecision, string> = {
-  RESTOCK_TO_BIN: "bg-[--brand]/10 text-[#1267E6] border-[--brand]/25",
+  RESTOCK_TO_BIN: "bg-[var(--brand)]/10 text-[#1267E6] border-[var(--brand)]/25",
   REPAIR_REFURBISH: "bg-[var(--warn-soft)] text-[var(--warn)] border-amber-500/25",
-  RETURN_TO_VENDOR: "bg-[var(--brand-soft)] text-indigo-300 border-indigo-500/25",
+  RETURN_TO_VENDOR: "bg-[var(--brand-soft)] text-[var(--brand)] border-indigo-500/25",
   SCRAP: "bg-[var(--bad-soft)] text-[var(--bad)] border-rose-500/25",
 }
 

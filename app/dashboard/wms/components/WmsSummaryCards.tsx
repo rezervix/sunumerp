@@ -90,14 +90,14 @@ export function WmsSummaryCards({
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <div className="flex items-center gap-2.5">
-            <h1 className="text-2xl font-semibold tracking-tight text-[--text]">
+            <h1 className="text-2xl font-semibold tracking-tight text-[var(--text)]">
               Depo Yönetim Sistemi (WMS)
             </h1>
             <Badge variant="brand" size="sm">
               Canlı Depo
             </Badge>
           </div>
-          <p className="text-xs sm:text-sm text-[--text-muted] mt-1">
+          <p className="text-xs sm:text-sm text-[var(--text-muted)] mt-1">
             Raf adresleme, adım adım iş akışı, kör sayım ve mobil saha operasyonları
           </p>
         </div>
@@ -110,7 +110,7 @@ export function WmsSummaryCards({
               size="sm"
               className="text-xs h-9 px-3.5 gap-1.5 rounded-xl cursor-pointer"
             >
-              <Smartphone className="h-4 w-4 text-[--brand]" />
+              <Smartphone className="h-4 w-4 text-[var(--brand)]" />
               <span>Mobil Saha Terminali</span>
             </Button>
           </Link>
@@ -132,7 +132,7 @@ export function WmsSummaryCards({
             onClick={onNewTransferClick}
             className="text-xs h-9 px-3.5 gap-1.5 rounded-xl cursor-pointer"
           >
-            <Truck className="h-3.5 w-3.5 text-[--text-muted]" />
+            <Truck className="h-3.5 w-3.5 text-[var(--text-muted)]" />
             <span>Depo Transferi</span>
           </Button>
 
@@ -142,14 +142,14 @@ export function WmsSummaryCards({
             onClick={onNewCountClick}
             className="text-xs h-9 px-3.5 gap-1.5 rounded-xl cursor-pointer"
           >
-            <ClipboardCheck className="h-3.5 w-3.5 text-[--text-muted]" />
+            <ClipboardCheck className="h-3.5 w-3.5 text-[var(--text-muted)]" />
             <span>Yeni Sayım</span>
           </Button>
         </div>
       </div>
 
       {/* 4 KUTUSUZ METRİK ŞERİDİ (BORDERLESS KPI STRIP) */}
-      <div className="border-y border-[--line-soft] py-2">
+      <div className="border-y border-[var(--line-soft)] py-2">
         <KpiStrip items={kpiItems} />
       </div>
     </div>

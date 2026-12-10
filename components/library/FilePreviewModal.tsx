@@ -312,7 +312,7 @@ export function FilePreviewModal({
             {onDelete && (
               <button
                 onClick={() => onDelete(file)}
-                className="size-8 rounded-lg flex items-center justify-center hover:bg-red-50 :bg-red-950/30 hover:text-destructive transition-colors text-muted-foreground"
+                className="size-8 rounded-lg flex items-center justify-center hover:bg-red-50 hover:text-destructive transition-colors text-muted-foreground"
                 title="Sil"
               >
                 <Trash2 size={15} />

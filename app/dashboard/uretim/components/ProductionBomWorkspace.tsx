@@ -635,7 +635,7 @@ export function ProductionBomWorkspace({
     switch (status) {
       case "APPROVED":
         return (
-          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-[--brand]/15 text-[--brand] border border-[--brand-line]">
+          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-[var(--brand)]/15 text-[var(--brand)] border border-[var(--brand-line)]">
             <CheckCircle2 className="w-3 h-3" />
             ONAYLI
           </span>
@@ -661,7 +661,7 @@ export function ProductionBomWorkspace({
   return (
     <div className="space-y-6">
       {/* ── Üst Sekmeler ── */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[--line] pb-3">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[var(--line)] pb-3">
         <div className="flex items-center gap-2 overflow-x-auto no-scrollbar">
           <Button
             variant={activeTab === "boms" ? "default" : "outline"}
@@ -669,7 +669,7 @@ export function ProductionBomWorkspace({
             onClick={() => setActiveTab("boms")}
             className="gap-2"
           >
-            <GitBranch className="w-4 h-4 text-[--brand]" />
+            <GitBranch className="w-4 h-4 text-[var(--brand)]" />
             Ürün Reçeteleri (BOM)
           </Button>
 
@@ -679,7 +679,7 @@ export function ProductionBomWorkspace({
             onClick={() => setActiveTab("routings")}
             className="gap-2"
           >
-            <Cpu className="w-4 h-4 text-sky-400" />
+            <Cpu className="w-4 h-4 text-[var(--brand)]" />
             Operasyon Rotaları
           </Button>
 
@@ -713,7 +713,7 @@ export function ProductionBomWorkspace({
             }}
             className="gap-1.5 text-xs text-[var(--text-2)]"
           >
-            <Download className="w-3.5 h-3.5 text-[--brand]" />
+            <Download className="w-3.5 h-3.5 text-[var(--brand)]" />
             Excel/CSV İndir
           </Button>
 
@@ -727,7 +727,7 @@ export function ProductionBomWorkspace({
             }}
             className="gap-1.5 text-xs text-[var(--text-2)]"
           >
-            <Upload className="w-3.5 h-3.5 text-sky-400" />
+            <Upload className="w-3.5 h-3.5 text-[var(--brand)]" />
             CSV İçe Aktar
           </Button>
 
@@ -747,7 +747,7 @@ export function ProductionBomWorkspace({
               })
               setCreateBomModalOpen(true)
             }}
-            className="gap-1.5 text-xs bg-[--brand] hover:bg-[--brand] text-zinc-950 font-semibold"
+            className="gap-1.5 text-xs bg-[var(--brand)] hover:bg-[var(--brand)] text-zinc-950 font-semibold"
           >
             <Plus className="w-4 h-4" />
             Yeni Reçete
@@ -759,7 +759,7 @@ export function ProductionBomWorkspace({
       {activeTab === "boms" && (
         <div className="space-y-4">
           {/* Filtre ve Arama Çubuğu */}
-          <div className="p-4 rounded-xl bg-[var(--bg)] border border-[--line] flex flex-wrap items-center justify-between gap-3">
+          <div className="p-4 rounded-xl bg-[var(--bg)] border border-[var(--line)] flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-3 flex-1 min-w-[280px]">
               <div className="relative flex-1 max-w-md">
                 <Search className="absolute left-3 top-2.5 w-4 h-4 text-[var(--text-muted)]" />
@@ -767,12 +767,12 @@ export function ProductionBomWorkspace({
                   value={bomsSearch}
                   onChange={(e) => setBomsSearch(e.target.value)}
                   placeholder="Reçete kodu, reçete adı veya mamul ara..."
-                  className="pl-9 h-9 bg-[var(--bg)]/60 border-[--line] text-xs"
+                  className="pl-9 h-9 bg-[var(--bg)]/60 border-[var(--line)] text-xs"
                 />
               </div>
 
               <Select value={bomsStatusFilter} onValueChange={(val) => setBomsStatusFilter(val)}>
-                <SelectTrigger className="w-36 h-9 bg-[var(--bg)]/60 border-[--line] text-xs">
+                <SelectTrigger className="w-36 h-9 bg-[var(--bg)]/60 border-[var(--line)] text-xs">
                   <SelectValue placeholder="Statü" />
                 </SelectTrigger>
                 <SelectContent>
@@ -784,7 +784,7 @@ export function ProductionBomWorkspace({
               </Select>
 
               <Select value={bomsPhantomFilter} onValueChange={(val) => setBomsPhantomFilter(val)}>
-                <SelectTrigger className="w-36 h-9 bg-[var(--bg)]/60 border-[--line] text-xs">
+                <SelectTrigger className="w-36 h-9 bg-[var(--bg)]/60 border-[var(--line)] text-xs">
                   <SelectValue placeholder="Reçete Tipi" />
                 </SelectTrigger>
                 <SelectContent>
@@ -810,10 +810,10 @@ export function ProductionBomWorkspace({
           </div>
 
           {/* Reçeteler Tablosu */}
-          <div className="rounded-xl border border-[--line] overflow-hidden bg-[var(--muted-bg)]">
+          <div className="rounded-xl border border-[var(--line)] overflow-hidden bg-[var(--muted-bg)]">
             <Table>
               <TableHeader className="bg-[var(--bg)]">
-                <TableRow className="border-[--line]">
+                <TableRow className="border-[var(--line)]">
                   <TableHead className="text-[var(--text-muted)] font-medium text-xs">Reçete Kodu</TableHead>
                   <TableHead className="text-[var(--text-muted)] font-medium text-xs">Reçete Adı</TableHead>
                   <TableHead className="text-[var(--text-muted)] font-medium text-xs">Mamul Kartı</TableHead>
@@ -840,8 +840,8 @@ export function ProductionBomWorkspace({
                   </TableRow>
                 ) : (
                   boms.map((bom) => (
-                    <TableRow key={bom.id} className="border-[var(--line-soft)] hover:bg-[--page] transition-colors">
-                      <TableCell className="font-mono text-xs font-semibold text-[--brand]">
+                    <TableRow key={bom.id} className="border-[var(--line-soft)] hover:bg-[var(--page)] transition-colors">
+                      <TableCell className="font-mono text-xs font-semibold text-[var(--brand)]">
                         {bom.code}
                         {bom.isPhantom && (
                           <span className="ml-2 px-1.5 py-0.5 rounded text-[10px] font-mono bg-[var(--brand-soft)] text-[var(--brand)] border border-[var(--brand-line)]">
@@ -859,7 +859,7 @@ export function ProductionBomWorkspace({
                       <TableCell className="text-right text-xs font-mono text-[var(--text-2)]">
                         {bom.baseQuantity} {bom.baseUnit}
                       </TableCell>
-                      <TableCell className="text-right text-xs font-mono font-medium text-[--brand]">
+                      <TableCell className="text-right text-xs font-mono font-medium text-[var(--brand)]">
                         {bom.totalTheoreticalCost > 0
                           ? formatCurrency(bom.totalTheoreticalCost / (bom.baseQuantity || 1))
                           : "—"}
@@ -876,7 +876,7 @@ export function ProductionBomWorkspace({
                               setSelectedBom(bom)
                               setBomDrawerOpen(true)
                             }}
-                            className="h-7 px-2 text-xs text-[--brand] hover:text-[--brand] hover:bg-[--brand]/10"
+                            className="h-7 px-2 text-xs text-[var(--brand)] hover:text-[var(--brand)] hover:bg-[var(--brand)]/10"
                           >
                             Detay / Ağaç
                           </Button>
@@ -886,7 +886,7 @@ export function ProductionBomWorkspace({
                               variant="ghost"
                               size="sm"
                               onClick={() => handleApproveBom(bom.id)}
-                              className="h-7 px-2 text-xs text-sky-400 hover:text-sky-300 hover:bg-sky-500/10"
+                              className="h-7 px-2 text-xs text-[var(--brand)] hover:text-[var(--brand)] hover:bg-sky-500/10"
                               title="Reçeteyi onayla"
                             >
                               Onayla
@@ -962,14 +962,14 @@ export function ProductionBomWorkspace({
       {/* ── 2. BÖLÜM: OPERASYON ROTALARI LİSTESİ ── */}
       {activeTab === "routings" && (
         <div className="space-y-4">
-          <div className="p-4 rounded-xl bg-[var(--bg)] border border-[--line] flex items-center justify-between gap-3">
+          <div className="p-4 rounded-xl bg-[var(--bg)] border border-[var(--line)] flex items-center justify-between gap-3">
             <div className="relative flex-1 max-w-md">
               <Search className="absolute left-3 top-2.5 w-4 h-4 text-[var(--text-muted)]" />
               <Input
                 value={routingsSearch}
                 onChange={(e) => setRoutingsSearch(e.target.value)}
                 placeholder="Rota kodu veya mamul ara..."
-                className="pl-9 h-9 bg-[var(--bg)]/60 border-[--line] text-xs"
+                className="pl-9 h-9 bg-[var(--bg)]/60 border-[var(--line)] text-xs"
               />
             </div>
             <Button
@@ -1003,11 +1003,11 @@ export function ProductionBomWorkspace({
               routings.map((rt) => (
                 <div
                   key={rt.id}
-                  className="p-4 rounded-xl border border-[--line] bg-[var(--muted-bg)] hover:border-[var(--line)] transition-all space-y-3"
+                  className="p-4 rounded-xl border border-[var(--line)] bg-[var(--muted-bg)] hover:border-[var(--line)] transition-all space-y-3"
                 >
                   <div className="flex items-start justify-between">
                     <div>
-                      <div className="font-mono text-xs font-semibold text-sky-400">{rt.code}</div>
+                      <div className="font-mono text-xs font-semibold text-[var(--brand)]">{rt.code}</div>
                       <div className="text-sm font-medium text-[var(--text-2)] mt-0.5">{rt.name}</div>
                       <div className="text-xs text-[var(--text-muted)] font-mono mt-0.5">{rt.finishedItemName}</div>
                     </div>
@@ -1015,7 +1015,7 @@ export function ProductionBomWorkspace({
                   </div>
 
                   {/* Operasyon Çizelgesi */}
-                  <div className="space-y-1.5 pt-2 border-t border-[--line]">
+                  <div className="space-y-1.5 pt-2 border-t border-[var(--line)]">
                     <div className="text-[11px] font-medium text-[var(--text-muted)] uppercase tracking-wider">
                       Operasyon Adımları ({rt.operations?.length || 0})
                     </div>
@@ -1025,7 +1025,7 @@ export function ProductionBomWorkspace({
                         className="flex items-center justify-between p-2 rounded-lg bg-[var(--bg)]/60 border border-[var(--line-soft)] text-xs"
                       >
                         <div className="flex items-center gap-2">
-                          <span className="w-5 h-5 rounded bg-sky-500/20 text-sky-300 font-mono text-[10px] flex items-center justify-center font-bold">
+                          <span className="w-5 h-5 rounded bg-sky-500/20 text-[var(--brand)] font-mono text-[10px] flex items-center justify-center font-bold">
                             {op.operationNumber}
                           </span>
                           <div>
@@ -1088,11 +1088,11 @@ export function ProductionBomWorkspace({
       {/* ── 3. BÖLÜM: NEREDE KULLANILIYOR (WHERE-USED) TERS AĞAÇ SORGUSU ── */}
       {activeTab === "where_used" && (
         <div className="space-y-4">
-          <div className="p-4 rounded-xl bg-[var(--bg)] border border-[--line] flex flex-col sm:flex-row sm:items-center gap-3">
+          <div className="p-4 rounded-xl bg-[var(--bg)] border border-[var(--line)] flex flex-col sm:flex-row sm:items-center gap-3">
             <div className="flex-1">
               <Label className="text-xs text-[var(--text-muted)] mb-1 block">Sorgulanacak Malzeme (Hammadde / Yarı Mamul)</Label>
               <Select value={whereUsedItemId} onValueChange={(val) => setWhereUsedItemId(val)}>
-                <SelectTrigger className="bg-[var(--bg)]/60 border-[--line] text-xs">
+                <SelectTrigger className="bg-[var(--bg)]/60 border-[var(--line)] text-xs">
                   <SelectValue placeholder="Bir hammadde veya bileşen seçin..." />
                 </SelectTrigger>
                 <SelectContent className="max-h-60">
@@ -1118,10 +1118,10 @@ export function ProductionBomWorkspace({
           </div>
 
           {whereUsedResults.length > 0 && (
-            <div className="rounded-xl border border-[--line] overflow-hidden bg-[var(--muted-bg)]">
+            <div className="rounded-xl border border-[var(--line)] overflow-hidden bg-[var(--muted-bg)]">
               <Table>
                 <TableHeader className="bg-[var(--bg)]">
-                  <TableRow className="border-[--line]">
+                  <TableRow className="border-[var(--line)]">
                     <TableHead className="text-[var(--text-muted)] font-medium text-xs">Seviye (Derinlik)</TableHead>
                     <TableHead className="text-[var(--text-muted)] font-medium text-xs">Reçete Kodu</TableHead>
                     <TableHead className="text-[var(--text-muted)] font-medium text-xs">Üst Mamul / Ürün</TableHead>
@@ -1142,12 +1142,12 @@ export function ProductionBomWorkspace({
                         <div className="font-mono text-[11px] text-[var(--text-muted)]">{res.finishedItemCode}</div>
                         <div>{res.finishedItemName}</div>
                       </TableCell>
-                      <TableCell className="text-right font-mono text-xs text-[--brand] font-medium">
+                      <TableCell className="text-right font-mono text-xs text-[var(--brand)] font-medium">
                         {res.quantityUsed} {res.unit}
                       </TableCell>
                       <TableCell className="text-center">
                         <span
-                          className={`px-2 py-0.5 rounded text-[10px] font-mono ${ res.isDirect ? "bg-[--brand]/15 text-[--brand] border border-[--brand-line]" : "bg-[var(--muted-bg)] text-[var(--text-muted)]" }`}
+                          className={`px-2 py-0.5 rounded text-[10px] font-mono ${ res.isDirect ? "bg-[var(--brand)]/15 text-[var(--brand)] border border-[var(--brand-line)]" : "bg-[var(--muted-bg)] text-[var(--text-muted)]" }`}
                         >
                           {res.isDirect ? "DOĞRUDAN KALEM" : "ALT BİLEŞEN DOLAYLI"}
                         </span>
@@ -1164,11 +1164,11 @@ export function ProductionBomWorkspace({
       {/* ── 4. BÖLÜM: REVİZYON KARŞILAŞTIRMA (DIFF) ── */}
       {activeTab === "compare" && (
         <div className="space-y-4">
-          <div className="p-4 rounded-xl bg-[var(--bg)] border border-[--line] grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="p-4 rounded-xl bg-[var(--bg)] border border-[var(--line)] grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
               <Label className="text-xs text-[var(--text-muted)] mb-1 block">Referans Reçete (A - Eski Revizyon)</Label>
               <Select value={compareBomA} onValueChange={(val) => setCompareBomA(val)}>
-                <SelectTrigger className="bg-[var(--bg)]/60 border-[--line] text-xs">
+                <SelectTrigger className="bg-[var(--bg)]/60 border-[var(--line)] text-xs">
                   <SelectValue placeholder="İlk reçeteyi seçin..." />
                 </SelectTrigger>
                 <SelectContent className="max-h-60">
@@ -1184,7 +1184,7 @@ export function ProductionBomWorkspace({
             <div>
               <Label className="text-xs text-[var(--text-muted)] mb-1 block">Hedef Reçete (B - Yeni Revizyon)</Label>
               <Select value={compareBomB} onValueChange={(val) => setCompareBomB(val)}>
-                <SelectTrigger className="bg-[var(--bg)]/60 border-[--line] text-xs">
+                <SelectTrigger className="bg-[var(--bg)]/60 border-[var(--line)] text-xs">
                   <SelectValue placeholder="İkinci reçeteyi seçin..." />
                 </SelectTrigger>
                 <SelectContent className="max-h-60">
@@ -1210,12 +1210,12 @@ export function ProductionBomWorkspace({
           </div>
 
           {compareDiff && (
-            <div className="p-4 rounded-xl border border-[--line] bg-[var(--muted-bg)] space-y-4">
+            <div className="p-4 rounded-xl border border-[var(--line)] bg-[var(--muted-bg)] space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-3 p-3 rounded-lg bg-[var(--bg)]/60 border border-[var(--line-soft)]">
                 <div className="text-xs text-[var(--text-2)]">
                   Maliyet Değişimi:{" "}
                   <span
-                    className={`font-mono font-semibold ${ compareDiff.costDifference.totalCostDelta > 0 ? "text-[var(--bad)]" : compareDiff.costDifference.totalCostDelta < 0 ? "text-[--brand]" : "text-[var(--text-muted)]" }`}
+                    className={`font-mono font-semibold ${ compareDiff.costDifference.totalCostDelta > 0 ? "text-[var(--bad)]" : compareDiff.costDifference.totalCostDelta < 0 ? "text-[var(--brand)]" : "text-[var(--text-muted)]" }`}
                   >
                     {compareDiff.costDifference.totalCostDelta > 0 ? "+" : ""}
                     {formatCurrency(compareDiff.costDifference.totalCostDelta)} (
@@ -1231,16 +1231,16 @@ export function ProductionBomWorkspace({
               {/* Eklenen Kalemler */}
               {compareDiff.addedComponents.length > 0 && (
                 <div className="space-y-1.5">
-                  <div className="text-xs font-semibold text-[--brand] flex items-center gap-1.5">
+                  <div className="text-xs font-semibold text-[var(--brand)] flex items-center gap-1.5">
                     <Plus className="w-3.5 h-3.5" /> Eklenen Kalemler ({compareDiff.addedComponents.length})
                   </div>
-                  <div className="rounded-lg border border-[--brand-line] bg-[--brand]/5 p-2 space-y-1">
+                  <div className="rounded-lg border border-[var(--brand-line)] bg-[var(--brand)]/5 p-2 space-y-1">
                     {compareDiff.addedComponents.map((c) => (
                       <div key={c.id} className="flex justify-between text-xs text-[var(--text-2)]">
                         <span>
                           [{c.componentItemCode}] {c.componentItemName}
                         </span>
-                        <span className="font-mono text-[--brand]">
+                        <span className="font-mono text-[var(--brand)]">
                           +{c.quantity} {c.unit}
                         </span>
                       </div>
@@ -1287,7 +1287,7 @@ export function ProductionBomWorkspace({
                             {m.oldQuantity} {m.oldUnit} (Fire %{m.oldScrapPercent})
                           </span>
                           <ArrowRight className="w-3 h-3 text-[var(--text-muted)]" />
-                          <span className="text-[--brand] font-semibold">
+                          <span className="text-[var(--brand)] font-semibold">
                             {m.newQuantity} {m.newUnit} (Fire %{m.newScrapPercent})
                           </span>
                         </div>
@@ -1303,15 +1303,15 @@ export function ProductionBomWorkspace({
 
       {/* ── DETAY ÇEKMECESİ (BOM DRAWER) ── */}
       <Sheet open={bomDrawerOpen} onOpenChange={setBomDrawerOpen}>
-        <SheetContent side="right" className="w-full sm:max-w-2xl lg:max-w-4xl bg-[var(--bg)] border-l border-[--line] p-0 flex flex-col">
+        <SheetContent side="right" className="w-full sm:max-w-2xl lg:max-w-4xl bg-[var(--bg)] border-l border-[var(--line)] p-0 flex flex-col">
           {selectedBom && (
             <>
               {/* Çekmece Başlığı */}
-              <div className="p-6 border-b border-[--line] bg-[var(--bg)]/60">
+              <div className="p-6 border-b border-[var(--line)] bg-[var(--bg)]/60">
                 <div className="flex items-start justify-between">
                   <div>
                     <div className="flex items-center gap-2">
-                      <span className="font-mono text-sm font-bold text-[--brand]">{selectedBom.code}</span>
+                      <span className="font-mono text-sm font-bold text-[var(--brand)]">{selectedBom.code}</span>
                       <span className="font-mono text-xs px-2 py-0.5 rounded bg-[var(--muted-bg)] text-[var(--text-2)]">
                         Rev.{selectedBom.revision}
                       </span>
@@ -1325,14 +1325,14 @@ export function ProductionBomWorkspace({
 
                   <div className="text-right">
                     <div className="text-xs text-[var(--text-muted)]">Teorik Birim Maliyet</div>
-                    <div className="text-lg font-mono font-bold text-[--brand]">
+                    <div className="text-lg font-mono font-bold text-[var(--brand)]">
                       {formatCurrency(selectedBom.totalTheoreticalCost / (selectedBom.baseQuantity || 1))}
                     </div>
                     <Button
                       variant="ghost"
                       size="sm"
                       onClick={() => handleRecalculateCost(selectedBom.id)}
-                      className="h-6 px-1.5 text-[10px] text-[var(--text-muted)] hover:text-[--brand] mt-1"
+                      className="h-6 px-1.5 text-[10px] text-[var(--text-muted)] hover:text-[var(--brand)] mt-1"
                     >
                       <RefreshCw className="w-2.5 h-2.5 mr-1" />
                       Maliyeti Güncelle
@@ -1341,7 +1341,7 @@ export function ProductionBomWorkspace({
                 </div>
 
                 {/* Çekmece İçi Alt Sekmeler */}
-                <div className="flex items-center gap-2 mt-4 pt-3 border-t border-[--line]">
+                <div className="flex items-center gap-2 mt-4 pt-3 border-t border-[var(--line)]">
                   <Button
                     variant={selectedBomTab === "components" ? "default" : "outline"}
                     size="sm"
@@ -1402,17 +1402,17 @@ export function ProductionBomWorkspace({
                             })
                             setAddComponentModalOpen(true)
                           }}
-                          className="h-7 text-xs bg-[--brand] text-zinc-950 font-semibold gap-1"
+                          className="h-7 text-xs bg-[var(--brand)] text-zinc-950 font-semibold gap-1"
                         >
                           <Plus className="w-3 h-3" /> Bileşen Ekle
                         </Button>
                       )}
                     </div>
 
-                    <div className="rounded-xl border border-[--line] overflow-hidden bg-[var(--muted-bg)]">
+                    <div className="rounded-xl border border-[var(--line)] overflow-hidden bg-[var(--muted-bg)]">
                       <Table>
                         <TableHeader className="bg-[var(--bg)]">
-                          <TableRow className="border-[--line]">
+                          <TableRow className="border-[var(--line)]">
                             <TableHead className="text-[var(--text-muted)] text-xs w-12">Sıra</TableHead>
                             <TableHead className="text-[var(--text-muted)] text-xs">Bileşen Malzeme</TableHead>
                             <TableHead className="text-[var(--text-muted)] text-xs text-right">Net Miktar</TableHead>
@@ -1439,7 +1439,7 @@ export function ProductionBomWorkspace({
                                 <TableRow key={comp.id} className="border-[var(--line-soft)]">
                                   <TableCell className="font-mono text-xs text-[var(--text-muted)]">{comp.lineNumber}</TableCell>
                                   <TableCell className="text-xs">
-                                    <div className="font-mono text-[11px] text-[--brand]">{comp.componentItemCode}</div>
+                                    <div className="font-mono text-[11px] text-[var(--brand)]">{comp.componentItemCode}</div>
                                     <div className="text-[var(--text-2)] font-medium">{comp.componentItemName}</div>
                                     {comp.isPhantom && (
                                       <span className="text-[10px] text-[var(--brand)] font-mono">PHANTOM YARI MAMUL</span>
@@ -1454,7 +1454,7 @@ export function ProductionBomWorkspace({
                                   <TableCell className="text-right font-mono text-xs text-[var(--text-muted)]">
                                     {formatCurrency(comp.unitCost || 0)}
                                   </TableCell>
-                                  <TableCell className="text-right font-mono text-xs text-[--brand] font-semibold">
+                                  <TableCell className="text-right font-mono text-xs text-[var(--brand)] font-semibold">
                                     {formatCurrency(lineCost)}
                                   </TableCell>
                                   <TableCell className="text-center">
@@ -1529,7 +1529,7 @@ export function ProductionBomWorkspace({
                 {/* 2. Alt Sekme: Çok Seviyeli Patlatma (Explosion) */}
                 {selectedBomTab === "exploded" && (
                   <div className="space-y-4">
-                    <div className="flex items-center justify-between p-3 rounded-xl bg-[var(--bg)] border border-[--line]">
+                    <div className="flex items-center justify-between p-3 rounded-xl bg-[var(--bg)] border border-[var(--line)]">
                       <div className="flex items-center gap-2">
                         <Label className="text-xs text-[var(--text-muted)]">Üretim Parti Miktarı:</Label>
                         <Input
@@ -1537,7 +1537,7 @@ export function ProductionBomWorkspace({
                           min={1}
                           value={simQty}
                           onChange={(e) => setSimQty(Number(e.target.value) || 1)}
-                          className="w-24 h-8 bg-[var(--bg)] border-[--line] text-xs font-mono"
+                          className="w-24 h-8 bg-[var(--bg)] border-[var(--line)] text-xs font-mono"
                         />
                         <span className="text-xs text-[var(--text-muted)]">{selectedBom.baseUnit}</span>
                       </div>
@@ -1545,7 +1545,7 @@ export function ProductionBomWorkspace({
                         size="sm"
                         onClick={() => loadExplodedBom(selectedBom.id, simQty)}
                         disabled={explodedLoading}
-                        className="h-8 text-xs bg-[--brand] text-zinc-950 font-semibold gap-1.5"
+                        className="h-8 text-xs bg-[var(--brand)] text-zinc-950 font-semibold gap-1.5"
                       >
                         <RefreshCw className={`w-3 h-3 ${explodedLoading ? "animate-spin" : ""}`} />
                         Ağacı Patlat
@@ -1554,12 +1554,12 @@ export function ProductionBomWorkspace({
 
                     {explodedData && (
                       <div className="space-y-4">
-                        <div className="p-3 rounded-xl bg-[--brand]/10 border border-[--brand-line] flex items-center justify-between">
-                          <div className="text-xs text-[--brand]">
+                        <div className="p-3 rounded-xl bg-[var(--brand)]/10 border border-[var(--brand-line)] flex items-center justify-between">
+                          <div className="text-xs text-[var(--brand)]">
                             Maksimum Derinlik: <strong>{explodedData.maxDepthReached} Seviye</strong> | Toplam Hammadde:{" "}
                             <strong>{explodedData.flattenedSummary.length} Çeşit</strong>
                           </div>
-                          <div className="text-sm font-mono font-bold text-[--brand]">
+                          <div className="text-sm font-mono font-bold text-[var(--brand)]">
                             Toplam Malzeme İhtiyacı: {formatCurrency(explodedData.totalEstimatedMaterialCost)}
                           </div>
                         </div>
@@ -1569,10 +1569,10 @@ export function ProductionBomWorkspace({
                           <span className="text-xs text-[var(--text-muted)] font-medium uppercase tracking-wider">
                             Düzleştirilmiş Net / Brüt Malzeme İhtiyaçları
                           </span>
-                          <div className="rounded-xl border border-[--line] overflow-hidden bg-[var(--muted-bg)]">
+                          <div className="rounded-xl border border-[var(--line)] overflow-hidden bg-[var(--muted-bg)]">
                             <Table>
                               <TableHeader className="bg-[var(--bg)]">
-                                <TableRow className="border-[--line]">
+                                <TableRow className="border-[var(--line)]">
                                   <TableHead className="text-[var(--text-muted)] text-xs">Hammadde Kodu</TableHead>
                                   <TableHead className="text-[var(--text-muted)] text-xs">Malzeme Adı</TableHead>
                                   <TableHead className="text-[var(--text-muted)] text-xs text-center">Seviyeler</TableHead>
@@ -1584,7 +1584,7 @@ export function ProductionBomWorkspace({
                               <TableBody>
                                 {explodedData.flattenedSummary.map((m) => (
                                   <TableRow key={m.itemId} className="border-[var(--line-soft)]">
-                                    <TableCell className="font-mono text-xs text-[--brand] font-medium">
+                                    <TableCell className="font-mono text-xs text-[var(--brand)] font-medium">
                                       {m.itemCode}
                                     </TableCell>
                                     <TableCell className="text-xs text-[var(--text-2)]">{m.itemName}</TableCell>
@@ -1599,7 +1599,7 @@ export function ProductionBomWorkspace({
                                       {m.totalGrossQuantity.toLocaleString("tr-TR", { maximumFractionDigits: 3 })}{" "}
                                       {m.unit}
                                     </TableCell>
-                                    <TableCell className="text-right font-mono text-xs text-[--brand] font-bold">
+                                    <TableCell className="text-right font-mono text-xs text-[var(--brand)] font-bold">
                                       {formatCurrency(m.totalEstimatedCost)}
                                     </TableCell>
                                   </TableRow>
@@ -1617,27 +1617,27 @@ export function ProductionBomWorkspace({
                 {selectedBomTab === "cost" && (
                   <div className="space-y-4">
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-                      <div className="p-3 rounded-xl bg-[var(--bg)] border border-[--line]">
+                      <div className="p-3 rounded-xl bg-[var(--bg)] border border-[var(--line)]">
                         <div className="text-[11px] text-[var(--text-muted)]">Malzeme Maliyeti</div>
                         <div className="text-base font-mono font-bold text-[var(--text)] mt-1">
                           {formatCurrency(selectedBom.totalMaterialCost)}
                         </div>
                       </div>
-                      <div className="p-3 rounded-xl bg-[var(--bg)] border border-[--line]">
+                      <div className="p-3 rounded-xl bg-[var(--bg)] border border-[var(--line)]">
                         <div className="text-[11px] text-[var(--text-muted)]">İşçilik / Makine</div>
-                        <div className="text-base font-mono font-bold text-sky-400 mt-1">
+                        <div className="text-base font-mono font-bold text-[var(--brand)] mt-1">
                           {formatCurrency(selectedBom.totalLaborCost)}
                         </div>
                       </div>
-                      <div className="p-3 rounded-xl bg-[var(--bg)] border border-[--line]">
+                      <div className="p-3 rounded-xl bg-[var(--bg)] border border-[var(--line)]">
                         <div className="text-[11px] text-[var(--text-muted)]">Hazırlık / Genel Gider</div>
                         <div className="text-base font-mono font-bold text-[var(--brand)] mt-1">
                           {formatCurrency(selectedBom.totalOverheadCost)}
                         </div>
                       </div>
-                      <div className="p-3 rounded-xl bg-[--brand]/10 border border-[--brand-line]">
-                        <div className="text-[11px] text-[--brand] font-semibold">Birim Teorik Maliyet</div>
-                        <div className="text-base font-mono font-bold text-[--brand] mt-1">
+                      <div className="p-3 rounded-xl bg-[var(--brand)]/10 border border-[var(--brand-line)]">
+                        <div className="text-[11px] text-[var(--brand)] font-semibold">Birim Teorik Maliyet</div>
+                        <div className="text-base font-mono font-bold text-[var(--brand)] mt-1">
                           {formatCurrency(selectedBom.totalTheoreticalCost / (selectedBom.baseQuantity || 1))}
                         </div>
                       </div>
@@ -1756,7 +1756,7 @@ export function ProductionBomWorkspace({
             <Button
               size="sm"
               onClick={handleCreateBom}
-              className="bg-[--brand] hover:bg-[--brand] text-zinc-950 font-semibold"
+              className="bg-[var(--brand)] hover:bg-[var(--brand)] text-zinc-950 font-semibold"
             >
               Reçeteyi Oluştur
             </Button>
@@ -1855,7 +1855,7 @@ export function ProductionBomWorkspace({
             <Button
               size="sm"
               onClick={handleAddComponent}
-              className="bg-[--brand] hover:bg-[--brand] text-zinc-950 font-semibold"
+              className="bg-[var(--brand)] hover:bg-[var(--brand)] text-zinc-950 font-semibold"
             >
               Bileşeni Ekle
             </Button>
@@ -1960,7 +1960,7 @@ export function ProductionBomWorkspace({
           <div className="space-y-3 py-2">
             <div>
               <Label className="text-xs text-[var(--text-2)]">Kaynak Reçete</Label>
-              <div className="font-mono text-xs text-[--brand] mt-1">
+              <div className="font-mono text-xs text-[var(--brand)] mt-1">
                 {cloneTargetBom?.code} (Rev {cloneTargetBom?.revision})
               </div>
             </div>
@@ -2084,7 +2084,7 @@ export function ProductionBomWorkspace({
               </div>
             </div>
 
-            <div className="space-y-2 pt-2 border-t border-[--line]">
+            <div className="space-y-2 pt-2 border-t border-[var(--line)]">
               <div className="flex items-center gap-2">
                 <Checkbox
                   id="qcPointCb"
@@ -2171,15 +2171,15 @@ export function ProductionBomWorkspace({
                 value={csvText}
                 onChange={(e) => setCsvText(e.target.value)}
                 placeholder="ReçeteKodu;ReçeteAdı;Revizyon;MamulKodu;TemelMiktar;TemelBirim;HayaletReçete;KalemSıraNo;BileşenKodu;BileşenMiktarı;BileşenBirimi;FireYüzdesi"
-                className="w-full h-40 mt-1 p-3 rounded-lg bg-[var(--bg)] border border-[var(--line)] text-xs font-mono text-[var(--text-2)] resize-none focus:outline-none focus:border-[--brand]"
+                className="w-full h-40 mt-1 p-3 rounded-lg bg-[var(--bg)] border border-[var(--line)] text-xs font-mono text-[var(--text-2)] resize-none focus:outline-none focus:border-[var(--brand)]"
               />
             </div>
 
             {importReport && (
-              <div className="p-3 rounded-lg bg-[var(--bg)] border border-[--line] text-xs space-y-2">
+              <div className="p-3 rounded-lg bg-[var(--bg)] border border-[var(--line)] text-xs space-y-2">
                 <div className="flex justify-between font-medium">
                   <span>Toplam Satır: {importReport.totalRows}</span>
-                  <span className="text-[--brand]">Geçerli: {importReport.validRowCount}</span>
+                  <span className="text-[var(--brand)]">Geçerli: {importReport.validRowCount}</span>
                   <span className="text-[var(--bad)]">Hatalı: {importReport.errorRowCount}</span>
                 </div>
                 {importReport.errors?.length > 0 && (
@@ -2213,7 +2213,7 @@ export function ProductionBomWorkspace({
                 size="sm"
                 onClick={() => handleImportCsv(false)}
                 disabled={importSubmitting}
-                className="bg-[--brand] hover:bg-[--brand] text-zinc-950 font-semibold text-xs"
+                className="bg-[var(--brand)] hover:bg-[var(--brand)] text-zinc-950 font-semibold text-xs"
               >
                 Veritabanına Aktar
               </Button>

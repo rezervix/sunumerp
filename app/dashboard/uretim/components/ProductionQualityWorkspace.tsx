@@ -293,7 +293,7 @@ export function ProductionQualityWorkspace() {
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 border-b border-border/40">
         <div>
           <div className="flex items-center gap-2">
-            <ShieldCheck className="h-6 w-6 text-[--brand]" />
+            <ShieldCheck className="h-6 w-6 text-[var(--brand)]" />
             <h1 className="text-2xl font-bold tracking-tight text-foreground">
               Kalite Kontrol, Muayene & Uygunsuzluk (NCR)
             </h1>
@@ -318,7 +318,7 @@ export function ProductionQualityWorkspace() {
           <Button
             size="sm"
             onClick={() => setIsNewInspectionModalOpen(true)}
-            className="h-9 gap-1.5 bg-[--brand] hover:bg-[--brand-hover] text-white"
+            className="h-9 gap-1.5 bg-[var(--brand)] hover:bg-[var(--brand-hover)] text-white"
           >
             <Plus className="h-4 w-4" />
             Yeni Muayene Kaydı
@@ -338,7 +338,7 @@ export function ProductionQualityWorkspace() {
               {stats?.passedCount ?? 0} kabul / {stats?.totalInspections ?? 0} muayene
             </p>
           </div>
-          <div className="h-10 w-10 rounded-lg bg-[--brand]/10 flex items-center justify-center text-[--brand]">
+          <div className="h-10 w-10 rounded-lg bg-[var(--brand)]/10 flex items-center justify-center text-[var(--brand)]">
             <CheckCircle2 className="h-5 w-5" />
           </div>
         </div>
@@ -378,7 +378,7 @@ export function ProductionQualityWorkspace() {
               {stats?.expiredDevicesCount ?? 0 > 0 ? (
                 <span className="text-[var(--bad)]">{stats?.expiredDevicesCount} Geçmiş</span>
               ) : (
-                <span className="text-[--brand]">Aktif</span>
+                <span className="text-[var(--brand)]">Aktif</span>
               )}
             </h3>
             <p className="text-xs text-muted-foreground mt-1">
@@ -407,7 +407,7 @@ export function ProductionQualityWorkspace() {
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id as any)}
-              className={`flex items-center gap-2 px-4 py-2.5 text-sm font-medium border-b-2 whitespace-nowrap transition-colors ${ isActive ? "border-[--brand] text-[--brand] font-semibold" : "border-transparent text-muted-foreground hover:text-foreground hover:border-muted-foreground/30" }`}
+              className={`flex items-center gap-2 px-4 py-2.5 text-sm font-medium border-b-2 whitespace-nowrap transition-colors ${ isActive ? "border-[var(--brand)] text-[var(--brand)] font-semibold" : "border-transparent text-muted-foreground hover:text-foreground hover:border-muted-foreground/30" }`}
             >
               <Icon className="h-4 w-4" />
               {tab.label}
@@ -481,12 +481,12 @@ export function ProductionQualityWorkspace() {
                             {ins.totalDefects} Hata
                           </span>
                         ) : (
-                          <span className="text-[--brand] font-medium">0</span>
+                          <span className="text-[var(--brand)] font-medium">0</span>
                         )}
                       </TableCell>
                       <TableCell>
                         {ins.status === "PASSED" ? (
-                          <span className="px-2 py-0.5 rounded text-xs font-semibold bg-[--brand]/10 text-[--brand] border border-[--brand-line]">
+                          <span className="px-2 py-0.5 rounded text-xs font-semibold bg-[var(--brand)]/10 text-[var(--brand)] border border-[var(--brand-line)]">
                             KABUL
                           </span>
                         ) : ins.status === "CONDITIONAL_PASSED" ? (
@@ -542,11 +542,11 @@ export function ProductionQualityWorkspace() {
             {plans.map((p) => (
               <div
                 key={p.id}
-                className="p-4 rounded-xl border border-border/50 bg-card hover:border-[--brand-line] transition-all flex flex-col justify-between"
+                className="p-4 rounded-xl border border-border/50 bg-card hover:border-[var(--brand-line)] transition-all flex flex-col justify-between"
               >
                 <div>
                   <div className="flex justify-between items-start">
-                    <span className="font-mono text-xs font-bold text-[--brand] px-2 py-0.5 bg-[--brand]/10 rounded">
+                    <span className="font-mono text-xs font-bold text-[var(--brand)] px-2 py-0.5 bg-[var(--brand)]/10 rounded">
                       {p.code}
                     </span>
                     <span className="text-xs text-muted-foreground">
@@ -723,7 +723,7 @@ export function ProductionQualityWorkspace() {
                       <AlertTriangle className="h-3 w-3" /> YAKLAŞTI ({dev.daysRemaining} gün)
                     </span>
                   ) : (
-                    <span className="px-2 py-0.5 rounded text-xs font-bold bg-[--brand]/20 text-[--brand] flex items-center gap-1">
+                    <span className="px-2 py-0.5 rounded text-xs font-bold bg-[var(--brand)]/20 text-[var(--brand)] flex items-center gap-1">
                       <CheckCircle2 className="h-3 w-3" /> GEÇERLİ
                     </span>
                   )}
@@ -895,7 +895,7 @@ export function ProductionQualityWorkspace() {
             {/* Pareto Analizi */}
             <div className="p-5 rounded-xl border border-border/50 bg-card space-y-4">
               <div className="flex items-center gap-2">
-                <BarChart2 className="h-5 w-5 text-[--brand]" />
+                <BarChart2 className="h-5 w-5 text-[var(--brand)]" />
                 <h3 className="font-bold text-foreground">Hata & Fire Pareto Analizi (80/20)</h3>
               </div>
               <p className="text-xs text-muted-foreground">
@@ -978,7 +978,7 @@ export function ProductionQualityWorkspace() {
                         <TableCell className="font-bold text-xs">{s.qualityScore} / 100</TableCell>
                         <TableCell>
                           <span
-                            className={`px-2 py-0.5 rounded text-xs font-bold ${ s.ratingBadge === "EXCELLENT" ? "bg-[--brand]/20 text-[--brand]" : s.ratingBadge === "GOOD" ? "bg-blue-500/20 text-blue-500" : "bg-[var(--bad-soft)] text-[var(--bad)]" }`}
+                            className={`px-2 py-0.5 rounded text-xs font-bold ${ s.ratingBadge === "EXCELLENT" ? "bg-[var(--brand)]/20 text-[var(--brand)]" : s.ratingBadge === "GOOD" ? "bg-blue-500/20 text-blue-500" : "bg-[var(--bad-soft)] text-[var(--bad)]" }`}
                           >
                             {s.ratingBadge}
                           </span>
@@ -1111,7 +1111,7 @@ export function ProductionQualityWorkspace() {
                             type="button"
                             size="sm"
                             variant={m.isAttributePassed ? "default" : "outline"}
-                            className={`h-7 px-3 text-xs ${ m.isAttributePassed ? "bg-[--brand] text-white" : "" }`}
+                            className={`h-7 px-3 text-xs ${ m.isAttributePassed ? "bg-[var(--brand)] text-white" : "" }`}
                             onClick={() => {
                               const updated = [...inspectionForm.measurements]
                               updated[idx].isAttributePassed = true
@@ -1155,7 +1155,7 @@ export function ProductionQualityWorkspace() {
               >
                 İptal
               </Button>
-              <Button type="submit" className="bg-[--brand] hover:bg-[--brand-hover] text-white">
+              <Button type="submit" className="bg-[var(--brand)] hover:bg-[var(--brand-hover)] text-white">
                 Muayeneyi Tamamla ve Değerlendir
               </Button>
             </DialogFooter>

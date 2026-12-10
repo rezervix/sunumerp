@@ -249,7 +249,7 @@ export function HotelReservationsAndCheckInOutTab({
               key={st}
               type="button"
               onClick={() => setStatusFilter(st)}
-              className={`rounded-lg px-2.5 py-1.5 text-xs font-medium transition ${ statusFilter === st ? 'bg-[var(--brand)] text-white' : 'bg-[var(--muted-bg)] text-[var(--text-2)] hover:bg-[--muted-bg]' }`}
+              className={`rounded-lg px-2.5 py-1.5 text-xs font-medium transition ${ statusFilter === st ? 'bg-[var(--brand)] text-white' : 'bg-[var(--muted-bg)] text-[var(--text-2)] hover:bg-[var(--muted-bg)]' }`}
             >
               {st === 'ALL'
                 ? `Tümü (${reservations.length})`
@@ -271,7 +271,7 @@ export function HotelReservationsAndCheckInOutTab({
           <button
             type="button"
             onClick={() => setShowCreateForm((v) => !v)}
-            className="flex items-center gap-1.5 rounded-lg bg-[var(--brand)] px-3 py-1.5 text-xs font-semibold text-[var(--text)] hover:bg-[--brand-hover]"
+            className="flex items-center gap-1.5 rounded-lg bg-[var(--brand)] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[var(--brand-hover)]"
           >
             <Plus className="h-3.5 w-3.5" /> Yeni Rezervasyon
           </button>
@@ -282,7 +282,7 @@ export function HotelReservationsAndCheckInOutTab({
       {showCreateForm && (
         <form
           onSubmit={handleCreateReservation}
-          className="grid grid-cols-1 gap-3 rounded-xl border border-[--brand-line] bg-[var(--bg)] shadow-sm p-4 md:grid-cols-4"
+          className="grid grid-cols-1 gap-3 rounded-xl border border-[var(--brand-line)] bg-[var(--bg)] shadow-sm p-4 md:grid-cols-4"
         >
           <div className="md:col-span-4 flex items-center justify-between">
             <h4 className="text-sm font-semibold text-[var(--brand)]">
@@ -435,7 +435,7 @@ export function HotelReservationsAndCheckInOutTab({
             <button
               type="submit"
               disabled={submitting}
-              className="rounded-lg bg-[var(--brand)] px-4 py-2 text-xs font-semibold text-[var(--text)] hover:bg-[--brand-hover] disabled:opacity-50"
+              className="rounded-lg bg-[var(--brand)] px-4 py-2 text-xs font-semibold text-white hover:bg-[var(--brand-hover)] disabled:opacity-50"
             >
               {submitting ? 'Kontrol Ediliyor...' : 'Rezervasyonu Kaydet'}
             </button>
@@ -448,7 +448,7 @@ export function HotelReservationsAndCheckInOutTab({
         <div className="space-y-3 rounded-xl border border-sky-500/40 bg-[var(--bg)] shadow-sm p-4">
           <div className="flex items-center justify-between">
             <div>
-              <h4 className="text-sm font-semibold text-sky-300">
+              <h4 className="text-sm font-semibold text-[var(--brand)]">
                 Misafir Check-In: {checkInTarget.reservationNo} · Oda {checkInTarget.roomNumber}
               </h4>
               <p className="text-xs text-[var(--text-muted)]">
@@ -622,7 +622,7 @@ export function HotelReservationsAndCheckInOutTab({
       {/* Rezervasyon Listesi */}
       <div className="overflow-x-auto rounded-xl border border-[var(--line)] bg-[var(--bg)] shadow-sm">
         <table className="w-full min-w-[920px] text-left text-xs">
-          <thead className="border-b border-[--line] bg-[var(--muted-bg)] text-[var(--text-muted)]">
+          <thead className="border-b border-[var(--line)] bg-[var(--muted-bg)] text-[var(--text-muted)]">
             <tr>
               <th className="px-3 py-2.5">Rez No / Kanal</th>
               <th className="px-3 py-2.5">Oda & Tip</th>
@@ -633,9 +633,9 @@ export function HotelReservationsAndCheckInOutTab({
               <th className="px-3 py-2.5 text-right">İşlemler</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-white/[0.05]">
+          <tbody className="divide-y divide-[var(--line-soft)]">
             {filtered.map((r) => (
-              <tr key={r.id} className="hover:bg-[--page]">
+              <tr key={r.id} className="hover:bg-[var(--page)]">
                 <td className="px-3 py-2.5">
                   <div className="font-mono font-semibold text-[var(--text)]">{r.reservationNo}</div>
                   <div className="text-[10px] text-[var(--text-muted)]">
@@ -667,7 +667,7 @@ export function HotelReservationsAndCheckInOutTab({
                 </td>
                 <td className="px-3 py-2.5">
                   <span
-                    className={`inline-flex rounded-full border px-2 py-0.5 text-[10px] font-medium ${ HOTEL_RESERVATION_STATUS_BADGES[r.status as HotelReservationStatus] || 'border-[--line] text-[var(--text-2)]' }`}
+                    className={`inline-flex rounded-full border px-2 py-0.5 text-[10px] font-medium ${ HOTEL_RESERVATION_STATUS_BADGES[r.status as HotelReservationStatus] || 'border-[var(--line)] text-[var(--text-2)]' }`}
                   >
                     {HOTEL_RESERVATION_STATUS_LABELS[r.status as HotelReservationStatus] ||
                       r.status}
@@ -700,7 +700,7 @@ export function HotelReservationsAndCheckInOutTab({
                           setGuestBirthDate('');
                           setOverrideDirtyRoom(false);
                         }}
-                        className="rounded-md bg-sky-500/20 px-2 py-1 text-[11px] font-medium text-sky-300 hover:bg-sky-500/35"
+                        className="rounded-md bg-sky-500/20 px-2 py-1 text-[11px] font-medium text-[var(--brand)] hover:bg-sky-500/35"
                       >
                         Check-In
                       </button>
@@ -720,7 +720,7 @@ export function HotelReservationsAndCheckInOutTab({
                     <button
                       type="button"
                       onClick={() => onOpenFolio(r.id)}
-                      className="rounded-md bg-[--brand]/15 px-2 py-1 text-[11px] font-medium text-[var(--brand)] hover:bg-[--brand]/30"
+                      className="rounded-md bg-[var(--brand)]/15 px-2 py-1 text-[11px] font-medium text-[var(--brand)] hover:bg-[var(--brand)]/30"
                     >
                       Folio
                     </button>
@@ -936,7 +936,7 @@ export function HotelFolioAndBillingTab({
                     <span className="text-xs font-semibold text-[var(--text)]">
                       {HOTEL_FOLIO_GROUP_LABELS[grp]}
                     </span>
-                    <span className="rounded bg-[--muted-bg] px-1.5 py-0.5 text-[10px] text-[var(--text-muted)]">
+                    <span className="rounded bg-[var(--muted-bg)] px-1.5 py-0.5 text-[10px] text-[var(--text-muted)]">
                       {g.itemCount} kalem
                     </span>
                   </div>
@@ -953,7 +953,7 @@ export function HotelFolioAndBillingTab({
                     type="button"
                     disabled={busy || g.chargesTry <= 0}
                     onClick={() => handleIssueInvoice(grp)}
-                    className="mt-3 flex w-full items-center justify-center gap-1.5 rounded-lg border border-[--brand-line] bg-[--brand]/10 py-1.5 text-[11px] font-medium text-[var(--brand)] hover:bg-[--brand]/20 disabled:opacity-40"
+                    className="mt-3 flex w-full items-center justify-center gap-1.5 rounded-lg border border-[var(--brand-line)] bg-[var(--brand)]/10 py-1.5 text-[11px] font-medium text-[var(--brand)] hover:bg-[var(--brand)]/20 disabled:opacity-40"
                   >
                     <FileText className="h-3.5 w-3.5" /> Bu Folioyu Faturala (E-Belge)
                   </button>
@@ -1005,7 +1005,7 @@ export function HotelFolioAndBillingTab({
                 <select
                   value={inventoryItemId}
                   onChange={(e) => handleSelectMinibar(e.target.value)}
-                  className="w-full rounded-lg border border-[--brand-line] bg-[var(--bg)] px-2.5 py-2 text-xs text-[var(--text)]"
+                  className="w-full rounded-lg border border-[var(--brand-line)] bg-[var(--bg)] px-2.5 py-2 text-xs text-[var(--text)]"
                 >
                   {minibarItems.map((m) => (
                     <option key={m.id} value={m.id}>
@@ -1050,7 +1050,7 @@ export function HotelFolioAndBillingTab({
               <button
                 type="submit"
                 disabled={busy}
-                className="w-full rounded-lg bg-[var(--brand)] px-3 py-2 text-xs font-semibold text-[var(--text)] hover:bg-[--brand-hover] disabled:opacity-50"
+                className="w-full rounded-lg bg-[var(--brand)] px-3 py-2 text-xs font-semibold text-white hover:bg-[var(--brand-hover)] disabled:opacity-50"
               >
                 Folioya İşle
               </button>
@@ -1060,7 +1060,7 @@ export function HotelFolioAndBillingTab({
           {/* Folio Hareket Tablosu */}
           <div className="overflow-x-auto rounded-xl border border-[var(--line)] bg-[var(--bg)] shadow-sm">
             <table className="w-full min-w-[820px] text-left text-xs">
-              <thead className="border-b border-[--line] bg-[var(--muted-bg)] text-[var(--text-muted)]">
+              <thead className="border-b border-[var(--line)] bg-[var(--muted-bg)] text-[var(--text-muted)]">
                 <tr>
                   <th className="px-3 py-2.5">Kalem No</th>
                   <th className="px-3 py-2.5">Kategori / Açıklama</th>
@@ -1069,9 +1069,9 @@ export function HotelFolioAndBillingTab({
                   <th className="px-3 py-2.5">Stok / E-Belge</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/[0.05]">
+              <tbody className="divide-y divide-[var(--line-soft)]">
                 {(selectedRes.folioItems || []).map((item: any) => (
-                  <tr key={item.id} className="hover:bg-[--page]">
+                  <tr key={item.id} className="hover:bg-[var(--page)]">
                     <td className="px-3 py-2 font-mono text-[11px] text-[var(--text-muted)]">
                       {item.entryNo}
                     </td>
@@ -1107,12 +1107,12 @@ export function HotelFolioAndBillingTab({
                     </td>
                     <td className="px-3 py-2 font-mono text-[10px]">
                       {item.stockMovementId && (
-                        <span className="mr-1.5 rounded bg-sky-500/15 px-1.5 py-0.5 text-sky-300">
+                        <span className="mr-1.5 rounded bg-sky-500/15 px-1.5 py-0.5 text-[var(--brand)]">
                           Stok Düştü
                         </span>
                       )}
                       {item.eDocumentNo ? (
-                        <span className="rounded bg-[--brand]/15 px-1.5 py-0.5 text-[var(--brand)]">
+                        <span className="rounded bg-[var(--brand)]/15 px-1.5 py-0.5 text-[var(--brand)]">
                           {item.eDocumentNo}
                         </span>
                       ) : (

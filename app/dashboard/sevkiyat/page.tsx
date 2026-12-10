@@ -131,11 +131,11 @@ export default function SevkiyatVeRotaPage() {
       {/* Üst Başlık */}
       <StaggerItem className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-semibold text-[--text] tracking-tight flex items-center gap-2.5">
-            <Truck className="w-7 h-7 text-[--brand]" />
+          <h1 className="text-2xl font-semibold text-[var(--text)] tracking-tight flex items-center gap-2.5">
+            <Truck className="w-7 h-7 text-[var(--brand)]" />
             Sevkiyat &amp; Çok Duraklı Rota Planlama
           </h1>
-          <p className="text-sm text-[--text-muted] mt-1">
+          <p className="text-sm text-[var(--text-muted)] mt-1">
             Kapasite &amp; zaman penceresi kısıtlı sefer planlama, CVRPTW optimizasyon, e-İrsaliye ve teslimat kanıtı (e-POD)
           </p>
         </div>
@@ -143,19 +143,19 @@ export default function SevkiyatVeRotaPage() {
         <div className="flex flex-wrap items-center gap-2">
           <Link
             href="/dashboard/sevkiyat/surucu"
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-gradient-to-r from-[--brand] to-[--blue] text-white text-xs font-semibold shadow-sm hover:opacity-95 transition"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-gradient-to-r from-[var(--brand)] to-[var(--blue)] text-white text-xs font-semibold shadow-sm hover:opacity-95 transition"
           >
             <Smartphone className="w-4 h-4" /> Sürücü Mobil &amp; e-POD
           </Link>
           <Link
             href="/dashboard/filo"
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white hover:bg-[--brand-soft] border border-[--line] text-xs text-[--text] transition"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white hover:bg-[var(--brand-soft)] border border-[var(--line)] text-xs text-[var(--text)] transition"
           >
             Filo &amp; Araçlar
           </Link>
           <Link
             href="/dashboard/cargo"
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white hover:bg-[--brand-soft] border border-[--line] text-xs text-[--text] transition"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white hover:bg-[var(--brand-soft)] border border-[var(--line)] text-xs text-[var(--text)] transition"
           >
             Dış Kargo &amp; Kurye
           </Link>
@@ -163,7 +163,7 @@ export default function SevkiyatVeRotaPage() {
             type="button"
             onClick={() => fetchOverview(false)}
             disabled={refreshing}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white hover:bg-[--muted-bg] border border-[--line] text-xs text-[--text-2] transition"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white hover:bg-[var(--muted-bg)] border border-[var(--line)] text-xs text-[var(--text-2)] transition"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${refreshing ? 'animate-spin' : ''}`} /> Yenile
           </button>
@@ -171,72 +171,72 @@ export default function SevkiyatVeRotaPage() {
       </StaggerItem>
 
       {/* Kutusuz KPI Şeridi */}
-      <StaggerItem className="grid grid-cols-2 lg:grid-cols-6 gap-6 pt-2 pb-4 border-b border-[--line]">
+      <StaggerItem className="grid grid-cols-2 lg:grid-cols-6 gap-6 pt-2 pb-4 border-b border-[var(--line)]">
         <div>
-          <div className="text-[11px] font-medium uppercase tracking-[0.12em] text-[--text-muted]">Aktif / Toplam Sefer</div>
-          <div className="text-3xl font-light tracking-tight tabular-nums text-[--text] mt-1">
-            {kpis.activeTrips} <span className="text-base font-normal text-[--text-muted]">/ {kpis.totalTrips}</span>
+          <div className="text-[11px] font-medium uppercase tracking-[0.12em] text-[var(--text-muted)]">Aktif / Toplam Sefer</div>
+          <div className="text-3xl font-light tracking-tight tabular-nums text-[var(--text)] mt-1">
+            {kpis.activeTrips} <span className="text-base font-normal text-[var(--text-muted)]">/ {kpis.totalTrips}</span>
           </div>
-          <div className="text-xs text-[--text-muted] mt-1">{kpis.totalStops} toplam durak</div>
+          <div className="text-xs text-[var(--text-muted)] mt-1">{kpis.totalStops} toplam durak</div>
         </div>
         <div>
-          <div className="text-[11px] font-medium uppercase tracking-[0.12em] text-[--text-muted]">Zamanında Teslimat</div>
-          <div className="text-3xl font-light tracking-tight tabular-nums text-[--ok] mt-1">
+          <div className="text-[11px] font-medium uppercase tracking-[0.12em] text-[var(--text-muted)]">Zamanında Teslimat</div>
+          <div className="text-3xl font-light tracking-tight tabular-nums text-[var(--ok)] mt-1">
             %<AnimatedNumber value={kpis.onTimeDeliveryRatePct} />
           </div>
-          <div className="text-xs text-[--text-muted] mt-1">Teslim edilemeyen: %{kpis.failedDeliveryRatePct}</div>
+          <div className="text-xs text-[var(--text-muted)] mt-1">Teslim edilemeyen: %{kpis.failedDeliveryRatePct}</div>
         </div>
         <div>
-          <div className="text-[11px] font-medium uppercase tracking-[0.12em] text-[--text-muted]">Araç Doluluk</div>
-          <div className="text-3xl font-light tracking-tight tabular-nums text-[--text] mt-1">
+          <div className="text-[11px] font-medium uppercase tracking-[0.12em] text-[var(--text-muted)]">Araç Doluluk</div>
+          <div className="text-3xl font-light tracking-tight tabular-nums text-[var(--text)] mt-1">
             %<AnimatedNumber value={kpis.avgCapacityLoadPct} />
           </div>
-          <div className="text-xs text-[--text-muted] mt-1">Durak/araç/gün: {kpis.avgStopsPerVehicleDay}</div>
+          <div className="text-xs text-[var(--text-muted)] mt-1">Durak/araç/gün: {kpis.avgStopsPerVehicleDay}</div>
         </div>
         <div>
-          <div className="text-[11px] font-medium uppercase tracking-[0.12em] text-[--text-muted]">Planlanan / Gerçek Km</div>
-          <div className="text-3xl font-light tracking-tight tabular-nums text-[--text] mt-1">{kpis.totalPlannedDistanceKm} km</div>
-          <div className="text-xs text-[--text-muted] mt-1">Sapma: %{kpis.distanceVariancePct}</div>
+          <div className="text-[11px] font-medium uppercase tracking-[0.12em] text-[var(--text-muted)]">Planlanan / Gerçek Km</div>
+          <div className="text-3xl font-light tracking-tight tabular-nums text-[var(--text)] mt-1">{kpis.totalPlannedDistanceKm} km</div>
+          <div className="text-xs text-[var(--text-muted)] mt-1">Sapma: %{kpis.distanceVariancePct}</div>
         </div>
         <div>
-          <div className="text-[11px] font-medium uppercase tracking-[0.12em] text-[--text-muted]">Rota Tasarrufu</div>
-          <div className="text-3xl font-light tracking-tight tabular-nums text-[--brand] mt-1">{kpis.optimizationSavedKm} km</div>
-          <div className="text-xs text-[--text-muted] mt-1">Ham rotaya göre %{kpis.optimizationSavedPct}</div>
+          <div className="text-[11px] font-medium uppercase tracking-[0.12em] text-[var(--text-muted)]">Rota Tasarrufu</div>
+          <div className="text-3xl font-light tracking-tight tabular-nums text-[var(--brand)] mt-1">{kpis.optimizationSavedKm} km</div>
+          <div className="text-xs text-[var(--text-muted)] mt-1">Ham rotaya göre %{kpis.optimizationSavedPct}</div>
         </div>
         <div>
-          <div className="text-[11px] font-medium uppercase tracking-[0.12em] text-[--text-muted]">E-İrsaliye &amp; e-POD</div>
-          <div className="text-3xl font-light tracking-tight tabular-nums text-[--text] mt-1">{kpis.eWaybillIssuedTrips} / {kpis.podCapturedStops}</div>
-          <div className="text-xs text-[--text-muted] mt-1">Sefer irsaliyesi / kanıtlı durak</div>
+          <div className="text-[11px] font-medium uppercase tracking-[0.12em] text-[var(--text-muted)]">E-İrsaliye &amp; e-POD</div>
+          <div className="text-3xl font-light tracking-tight tabular-nums text-[var(--text)] mt-1">{kpis.eWaybillIssuedTrips} / {kpis.podCapturedStops}</div>
+          <div className="text-xs text-[var(--text-muted)] mt-1">Sefer irsaliyesi / kanıtlı durak</div>
         </div>
       </StaggerItem>
 
       {/* Sekme Çubuğu */}
-      <StaggerItem className="inline-flex flex-wrap gap-1 bg-[--muted-bg] p-1 rounded-full border border-[--line]">
+      <StaggerItem className="inline-flex flex-wrap gap-1 bg-[var(--muted-bg)] p-1 rounded-full border border-[var(--line)]">
         <button
           type="button"
           onClick={() => setActiveTab('planning')}
-          className={`px-4 py-2 rounded-full text-xs font-medium inline-flex items-center gap-1.5 transition ${ activeTab === 'planning' ? 'bg-white text-[--brand] font-semibold shadow-sm border border-[--line]' : 'text-[--text-muted] hover:text-[--text]' }`}
+          className={`px-4 py-2 rounded-full text-xs font-medium inline-flex items-center gap-1.5 transition ${ activeTab === 'planning' ? 'bg-white text-[var(--brand)] font-semibold shadow-sm border border-[var(--line)]' : 'text-[var(--text-muted)] hover:text-[var(--text)]' }`}
         >
           <Truck className="w-3.5 h-3.5" /> Sefer Planlama, Rota &amp; Harita
         </button>
         <button
           type="button"
           onClick={() => setActiveTab('pods')}
-          className={`px-4 py-2 rounded-full text-xs font-medium inline-flex items-center gap-1.5 transition ${ activeTab === 'pods' ? 'bg-white text-[--brand] font-semibold shadow-sm border border-[--line]' : 'text-[--text-muted] hover:text-[--text]' }`}
+          className={`px-4 py-2 rounded-full text-xs font-medium inline-flex items-center gap-1.5 transition ${ activeTab === 'pods' ? 'bg-white text-[var(--brand)] font-semibold shadow-sm border border-[var(--line)]' : 'text-[var(--text-muted)] hover:text-[var(--text)]' }`}
         >
           <FileCheck2 className="w-3.5 h-3.5" /> Teslimat Kanıtları (e-POD) &amp; Takip
         </button>
         <button
           type="button"
           onClick={() => setActiveTab('analytics')}
-          className={`px-4 py-2 rounded-full text-xs font-medium inline-flex items-center gap-1.5 transition ${ activeTab === 'analytics' ? 'bg-white text-[--brand] font-semibold shadow-sm border border-[--line]' : 'text-[--text-muted] hover:text-[--text]' }`}
+          className={`px-4 py-2 rounded-full text-xs font-medium inline-flex items-center gap-1.5 transition ${ activeTab === 'analytics' ? 'bg-white text-[var(--brand)] font-semibold shadow-sm border border-[var(--line)]' : 'text-[var(--text-muted)] hover:text-[var(--text)]' }`}
         >
           <BarChart3 className="w-3.5 h-3.5" /> Göstergeler, İş Geçmişi &amp; Adaptörler
         </button>
         <button
           type="button"
           onClick={() => setActiveTab('notes_tasks')}
-          className={`px-4 py-2 rounded-full text-xs font-medium inline-flex items-center gap-1.5 transition ${ activeTab === 'notes_tasks' ? 'bg-white text-[--brand] font-semibold shadow-sm border border-[--line]' : 'text-[--text-muted] hover:text-[--text]' }`}
+          className={`px-4 py-2 rounded-full text-xs font-medium inline-flex items-center gap-1.5 transition ${ activeTab === 'notes_tasks' ? 'bg-white text-[var(--brand)] font-semibold shadow-sm border border-[var(--line)]' : 'text-[var(--text-muted)] hover:text-[var(--text)]' }`}
         >
           <FileCheck2 className="w-3.5 h-3.5" /> Notlar, Görevler &amp; Etkinlik
         </button>
@@ -244,7 +244,7 @@ export default function SevkiyatVeRotaPage() {
 
       {/* İçerik */}
       {loading ? (
-        <div className="p-12 rounded-[20px] bg-white/80 backdrop-blur-xl border border-[--line] text-center text-sm text-[--text-muted] shadow-sm">
+        <div className="p-12 rounded-[20px] bg-white/80 backdrop-blur-xl border border-[var(--line)] text-center text-sm text-[var(--text-muted)] shadow-sm">
           Sevkiyat verileri yükleniyor...
         </div>
       ) : activeTab === 'planning' ? (

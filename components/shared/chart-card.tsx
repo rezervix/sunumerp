@@ -31,16 +31,16 @@ export function ChartCard({
 }: ChartCardProps) {
   return (
     <div
-      className={`bg-white/80 backdrop-blur-xl border border-[--line] rounded-[20px] p-5 shadow-card space-y-4 ${className}`.trim()}
+      className={`bg-white/80 backdrop-blur-xl border border-[var(--line)] rounded-[20px] p-5 shadow-card space-y-4 ${className}`.trim()}
     >
       {/* BAŞLIK & AKSİYON */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <div className="space-y-0.5">
-          <h3 className="text-sm font-semibold tracking-tight text-[--text]">
+          <h3 className="text-sm font-semibold tracking-tight text-[var(--text)]">
             {safeText(title)}
           </h3>
           {subtitle && (
-            <p className="text-xs text-[--text-muted]">
+            <p className="text-xs text-[var(--text-muted)]">
               {safeText(subtitle)}
             </p>
           )}
@@ -55,7 +55,7 @@ export function ChartCard({
 
       {/* ALT BİLGİ */}
       {footer && (
-        <div className="pt-2 border-t border-[--line-soft] text-xs text-[--text-muted]">
+        <div className="pt-2 border-t border-[var(--line-soft)] text-xs text-[var(--text-muted)]">
           {footer}
         </div>
       )}
@@ -80,8 +80,8 @@ export function ChartGlassTooltip({
   if (!active || !payload || payload.length === 0) return null
 
   return (
-    <div className="bg-white/95 backdrop-blur-md border border-[--line] rounded-xl px-3 py-2 shadow-lg text-xs space-y-1">
-      {label && <p className="font-medium text-[--text] border-b border-[--line-soft] pb-1">{label}</p>}
+    <div className="bg-white/95 backdrop-blur-md border border-[var(--line)] rounded-xl px-3 py-2 shadow-lg text-xs space-y-1">
+      {label && <p className="font-medium text-[var(--text)] border-b border-[var(--line-soft)] pb-1">{label}</p>}
       {payload.map((item, idx) => (
         <div key={idx} className="flex items-center justify-between gap-4">
           <div className="flex items-center gap-1.5">
@@ -89,9 +89,9 @@ export function ChartGlassTooltip({
               className="h-2 w-2 rounded-full shrink-0"
               style={{ backgroundColor: item.color || "var(--brand)" }}
             />
-            <span className="text-[--text-muted]">{item.name}:</span>
+            <span className="text-[var(--text-muted)]">{item.name}:</span>
           </div>
-          <span className="font-semibold text-[--text] tabular-nums">
+          <span className="font-semibold text-[var(--text)] tabular-nums">
             {formatter(item.value)}
           </span>
         </div>

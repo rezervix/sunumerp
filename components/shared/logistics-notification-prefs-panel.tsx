@@ -37,7 +37,7 @@ function MiniSwitch({
       aria-label={label}
       disabled={disabled}
       onClick={() => onChange(!checked)}
-      className={`w-9 h-5 rounded-full transition-all duration-200 p-0.5 flex items-center shrink-0 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed ${ checked ? "bg-[--brand] justify-end" : "bg-[var(--muted-bg)] justify-start" }`}
+      className={`w-9 h-5 rounded-full transition-all duration-200 p-0.5 flex items-center shrink-0 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed ${ checked ? "bg-[var(--brand)] justify-end" : "bg-[var(--muted-bg)] justify-start" }`}
     >
       <span className="size-4 rounded-full bg-white shadow-sm transition-transform" />
     </button>
@@ -164,7 +164,7 @@ export function LogisticsNotificationPrefsPanel({
 
   if (data.isSupplierScoped) {
     return (
-      <div className="p-4 rounded-xl border border-[--line] bg-[--page] text-xs text-[var(--text-muted)]">
+      <div className="p-4 rounded-xl border border-[var(--line)] bg-[var(--page)] text-xs text-[var(--text-muted)]">
         Dış tedarikçi portal hesabında dahili operasyon uyarı kuralları kapalıdır.
       </div>
     )
@@ -179,7 +179,7 @@ export function LogisticsNotificationPrefsPanel({
       <div className="flex items-start justify-between gap-3">
         <div>
           <h4 className={`${compact ? "text-xs" : "text-base"} font-bold flex items-center gap-2 text-foreground`}>
-            <BellRing className={`${compact ? "w-3.5 h-3.5" : "w-5 h-5"} text-[--brand]`} />
+            <BellRing className={`${compact ? "w-3.5 h-3.5" : "w-5 h-5"} text-[var(--brand)]`} />
             Lojistik &amp; Operasyon Uyarı Kuralları (6 Kural)
           </h4>
           {!compact && (
@@ -194,7 +194,7 @@ export function LogisticsNotificationPrefsPanel({
             type="button"
             disabled={scanning}
             onClick={handleEvaluateNow}
-            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[11px] font-medium bg-[--brand]/10 text-[--brand] hover:bg-[--brand]/20 border border-[--brand-line] transition-colors cursor-pointer disabled:opacity-50 shrink-0"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[11px] font-medium bg-[var(--brand)]/10 text-[var(--brand)] hover:bg-[var(--brand)]/20 border border-[var(--brand-line)] transition-colors cursor-pointer disabled:opacity-50 shrink-0"
           >
             <RefreshCw className={`w-3 h-3 ${scanning ? "animate-spin" : ""}`} />
             {compact ? "Tara" : "Kuralları Şimdi Tara"}
@@ -204,7 +204,7 @@ export function LogisticsNotificationPrefsPanel({
 
       {/* Master In-App + Sound Switches */}
       <div className={`grid ${compact ? "grid-cols-2" : "grid-cols-1 sm:grid-cols-2"} gap-2`}>
-        <div className="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-background/60 border border-[--line]">
+        <div className="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-background/60 border border-[var(--line)]">
           <span className="text-[11px] font-medium text-foreground">Uygulama İçi Uyarı</span>
           <MiniSwitch
             checked={data.preferences.inAppEnabled}
@@ -213,7 +213,7 @@ export function LogisticsNotificationPrefsPanel({
             onChange={(val) => persistPatch({ inAppEnabled: val })}
           />
         </div>
-        <div className="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-background/60 border border-[--line]">
+        <div className="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-background/60 border border-[var(--line)]">
           <span className="text-[11px] font-medium text-foreground">Sesli Uyarı</span>
           <MiniSwitch
             checked={data.preferences.soundEnabled}
@@ -227,7 +227,7 @@ export function LogisticsNotificationPrefsPanel({
       {/* Aktif Lojistik Bildirim Kuralları */}
       <div className="space-y-2">
         {data.ruleDefinitions.filter((def) => Boolean(data.activeFlags[def.flagKey])).length === 0 ? (
-          <div className="p-3.5 rounded-xl bg-background/60 border border-[--line] text-xs text-muted-foreground">
+          <div className="p-3.5 rounded-xl bg-background/60 border border-[var(--line)] text-xs text-muted-foreground">
             Hesabınız için etkin lojistik bildirim kuralı bulunmuyor.
           </div>
         ) : (
@@ -240,7 +240,7 @@ export function LogisticsNotificationPrefsPanel({
               return (
                 <div
                   key={def.key}
-                  className={`flex items-center justify-between gap-3 ${ compact ? "p-2.5" : "p-3.5" } rounded-xl bg-background border border-[--line]`}
+                  className={`flex items-center justify-between gap-3 ${ compact ? "p-2.5" : "p-3.5" } rounded-xl bg-background border border-[var(--line)]`}
                 >
                   <div className="min-w-0">
                     <div className="flex items-center gap-1.5 flex-wrap">
@@ -273,7 +273,7 @@ export function LogisticsNotificationPrefsPanel({
       </div>
 
       {lastSavedText && (
-        <div className="flex items-center gap-1.5 text-[11px] text-[--brand]">
+        <div className="flex items-center gap-1.5 text-[11px] text-[var(--brand)]">
           <CheckCircle2 className="w-3.5 h-3.5" />
           <span>{lastSavedText}</span>
           <ShieldCheck className="w-3.5 h-3.5 ml-auto text-[var(--text-muted)]" />

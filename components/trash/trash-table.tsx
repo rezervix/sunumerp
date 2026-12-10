@@ -30,23 +30,23 @@ import {
 import { TrashPreviewModal, TrashItemData } from "./trash-preview-modal"
 
 const ENTITY_LABEL_MAP: Record<string, { label: string; color: string }> = {
-  Customer: { label: "Müşteri / CRM", color: "bg-blue-500/10 text-blue-400 border-blue-500/20" },
+  Customer: { label: "Müşteri / CRM", color: "bg-blue-500/10 text-[var(--brand)] border-blue-500/20" },
   Lead: { label: "Potansiyel Müşteri", color: "bg-[var(--brand-soft)] text-[var(--brand)] border-[var(--brand-line)]" },
-  Finance: { label: "Finans Kaydı", color: "bg-[--brand]/10 text-[--brand] border-[--brand-line]" },
+  Finance: { label: "Finans Kaydı", color: "bg-[var(--brand)]/10 text-[var(--brand)] border-[var(--brand-line)]" },
   Order: { label: "Sipariş", color: "bg-[var(--brand-soft)] text-[var(--brand)] border-[var(--brand-line)]" },
   Product: { label: "Ürün", color: "bg-[var(--warn-soft)] text-[var(--warn)] border-[var(--warn-line)]" },
-  Project: { label: "Proje", color: "bg-sky-500/10 text-sky-400 border-sky-500/20" },
+  Project: { label: "Proje", color: "bg-sky-500/10 text-[var(--brand)] border-sky-500/20" },
   InternalTask: { label: "Görev", color: "bg-[var(--brand-soft)] text-[var(--brand)] border-[var(--brand-line)]" },
   LibraryFile: { label: "Kütüphane Dosyası", color: "bg-[var(--brand-soft)]/10 text-[var(--brand)] border-[var(--brand-line)]/20" },
   LibraryFolder: { label: "Kütüphane Klasörü", color: "bg-[var(--bad-soft)] text-[var(--bad)] border-[var(--bad-line)]" },
-  ContentStore: { label: "İçerik Mağazası", color: "bg-[var(--warn-soft)] text-orange-400 border-[var(--warn-line)]" },
+  ContentStore: { label: "İçerik Mağazası", color: "bg-[var(--warn-soft)] text-[var(--warn)] border-[var(--warn-line)]" },
   ContentItem: { label: "İçerik İletisi", color: "bg-[var(--brand-soft)]/10 text-[var(--brand)] border-[var(--brand-line)]/20" },
   Candidate: { label: "İK Adayı", color: "bg-[var(--brand-soft)] text-[var(--brand)] border-[var(--brand-line)]" },
-  CargoTracking: { label: "Kargo Takip", color: "bg-yellow-500/10 text-yellow-400 border-yellow-500/20" },
+  CargoTracking: { label: "Kargo Takip", color: "bg-yellow-500/10 text-[var(--warn)] border-yellow-500/20" },
   Announcement: { label: "Duyuru", color: "bg-slate-500/10 text-[var(--text-muted)] border-slate-500/20" },
-  SupportTicket: { label: "Destek Talebi", color: "bg-[var(--bad-soft)] text-red-400 border-[var(--bad-line)]" },
+  SupportTicket: { label: "Destek Talebi", color: "bg-[var(--bad-soft)] text-[var(--bad)] border-[var(--bad-line)]" },
   Todo: { label: "Yapılacak", color: "bg-lime-500/10 text-lime-400 border-lime-500/20" },
-  Note: { label: "Not", color: "bg-stone-500/10 text-stone-400 border-stone-500/20" },
+  Note: { label: "Not", color: "bg-stone-500/10 text-[var(--text-muted)] border-stone-500/20" },
 }
 
 export function TrashTable() {
@@ -220,7 +220,7 @@ export function TrashTable() {
       {/* Toast Notification */}
       {notification && (
         <div
-          className={`p-3.5 rounded-xl border text-sm flex items-center justify-between shadow-md transition-all ${ notification.type === "success" ? "bg-[--brand]/10 border-[--brand-line] text-[--brand]" : "bg-[var(--bad-soft)] border-[var(--bad-line)] text-red-400" }`}
+          className={`p-3.5 rounded-xl border text-sm flex items-center justify-between shadow-md transition-all ${ notification.type === "success" ? "bg-[var(--brand)]/10 border-[var(--brand-line)] text-[var(--brand)]" : "bg-[var(--bad-soft)] border-[var(--bad-line)] text-[var(--bad)]" }`}
         >
           <div className="flex items-center gap-2">
             {notification.type === "success" ? (
@@ -237,10 +237,10 @@ export function TrashTable() {
       )}
 
       {/* Üst Kısım: Kategori Sekmeleri (Tabs) */}
-      <div className="flex flex-wrap items-center gap-2 border-b border-[--line] pb-3">
+      <div className="flex flex-wrap items-center gap-2 border-b border-[var(--line)] pb-3">
         <button
           onClick={() => { setSelectedCategory("ALL"); setPage(1) }}
-          className={`px-3 py-1.5 rounded-full text-xs font-medium flex items-center gap-1.5 transition-all cursor-pointer ${ selectedCategory === "ALL" ? "bg-[--brand] text-black font-semibold shadow-[0_0_12px_rgba(52,211,153,0.3)]" : "bg-[white] border border-[--line] text-[var(--text-muted)] hover:text-[var(--brand)] hover:border-[--line]" }`}
+          className={`px-3 py-1.5 rounded-full text-xs font-medium flex items-center gap-1.5 transition-all cursor-pointer ${ selectedCategory === "ALL" ? "bg-[var(--brand)] text-white font-semibold shadow-[0_0_12px_rgba(52,211,153,0.3)]" : "bg-white border border-[var(--line)] text-[var(--text-muted)] hover:text-[var(--brand)] hover:border-[var(--line)]" }`}
         >
           <Layers className="w-3.5 h-3.5" />
           Tüm Ögeler
@@ -257,7 +257,7 @@ export function TrashTable() {
             <button
               key={key}
               onClick={() => { setSelectedCategory(key); setPage(1) }}
-              className={`px-3 py-1.5 rounded-full text-xs font-medium flex items-center gap-1.5 transition-all cursor-pointer ${ selectedCategory === key ? "bg-[--brand] text-black font-semibold shadow-[0_0_12px_rgba(52,211,153,0.3)]" : "bg-[white] border border-[--line] text-[var(--text-muted)] hover:text-[var(--brand)] hover:border-[--line]" }`}
+              className={`px-3 py-1.5 rounded-full text-xs font-medium flex items-center gap-1.5 transition-all cursor-pointer ${ selectedCategory === key ? "bg-[var(--brand)] text-white font-semibold shadow-[0_0_12px_rgba(52,211,153,0.3)]" : "bg-white border border-[var(--line)] text-[var(--text-muted)] hover:text-[var(--brand)] hover:border-[var(--line)]" }`}
             >
               {config.label}
               {count > 0 && (
@@ -271,14 +271,14 @@ export function TrashTable() {
       </div>
 
       {/* Filtre ve Aksiyon Barı */}
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-3 bg-[white]/90 p-4 rounded-[20px] border border-[--line] shadow-xs">
+      <div className="flex flex-col sm:flex-row items-center justify-between gap-3 bg-white/90 p-4 rounded-[20px] border border-[var(--line)] shadow-xs">
         <div className="relative w-full sm:w-80">
           <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--text-muted)]" />
           <Input
             placeholder="Başlık, silen kullanıcı veya tür ara..."
             value={search}
             onChange={(e) => { setSearch(e.target.value); setPage(1) }}
-            className="pl-9 h-10 text-xs rounded-xl bg-white border-[--line] text-[var(--text)] placeholder:text-[var(--text-muted)] focus-visible:ring-[--brand]/50"
+            className="pl-9 h-10 text-xs rounded-xl bg-white border-[var(--line)] text-[var(--text)] placeholder:text-[var(--text-muted)] focus-visible:ring-[var(--brand)]/50"
           />
         </div>
 
@@ -290,7 +290,7 @@ export function TrashTable() {
                 variant="outline"
                 onClick={() => handleBulkAction("restore_bulk")}
                 disabled={actionLoading}
-                className="h-9 text-xs gap-1.5 text-[--brand] hover:text-[--brand] border-[--brand-line] bg-[--brand]/10 cursor-pointer"
+                className="h-9 text-xs gap-1.5 text-[var(--brand)] hover:text-[var(--brand)] border-[var(--brand-line)] bg-[var(--brand)]/10 cursor-pointer"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
                 Seçilenleri Geri Yükle ({selectedIds.length})
@@ -301,7 +301,7 @@ export function TrashTable() {
                 variant="destructive"
                 onClick={() => handleBulkAction("purge_bulk")}
                 disabled={actionLoading}
-                className="h-9 text-xs gap-1.5 bg-[var(--bad-soft)] text-red-400 border border-[var(--bad-line)] hover:bg-red-500/30 cursor-pointer"
+                className="h-9 text-xs gap-1.5 bg-[var(--bad-soft)] text-[var(--bad)] border border-[var(--bad-line)] hover:bg-red-500/30 cursor-pointer"
               >
                 <Trash2 className="w-3.5 h-3.5" />
                 Seçilenleri Sil ({selectedIds.length})
@@ -325,7 +325,7 @@ export function TrashTable() {
             variant="outline"
             onClick={handleEmptyTrash}
             disabled={actionLoading || total === 0}
-            className="h-9 text-xs gap-1.5 text-red-400 border-[var(--bad-line)] hover:bg-[var(--bad-soft)] cursor-pointer"
+            className="h-9 text-xs gap-1.5 text-[var(--bad)] border-[var(--bad-line)] hover:bg-[var(--bad-soft)] cursor-pointer"
           >
             <Trash2 className="w-3.5 h-3.5" />
             Kutuyu Boşalt
@@ -334,15 +334,15 @@ export function TrashTable() {
       </div>
 
       {/* Tablo */}
-      <div className="border border-[--line] rounded-[20px] bg-[white]/90 overflow-hidden shadow-xs">
+      <div className="border border-[var(--line)] rounded-[20px] bg-white/90 overflow-hidden shadow-xs">
         <Table>
-          <TableHeader className="bg-[--page] border-b border-[--line] text-xs">
-            <TableRow className="border-b border-[--line]">
+          <TableHeader className="bg-[var(--page)] border-b border-[var(--line)] text-xs">
+            <TableRow className="border-b border-[var(--line)]">
               <TableHead className="w-10 text-center">
                 <Checkbox
                   checked={items.length > 0 && selectedIds.length === items.length}
                   onCheckedChange={toggleSelectAll}
-                  className="border-[--line] data-[state=checked]:bg-[--brand] data-[state=checked]:text-black"
+                  className="border-[var(--line)] data-[state=checked]:bg-[var(--brand)] data-[state=checked]:text-white"
                 />
               </TableHead>
               <TableHead className="text-[var(--text-muted)]">Öge Başlığı & ID</TableHead>
@@ -359,7 +359,7 @@ export function TrashTable() {
               <TableRow className="border-b border-[var(--line-soft)]">
                 <TableCell colSpan={7} className="h-40 text-center text-xs text-[var(--text-muted)]">
                   <div className="flex flex-col items-center justify-center gap-2">
-                    <RefreshCw className="w-6 h-6 animate-spin text-[--brand]" />
+                    <RefreshCw className="w-6 h-6 animate-spin text-[var(--brand)]" />
                     <span>Çöp kutusu ögeleri yükleniyor...</span>
                   </div>
                 </TableCell>
@@ -368,7 +368,7 @@ export function TrashTable() {
               <TableRow className="border-b border-[var(--line-soft)]">
                 <TableCell colSpan={7} className="h-44 text-center text-xs text-[var(--text-muted)]">
                   <div className="flex flex-col items-center justify-center gap-2">
-                    <CheckCircle2 className="w-8 h-8 text-[--brand]/60" />
+                    <CheckCircle2 className="w-8 h-8 text-[var(--brand)]/60" />
                     <span className="font-semibold text-[var(--text)]">Geri Dönüşüm Kutusu Boş</span>
                     <span>Bu kategoride silinmiş herhangi bir veri bulunmamaktadır.</span>
                   </div>
@@ -387,12 +387,12 @@ export function TrashTable() {
                 )
 
                 return (
-                  <TableRow key={item.id} className="border-b border-[var(--line-soft)] hover:bg-[--page] transition-colors text-xs">
+                  <TableRow key={item.id} className="border-b border-[var(--line-soft)] hover:bg-[var(--page)] transition-colors text-xs">
                     <TableCell className="text-center">
                       <Checkbox
                         checked={selectedIds.includes(item.id)}
                         onCheckedChange={() => toggleSelectOne(item.id)}
-                        className="border-[--line] data-[state=checked]:bg-[--brand] data-[state=checked]:text-black"
+                        className="border-[var(--line)] data-[state=checked]:bg-[var(--brand)] data-[state=checked]:text-white"
                       />
                     </TableCell>
 
@@ -411,7 +411,7 @@ export function TrashTable() {
 
                     <TableCell>
                       <div className="flex items-center gap-1.5 text-[var(--text-muted)]">
-                        <User className="w-3.5 h-3.5 text-[--brand] shrink-0" />
+                        <User className="w-3.5 h-3.5 text-[var(--brand)] shrink-0" />
                         <span className="font-medium text-[var(--text-2)]">{item.deletedByFullName}</span>
                       </div>
                     </TableCell>
@@ -424,7 +424,7 @@ export function TrashTable() {
                     </TableCell>
 
                     <TableCell>
-                      <span className={`font-semibold ${daysLeft <= 5 ? "text-red-400" : "text-[var(--warn)]"}`}>
+                      <span className={`font-semibold ${daysLeft <= 5 ? "text-[var(--bad)]" : "text-[var(--warn)]"}`}>
                         {daysLeft} Gün
                       </span>
                     </TableCell>
@@ -445,7 +445,7 @@ export function TrashTable() {
                           size="icon"
                           variant="ghost"
                           onClick={() => handleRestore(item.id)}
-                          className="h-8 w-8 text-[--brand] hover:text-[--brand] hover:bg-[--brand]/10 cursor-pointer"
+                          className="h-8 w-8 text-[var(--brand)] hover:text-[var(--brand)] hover:bg-[var(--brand)]/10 cursor-pointer"
                           title="Geri Yükle"
                         >
                           <RotateCcw className="w-4 h-4" />
@@ -455,7 +455,7 @@ export function TrashTable() {
                           size="icon"
                           variant="ghost"
                           onClick={() => handlePurge(item.id)}
-                          className="h-8 w-8 text-red-400 hover:text-red-300 hover:bg-[var(--bad-soft)] cursor-pointer"
+                          className="h-8 w-8 text-[var(--bad)] hover:text-[var(--bad)] hover:bg-[var(--bad-soft)] cursor-pointer"
                           title="Kalıcı Sil"
                         >
                           <Trash2 className="w-4 h-4" />
@@ -481,7 +481,7 @@ export function TrashTable() {
               variant="outline"
               onClick={() => setPage((p) => Math.max(1, p - 1))}
               disabled={page === 1}
-              className="h-8 px-2 border-[--line] bg-white text-[var(--text-muted)] hover:text-[var(--brand)] disabled:opacity-30 cursor-pointer"
+              className="h-8 px-2 border-[var(--line)] bg-white text-[var(--text-muted)] hover:text-[var(--brand)] disabled:opacity-50 cursor-pointer"
             >
               <ChevronLeft className="w-4 h-4" />
             </Button>
@@ -491,7 +491,7 @@ export function TrashTable() {
               variant="outline"
               onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
               disabled={page === totalPages}
-              className="h-8 px-2 border-[--line] bg-white text-[var(--text-muted)] hover:text-[var(--brand)] disabled:opacity-30 cursor-pointer"
+              className="h-8 px-2 border-[var(--line)] bg-white text-[var(--text-muted)] hover:text-[var(--brand)] disabled:opacity-50 cursor-pointer"
             >
               <ChevronRight className="w-4 h-4" />
             </Button>

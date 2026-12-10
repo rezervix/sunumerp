@@ -29,8 +29,8 @@ export interface KpiStripProps {
 /**
  * KpiStrip (B4 Kuralı):
  * Kutusuz 4'lü ızgara (grid-cols-2 md:grid-cols-4 gap-8).
- * Üstte küçük etiket (text-[11px] uppercase tracking-[0.12em] text-[--text-muted] font-medium),
- * Altta büyük rakam (text-3xl font-light tracking-tight tabular-nums text-[--text]),
+ * Üstte küçük etiket (text-[11px] uppercase tracking-[0.12em] text-[var(--text-muted)] font-medium),
+ * Altta büyük rakam (text-3xl font-light tracking-tight tabular-nums text-[var(--text)]),
  * Yanında hap rozet (Badge).
  * Hiçbir zaman kart içine hapsedilmez, kalın çerçeve kullanılmaz ("Kutu içinde kutu yok").
  */
@@ -47,18 +47,18 @@ export function KpiStrip({ items, loading = false, className = "" }: KpiStripPro
         return (
           <div key={item.id} className="space-y-1.5 min-w-0">
             {/* ETİKET & OPSİYONEL İKON */}
-            <div className="flex items-center gap-1.5 text-[11px] uppercase tracking-[0.12em] text-[--text-muted] font-medium truncate">
-              {item.icon && <span className="shrink-0 text-[--text-muted]">{item.icon}</span>}
+            <div className="flex items-center gap-1.5 text-[11px] uppercase tracking-[0.12em] text-[var(--text-muted)] font-medium truncate">
+              {item.icon && <span className="shrink-0 text-[var(--text-muted)]">{item.icon}</span>}
               <span className="truncate">{safeText(item.label, "Gösterge")}</span>
             </div>
 
             {/* BÜYÜK RAKAM + HAP ROZET */}
             <div className="flex items-baseline gap-2.5 flex-wrap">
               {loading ? (
-                <Skeleton className="h-9 w-24 rounded-lg bg-[--muted-bg]" />
+                <Skeleton className="h-9 w-24 rounded-lg bg-[var(--muted-bg)]" />
               ) : (
                 <div
-                  className={`text-3xl md:text-4xl font-light tracking-tight tabular-nums ${ isBad ? "text-[--bad]" : "text-[--text]" }`}
+                  className={`text-3xl md:text-4xl font-light tracking-tight tabular-nums ${ isBad ? "text-[var(--bad)]" : "text-[var(--text)]" }`}
                 >
                   <AnimatedNumber
                     value={item.value}
@@ -82,7 +82,7 @@ export function KpiStrip({ items, loading = false, className = "" }: KpiStripPro
 
             {/* AÇIKLAMA METNİ */}
             {item.description && (
-              <p className="text-xs text-[--text-muted] truncate leading-normal">
+              <p className="text-xs text-[var(--text-muted)] truncate leading-normal">
                 {safeText(item.description)}
               </p>
             )}

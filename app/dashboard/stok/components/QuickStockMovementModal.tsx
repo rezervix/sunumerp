@@ -164,17 +164,17 @@ export function QuickStockMovementModal({
 
   return (
     <Dialog open={isOpen} onOpenChange={open => !open && onClose()}>
-      <DialogContent className="sm:max-w-lg bg-white border border-[--line] rounded-2xl shadow-2xl text-[--text]">
+      <DialogContent className="sm:max-w-lg bg-white border border-[var(--line)] rounded-2xl shadow-2xl text-[var(--text)]">
         <DialogHeader>
           <div className="flex items-center gap-2.5">
-            <div className="p-2 rounded-xl bg-[--brand-soft] text-[--brand] border border-[--brand-line]">
+            <div className="p-2 rounded-xl bg-[var(--brand-soft)] text-[var(--brand)] border border-[var(--brand-line)]">
               {movementType === "IN" ? <IconArrowDownLeft size={20} /> : <IconArrowUpRight size={20} />}
             </div>
             <div>
-              <DialogTitle className="text-base font-semibold text-[--text]">
+              <DialogTitle className="text-base font-semibold text-[var(--text)]">
                 {movementType === "IN" ? "Hızlı Stok Girişi (Alış / İrsaliye)" : "Hızlı Stok Çıkışı (Satış / Sarf)"}
               </DialogTitle>
-              <DialogDescription className="text-xs text-[--text-muted]">
+              <DialogDescription className="text-xs text-[var(--text-muted)]">
                 {movementType === "IN"
                   ? "Tedarikçiden gelen mal kabulü, irsaliye girişi ve anlık stok artışı."
                   : "Müşteri satışı, üretim sarfiyatı veya depodan anlık stok düşümü."}
@@ -184,7 +184,7 @@ export function QuickStockMovementModal({
         </DialogHeader>
 
         {errorMsg && (
-          <div className="p-3 rounded-xl bg-[--bad-soft] border border-[--bad]/20 text-[--bad] text-xs flex items-center gap-2">
+          <div className="p-3 rounded-xl bg-[var(--bad-soft)] border border-[var(--bad)]/20 text-[var(--bad)] text-xs flex items-center gap-2">
             <IconAlertCircle size={16} className="shrink-0" />
             <span>{errorMsg}</span>
           </div>
@@ -192,11 +192,11 @@ export function QuickStockMovementModal({
 
         <form onSubmit={handleSubmit} className="space-y-4 py-1">
           {/* Hareket Türü Seçici */}
-          <div className="grid grid-cols-2 gap-2 bg-[--muted-bg] border border-[--line] p-1 rounded-xl">
+          <div className="grid grid-cols-2 gap-2 bg-[var(--muted-bg)] border border-[var(--line)] p-1 rounded-xl">
             <button
               type="button"
               onClick={() => setMovementType("IN")}
-              className={`py-2 text-xs font-semibold rounded-lg transition-all flex items-center justify-center gap-1.5 cursor-pointer ${ movementType === "IN" ? "bg-white text-[--brand] border border-[--brand-line] shadow-xs" : "text-[--text-muted] hover:text-[--text]" }`}
+              className={`py-2 text-xs font-semibold rounded-lg transition-all flex items-center justify-center gap-1.5 cursor-pointer ${ movementType === "IN" ? "bg-white text-[var(--brand)] border border-[var(--brand-line)] shadow-xs" : "text-[var(--text-muted)] hover:text-[var(--text)]" }`}
             >
               <IconArrowDownLeft size={14} />
               Stok Girişi (Alış)
@@ -204,7 +204,7 @@ export function QuickStockMovementModal({
             <button
               type="button"
               onClick={() => setMovementType("OUT")}
-              className={`py-2 text-xs font-semibold rounded-lg transition-all flex items-center justify-center gap-1.5 cursor-pointer ${ movementType === "OUT" ? "bg-white text-[--text] border border-[--line] shadow-xs" : "text-[--text-muted] hover:text-[--text]" }`}
+              className={`py-2 text-xs font-semibold rounded-lg transition-all flex items-center justify-center gap-1.5 cursor-pointer ${ movementType === "OUT" ? "bg-white text-[var(--text)] border border-[var(--line)] shadow-xs" : "text-[var(--text-muted)] hover:text-[var(--text)]" }`}
             >
               <IconArrowUpRight size={14} />
               Stok Çıkışı (Satış/Sarf)
@@ -213,12 +213,12 @@ export function QuickStockMovementModal({
 
           {/* Ürün Seçimi */}
           <div className="space-y-1.5">
-            <Label className="text-xs font-medium text-[--text-2]">İşlem Yapılacak Ürün *</Label>
+            <Label className="text-xs font-medium text-[var(--text-2)]">İşlem Yapılacak Ürün *</Label>
             <Select value={selectedItemId} onValueChange={setSelectedItemId}>
-              <SelectTrigger className="w-full text-xs bg-white border-[--line] text-[--text] rounded-xl h-9.5">
+              <SelectTrigger className="w-full text-xs bg-white border-[var(--line)] text-[var(--text)] rounded-xl h-9.5">
                 <SelectValue placeholder="Ürün seçin..." />
               </SelectTrigger>
-              <SelectContent className="max-h-56 bg-white border border-[--line] text-[--text] shadow-lg">
+              <SelectContent className="max-h-56 bg-white border border-[var(--line)] text-[var(--text)] shadow-lg">
                 {items.map(item => (
                   <SelectItem key={item.id} value={item.id} className="text-xs">
                     {safeText(item.name)} ({safeText(item.sku, "—")}) — Stok: {safeNumber(item.totalAvailable)} {safeText(item.baseUnit, "Adet")}
@@ -231,12 +231,12 @@ export function QuickStockMovementModal({
           {/* Depo & Raf Seçimi */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div className="space-y-1.5">
-              <Label className="text-xs font-medium text-[--text-2]">Hedef Depo *</Label>
+              <Label className="text-xs font-medium text-[var(--text-2)]">Hedef Depo *</Label>
               <Select value={selectedWarehouseId} onValueChange={setSelectedWarehouseId}>
-                <SelectTrigger className="w-full text-xs bg-white border-[--line] text-[--text] rounded-xl h-9.5">
+                <SelectTrigger className="w-full text-xs bg-white border-[var(--line)] text-[var(--text)] rounded-xl h-9.5">
                   <SelectValue placeholder="Depo seçin..." />
                 </SelectTrigger>
-                <SelectContent className="bg-white border border-[--line] text-[--text] shadow-lg">
+                <SelectContent className="bg-white border border-[var(--line)] text-[var(--text)] shadow-lg">
                   {warehouses.map(wh => (
                     <SelectItem key={wh.id} value={wh.id} className="text-xs">
                       {safeText(wh.name)}
@@ -245,20 +245,20 @@ export function QuickStockMovementModal({
                 </SelectContent>
               </Select>
               {movementType === "OUT" && (
-                <p className="text-[11px] text-[--text-muted]">
-                  Bu depodaki mevcut: <span className="font-semibold text-[--brand]">{availableQty} {currentItem?.baseUnit || "Adet"}</span>
+                <p className="text-[11px] text-[var(--text-muted)]">
+                  Bu depodaki mevcut: <span className="font-semibold text-[var(--brand)]">{availableQty} {currentItem?.baseUnit || "Adet"}</span>
                 </p>
               )}
             </div>
 
             <div className="space-y-1.5">
-              <Label className="text-xs font-medium text-[--text-2]">Raf / Lokasyon (Opsiyonel)</Label>
+              <Label className="text-xs font-medium text-[var(--text-2)]">Raf / Lokasyon (Opsiyonel)</Label>
               <Select value={selectedStorageBinId} onValueChange={setSelectedStorageBinId}>
-                <SelectTrigger className="w-full text-xs bg-white border-[--line] text-[--text] rounded-xl h-9.5">
+                <SelectTrigger className="w-full text-xs bg-white border-[var(--line)] text-[var(--text)] rounded-xl h-9.5">
                   <SelectValue placeholder="Raf seçin (Opsiyonel)..." />
                 </SelectTrigger>
-                <SelectContent className="bg-white border border-[--line] text-[--text] shadow-lg">
-                  <SelectItem value="none" className="text-xs text-[--text-muted]">Genel Depo Alanı</SelectItem>
+                <SelectContent className="bg-white border border-[var(--line)] text-[var(--text)] shadow-lg">
+                  <SelectItem value="none" className="text-xs text-[var(--text-muted)]">Genel Depo Alanı</SelectItem>
                   {availableBins.map((bin: any) => (
                     <SelectItem key={bin.id} value={bin.id} className="text-xs">
                       {safeText(bin.code)} {bin.binPosition ? `(${bin.binPosition})` : ""}
@@ -272,7 +272,7 @@ export function QuickStockMovementModal({
           {/* Miktar & Birim Maliyet */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div className="space-y-1.5">
-              <Label className="text-xs font-medium text-[--text-2]">
+              <Label className="text-xs font-medium text-[var(--text-2)]">
                 Miktar ({currentItem?.baseUnit || "Adet"}) *
               </Label>
               <Input
@@ -282,13 +282,13 @@ export function QuickStockMovementModal({
                 value={quantity}
                 onChange={e => setQuantity(e.target.value)}
                 placeholder="Örn: 10"
-                className="text-xs bg-white border-[--line] text-[--text] rounded-xl h-9.5"
+                className="text-xs bg-white border-[var(--line)] text-[var(--text)] rounded-xl h-9.5"
                 required
               />
             </div>
 
             <div className="space-y-1.5">
-              <Label className="text-xs font-medium text-[--text-2]">
+              <Label className="text-xs font-medium text-[var(--text-2)]">
                 {movementType === "IN" ? "Birim Alış Maliyeti (₺)" : "Birim Satış Tutarı (₺)"}
               </Label>
               <Input
@@ -298,7 +298,7 @@ export function QuickStockMovementModal({
                 value={unitCost}
                 onChange={e => setUnitCost(e.target.value)}
                 placeholder="0.00"
-                className="text-xs bg-white border-[--line] text-[--text] rounded-xl h-9.5"
+                className="text-xs bg-white border-[var(--line)] text-[var(--text)] rounded-xl h-9.5"
               />
             </div>
           </div>
@@ -306,25 +306,25 @@ export function QuickStockMovementModal({
           {/* Belge No & Lot / SKT */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div className="space-y-1.5">
-              <Label className="text-xs font-medium text-[--text-2]">İrsaliye / Belge No</Label>
+              <Label className="text-xs font-medium text-[var(--text-2)]">İrsaliye / Belge No</Label>
               <Input
                 type="text"
                 value={docNo}
                 onChange={e => setDocNo(e.target.value)}
                 placeholder="IRS-2026-..."
-                className="text-xs font-mono bg-white border-[--line] text-[--text] rounded-xl h-9.5"
+                className="text-xs font-mono bg-white border-[var(--line)] text-[var(--text)] rounded-xl h-9.5"
               />
             </div>
 
             {movementType === "IN" && (
               <div className="space-y-1.5">
-                <Label className="text-xs font-medium text-[--text-2]">Parti / Lot No (Opsiyonel)</Label>
+                <Label className="text-xs font-medium text-[var(--text-2)]">Parti / Lot No (Opsiyonel)</Label>
                 <Input
                   type="text"
                   value={lotNumber}
                   onChange={e => setLotNumber(e.target.value)}
                   placeholder="LOT-2026-..."
-                  className="text-xs font-mono bg-white border-[--line] text-[--text] rounded-xl h-9.5"
+                  className="text-xs font-mono bg-white border-[var(--line)] text-[var(--text)] rounded-xl h-9.5"
                 />
               </div>
             )}
@@ -334,23 +334,23 @@ export function QuickStockMovementModal({
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {currentItem?.trackExpiry && (
                 <div className="space-y-1.5">
-                  <Label className="text-xs font-medium text-[--text-2]">Son Kullanma Tarihi (SKT)</Label>
+                  <Label className="text-xs font-medium text-[var(--text-2)]">Son Kullanma Tarihi (SKT)</Label>
                   <Input
                     type="date"
                     value={expiryDate}
                     onChange={e => setExpiryDate(e.target.value)}
-                    className="text-xs bg-white border-[--line] text-[--text] rounded-xl h-9.5"
+                    className="text-xs bg-white border-[var(--line)] text-[var(--text)] rounded-xl h-9.5"
                   />
                 </div>
               )}
               <div className="space-y-1.5">
-                <Label className="text-xs font-medium text-[--text-2]">Seri No (Opsiyonel)</Label>
+                <Label className="text-xs font-medium text-[var(--text-2)]">Seri No (Opsiyonel)</Label>
                 <Input
                   type="text"
                   value={serialNumber}
                   onChange={e => setSerialNumber(e.target.value)}
                   placeholder="SN-2026-..."
-                  className="text-xs font-mono bg-white border-[--line] text-[--text] rounded-xl h-9.5"
+                  className="text-xs font-mono bg-white border-[var(--line)] text-[var(--text)] rounded-xl h-9.5"
                 />
               </div>
             </div>
@@ -358,13 +358,13 @@ export function QuickStockMovementModal({
 
           {/* Açıklama */}
           <div className="space-y-1.5">
-            <Label className="text-xs font-medium text-[--text-2]">Hareket Notu / Açıklama</Label>
+            <Label className="text-xs font-medium text-[var(--text-2)]">Hareket Notu / Açıklama</Label>
             <Textarea
               value={notes}
               onChange={e => setNotes(e.target.value)}
               placeholder="Örn: Haftalık taze mezat alımı..."
               rows={2}
-              className="text-xs resize-none bg-white border-[--line] text-[--text] rounded-xl"
+              className="text-xs resize-none bg-white border-[var(--line)] text-[var(--text)] rounded-xl"
             />
           </div>
 

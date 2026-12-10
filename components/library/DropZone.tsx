@@ -240,8 +240,8 @@ export function DropZone({ branchId, folderId, onUploadComplete }: DropZoneProps
       {isDragging && (
         <div className="fixed inset-0 z-50 pointer-events-none flex items-center justify-center p-6">
           <div className="absolute inset-0 bg-[#F6F8FB]/80 backdrop-blur-md transition-all" />
-          <div className="relative flex flex-col items-center gap-4 bg-[white] rounded-[24px] p-12 shadow-[0_0_50px_rgba(16,185,129,0.15)] border-2 border-dashed border-[--brand-line] bg-[--brand]/5">
-            <div className="size-16 rounded-2xl bg-[--brand]/15 border border-[--brand-line] flex items-center justify-center text-[--brand] shadow-[0_0_20px_rgba(16,185,129,0.25)] animate-pulse">
+          <div className="relative flex flex-col items-center gap-4 bg-white rounded-[24px] p-12 shadow-[0_0_50px_rgba(16,185,129,0.15)] border-2 border-dashed border-[var(--brand-line)] bg-[var(--brand)]/5">
+            <div className="size-16 rounded-2xl bg-[var(--brand)]/15 border border-[var(--brand-line)] flex items-center justify-center text-[var(--brand)] shadow-[0_0_20px_rgba(16,185,129,0.25)] animate-pulse">
               <Upload size={32} />
             </div>
             <div className="text-center space-y-1">
@@ -258,7 +258,7 @@ export function DropZone({ branchId, folderId, onUploadComplete }: DropZoneProps
           <select
             value={selectedCalendarId}
             onChange={(e) => setSelectedCalendarId(e.target.value)}
-            className="rounded-xl border border-[--line] bg-[white] px-3 py-1.5 text-xs outline-none focus:border-[--brand-line] max-w-[200px] truncate text-[var(--text-2)]"
+            className="rounded-xl border border-[var(--line)] bg-white px-3 py-1.5 text-xs outline-none focus:border-[var(--brand-line)] max-w-[200px] truncate text-[var(--text-2)]"
           >
             <option value="">İçerik Takvimi İlişkisi (Yok)</option>
             {contentCalendars.map((item) => (
@@ -279,7 +279,7 @@ export function DropZone({ branchId, folderId, onUploadComplete }: DropZoneProps
           id="library-upload-btn"
           size="sm"
           onClick={() => fileInputRef.current?.click()}
-          className="gap-2 bg-gradient-to-r from-[--brand] to-[--blue] hover:from-[--brand-hover] hover:to-[--brand] text-white shadow-sm font-semibold rounded-xl shadow-[0_0_15px_rgba(16,185,129,0.25)] transition-all"
+          className="gap-2 bg-gradient-to-r from-[var(--brand)] to-[var(--blue)] hover:from-[var(--brand-hover)] hover:to-[var(--brand)] text-white shadow-sm font-semibold rounded-xl shadow-[0_0_15px_rgba(16,185,129,0.25)] transition-all"
         >
           <Upload size={14} />
           Dosya Yükle
@@ -288,16 +288,16 @@ export function DropZone({ branchId, folderId, onUploadComplete }: DropZoneProps
 
       {/* Upload panel */}
       {isOpen && uploads.length > 0 && (
-        <div className="fixed bottom-6 right-6 z-50 w-96 bg-[white]/95 backdrop-blur-xl border border-[--line] rounded-2xl shadow-2xl overflow-hidden">
+        <div className="fixed bottom-6 right-6 z-50 w-96 bg-white/95 backdrop-blur-xl border border-[var(--line)] rounded-2xl shadow-2xl overflow-hidden">
           {/* Header */}
-          <div className="flex items-center justify-between px-4 py-3 border-b border-[--line] bg-[--page]">
+          <div className="flex items-center justify-between px-4 py-3 border-b border-[var(--line)] bg-[var(--page)]">
             <div className="flex items-center gap-2">
               {allDone && !hasErrors ? (
-                <CheckCircle size={16} className="text-[--brand]" />
+                <CheckCircle size={16} className="text-[var(--brand)]" />
               ) : hasErrors ? (
                 <AlertCircle size={16} className="text-[var(--bad)]" />
               ) : (
-                <Loader2 size={16} className="text-[--brand] animate-spin" />
+                <Loader2 size={16} className="text-[var(--brand)] animate-spin" />
               )}
               <span className="text-xs font-semibold text-[var(--text)]">
                 {allDone
@@ -316,7 +316,7 @@ export function DropZone({ branchId, folderId, onUploadComplete }: DropZoneProps
               )}
               <button
                 onClick={() => setIsOpen(false)}
-                className="size-6 rounded-md flex items-center justify-center hover:bg-white/[0.08] transition-colors text-[var(--text-muted)]"
+                className="size-6 rounded-md flex items-center justify-center hover:bg-[var(--muted-bg)] transition-colors text-[var(--text-muted)]"
               >
                 <X size={14} />
               </button>

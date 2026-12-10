@@ -393,7 +393,7 @@ export default function HotelMiniPmsDashboardPage() {
 
       {/* Hata veya Yükleniyor Durumu */}
       {errorMsg && (
-        <div className="rounded-xl border border-[var(--bad-line)] bg-[var(--bad-soft)] p-4 text-xs text-rose-200">
+        <div className="rounded-xl border border-[var(--bad-line)] bg-[var(--bad-soft)] p-4 text-xs text-[var(--bad)]">
           {errorMsg}
         </div>
       )}
@@ -507,7 +507,7 @@ export default function HotelMiniPmsDashboardPage() {
           )}
         </div>
       ) : (
-        <div className="rounded-xl border border-[--line] bg-[white] p-12 text-center text-sm text-[var(--text-muted)]">
+        <div className="rounded-xl border border-[var(--line)] bg-white p-12 text-center text-sm text-[var(--text-muted)]">
           Otel PMS verileri yükleniyor...
         </div>
       )}

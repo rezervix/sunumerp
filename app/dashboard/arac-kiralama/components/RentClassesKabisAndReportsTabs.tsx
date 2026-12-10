@@ -126,7 +126,7 @@ export function RentClassesTariffsAndPolicyTab({
   return (
     <div className="space-y-5 text-xs">
       {/* 1. Araç Sınıfları */}
-      <div className="bg-[white]/90 border border-[--line] rounded-[20px] p-4 space-y-3">
+      <div className="bg-white/90 border border-[var(--line)] rounded-[20px] p-4 space-y-3">
         <h3 className="text-sm font-bold text-[var(--text)]">
           Araç Sınıfları &amp; Yaş / Ehliyet Yılı / Km Kuralları ({classes.length})
         </h3>
@@ -134,7 +134,7 @@ export function RentClassesTariffsAndPolicyTab({
           {classes.map((cls: any) => (
             <div
               key={cls.id}
-              className="bg-[#F6F8FB] border border-[--line] rounded-xl p-3.5 space-y-1.5"
+              className="bg-[#F6F8FB] border border-[var(--line)] rounded-xl p-3.5 space-y-1.5"
             >
               <div className="flex items-center justify-between">
                 <span className="font-semibold text-[var(--text)]">{cls.name}</span>
@@ -156,7 +156,7 @@ export function RentClassesTariffsAndPolicyTab({
 
       {/* 2. Fiyat Tarifeleri & Ek Hizmetler */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
-        <div className="lg:col-span-7 bg-[white]/90 border border-[--line] rounded-[20px] p-4 space-y-3">
+        <div className="lg:col-span-7 bg-white/90 border border-[var(--line)] rounded-[20px] p-4 space-y-3">
           <h3 className="text-sm font-bold text-[var(--text)]">
             Fiyat Tarifeleri (Günlük / Haftalık / Aylık / Sezonluk — {tariffs.length})
           </h3>
@@ -190,7 +190,7 @@ export function RentClassesTariffsAndPolicyTab({
             <button
               type="submit"
               disabled={submitting}
-              className="px-3 py-1.5 rounded-xl bg-[#1267E6] text-[var(--text)] font-semibold cursor-pointer"
+              className="px-3 py-1.5 rounded-xl bg-[#1267E6] text-white font-semibold cursor-pointer"
             >
               + Tarife Ekle
             </button>
@@ -199,7 +199,7 @@ export function RentClassesTariffsAndPolicyTab({
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-[--line] text-[10px] text-[var(--text-muted)]">
+                <tr className="border-b border-[var(--line)] text-[10px] text-[var(--text-muted)]">
                   <th className="py-2 px-2">Kod / Tarife Adı</th>
                   <th className="py-2 px-2">Sezon</th>
                   <th className="py-2 px-2">Günlük</th>
@@ -208,7 +208,7 @@ export function RentClassesTariffsAndPolicyTab({
                   <th className="py-2 px-2">Km / Aşım</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/[0.05]">
+              <tbody className="divide-y divide-[var(--line-soft)]">
                 {tariffs.map((t: any) => (
                   <tr key={t.id}>
                     <td className="py-2 px-2">
@@ -237,7 +237,7 @@ export function RentClassesTariffsAndPolicyTab({
           </div>
         </div>
 
-        <div className="lg:col-span-5 bg-[white]/90 border border-[--line] rounded-[20px] p-4 space-y-3">
+        <div className="lg:col-span-5 bg-white/90 border border-[var(--line)] rounded-[20px] p-4 space-y-3">
           <h3 className="text-sm font-bold text-[var(--text)]">
             Ek Hizmetler &amp; Güvence Paketleri ({extraServices.length})
           </h3>
@@ -245,7 +245,7 @@ export function RentClassesTariffsAndPolicyTab({
             {extraServices.map((ex: any) => (
               <div
                 key={ex.id}
-                className="bg-[#F6F8FB] border border-[--line] rounded-xl p-3 flex items-center justify-between"
+                className="bg-[#F6F8FB] border border-[var(--line)] rounded-xl p-3 flex items-center justify-between"
               >
                 <div>
                   <div className="font-semibold text-[var(--text)]">{ex.name}</div>
@@ -262,7 +262,7 @@ export function RentClassesTariffsAndPolicyTab({
       </div>
 
       {/* 3. Ayarlanabilir Kurallar & Sözleşme Şablon Metni (Hukuki İnceleme Uyarılı) */}
-      <div className="bg-[white]/90 border border-[--line] rounded-[20px] p-5 space-y-4">
+      <div className="bg-white/90 border border-[var(--line)] rounded-[20px] p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h3 className="text-sm font-bold text-[var(--text)]">
@@ -276,7 +276,7 @@ export function RentClassesTariffsAndPolicyTab({
             type="button"
             disabled={submitting}
             onClick={handleSavePolicy}
-            className="px-4 py-2 rounded-xl bg-[#1267E6] text-[var(--text)] font-semibold cursor-pointer"
+            className="px-4 py-2 rounded-xl bg-[#1267E6] text-white font-semibold cursor-pointer"
           >
             {submitting ? 'Kaydediliyor...' : 'Kuralları ve Şablonu Kaydet'}
           </button>
@@ -410,7 +410,7 @@ export function RentCustomersKvkkTab({
 
   return (
     <div className="space-y-4 text-xs">
-      <div className="bg-[white]/90 border border-[--line] rounded-[20px] p-4 flex flex-wrap items-center justify-between gap-3">
+      <div className="bg-white/90 border border-[var(--line)] rounded-[20px] p-4 flex flex-wrap items-center justify-between gap-3">
         <div>
           <h3 className="text-sm font-bold text-[var(--text)]">
             Müşteri &amp; Sürücü Kayıtları (KVKK Maskeleme &amp; Ehliyet Doğrulama — {customers.length})
@@ -444,7 +444,7 @@ export function RentCustomersKvkkTab({
       {/* Yeni Kiracı Ekleme Formu */}
       <form
         onSubmit={handleCreateCustomer}
-        className="bg-[white]/90 border border-[--line] rounded-[20px] p-4 grid grid-cols-1 md:grid-cols-6 gap-2.5"
+        className="bg-white/90 border border-[var(--line)] rounded-[20px] p-4 grid grid-cols-1 md:grid-cols-6 gap-2.5"
       >
         <input
           type="text"
@@ -485,16 +485,16 @@ export function RentCustomersKvkkTab({
         <button
           type="submit"
           disabled={submitting}
-          className="px-4 py-2 rounded-xl bg-[#1267E6] text-[var(--text)] font-semibold cursor-pointer"
+          className="px-4 py-2 rounded-xl bg-[#1267E6] text-white font-semibold cursor-pointer"
         >
           + Kiracı / Sürücü Ekle
         </button>
       </form>
 
-      <div className="bg-[white]/90 border border-[--line] rounded-[20px] p-4 overflow-x-auto">
+      <div className="bg-white/90 border border-[var(--line)] rounded-[20px] p-4 overflow-x-auto">
         <table className="w-full text-left border-collapse min-w-[880px]">
           <thead>
-            <tr className="border-b border-[--line] text-[11px] text-[var(--text-muted)]">
+            <tr className="border-b border-[var(--line)] text-[11px] text-[var(--text-muted)]">
               <th className="py-2 px-3">Kiracı Ad Soyad / Firma</th>
               <th className="py-2 px-3">Uyruk</th>
               <th className="py-2 px-3">TCKN / Pasaport (KVKK)</th>
@@ -503,9 +503,9 @@ export function RentCustomersKvkkTab({
               <th className="py-2 px-3">Durum</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-white/[0.05]">
+          <tbody className="divide-y divide-[var(--line-soft)]">
             {customers.map((c: any) => (
-              <tr key={c.id} className="hover:bg-[--page]">
+              <tr key={c.id} className="hover:bg-[var(--page)]">
                 <td className="py-2.5 px-3">
                   <div className="font-semibold text-[var(--text)]">{c.name}</div>
                   {c.company && <div className="text-[11px] text-[var(--text-muted)]">{c.company}</div>}
@@ -527,7 +527,7 @@ export function RentCustomersKvkkTab({
                       Kara Liste
                     </span>
                   ) : (
-                    <span className="px-2 py-0.5 rounded-full text-[10px] bg-[--brand]/15 text-[#1267E6]">
+                    <span className="px-2 py-0.5 rounded-full text-[10px] bg-[var(--brand)]/15 text-[#1267E6]">
                       Uygun
                     </span>
                   )}
@@ -621,7 +621,7 @@ export function RentKabisPreparationTab({
 
   return (
     <div className="space-y-4 text-xs">
-      <div className="bg-[white]/90 border border-[--line] rounded-[20px] p-4 flex flex-wrap items-center justify-between gap-3">
+      <div className="bg-white/90 border border-[var(--line)] rounded-[20px] p-4 flex flex-wrap items-center justify-between gap-3">
         <div>
           <h3 className="text-sm font-bold text-[var(--text)]">
             KABİS Bildirim Hazırlık ve Dışa Aktarma Merkezi ({kabisRecords.length})
@@ -636,7 +636,7 @@ export function RentKabisPreparationTab({
             type="button"
             disabled={submitting}
             onClick={() => handleExportPackage('CSV')}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#1267E6] text-[var(--text)] font-semibold cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#1267E6] text-white font-semibold cursor-pointer"
           >
             <Download className="w-3.5 h-3.5" />
             CSV Paketi Dışa Aktar
@@ -653,10 +653,10 @@ export function RentKabisPreparationTab({
         </div>
       </div>
 
-      <div className="bg-[white]/90 border border-[--line] rounded-[20px] p-4 overflow-x-auto">
+      <div className="bg-white/90 border border-[var(--line)] rounded-[20px] p-4 overflow-x-auto">
         <table className="w-full text-left border-collapse min-w-[900px]">
           <thead>
-            <tr className="border-b border-[--line] text-[11px] text-[var(--text-muted)]">
+            <tr className="border-b border-[var(--line)] text-[11px] text-[var(--text-muted)]">
               <th className="py-2 px-3">KABİS Ref No / Tip</th>
               <th className="py-2 px-3">Plaka &amp; Şasi No (VIN)</th>
               <th className="py-2 px-3">Kiracı &amp; Kimlik / Ehliyet (Maskeli)</th>
@@ -665,9 +665,9 @@ export function RentKabisPreparationTab({
               <th className="py-2 px-3 text-right">İşlem / Yeniden Deneme</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-white/[0.05]">
+          <tbody className="divide-y divide-[var(--line-soft)]">
             {kabisRecords.map((k: any) => (
-              <tr key={k.id} className="hover:bg-[--page]">
+              <tr key={k.id} className="hover:bg-[var(--page)]">
                 <td className="py-2.5 px-3">
                   <div className="font-mono font-semibold text-[var(--text)]">{k.kabisRefNo}</div>
                   <div className="text-[11px] text-[var(--text-muted)]">
@@ -686,7 +686,7 @@ export function RentKabisPreparationTab({
                     Ehl: {k.renterLicenseNoMasked || '-'}
                   </div>
                   {k.additionalDriverFullName && (
-                    <div className="text-[10px] text-sky-300">
+                    <div className="text-[10px] text-[var(--brand)]">
                       Ek Sürücü: {k.additionalDriverFullName}
                     </div>
                   )}
@@ -725,7 +725,7 @@ export function RentKabisPreparationTab({
                         type="button"
                         disabled={submitting}
                         onClick={() => handleRetryOrUpdateStatus(k.id, 'GONDERILDI_MANUEL')}
-                        className="px-2.5 py-1 rounded-lg bg-[--brand]/20 text-[#1267E6] border border-[--brand-line] text-[11px] cursor-pointer"
+                        className="px-2.5 py-1 rounded-lg bg-[var(--brand)]/20 text-[#1267E6] border border-[var(--brand-line)] text-[11px] cursor-pointer"
                       >
                         Manuel İşlendi İşaretle
                       </button>
@@ -763,7 +763,7 @@ export function RentAnalyticsAndReportsTab({
   return (
     <div className="space-y-5 text-xs">
       {/* Üst KPI ve Excel / PDF Dışa Aktarma Butonları */}
-      <div className="bg-[white]/90 border border-[--line] rounded-[20px] p-4 flex flex-wrap items-center justify-between gap-3">
+      <div className="bg-white/90 border border-[var(--line)] rounded-[20px] p-4 flex flex-wrap items-center justify-between gap-3">
         <div>
           <h3 className="text-sm font-bold text-[var(--text)]">
             Araç Doluluk, Gelir/Gider ve Filo TCO Entegre Kârlılık Raporları
@@ -777,7 +777,7 @@ export function RentAnalyticsAndReportsTab({
           <button
             type="button"
             onClick={() => handleDownloadReport('xlsx')}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#1267E6] text-[var(--text)] font-semibold cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#1267E6] text-white font-semibold cursor-pointer"
           >
             <FileSpreadsheet className="w-3.5 h-3.5" />
             Excel (.xlsx) İndir
@@ -794,13 +794,13 @@ export function RentAnalyticsAndReportsTab({
       </div>
 
       {/* Araç Başı Kârlılık Tablosu (Filo TCO ile) */}
-      <div className="bg-[white]/90 border border-[--line] rounded-[20px] p-4 overflow-x-auto">
+      <div className="bg-white/90 border border-[var(--line)] rounded-[20px] p-4 overflow-x-auto">
         <h4 className="text-xs font-bold text-[var(--text)] mb-3">
           1. Araç Başı Doluluk &amp; Net Kârlılık Tablosu (Kiralama Geliri – Filo TCO Gideri)
         </h4>
         <table className="w-full text-left border-collapse min-w-[880px]">
           <thead>
-            <tr className="border-b border-[--line] text-[11px] text-[var(--text-muted)]">
+            <tr className="border-b border-[var(--line)] text-[11px] text-[var(--text-muted)]">
               <th className="py-2 px-3">Plaka &amp; Araç</th>
               <th className="py-2 px-3">Sınıf</th>
               <th className="py-2 px-3">Kiralanan Gün / Doluluk</th>
@@ -811,9 +811,9 @@ export function RentAnalyticsAndReportsTab({
               <th className="py-2 px-3 text-right">Araç Net Kârlılık</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-white/[0.05] font-mono">
+          <tbody className="divide-y divide-[var(--line-soft)] font-mono">
             {vehicleRows.map((row: any) => (
-              <tr key={row.vehicleId} className="hover:bg-[--page]">
+              <tr key={row.vehicleId} className="hover:bg-[var(--page)]">
                 <td className="py-2.5 px-3">
                   <div className="font-semibold text-[var(--text)]">{row.plate}</div>
                   <div className="text-[11px] font-sans text-[var(--text-muted)]">{row.brandModel}</div>
@@ -847,18 +847,18 @@ export function RentAnalyticsAndReportsTab({
 
       {/* Sınıf Bazlı Gelir ve Ek Ücret Dökümü */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <div className="bg-[white]/90 border border-[--line] rounded-[20px] p-4">
+        <div className="bg-white/90 border border-[var(--line)] rounded-[20px] p-4">
           <h4 className="text-xs font-bold text-[var(--text)] mb-3">2. Sınıf Bazlı Gelir Dağılımı</h4>
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-[--line] text-[10px] text-[var(--text-muted)]">
+              <tr className="border-b border-[var(--line)] text-[10px] text-[var(--text-muted)]">
                 <th className="py-2 px-2">Sınıf</th>
                 <th className="py-2 px-2">Rezervasyon / Gün</th>
                 <th className="py-2 px-2">Ort. Günlük</th>
                 <th className="py-2 px-2 text-right">Toplam Gelir</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/[0.05]">
+            <tbody className="divide-y divide-[var(--line-soft)]">
               {classRows.map((c: any) => (
                 <tr key={c.vehicleClassId}>
                   <td className="py-2 px-2 font-semibold text-[var(--text)]">{c.className}</td>
@@ -877,7 +877,7 @@ export function RentAnalyticsAndReportsTab({
           </table>
         </div>
 
-        <div className="bg-[white]/90 border border-[--line] rounded-[20px] p-4 space-y-3">
+        <div className="bg-white/90 border border-[var(--line)] rounded-[20px] p-4 space-y-3">
           <div className="flex items-center justify-between">
             <h4 className="text-xs font-bold text-[var(--text)]">
               3. Ek Ücret Dökümü &amp; İptal / No-Show Oranı
@@ -891,7 +891,7 @@ export function RentAnalyticsAndReportsTab({
             {extraRows.map((ex: any) => (
               <div
                 key={ex.entryType}
-                className="bg-[#F6F8FB] border border-[--line] rounded-xl p-2.5 flex items-center justify-between"
+                className="bg-[#F6F8FB] border border-[var(--line)] rounded-xl p-2.5 flex items-center justify-between"
               >
                 <div>
                   <span className="text-[var(--text)] font-medium">{ex.label}</span>

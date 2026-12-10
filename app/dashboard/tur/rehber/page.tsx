@@ -254,7 +254,7 @@ export default function TourGuideMobilePage() {
               <button
                 type="button"
                 onClick={() => setSimulatedOffline((v) => !v)}
-                className={`flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium ${ effectiveOnline ? 'border-[--brand]/35 bg-[--brand]/15 text-[var(--brand)]' : 'border-[var(--warn-line)] bg-[var(--warn-soft)] text-[var(--warn)]' }`}
+                className={`flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium ${ effectiveOnline ? 'border-[var(--brand)]/35 bg-[var(--brand)]/15 text-[var(--brand)]' : 'border-[var(--warn-line)] bg-[var(--warn-soft)] text-[var(--warn)]' }`}
               >
                 {effectiveOnline ? <Wifi className="h-3.5 w-3.5" /> : <WifiOff className="h-3.5 w-3.5" />}
                 {effectiveOnline ? 'Çevrimiçi' : 'Çevrimdışı Mod'}
@@ -263,8 +263,8 @@ export default function TourGuideMobilePage() {
           </div>
 
           {isRestricted && (
-            <div className="mt-3 flex items-center gap-2 rounded-lg border border-sky-500/25 bg-sky-500/10 px-3 py-2 text-[11px] text-sky-200">
-              <ShieldCheck className="h-4 w-4 shrink-0 text-sky-400" />
+            <div className="mt-3 flex items-center gap-2 rounded-lg border border-sky-500/25 bg-sky-500/10 px-3 py-2 text-[11px] text-[var(--brand)]">
+              <ShieldCheck className="h-4 w-4 shrink-0 text-[var(--brand)]" />
               <span>Yalnızca size atanan turların yolcu listesi, yoklama ve tahsilat ekranına erişiminiz açıktır.</span>
             </div>
           )}
@@ -272,14 +272,14 @@ export default function TourGuideMobilePage() {
 
         {pendingQueue.length > 0 && (
           <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--warn-line)] bg-[var(--warn-soft)] p-3 text-xs">
-            <span className="text-amber-200">
+            <span className="text-[var(--warn)]">
               <strong>{pendingQueue.length} çevrimdışı işlem</strong> senkronizasyon bekliyor.
             </span>
             <button
               type="button"
               disabled={syncing || !effectiveOnline}
               onClick={handleSync}
-              className="flex items-center gap-1.5 rounded-lg bg-[var(--brand)] px-3 py-1.5 font-semibold text-[var(--text)] disabled:opacity-50"
+              className="flex items-center gap-1.5 rounded-lg bg-[var(--brand)] px-3 py-1.5 font-semibold text-white disabled:opacity-50"
             >
               <RefreshCw className={`h-3.5 w-3.5 ${syncing ? 'animate-spin' : ''}`} />
               Senkronize Et
@@ -303,7 +303,7 @@ export default function TourGuideMobilePage() {
           {activeTour && (
             <a
               href={`/api/tur?section=manifesto_pdf&tourId=${encodeURIComponent(activeTour.id)}`}
-              className="flex items-center gap-1 rounded-lg bg-[--brand]/15 px-3 py-2 text-xs font-medium text-[var(--brand)]"
+              className="flex items-center gap-1 rounded-lg bg-[var(--brand)]/15 px-3 py-2 text-xs font-medium text-[var(--brand)]"
             >
               <Download className="h-3.5 w-3.5" /> Manifesto PDF
             </a>
@@ -325,7 +325,7 @@ export default function TourGuideMobilePage() {
                 >
                   <div>
                     <div className="flex items-center gap-2">
-                      <span className="rounded bg-[--brand]/20 px-2 py-0.5 font-mono text-xs font-bold text-[var(--brand)]">
+                      <span className="rounded bg-[var(--brand)]/20 px-2 py-0.5 font-mono text-xs font-bold text-[var(--brand)]">
                         K:{p.seatNumber || '-'}
                       </span>
                       <strong className="text-sm text-[var(--text)]">{p.fullName}</strong>
@@ -336,14 +336,14 @@ export default function TourGuideMobilePage() {
                   </div>
                   <div className="flex items-center gap-1.5">
                     <span
-                      className={`rounded-full border px-2 py-0.5 text-[10px] ${ TOUR_BOARDING_STATUS_BADGES[p.boardingStatus] || 'border-[--line]' }`}
+                      className={`rounded-full border px-2 py-0.5 text-[10px] ${ TOUR_BOARDING_STATUS_BADGES[p.boardingStatus] || 'border-[var(--line)]' }`}
                     >
                       {TOUR_BOARDING_STATUS_LABELS[p.boardingStatus] || p.boardingStatus}
                     </span>
                     <button
                       type="button"
                       onClick={() => handleToggleBoarding(p, 'BOARDED')}
-                      className="rounded-lg bg-[var(--brand)] px-2.5 py-1.5 text-xs font-semibold text-[var(--text)]"
+                      className="rounded-lg bg-[var(--brand)] px-2.5 py-1.5 text-xs font-semibold text-white"
                     >
                       Bindi
                     </button>
@@ -363,7 +363,7 @@ export default function TourGuideMobilePage() {
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               <form
                 onSubmit={handleFieldCollection}
-                className="space-y-2.5 rounded-xl border border-[--brand-line] bg-[var(--bg)] shadow-sm p-4"
+                className="space-y-2.5 rounded-xl border border-[var(--brand-line)] bg-[var(--bg)] shadow-sm p-4"
               >
                 <div className="flex items-center gap-1.5 text-xs font-semibold text-[var(--brand)]">
                   <CreditCard className="h-4 w-4" /> Saha Ödeme Tahsilatı
@@ -402,7 +402,7 @@ export default function TourGuideMobilePage() {
                 </div>
                 <button
                   type="submit"
-                  className="w-full rounded-lg bg-[var(--brand)] py-2 text-xs font-semibold text-[var(--text)]"
+                  className="w-full rounded-lg bg-[var(--brand)] py-2 text-xs font-semibold text-white"
                 >
                   Tahsilatı Kaydet
                 </button>

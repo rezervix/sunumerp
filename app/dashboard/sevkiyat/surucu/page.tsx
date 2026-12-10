@@ -227,27 +227,27 @@ export default function SurucuMobilTeslimatPage() {
 
   return (
     <div className="max-w-3xl mx-auto space-y-5 pb-16">
-      <div className="flex flex-wrap items-center justify-between gap-3 bg-white/80 backdrop-blur-xl border border-[--line] rounded-[20px] p-4 shadow-sm">
+      <div className="flex flex-wrap items-center justify-between gap-3 bg-white/80 backdrop-blur-xl border border-[var(--line)] rounded-[20px] p-4 shadow-sm">
         <div>
-          <h1 className="text-lg font-semibold text-[--text] flex items-center gap-2">
-            <Smartphone className="w-5 h-5 text-[--brand]" />
+          <h1 className="text-lg font-semibold text-[var(--text)] flex items-center gap-2">
+            <Smartphone className="w-5 h-5 text-[var(--brand)]" />
             Sürücü Mobil Teslimat &amp; e-POD
           </h1>
-          <p className="text-xs text-[--text-muted]">
+          <p className="text-xs text-[var(--text-muted)]">
             Günün seferi, durak sırası, navigasyon ve anlık teslimat kanıtı kaydı
           </p>
         </div>
         <div className="flex items-center gap-2">
           <Link
             href="/dashboard/sevkiyat"
-            className="px-3.5 py-2 rounded-full bg-white hover:bg-[--brand-soft] border border-[--line] text-xs text-[--text] shadow-sm"
+            className="px-3.5 py-2 rounded-full bg-white hover:bg-[var(--brand-soft)] border border-[var(--line)] text-xs text-[var(--text)] shadow-sm"
           >
             Sefer Planlama
           </Link>
           <button
             type="button"
             onClick={() => loadDriverDay(selectedDriverId || undefined)}
-            className="p-2 rounded-full bg-white hover:bg-[--muted-bg] border border-[--line] text-[--text-2]"
+            className="p-2 rounded-full bg-white hover:bg-[var(--muted-bg)] border border-[var(--line)] text-[var(--text-2)]"
           >
             <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
           </button>
@@ -255,16 +255,16 @@ export default function SurucuMobilTeslimatPage() {
       </div>
 
       {/* Şoför & Sefer Seçici */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-white/80 backdrop-blur-xl border border-[--line] rounded-[20px] p-4 text-xs shadow-sm">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-white/80 backdrop-blur-xl border border-[var(--line)] rounded-[20px] p-4 text-xs shadow-sm">
         <div>
-          <label className="text-[--text-muted] block mb-1">Sürücü Filtresi</label>
+          <label className="text-[var(--text-muted)] block mb-1">Sürücü Filtresi</label>
           <select
             value={selectedDriverId}
             onChange={(e) => {
               setSelectedDriverId(e.target.value);
               setSelectedTripId('');
             }}
-            className="w-full bg-white border border-[--line] text-[--text] rounded-xl px-3 py-2 focus:border-[--brand]"
+            className="w-full bg-white border border-[var(--line)] text-[var(--text)] rounded-xl px-3 py-2 focus:border-[var(--brand)]"
           >
             <option value="">Tüm Aktif Seferler</option>
             {drivers.map((d) => (
@@ -275,11 +275,11 @@ export default function SurucuMobilTeslimatPage() {
           </select>
         </div>
         <div>
-          <label className="text-[--text-muted] block mb-1">Sefer Seçin ({trips.length})</label>
+          <label className="text-[var(--text-muted)] block mb-1">Sefer Seçin ({trips.length})</label>
           <select
             value={activeTrip?.id || ''}
             onChange={(e) => setSelectedTripId(e.target.value)}
-            className="w-full bg-white border border-[--line] text-[--text] rounded-xl px-3 py-2 focus:border-[--brand]"
+            className="w-full bg-white border border-[var(--line)] text-[var(--text)] rounded-xl px-3 py-2 focus:border-[var(--brand)]"
           >
             {trips.map((t) => (
               <option key={t.id} value={t.id}>
@@ -293,13 +293,13 @@ export default function SurucuMobilTeslimatPage() {
       {activeTrip ? (
         <div className="space-y-3">
           {/* Sefer Özet Başlığı */}
-          <div className="bg-white/80 backdrop-blur-xl border border-[--line] rounded-[20px] p-4 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+          <div className="bg-white/80 backdrop-blur-xl border border-[var(--line)] rounded-[20px] p-4 flex flex-wrap items-center justify-between gap-3 shadow-sm">
             <div>
-              <div className="text-sm font-semibold text-[--text] flex items-center gap-2">
-                <Truck className="w-4 h-4 text-[--brand]" />
+              <div className="text-sm font-semibold text-[var(--text)] flex items-center gap-2">
+                <Truck className="w-4 h-4 text-[var(--brand)]" />
                 {activeTrip.tripNumber} — {activeTrip.vehiclePlate || 'Araçsız'}
               </div>
-              <div className="text-xs text-[--text-muted] mt-0.5">
+              <div className="text-xs text-[var(--text-muted)] mt-0.5">
                 Şoför: {activeTrip.driverName || '-'} · Durum:{' '}
                 {DISPATCH_TRIP_STATUS_LABELS[activeTrip.status as DispatchTripStatus] || activeTrip.status}
                 {activeTrip.eWaybillNo ? ` · e-İrsaliye: ${activeTrip.eWaybillNo}` : ''}
@@ -311,7 +311,7 @@ export default function SurucuMobilTeslimatPage() {
                   type="button"
                   disabled={submitting}
                   onClick={() => handleStopStatus(activeTrip.stops[0].id, 'START_TRIP')}
-                  className="px-4 py-2 rounded-full bg-gradient-to-r from-[--brand] to-[--blue] text-white text-xs font-semibold shadow-sm hover:opacity-95"
+                  className="px-4 py-2 rounded-full bg-gradient-to-r from-[var(--brand)] to-[var(--blue)] text-white text-xs font-semibold shadow-sm hover:opacity-95"
                 >
                   Sefere Çık (Yola Başla)
                 </button>
@@ -325,24 +325,24 @@ export default function SurucuMobilTeslimatPage() {
             return (
               <div
                 key={stop.id}
-                className="bg-white/80 backdrop-blur-xl border border-[--line] rounded-[20px] p-4 space-y-3 shadow-sm"
+                className="bg-white/80 backdrop-blur-xl border border-[var(--line)] rounded-[20px] p-4 space-y-3 shadow-sm"
               >
                 <div className="flex items-start justify-between gap-2">
                   <div className="flex items-start gap-3">
-                    <div className="w-8 h-8 rounded-full bg-[--brand-soft] border border-[--brand-line] text-[--brand] font-bold text-sm flex items-center justify-center shrink-0">
+                    <div className="w-8 h-8 rounded-full bg-[var(--brand-soft)] border border-[var(--brand-line)] text-[var(--brand)] font-bold text-sm flex items-center justify-center shrink-0">
                       {stop.sequenceNo}
                     </div>
                     <div>
-                      <div className="font-semibold text-[--text] text-sm">{stop.customerName}</div>
-                      <div className="text-xs text-[--text-muted]">
+                      <div className="font-semibold text-[var(--text)] text-sm">{stop.customerName}</div>
+                      <div className="text-xs text-[var(--text-muted)]">
                         {stop.addressText} ({stop.cityDistrict})
                       </div>
-                      <div className="flex flex-wrap items-center gap-3 text-[11px] text-[--text-muted] mt-1 tabular-nums">
+                      <div className="flex flex-wrap items-center gap-3 text-[11px] text-[var(--text-muted)] mt-1 tabular-nums">
                         <span className="inline-flex items-center gap-1">
-                          <Clock className="w-3 h-3 text-[--brand]" /> Pencere: {stop.timeWindowStart}–{stop.timeWindowEnd}
+                          <Clock className="w-3 h-3 text-[var(--brand)]" /> Pencere: {stop.timeWindowStart}–{stop.timeWindowEnd}
                         </span>
                         {stop.contactPhone && (
-                          <span className="inline-flex items-center gap-1 text-[--text]">
+                          <span className="inline-flex items-center gap-1 text-[var(--text)]">
                             <Phone className="w-3 h-3" /> {stop.contactPhone}
                           </span>
                         )}
@@ -350,7 +350,7 @@ export default function SurucuMobilTeslimatPage() {
                     </div>
                   </div>
                   <span
-                    className={`text-[10px] px-2.5 py-0.5 rounded-full border shrink-0 ${ DISPATCH_STOP_STATUS_BADGES[stop.status as DispatchStopStatus] || 'text-[--text-muted]' }`}
+                    className={`text-[10px] px-2.5 py-0.5 rounded-full border shrink-0 ${ DISPATCH_STOP_STATUS_BADGES[stop.status as DispatchStopStatus] || 'text-[var(--text-muted)]' }`}
                   >
                     {DISPATCH_STOP_STATUS_LABELS[stop.status as DispatchStopStatus] || stop.status}
                   </span>
@@ -362,23 +362,23 @@ export default function SurucuMobilTeslimatPage() {
                     href={nav.googleMaps}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-[--muted-bg] hover:bg-[--brand-soft] text-[--text-2] border border-[--line]"
+                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-[var(--muted-bg)] hover:bg-[var(--brand-soft)] text-[var(--text-2)] border border-[var(--line)]"
                   >
-                    <Compass className="w-3.5 h-3.5 text-[--brand]" /> Google Maps <ExternalLink className="w-3 h-3" />
+                    <Compass className="w-3.5 h-3.5 text-[var(--brand)]" /> Google Maps <ExternalLink className="w-3 h-3" />
                   </a>
                   <a
                     href={nav.appleMaps}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-[--muted-bg] hover:bg-[--brand-soft] text-[--text-2] border border-[--line]"
+                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-[var(--muted-bg)] hover:bg-[var(--brand-soft)] text-[var(--text-2)] border border-[var(--line)]"
                   >
-                    <MapPin className="w-3.5 h-3.5 text-[--brand]" /> Apple Maps <ExternalLink className="w-3 h-3" />
+                    <MapPin className="w-3.5 h-3.5 text-[var(--brand)]" /> Apple Maps <ExternalLink className="w-3 h-3" />
                   </a>
                   <a
                     href={nav.yandexNavi}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-[--muted-bg] hover:bg-[--brand-soft] text-[--text-2] border border-[--line]"
+                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-[var(--muted-bg)] hover:bg-[var(--brand-soft)] text-[var(--text-2)] border border-[var(--line)]"
                   >
                     Yandex Navi <ExternalLink className="w-3 h-3" />
                   </a>
@@ -386,13 +386,13 @@ export default function SurucuMobilTeslimatPage() {
 
                 {/* Durak Aksiyonları */}
                 {!done ? (
-                  <div className="flex flex-wrap gap-2 pt-2 border-t border-[--line]">
+                  <div className="flex flex-wrap gap-2 pt-2 border-t border-[var(--line)]">
                     {stop.status !== 'VARISTA' && (
                       <button
                         type="button"
                         disabled={submitting}
                         onClick={() => handleStopStatus(stop.id, 'VARISTA', { lat: stop.lat, lng: stop.lng })}
-                        className="px-3.5 py-2 rounded-full bg-[--warn-soft] hover:bg-[--warn-soft]/80 text-[--warn] border border-[--warn-soft] text-xs font-medium"
+                        className="px-3.5 py-2 rounded-full bg-[var(--warn-soft)] hover:bg-[var(--warn-soft)]/80 text-[var(--warn)] border border-[var(--warn-soft)] text-xs font-medium"
                       >
                         Vardım
                       </button>
@@ -407,7 +407,7 @@ export default function SurucuMobilTeslimatPage() {
                         setPodNote('');
                         hasSignatureRef.current = false;
                       }}
-                      className="flex-1 px-4 py-2 rounded-full bg-gradient-to-r from-[--brand] to-[--blue] text-white text-xs font-semibold shadow-sm hover:opacity-95"
+                      className="flex-1 px-4 py-2 rounded-full bg-gradient-to-r from-[var(--brand)] to-[var(--blue)] text-white text-xs font-semibold shadow-sm hover:opacity-95"
                     >
                       Teslim Ettim (İmza / Fotoğraf / e-POD)
                     </button>
@@ -418,13 +418,13 @@ export default function SurucuMobilTeslimatPage() {
                         setFailStop(stop);
                         setFailureReasonNote('');
                       }}
-                      className="px-3.5 py-2 rounded-full bg-[--bad-soft] hover:bg-[--bad-soft]/80 text-[--bad] border border-[--bad-soft] text-xs font-medium"
+                      className="px-3.5 py-2 rounded-full bg-[var(--bad-soft)] hover:bg-[var(--bad-soft)]/80 text-[var(--bad)] border border-[var(--bad-soft)] text-xs font-medium"
                     >
                       Teslim Edilemedi
                     </button>
                   </div>
                 ) : (
-                  <div className="text-xs text-[--text-muted] pt-2 border-t border-[--line] flex items-center justify-between">
+                  <div className="text-xs text-[var(--text-muted)] pt-2 border-t border-[var(--line)] flex items-center justify-between">
                     <span>
                       {stop.status === 'TESLIM_EDILEMEDI'
                         ? `Teslim Edilemedi: ${stop.failureReasonCode || ''}`
@@ -433,7 +433,7 @@ export default function SurucuMobilTeslimatPage() {
                     <Link
                       href={`/takip/${stop.trackingToken}`}
                       target="_blank"
-                      className="text-[--brand] inline-flex items-center gap-1 font-medium"
+                      className="text-[var(--brand)] inline-flex items-center gap-1 font-medium"
                     >
                       Takip Sayfası <ExternalLink className="w-3 h-3" />
                     </Link>
@@ -444,7 +444,7 @@ export default function SurucuMobilTeslimatPage() {
           })}
         </div>
       ) : (
-        <div className="bg-white/80 backdrop-blur-xl border border-[--line] rounded-[20px] p-10 text-center text-xs text-[--text-muted] shadow-sm">
+        <div className="bg-white/80 backdrop-blur-xl border border-[var(--line)] rounded-[20px] p-10 text-center text-xs text-[var(--text-muted)] shadow-sm">
           Seçili sürücü için atanmış sefer bulunamadı.
         </div>
       )}
@@ -452,35 +452,35 @@ export default function SurucuMobilTeslimatPage() {
       {/* e-POD Teslimat Kanıtı Modalı */}
       {podStop && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B1B33]/40 backdrop-blur-sm p-4">
-          <div className="bg-white border border-[--line] rounded-[20px] w-full max-w-lg p-5 space-y-4 max-h-[92vh] overflow-y-auto shadow-2xl text-[--text]">
+          <div className="bg-white border border-[var(--line)] rounded-[20px] w-full max-w-lg p-5 space-y-4 max-h-[92vh] overflow-y-auto shadow-2xl text-[var(--text)]">
             <div className="flex items-start justify-between">
               <div>
-                <h3 className="text-base font-semibold text-[--text]">
+                <h3 className="text-base font-semibold text-[var(--text)]">
                   Teslimat Kanıtı (e-POD) — Durak #{podStop.sequenceNo}
                 </h3>
-                <p className="text-xs text-[--text-muted]">{podStop.customerName}</p>
+                <p className="text-xs text-[var(--text-muted)]">{podStop.customerName}</p>
               </div>
-              <button type="button" onClick={() => setPodStop(null)} className="text-[--text-muted] hover:text-[--text]">
+              <button type="button" onClick={() => setPodStop(null)} className="text-[var(--text-muted)] hover:text-[var(--text)]">
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
               <div>
-                <label className="text-[--text-muted] block mb-1">Teslim Alan Ad Soyad *</label>
+                <label className="text-[var(--text-muted)] block mb-1">Teslim Alan Ad Soyad *</label>
                 <input
                   type="text"
                   value={recipientName}
                   onChange={(e) => setRecipientName(e.target.value)}
-                  className="w-full bg-white border border-[--line] text-[--text] rounded-xl px-3 py-2 focus:border-[--brand]"
+                  className="w-full bg-white border border-[var(--line)] text-[var(--text)] rounded-xl px-3 py-2 focus:border-[var(--brand)]"
                 />
               </div>
               <div>
-                <label className="text-[--text-muted] block mb-1">Teslim Alan Yakınlığı</label>
+                <label className="text-[var(--text-muted)] block mb-1">Teslim Alan Yakınlığı</label>
                 <select
                   value={recipientRelation}
                   onChange={(e) => setRecipientRelation(e.target.value)}
-                  className="w-full bg-white border border-[--line] text-[--text] rounded-xl px-3 py-2 focus:border-[--brand]"
+                  className="w-full bg-white border border-[var(--line)] text-[var(--text)] rounded-xl px-3 py-2 focus:border-[var(--brand)]"
                 >
                   {Object.entries(POD_RELATION_LABELS).map(([k, lbl]) => (
                     <option key={k} value={k}>
@@ -495,14 +495,14 @@ export default function SurucuMobilTeslimatPage() {
               <button
                 type="button"
                 onClick={() => setDeliveryStatus('TESLIM_EDILDI')}
-                className={`flex-1 py-2 rounded-xl border transition ${ deliveryStatus === 'TESLIM_EDILDI' ? 'bg-[--brand-soft] border-[--brand-line] text-[--brand] font-semibold' : 'bg-white border-[--line] text-[--text-muted]' }`}
+                className={`flex-1 py-2 rounded-xl border transition ${ deliveryStatus === 'TESLIM_EDILDI' ? 'bg-[var(--brand-soft)] border-[var(--brand-line)] text-[var(--brand)] font-semibold' : 'bg-white border-[var(--line)] text-[var(--text-muted)]' }`}
               >
                 Tam Teslim
               </button>
               <button
                 type="button"
                 onClick={() => setDeliveryStatus('KISMI_TESLIM')}
-                className={`flex-1 py-2 rounded-xl border transition ${ deliveryStatus === 'KISMI_TESLIM' ? 'bg-[--warn-soft] border-[--warn] text-[--warn] font-semibold' : 'bg-white border-[--line] text-[--text-muted]' }`}
+                className={`flex-1 py-2 rounded-xl border transition ${ deliveryStatus === 'KISMI_TESLIM' ? 'bg-[var(--warn-soft)] border-[var(--warn)] text-[var(--warn)] font-semibold' : 'bg-white border-[var(--line)] text-[var(--text-muted)]' }`}
               >
                 Kısmi Teslim
               </button>
@@ -511,11 +511,11 @@ export default function SurucuMobilTeslimatPage() {
             {/* HTML5 İmza Tuvali */}
             <div className="space-y-1.5">
               <div className="flex items-center justify-between text-xs">
-                <span className="text-[--text-muted]">Dijital İmza Çizimi</span>
+                <span className="text-[var(--text-muted)]">Dijital İmza Çizimi</span>
                 <button
                   type="button"
                   onClick={clearCanvas}
-                  className="text-[--text-muted] hover:text-[--text] inline-flex items-center gap-1"
+                  className="text-[var(--text-muted)] hover:text-[var(--text)] inline-flex items-center gap-1"
                 >
                   <Trash2 className="w-3 h-3" /> Temizle
                 </button>
@@ -545,14 +545,14 @@ export default function SurucuMobilTeslimatPage() {
                   if (touch) moveDraw(touch.clientX - r.left, touch.clientY - r.top);
                 }}
                 onTouchEnd={endDraw}
-                className="w-full h-32 rounded-xl border border-[--line] bg-[--page] touch-none cursor-crosshair"
+                className="w-full h-32 rounded-xl border border-[var(--line)] bg-[var(--page)] touch-none cursor-crosshair"
               />
             </div>
 
             {/* Fotoğraf Yükleme (Mevcut /api/upload) */}
             <div className="space-y-2 text-xs">
-              <label className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white hover:bg-[--brand-soft] border border-[--line] text-[--text] cursor-pointer shadow-sm">
-                <Upload className="w-3.5 h-3.5 text-[--brand]" />
+              <label className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white hover:bg-[var(--brand-soft)] border border-[var(--line)] text-[var(--text)] cursor-pointer shadow-sm">
+                <Upload className="w-3.5 h-3.5 text-[var(--brand)]" />
                 {uploadingPhoto ? 'Fotoğraf Yükleniyor...' : 'Teslimat Fotoğrafı Ekle'}
                 <input
                   type="file"
@@ -570,7 +570,7 @@ export default function SurucuMobilTeslimatPage() {
                       key={idx}
                       src={u}
                       alt={`Foto ${idx + 1}`}
-                      className="h-14 w-20 object-cover rounded-lg border border-[--line]"
+                      className="h-14 w-20 object-cover rounded-lg border border-[var(--line)]"
                     />
                   ))}
                 </div>
@@ -582,14 +582,14 @@ export default function SurucuMobilTeslimatPage() {
               placeholder="Sürücü teslimat notu (isteğe bağlı)"
               value={podNote}
               onChange={(e) => setPodNote(e.target.value)}
-              className="w-full bg-white border border-[--line] text-[--text] text-xs rounded-xl px-3 py-2 focus:border-[--brand]"
+              className="w-full bg-white border border-[var(--line)] text-[var(--text)] text-xs rounded-xl px-3 py-2 focus:border-[var(--brand)]"
             />
 
             <div className="flex justify-end gap-2">
               <button
                 type="button"
                 onClick={() => setPodStop(null)}
-                className="px-4 py-2 rounded-full bg-white hover:bg-[--muted-bg] border border-[--line] text-[--text-2] text-xs"
+                className="px-4 py-2 rounded-full bg-white hover:bg-[var(--muted-bg)] border border-[var(--line)] text-[var(--text-2)] text-xs"
               >
                 İptal
               </button>
@@ -597,7 +597,7 @@ export default function SurucuMobilTeslimatPage() {
                 type="button"
                 disabled={submitting}
                 onClick={handleSubmitPod}
-                className="px-4 py-2 rounded-full bg-gradient-to-r from-[--brand] to-[--blue] text-white text-xs font-semibold shadow-sm hover:opacity-95"
+                className="px-4 py-2 rounded-full bg-gradient-to-r from-[var(--brand)] to-[var(--blue)] text-white text-xs font-semibold shadow-sm hover:opacity-95"
               >
                 Teslimatı Kaydet
               </button>
@@ -609,22 +609,22 @@ export default function SurucuMobilTeslimatPage() {
       {/* Teslim Edilemedi Modalı */}
       {failStop && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B1B33]/40 backdrop-blur-sm p-4">
-          <div className="bg-white border border-[--line] rounded-[20px] w-full max-w-md p-5 space-y-4 text-xs shadow-2xl text-[--text]">
+          <div className="bg-white border border-[var(--line)] rounded-[20px] w-full max-w-md p-5 space-y-4 text-xs shadow-2xl text-[var(--text)]">
             <div className="flex items-start justify-between">
-              <h3 className="text-base font-semibold text-[--text] flex items-center gap-2">
-                <AlertTriangle className="w-4 h-4 text-[--bad]" />
+              <h3 className="text-base font-semibold text-[var(--text)] flex items-center gap-2">
+                <AlertTriangle className="w-4 h-4 text-[var(--bad)]" />
                 Teslim Edilemedi Bildirimi
               </h3>
-              <button type="button" onClick={() => setFailStop(null)} className="text-[--text-muted] hover:text-[--text]">
+              <button type="button" onClick={() => setFailStop(null)} className="text-[var(--text-muted)] hover:text-[var(--text)]">
                 <X className="w-4 h-4" />
               </button>
             </div>
             <div>
-              <label className="text-[--text-muted] block mb-1">Neden Kodu</label>
+              <label className="text-[var(--text-muted)] block mb-1">Neden Kodu</label>
               <select
                 value={failureReasonCode}
                 onChange={(e) => setFailureReasonCode(e.target.value)}
-                className="w-full bg-white border border-[--line] text-[--text] rounded-xl px-3 py-2 focus:border-[--brand]"
+                className="w-full bg-white border border-[var(--line)] text-[var(--text)] rounded-xl px-3 py-2 focus:border-[var(--brand)]"
               >
                 {Object.entries(DISPATCH_FAILURE_REASON_LABELS).map(([k, lbl]) => (
                   <option key={k} value={k}>
@@ -634,19 +634,19 @@ export default function SurucuMobilTeslimatPage() {
               </select>
             </div>
             <div>
-              <label className="text-[--text-muted] block mb-1">Açıklama</label>
+              <label className="text-[var(--text-muted)] block mb-1">Açıklama</label>
               <textarea
                 rows={2}
                 value={failureReasonNote}
                 onChange={(e) => setFailureReasonNote(e.target.value)}
-                className="w-full bg-white border border-[--line] text-[--text] rounded-xl px-3 py-2 focus:border-[--brand]"
+                className="w-full bg-white border border-[var(--line)] text-[var(--text)] rounded-xl px-3 py-2 focus:border-[var(--brand)]"
               />
             </div>
             <div className="flex justify-end gap-2">
               <button
                 type="button"
                 onClick={() => setFailStop(null)}
-                className="px-4 py-2 rounded-full bg-white hover:bg-[--muted-bg] border border-[--line] text-[--text-2]"
+                className="px-4 py-2 rounded-full bg-white hover:bg-[var(--muted-bg)] border border-[var(--line)] text-[var(--text-2)]"
               >
                 Vazgeç
               </button>
@@ -660,7 +660,7 @@ export default function SurucuMobilTeslimatPage() {
                   });
                   setFailStop(null);
                 }}
-                className="px-4 py-2 rounded-full bg-[--bad] hover:bg-[--bad]/90 text-[var(--text)] font-semibold shadow-sm"
+                className="px-4 py-2 rounded-full bg-[var(--bad)] hover:bg-[var(--bad)]/90 text-[var(--text)] font-semibold shadow-sm"
               >
                 Kaydet
               </button>

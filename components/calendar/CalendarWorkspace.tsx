@@ -633,7 +633,7 @@ export function CalendarWorkspace() {
               <UserCheck className="h-3.5 w-3.5 text-[var(--brand)]" />
               <span className="hidden sm:inline">Paylaşım & Onay</span>
               {pendingApprovalsCount > 0 && (
-                <span className="rounded-full bg-[var(--warn-fill)] px-1.5 py-0.5 text-[10px] font-bold text-white">
+                <span className="rounded-full bg-[var(--warn)] px-1.5 py-0.5 text-[10px] font-bold text-white">
                   {pendingApprovalsCount}
                 </span>
               )}
@@ -704,7 +704,7 @@ export function CalendarWorkspace() {
             >
               <Plus className="h-4 w-4" />
               Etkinlik
-              <kbd className="ml-1 hidden rounded bg-white/20 px-1 text-[10px] font-mono sm:inline">
+              <kbd className="ml-1 hidden rounded bg-[var(--muted-bg)] px-1 text-[10px] font-mono sm:inline">
                 Alt+{shortcutKey.toUpperCase()}
               </kbd>
             </button>

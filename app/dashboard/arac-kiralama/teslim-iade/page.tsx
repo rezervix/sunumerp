@@ -38,9 +38,9 @@ export default function MobilTeslimVeIadePage() {
 
   return (
     <div className="min-h-screen bg-[#F6F8FB] text-[var(--text)] p-4 md:p-6 space-y-4">
-      <div className="bg-[white]/90 border border-[--line] rounded-[20px] p-4 flex flex-wrap items-center justify-between gap-3">
+      <div className="bg-white/90 border border-[var(--line)] rounded-[20px] p-4 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-2xl bg-[--brand]/15 border border-[--brand-line] flex items-center justify-center">
+          <div className="w-9 h-9 rounded-2xl bg-[var(--brand)]/15 border border-[var(--brand-line)] flex items-center justify-center">
             <Smartphone className="w-5 h-5 text-[#1267E6]" />
           </div>
           <div>
@@ -56,7 +56,7 @@ export default function MobilTeslimVeIadePage() {
         <div className="flex items-center gap-2">
           <Link
             href="/dashboard/arac-kiralama"
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[--muted-bg] hover:bg-white/[0.12] border border-[var(--line)] text-xs text-[var(--text)]"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[var(--muted-bg)] hover:bg-[var(--muted-bg)] border border-[var(--line)] text-xs text-[var(--text)]"
           >
             <ArrowLeft className="w-3.5 h-3.5 text-[#1267E6]" />
             Kiralama Merkezine Dön
@@ -65,7 +65,7 @@ export default function MobilTeslimVeIadePage() {
             type="button"
             onClick={loadData}
             disabled={loading}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[--muted-bg] hover:bg-white/[0.12] border border-[var(--line)] text-xs text-[var(--text)] cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[var(--muted-bg)] hover:bg-[var(--muted-bg)] border border-[var(--line)] text-xs text-[var(--text)] cursor-pointer"
           >
             <RefreshCw className={`w-3.5 h-3.5 text-[#1267E6] ${loading ? 'animate-spin' : ''}`} />
             Yenile

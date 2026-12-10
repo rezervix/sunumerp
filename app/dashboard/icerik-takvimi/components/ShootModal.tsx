@@ -302,7 +302,7 @@ export default function ShootModal({
                         : "border-border bg-background text-muted-foreground hover:border-amber-300",
                     ].join(" ")}
                   >
-                    <span className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold ${selected ? "bg-amber-400 text-white" : "bg-muted text-muted-foreground"}`}>
+                    <span className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold ${selected ? "bg-[var(--warn)] text-white" : "bg-muted text-muted-foreground"}`}>
                       {u.fullName.charAt(0).toUpperCase()}
                     </span>
                     {u.fullName}

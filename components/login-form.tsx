@@ -37,7 +37,7 @@ export function LoginForm() {
   }
 
   return (
-    <div className="bg-[white]/90 backdrop-blur-2xl rounded-[24px] border border-[--line] shadow-2xl p-8 space-y-6 text-[var(--text)]">
+    <div className="bg-white/90 backdrop-blur-2xl rounded-[24px] border border-[var(--line)] shadow-2xl p-8 space-y-6 text-[var(--text)]">
       <div className="lg:hidden text-center">
         <h2 className="text-xl font-bold text-[var(--text)]">{t.login.form.submit}</h2>
         <p className="text-xs text-[var(--text-muted)] mt-1">{t.login.subtitle}</p>
@@ -45,7 +45,7 @@ export function LoginForm() {
 
       <form onSubmit={handleLogin} className="space-y-4">
         {error && (
-          <Alert variant="destructive" className="py-3 bg-[var(--bad-soft)] border-[var(--bad-line)] text-red-400">
+          <Alert variant="destructive" className="py-3 bg-[var(--bad-soft)] border-[var(--bad-line)] text-[var(--bad)]">
             <AlertCircle className="h-4 w-4" />
             <AlertDescription>{error}</AlertDescription>
           </Alert>
@@ -63,7 +63,7 @@ export function LoginForm() {
               value={username}
               onChange={e => setUsername(e.target.value)}
               required
-              className="pl-10 h-11 bg-white border-[--line] text-[var(--text)] placeholder:text-zinc-600 focus-visible:ring-[--brand]/50 rounded-xl text-xs"
+              className="pl-10 h-11 bg-white border-[var(--line)] text-[var(--text)] placeholder:text-[var(--text-muted)] focus-visible:ring-[var(--brand)]/50 rounded-xl text-xs"
               placeholder="kullanici.adi"
               autoComplete="username"
             />
@@ -73,7 +73,7 @@ export function LoginForm() {
         <div className="space-y-1.5">
           <div className="flex items-center justify-between">
             <Label htmlFor="password" className="text-xs font-medium text-[var(--text-2)]">{t.login.form.password}</Label>
-            <Link href="/forgot-password" className="text-xs text-[--brand] hover:underline font-medium">
+            <Link href="/forgot-password" className="text-xs text-[var(--brand)] hover:underline font-medium">
               {t.login.form.forgotPassword}
             </Link>
           </div>
@@ -85,7 +85,7 @@ export function LoginForm() {
               value={password}
               onChange={e => setPassword(e.target.value)}
               required
-              className="pl-10 pr-10 h-11 bg-white border-[--line] text-[var(--text)] placeholder:text-zinc-600 focus-visible:ring-[--brand]/50 rounded-xl text-xs"
+              className="pl-10 pr-10 h-11 bg-white border-[var(--line)] text-[var(--text)] placeholder:text-[var(--text-muted)] focus-visible:ring-[var(--brand)]/50 rounded-xl text-xs"
               placeholder="••••••••"
               autoComplete="current-password"
             />
@@ -103,12 +103,12 @@ export function LoginForm() {
         <Button
           type="submit"
           disabled={loading}
-          className="w-full mt-2 gap-2 h-11 bg-gradient-to-r from-[--brand] to-[--blue] hover:from-[--brand-hover] hover:to-[--brand] text-white shadow-sm font-semibold rounded-xl text-xs shadow-[0_0_20px_rgba(52,211,153,0.3)] transition-all cursor-pointer disabled:opacity-50"
+          className="w-full mt-2 gap-2 h-11 bg-gradient-to-r from-[var(--brand)] to-[var(--blue)] hover:from-[var(--brand-hover)] hover:to-[var(--brand)] text-white font-semibold rounded-xl text-xs shadow-[var(--shadow-brand)] transition-all cursor-pointer disabled:opacity-50"
           size="lg"
         >
           {loading ? (
             <>
-              <span className="size-4 border-2 border-black/30 border-t-black rounded-full animate-spin" />
+              <span className="size-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
               {t.login.form.loading}
             </>
           ) : (

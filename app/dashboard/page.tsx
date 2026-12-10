@@ -86,32 +86,32 @@ function WaveChartTooltip({ active, payload, label }: any) {
   const expVal = Number(expenseItem?.value || 0)
 
   return (
-    <div className="backdrop-blur-md bg-white/95 border border-[--line] rounded-xl p-3 shadow-xl min-w-[175px]">
-      <p className="text-[11px] uppercase tracking-[0.12em] text-[--text-muted] font-medium mb-2">
+    <div className="backdrop-blur-md bg-white/95 border border-[var(--line)] rounded-xl p-3 shadow-xl min-w-[175px]">
+      <p className="text-[11px] uppercase tracking-[0.12em] text-[var(--text-muted)] font-medium mb-2">
         {label}
       </p>
       <div className="space-y-1.5 text-xs">
         <div className="flex items-center justify-between gap-4">
-          <span className="flex items-center gap-1.5 text-[--text-2]">
-            <span className="w-2 h-2 rounded-full bg-[--brand]" />
+          <span className="flex items-center gap-1.5 text-[var(--text-2)]">
+            <span className="w-2 h-2 rounded-full bg-[var(--brand)]" />
             Gelir
           </span>
-          <span className="font-medium text-[--text] tabular-nums">
+          <span className="font-medium text-[var(--text)] tabular-nums">
             ₺{incVal.toLocaleString("tr-TR")}
           </span>
         </div>
         <div className="flex items-center justify-between gap-4">
-          <span className="flex items-center gap-1.5 text-[--text-2]">
-            <span className="w-2 h-2 rounded-full bg-[--sky]" />
+          <span className="flex items-center gap-1.5 text-[var(--text-2)]">
+            <span className="w-2 h-2 rounded-full bg-[var(--sky)]" />
             Gider
           </span>
-          <span className="font-medium text-[--text] tabular-nums">
+          <span className="font-medium text-[var(--text)] tabular-nums">
             ₺{expVal.toLocaleString("tr-TR")}
           </span>
         </div>
-        <div className="pt-1.5 mt-1 border-t border-[--line] flex items-center justify-between gap-4">
-          <span className="text-[--text-muted]">Net Fark</span>
-          <span className="font-semibold text-[--brand] tabular-nums">
+        <div className="pt-1.5 mt-1 border-t border-[var(--line)] flex items-center justify-between gap-4">
+          <span className="text-[var(--text-muted)]">Net Fark</span>
+          <span className="font-semibold text-[var(--brand)] tabular-nums">
             +₺{(incVal - expVal).toLocaleString("tr-TR")}
           </span>
         </div>
@@ -243,11 +243,11 @@ export default function DashboardPage() {
       {/* ── Page Header ── */}
       <StaggerItem className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-          <h1 className="text-2xl lg:text-3xl font-semibold text-[--text] tracking-tight flex items-center gap-2">
+          <h1 className="text-2xl lg:text-3xl font-semibold text-[var(--text)] tracking-tight flex items-center gap-2">
             {tText("dashboard.title", t.nav.dashboard)}
             <ContextualHelp />
           </h1>
-          <p className="text-[--text-muted] mt-1 text-sm">
+          <p className="text-[var(--text-muted)] mt-1 text-sm">
             {currentBranch
               ? `${currentBranch.name} · ${tText("dashboard.subtitle", "İşletme verilerinize genel bakış")}`
               : tText("dashboard.subtitle", "İşletme verilerinize genel bakış")}
@@ -256,17 +256,17 @@ export default function DashboardPage() {
         <div className="flex gap-3 shrink-0 w-full sm:w-auto">
           <button
             type="button"
-            className="inline-flex items-center justify-center gap-2 flex-1 sm:flex-none bg-white hover:bg-[--muted-bg] text-[--text-2] border border-[--line] rounded-full h-9 px-4 text-xs font-medium transition-colors cursor-pointer shadow-sm"
+            className="inline-flex items-center justify-center gap-2 flex-1 sm:flex-none bg-white hover:bg-[var(--muted-bg)] text-[var(--text-2)] border border-[var(--line)] rounded-full h-9 px-4 text-xs font-medium transition-colors cursor-pointer shadow-sm"
             onClick={() => setIsReportOpen(true)}
           >
-            <Download size={14} className="text-[--brand]" />
+            <Download size={14} className="text-[var(--brand)]" />
             <span>{tText("dashboard.report", "Rapor")}</span>
           </button>
         </div>
       </StaggerItem>
 
       {/* ── 1. KUTUSUZ (BORDERLESS) ÜST KPI ŞERİDİ ── */}
-      <StaggerItem className="grid grid-cols-2 md:grid-cols-4 gap-6 lg:gap-8 py-4 border-b border-[--line]">
+      <StaggerItem className="grid grid-cols-2 md:grid-cols-4 gap-6 lg:gap-8 py-4 border-b border-[var(--line)]">
         {statDef.map(s => {
           const rawVal = statsData[s.key as keyof typeof statsData]
           const numVal = safeNumber(Number(rawVal), 0)
@@ -278,21 +278,21 @@ export default function DashboardPage() {
 
           return (
             <div key={s.key} className="flex flex-col gap-2 min-w-0">
-              <div className="flex items-center gap-1.5 text-[11px] uppercase tracking-[0.12em] text-[--text-muted] font-medium">
-                <s.Icon size={14} className="text-[--brand] shrink-0" />
+              <div className="flex items-center gap-1.5 text-[11px] uppercase tracking-[0.12em] text-[var(--text-muted)] font-medium">
+                <s.Icon size={14} className="text-[var(--brand)] shrink-0" />
                 <span className="truncate">{tText(s.titleKey, s.fallback)}</span>
               </div>
               <div className="flex items-baseline gap-2.5 flex-nowrap whitespace-nowrap">
                 <AnimatedNumber
                   value={numVal}
                   prefix={s.isCurrency ? "₺" : ""}
-                  className="text-3xl xl:text-4xl font-light text-[--text] tracking-tight tabular-nums whitespace-nowrap"
+                  className="text-3xl xl:text-4xl font-light text-[var(--text)] tracking-tight tabular-nums whitespace-nowrap"
                 />
                 <span
                   className={
                     isPositive
-                      ? "bg-[--brand-soft] text-[--brand] border border-[--brand-line] text-xs px-2 py-0.5 rounded-full font-medium tabular-nums shrink-0 whitespace-nowrap"
-                      : "bg-[--bad-soft] text-[--bad] border border-[--bad-soft] text-xs px-2 py-0.5 rounded-full font-medium tabular-nums shrink-0 whitespace-nowrap"
+                      ? "bg-[var(--brand-soft)] text-[var(--brand)] border border-[var(--brand-line)] text-xs px-2 py-0.5 rounded-full font-medium tabular-nums shrink-0 whitespace-nowrap"
+                      : "bg-[var(--bad-soft)] text-[var(--bad)] border border-[var(--bad-soft)] text-xs px-2 py-0.5 rounded-full font-medium tabular-nums shrink-0 whitespace-nowrap"
                   }
                 >
                   {isPositive ? `+${s.deltaValue}%` : `-${s.deltaValue}%`}
@@ -307,41 +307,41 @@ export default function DashboardPage() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
 
         {/* Dual-Layer Monotone Spline AreaChart Card */}
-        <StaggerItem className="bg-white/80 backdrop-blur-xl border border-[--line] rounded-[20px] p-6 shadow-sm lg:col-span-2 flex flex-col">
+        <StaggerItem className="bg-white/80 backdrop-blur-xl border border-[var(--line)] rounded-[20px] p-6 shadow-sm lg:col-span-2 flex flex-col">
           <div className="flex items-start justify-between gap-4 pb-6">
             <div>
-              <p className="text-[11px] uppercase tracking-[0.12em] text-[--text-muted] font-medium">
+              <p className="text-[11px] uppercase tracking-[0.12em] text-[var(--text-muted)] font-medium">
                 {tText("dashboard.incomeExpenseAnalysis", "Gelir / Gider Analizi")} · {tText("dashboard.netProfitLoss", "Net Kâr/Zarar")}
               </p>
               <div className="flex items-baseline gap-2.5 mt-1 flex-nowrap whitespace-nowrap">
                 <AnimatedNumber
                   value={safeNumber(netProfitValue, 0)}
                   prefix="₺"
-                  className="font-light text-2xl text-[--text] tracking-tight tabular-nums"
+                  className="font-light text-2xl text-[var(--text)] tracking-tight tabular-nums"
                 />
-                <span className="bg-[--brand-soft] text-[--brand] border border-[--brand-line] text-xs px-2 py-0.5 rounded-full font-medium shrink-0">
+                <span className="bg-[var(--brand-soft)] text-[var(--brand)] border border-[var(--brand-line)] text-xs px-2 py-0.5 rounded-full font-medium shrink-0">
                   Net Bilanço
                 </span>
               </div>
             </div>
 
             <div className="flex items-center gap-3 shrink-0">
-              <div className="hidden sm:flex items-center gap-3 text-[11px] text-[--text-muted]">
+              <div className="hidden sm:flex items-center gap-3 text-[11px] text-[var(--text-muted)]">
                 <span className="flex items-center gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-[--brand]" />
+                  <span className="w-2 h-2 rounded-full bg-[var(--brand)]" />
                   Gelir
                 </span>
                 <span className="flex items-center gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-[--sky]" />
+                  <span className="w-2 h-2 rounded-full bg-[var(--sky)]" />
                   Gider
                 </span>
               </div>
 
               {/* 7G | 30G | 90G Pill Filter */}
-              <div className="bg-[--muted-bg] border border-[--line] rounded-full p-1 flex items-center gap-0.5 text-[11px] text-[--text-muted] shrink-0 select-none">
-                <span className="px-2.5 py-0.5 rounded-full hover:text-[--text] transition-colors cursor-pointer">7G</span>
-                <span className="px-2.5 py-0.5 rounded-full bg-white text-[--navy] font-semibold shadow-xs">30G</span>
-                <span className="px-2.5 py-0.5 rounded-full hover:text-[--text] transition-colors cursor-pointer">90G</span>
+              <div className="bg-[var(--muted-bg)] border border-[var(--line)] rounded-full p-1 flex items-center gap-0.5 text-[11px] text-[var(--text-muted)] shrink-0 select-none">
+                <span className="px-2.5 py-0.5 rounded-full hover:text-[var(--text)] transition-colors cursor-pointer">7G</span>
+                <span className="px-2.5 py-0.5 rounded-full bg-white text-[var(--navy)] font-semibold shadow-xs">30G</span>
+                <span className="px-2.5 py-0.5 rounded-full hover:text-[var(--text)] transition-colors cursor-pointer">90G</span>
               </div>
             </div>
           </div>
@@ -423,26 +423,26 @@ export default function DashboardPage() {
         </StaggerItem>
 
         {/* Expense Distribution Card */}
-        <StaggerItem className="bg-white/80 backdrop-blur-xl border border-[--line] rounded-[20px] p-6 shadow-sm flex flex-col justify-between">
+        <StaggerItem className="bg-white/80 backdrop-blur-xl border border-[var(--line)] rounded-[20px] p-6 shadow-sm flex flex-col justify-between">
           <div className="flex items-start justify-between gap-3 pb-3">
             <div>
-              <p className="text-[11px] uppercase tracking-[0.12em] text-[--text-muted] font-medium">
+              <p className="text-[11px] uppercase tracking-[0.12em] text-[var(--text-muted)] font-medium">
                 {tText("dashboard.expenseDistribution", "Harcama Dağılımı")}
               </p>
               <div className="mt-1">
                 <AnimatedNumber
                   value={safeNumber(statsData.expense, 0)}
                   prefix="₺"
-                  className="font-light text-2xl text-[--text] tracking-tight tabular-nums"
+                  className="font-light text-2xl text-[var(--text)] tracking-tight tabular-nums"
                 />
               </div>
             </div>
 
             {/* 7G | 30G | 90G Pill Filter */}
-            <div className="bg-[--muted-bg] border border-[--line] rounded-full p-1 flex items-center gap-0.5 text-[11px] text-[--text-muted] shrink-0 select-none">
-              <span className="px-2 py-0.5 rounded-full hover:text-[--text] transition-colors cursor-pointer">7G</span>
-              <span className="px-2 py-0.5 rounded-full bg-white text-[--navy] font-semibold shadow-xs">30G</span>
-              <span className="px-2 py-0.5 rounded-full hover:text-[--text] transition-colors cursor-pointer">90G</span>
+            <div className="bg-[var(--muted-bg)] border border-[var(--line)] rounded-full p-1 flex items-center gap-0.5 text-[11px] text-[var(--text-muted)] shrink-0 select-none">
+              <span className="px-2 py-0.5 rounded-full hover:text-[var(--text)] transition-colors cursor-pointer">7G</span>
+              <span className="px-2 py-0.5 rounded-full bg-white text-[var(--navy)] font-semibold shadow-xs">30G</span>
+              <span className="px-2 py-0.5 rounded-full hover:text-[var(--text)] transition-colors cursor-pointer">90G</span>
             </div>
           </div>
 
@@ -508,16 +508,16 @@ export default function DashboardPage() {
               <AnimatedNumber
                 value={Math.round(expenseToIncomeRatio * 100)}
                 suffix="%"
-                className="text-2xl font-light text-[--text] tracking-tight tabular-nums"
+                className="text-2xl font-light text-[var(--text)] tracking-tight tabular-nums"
               />
-              <p className="text-[10px] uppercase tracking-[0.12em] text-[--text-muted] mt-0.5 font-medium">
+              <p className="text-[10px] uppercase tracking-[0.12em] text-[var(--text-muted)] mt-0.5 font-medium">
                 Gider / Ciro Oranı
               </p>
             </div>
           </div>
 
           {/* Segmented LED Bars for Expense Categories */}
-          <div className="space-y-3 pt-2 border-t border-[--line]">
+          <div className="space-y-3 pt-2 border-t border-[var(--line)]">
             {pieData.slice(0, 4).map((item, idx) => {
               const val = Number(item.value) || 0
               const share = Math.min(Math.max(val / totalExpenseSum, 0.05), 1)
@@ -528,14 +528,14 @@ export default function DashboardPage() {
               return (
                 <div key={item.name + idx} className="space-y-1.5">
                   <div className="flex items-center justify-between text-xs">
-                    <span className="text-[--text-2] truncate font-medium">{item.name}</span>
+                    <span className="text-[var(--text-2)] truncate font-medium">{item.name}</span>
                     <div className="flex items-center gap-2 shrink-0 tabular-nums">
                       <AnimatedNumber
                         value={safeNumber(val, 0)}
                         prefix="₺"
-                        className="text-[--text] font-medium"
+                        className="text-[var(--text)] font-medium"
                       />
-                      <span className="text-[10px] text-[--text-muted] w-8 text-right">
+                      <span className="text-[10px] text-[var(--text-muted)] w-8 text-right">
                         %{Math.round(share * 100)}
                       </span>
                     </div>
@@ -582,20 +582,20 @@ export default function DashboardPage() {
       <TourismExecutiveSummarySection branchId={currentBranch?.id} />
 
       {/* ── Recent Activity Bento Card ── */}
-      <StaggerItem className="bg-white/80 backdrop-blur-xl border border-[--line] rounded-[20px] p-6 shadow-sm">
-        <div className="flex items-center justify-between gap-4 pb-5 border-b border-[--line]">
+      <StaggerItem className="bg-white/80 backdrop-blur-xl border border-[var(--line)] rounded-[20px] p-6 shadow-sm">
+        <div className="flex items-center justify-between gap-4 pb-5 border-b border-[var(--line)]">
           <div>
-            <p className="text-[11px] uppercase tracking-[0.12em] text-[--text-muted] font-medium">
+            <p className="text-[11px] uppercase tracking-[0.12em] text-[var(--text-muted)] font-medium">
               Operasyon Günlüğü
             </p>
-            <h2 className="text-lg font-semibold text-[--navy] tracking-tight mt-0.5">
+            <h2 className="text-lg font-semibold text-[var(--navy)] tracking-tight mt-0.5">
               {tText("dashboard.recentActivities", "Son Aktiviteler")}
             </h2>
           </div>
           <button
             type="button"
             onClick={() => router.push("/dashboard/todos")}
-            className="inline-flex items-center gap-1 bg-[--brand-soft] text-[--brand] border border-[--brand-line] hover:bg-[--brand-soft]/80 text-xs h-8 px-3.5 rounded-full font-medium transition-colors cursor-pointer shadow-xs"
+            className="inline-flex items-center gap-1 bg-[var(--brand-soft)] text-[var(--brand)] border border-[var(--brand-line)] hover:bg-[var(--brand-soft)]/80 text-xs h-8 px-3.5 rounded-full font-medium transition-colors cursor-pointer shadow-xs"
           >
             {tText("common.viewAll", "Tümü")}
             <ArrowUpRight size={13} />
@@ -605,40 +605,40 @@ export default function DashboardPage() {
         <div className="pt-4">
           {statsData.recentActivities.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-12 gap-3">
-              <div className="size-12 rounded-full bg-[--muted-bg] flex items-center justify-center text-[--text-muted]">
+              <div className="size-12 rounded-full bg-[var(--muted-bg)] flex items-center justify-center text-[var(--text-muted)]">
                 <History size={22} />
               </div>
               <div className="text-center">
-                <p className="text-sm font-medium text-[--text]">
+                <p className="text-sm font-medium text-[var(--text)]">
                   {tText("dashboard.noActivities", "Henüz aktivite yok")}
                 </p>
-                <p className="text-xs text-[--text-muted] mt-1">
+                <p className="text-xs text-[var(--text-muted)] mt-1">
                   {tText("dashboard.activitiesHint", "Etkinlikler burada görüntülenecektir")}
                 </p>
               </div>
             </div>
           ) : (
-            <StaggerContainer className="divide-y divide-[--line]">
+            <StaggerContainer className="divide-y divide-[var(--line)]">
               {statsData.recentActivities.map((activity: any) => (
                 <StaggerItem
                   key={activity.id}
-                  className="py-3.5 first:pt-0 last:pb-0 flex items-start justify-between gap-4 hover:bg-[--brand-soft]/20 rounded-xl px-2 transition-colors"
+                  className="py-3.5 first:pt-0 last:pb-0 flex items-start justify-between gap-4 hover:bg-[var(--brand-soft)]/20 rounded-xl px-2 transition-colors"
                 >
                   <div className="flex items-start gap-3 min-w-0">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[--brand] mt-2 shrink-0" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-[var(--brand)] mt-2 shrink-0" />
                     <div className="min-w-0">
                       <div className="flex items-center gap-2 flex-wrap">
                         <Badge
                           variant="secondary"
-                          className="text-[10px] h-5 px-2 font-medium uppercase tracking-wider bg-[--brand-soft] text-[--brand] border border-[--brand-line] rounded-full"
+                          className="text-[10px] h-5 px-2 font-medium uppercase tracking-wider bg-[var(--brand-soft)] text-[var(--brand)] border border-[var(--brand-line)] rounded-full"
                         >
                           {activity.type}
                         </Badge>
-                        <p className="text-sm text-[--text] truncate">{activity.description}</p>
+                        <p className="text-sm text-[var(--text)] truncate">{activity.description}</p>
                       </div>
                     </div>
                   </div>
-                  <span className="text-xs text-[--text-muted] shrink-0 tabular-nums">{activity.time}</span>
+                  <span className="text-xs text-[var(--text-muted)] shrink-0 tabular-nums">{activity.time}</span>
                 </StaggerItem>
               ))}
             </StaggerContainer>
@@ -649,35 +649,35 @@ export default function DashboardPage() {
       {/* Report Modal */}
       {isReportOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0B1B33]/40 backdrop-blur-sm">
-          <div className="bg-white border border-[--line] rounded-[20px] w-full max-w-md overflow-hidden text-[--text] shadow-2xl">
-            <div className="px-6 py-4 border-b border-[--line] bg-[--page] flex items-center justify-between">
+          <div className="bg-white border border-[var(--line)] rounded-[20px] w-full max-w-md overflow-hidden text-[var(--text)] shadow-2xl">
+            <div className="px-6 py-4 border-b border-[var(--line)] bg-[var(--page)] flex items-center justify-between">
               <div>
-                <h3 className="text-base font-semibold text-[--navy]">
+                <h3 className="text-base font-semibold text-[var(--navy)]">
                   {tText("dashboard.reportModalTitle", "Rapor İndir")}
                 </h3>
-                <p className="text-xs text-[--text-muted] mt-0.5">
+                <p className="text-xs text-[var(--text-muted)] mt-0.5">
                   {tText("dashboard.reportModalSubtitle", "Özet rapor indirin")}
                 </p>
               </div>
-              <button onClick={() => setIsReportOpen(false)} className="text-[--text-muted] hover:text-[--text] cursor-pointer">
+              <button onClick={() => setIsReportOpen(false)} className="text-[var(--text-muted)] hover:text-[var(--text)] cursor-pointer">
                 <X size={18} />
               </button>
             </div>
             <div className="p-6">
-              <p className="text-sm text-[--text-2] leading-relaxed">
+              <p className="text-sm text-[var(--text-2)] leading-relaxed">
                 {tText("dashboard.reportModalDesc", "Şubenize ait performans, müşteri ve finansal özet verileri Excel uyumlu CSV formatında indirilecektir.")}
               </p>
             </div>
-            <div className="px-6 py-4 border-t border-[--line] bg-[--page] flex justify-end gap-2.5">
+            <div className="px-6 py-4 border-t border-[var(--line)] bg-[var(--page)] flex justify-end gap-2.5">
               <Button
                 variant="outline"
-                className="rounded-full cursor-pointer border border-[--line] text-[--text-2] bg-white hover:bg-[--muted-bg]"
+                className="rounded-full cursor-pointer border border-[var(--line)] text-[var(--text-2)] bg-white hover:bg-[var(--muted-bg)]"
                 onClick={() => setIsReportOpen(false)}
               >
                 {tText("common.close", "Kapat")}
               </Button>
               <Button
-                className="bg-gradient-to-r from-[--brand] to-[--blue] text-white hover:opacity-90 font-medium rounded-full cursor-pointer shadow-sm"
+                className="bg-gradient-to-r from-[var(--brand)] to-[var(--blue)] text-white hover:opacity-90 font-medium rounded-full cursor-pointer shadow-sm"
                 onClick={handleDownloadReport}
               >
                 {tText("common.download", "İndir")}
