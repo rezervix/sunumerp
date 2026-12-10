@@ -424,6 +424,8 @@ interface JsonDbData {
   boardErpLink?: any[]
   boardAttachment?: any[]
   boardPresence?: any[]
+  // ── Çoklu Arayüz Tasarım Sistemi (Kullanıcı Arayüz Tercihleri — Additive) ──
+  userUiPreference?: any[]
 }
 
 const initialData: JsonDbData = {
@@ -760,7 +762,9 @@ const initialData: JsonDbData = {
   boardHistory: [],
   boardErpLink: [],
   boardAttachment: [],
-  boardPresence: []
+  boardPresence: [],
+  // ── Çoklu Arayüz Tasarım Sistemi (Additive) ──
+  userUiPreference: []
 }
 
 const globalForJsonDb = globalThis as unknown as {
@@ -2663,7 +2667,9 @@ export const prisma = new Proxy(rawPrisma, {
       "boardHistory",
       "boardErpLink",
       "boardAttachment",
-      "boardPresence"
+      "boardPresence",
+      // ── Çoklu Arayüz Tasarım Sistemi ──
+      "userUiPreference"
     ]
 
     // $queryRaw stats simülasyonu (yerel test için veritabanı kapalıyken istatistik grafiklerini çalıştırır)

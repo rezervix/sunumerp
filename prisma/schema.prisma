@@ -9045,6 +9045,21 @@ model FinRecurringSchedule {
   updatedAt           DateTime  @updatedAt
 }
 
+// ── Çoklu Arayüz Tasarım Sistemi (Multi-Interface Design System — Additive) ──
+model UserUiPreference {
+  id               String   @id @default(uuid())
+  userId           String   @unique
+  interfacePreset  String   @default("default")
+  sidebarCollapsed Boolean  @default(false)
+  density          String   @default("comfortable")
+  preferencesJson  String?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  @@index([userId])
+}
+
+
 
 
 

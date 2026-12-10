@@ -1,11 +1,15 @@
 'use client'
 
 import { Toaster as Sonner, ToasterProps } from 'sonner'
+import { useOptionalAppearance } from '@/lib/appearance/context'
 
 const Toaster = ({ ...props }: ToasterProps) => {
+  const appearance = useOptionalAppearance()
+  const toastTheme = appearance?.mode === 'dark' ? 'dark' : 'light'
+
   return (
     <Sonner
-      theme="light"
+      theme={toastTheme}
       className="toaster group"
       richColors
       position="top-right"

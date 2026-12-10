@@ -12,9 +12,12 @@ import type { SystemConfig } from "@/lib/system-config"
 import { LogisticsNotificationPrefsPanel } from "@/components/shared/logistics-notification-prefs-panel"
 import { AiAdminSettingsSection } from "@/components/notes-tasks/AiAdminSettingsSection"
 import { CalendarAdminSettingsSection } from "@/components/calendar/CalendarAdminSettingsSection"
+import { AppearanceSelectorPanel } from "@/components/settings/appearance-selector-panel"
 import {
   Building2,
   Calendar,
+  LayoutTemplate,
+  Sparkles,
   User,
   ShieldCheck,
   Users,
@@ -65,9 +68,9 @@ function SwitchToggle({ checked, onChange, disabled, danger }: { checked: boolea
       type="button"
       disabled={disabled}
       onClick={() => onChange(!checked)}
-      className={`w-11 h-6 rounded-full transition-all duration-300 p-0.5 flex items-center cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed ${ checked ? danger ? "bg-[var(--bad)] justify-end" : "bg-[var(--brand)] justify-end" : "bg-[var(--line)] justify-start" }`}
+      className={`w-11 h-6 rounded-full transition-all duration-300 p-0.5 flex items-center cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed ${checked ? danger ? "bg-[var(--bad)] justify-end" : "bg-[var(--brand)] justify-end" : "bg-[var(--line)] justify-start"}`}
     >
-      <span className="size-5 rounded-full bg-white shadow-md transition-transform" />
+      <span data-preserve-surface="true" className="size-5 rounded-full bg-white shadow-md transition-transform" />
     </button>
   )
 }
@@ -119,7 +122,7 @@ export default function SettingsPage() {
     title: "",
     description: "",
     confirmText: "",
-    action: async () => {}
+    action: async () => { }
   })
 
   useEffect(() => {
@@ -127,6 +130,16 @@ export default function SettingsPage() {
       router.replace("/")
     }
   }, [authLoading, session, router])
+
+  // Support deep-link query param ?tab=appearance (or any valid tab id)
+  useEffect(() => {
+    if (typeof window === "undefined") return
+    const params = new URLSearchParams(window.location.search)
+    const tabParam = params.get("tab")
+    if (tabParam) {
+      setActiveTab(tabParam)
+    }
+  }, [])
 
   // Load all system configuration and user profile data
   useEffect(() => {
@@ -479,6 +492,13 @@ export default function SettingsPage() {
   const tabs: SettingTab[] = useMemo(() => [
     { id: "company", label: t.settings.tabs.company.label, description: t.settings.tabs.company.description, icon: Building2 },
     { id: "profile", label: t.settings.tabs.profile.label, description: t.settings.tabs.profile.description, icon: User },
+    {
+      id: "appearance",
+      label: "Görünüm ve Arayüz",
+      description: "Kişisel ERP arayüz tasarımı, yerleşim ve görünüm seçimi",
+      icon: LayoutTemplate,
+      badge: "Kişisel",
+    },
     { id: "security", label: t.settings.tabs.security.label, description: t.settings.tabs.security.description, icon: ShieldCheck },
     { id: "roles", label: t.settings.tabs.roles.label, description: t.settings.tabs.roles.description, icon: Users },
     { id: "theme", label: t.settings.tabs.theme.label, description: t.settings.tabs.theme.description, icon: Palette },
@@ -585,7 +605,7 @@ export default function SettingsPage() {
                   aria-controls={`panel-${tab.id}`}
                   id={`tab-${tab.id}`}
                   onClick={() => setActiveTab(tab.id)}
-                  className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-left text-xs font-medium transition-all shrink-0 lg:shrink cursor-pointer border ${ isActive ? tab.danger ? "bg-[var(--bad-soft)] border-[var(--bad-soft)] text-[var(--bad)] shadow-xs" : "bg-[var(--brand-soft)] border-[var(--brand-line)] text-[var(--brand)] shadow-xs" : tab.danger ? "border-transparent text-[var(--bad)] hover:bg-[var(--bad-soft)]" : "border-transparent text-[var(--text-muted)] hover:bg-[var(--muted-bg)] hover:text-[var(--text)]" }`}
+                  className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-left text-xs font-medium transition-all shrink-0 lg:shrink cursor-pointer border ${isActive ? tab.danger ? "bg-[var(--bad-soft)] border-[var(--bad-soft)] text-[var(--bad)] shadow-xs" : "bg-[var(--brand-soft)] border-[var(--brand-line)] text-[var(--brand)] shadow-xs" : tab.danger ? "border-transparent text-[var(--bad)] hover:bg-[var(--bad-soft)]" : "border-transparent text-[var(--text-muted)] hover:bg-[var(--muted-bg)] hover:text-[var(--text)]"}`}
                 >
                   <Icon className={`w-4 h-4 shrink-0 ${isActive ? (tab.danger ? "text-[var(--bad)]" : "text-[var(--brand)]") : "text-[var(--text-muted)]"}`} />
                   <div className="flex-1 min-w-0">
@@ -797,6 +817,13 @@ export default function SettingsPage() {
                 </div>
               )}
 
+              {/* TAB 2.5: Görünüm ve Arayüz (Çoklu Arayüz Tasarım Sistemi) */}
+              {activeTab === "appearance" && (
+                <div id="panel-appearance" role="tabpanel" aria-labelledby="tab-appearance" className="space-y-6">
+                  <AppearanceSelectorPanel />
+                </div>
+              )}
+
               {/* TAB 3: Güvenlik & Şifre Politikası */}
               {activeTab === "security" && (
                 <div id="panel-security" role="tabpanel" aria-labelledby="tab-security" className="space-y-6">
@@ -981,6 +1008,30 @@ export default function SettingsPage() {
               {/* TAB 5: Tema & Marka Kiti */}
               {activeTab === "theme" && (
                 <div id="panel-theme" role="tabpanel" aria-labelledby="tab-theme" className="space-y-6">
+                  {/* Hızlı Erişim: Kişisel Görünüm ve Arayüz Seçimi */}
+                  <div className="bg-[var(--brand-soft)] rounded-2xl border border-[var(--brand-line)] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div className="flex items-center gap-3">
+                      <span className="size-9 rounded-xl bg-[var(--brand)] text-white flex items-center justify-center shrink-0">
+                        <Sparkles className="w-4 h-4" />
+                      </span>
+                      <div>
+                        <p className="text-xs font-bold text-[var(--text)]">
+                          Çoklu Arayüz Tasarım Sistemi (Görünüm ve Arayüz)
+                        </p>
+                        <p className="text-[11px] text-[var(--text-muted)]">
+                          Kendinize özel ERP yerleşimini ve görsel arayüz preset&apos;ini sayfa yenilenmeden değiştirmek için Görünüm ve Arayüz sekmesine geçin.
+                        </p>
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setActiveTab("appearance")}
+                      className="px-3.5 py-2 rounded-full bg-[var(--brand)] hover:bg-[var(--brand-hover)] text-white text-xs font-semibold shrink-0 transition-colors cursor-pointer"
+                    >
+                      Arayüz Seçimine Git
+                    </button>
+                  </div>
+
                   <div className="bg-card rounded-2xl border border-border p-6 space-y-5 shadow-xs">
                     <div>
                       <h3 className="text-base font-bold text-foreground flex items-center gap-2">
@@ -1108,7 +1159,7 @@ export default function SettingsPage() {
                       <h4 className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider">Arayüz Canlı Önizlemesi (Açık ve Logoya Özel Koyu Tema)</h4>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-[11px]">
                         {/* Light Preview */}
-                        <div className="border border-border rounded-xl p-3 bg-white text-[var(--text)] space-y-2 shadow-xs">
+                        <div data-preserve-surface="true" className="border border-border rounded-xl p-3 bg-white text-[#0B1B33] space-y-2 shadow-xs">
                           <div className="flex items-center justify-between border-b pb-1.5 border-[var(--line-soft)]">
                             <div className="flex items-center gap-1.5">
                               <img src={brandLogo} alt="Logo" className="h-4 object-contain" />
@@ -1122,7 +1173,7 @@ export default function SettingsPage() {
                         </div>
 
                         {/* Dark Preview */}
-                        <div className="border border-neutral-700 rounded-xl p-3 space-y-2 shadow-xs" style={{ backgroundColor: darkBgColor, color: "#F6F3F0" }}>
+                        <div data-preserve-surface="true" className="border border-neutral-700 rounded-xl p-3 space-y-2 shadow-xs" style={{ backgroundColor: darkBgColor, color: "#F6F3F0" }}>
                           <div className="flex items-center justify-between border-b pb-1.5 border-neutral-700">
                             <div className="flex items-center gap-1.5">
                               <img src={brandLogo} alt="Logo" className="h-4 object-contain" />
@@ -1285,7 +1336,7 @@ export default function SettingsPage() {
                           <button
                             key={code}
                             onClick={() => handleLanguageChange(code)}
-                            className={`flex items-center gap-3 px-4 py-3 rounded-xl border text-xs font-semibold transition-all cursor-pointer ${ locale === code ? "border-primary bg-primary/10 text-primary shadow-xs" : "border-border bg-background hover:bg-muted text-foreground" }`}
+                            className={`flex items-center gap-3 px-4 py-3 rounded-xl border text-xs font-semibold transition-all cursor-pointer ${locale === code ? "border-primary bg-primary/10 text-primary shadow-xs" : "border-border bg-background hover:bg-muted text-foreground"}`}
                           >
                             <span className="text-lg">{flag}</span>
                             <span>{label}</span>

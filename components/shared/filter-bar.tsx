@@ -32,7 +32,7 @@ export function FilterBar({
 }: FilterBarProps) {
   return (
     <div
-      className={`flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between bg-white/80 backdrop-blur-xl border border-[var(--line)] rounded-[20px] p-3 sm:p-3.5 shadow-sm ${className}`.trim()}
+      className={`flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between bg-[var(--surface-card)] backdrop-blur-[var(--blur-glass)] border border-[var(--line)] rounded-[var(--radius-card)] p-3 sm:p-3.5 shadow-sm ${className}`.trim()}
     >
       {/* SOL: TEK ARAMA */}
       <div className="relative flex-1 min-w-[220px] max-w-md">
@@ -45,7 +45,7 @@ export function FilterBar({
           value={searchValue}
           onChange={e => onSearchChange(e.target.value)}
           placeholder={searchPlaceholder}
-          className="pl-9 pr-8 text-xs h-9 bg-white border-[var(--line)] focus:border-[var(--brand)] text-[var(--text)] placeholder:text-[var(--text-muted)] rounded-xl"
+          className="pl-9 pr-8 text-xs h-9 bg-[var(--surface-input)] border-[var(--line)] focus:border-[var(--brand)] text-[var(--text)] placeholder:text-[var(--text-muted)] rounded-[var(--radius-control)]"
         />
         {searchValue && (
           <button

@@ -1,7 +1,10 @@
 "use client"
 
-import React, { useEffect, useRef } from "react"
+import React, { useEffect, useLayoutEffect, useRef } from "react"
 import { VENDOR_CONFIG } from "@/lib/config/vendor.config"
+
+const useIsomorphicLayoutEffect =
+  typeof window !== "undefined" ? useLayoutEffect : useEffect
 
 // Register the custom element once on client-side
 if (typeof window !== "undefined" && !customElements.get("vendor-bandrol")) {
@@ -113,7 +116,7 @@ interface VendorBandrolProps {
 export function VendorBandrol({ collapsed = false, onTamper }: VendorBandrolProps) {
   const containerRef = useRef<HTMLDivElement>(null)
 
-  useEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     if (typeof window === "undefined") return
 
     const container = containerRef.current

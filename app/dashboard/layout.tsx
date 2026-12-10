@@ -3,40 +3,22 @@
 import type React from "react"
 import { useEffect, useState, useCallback, useMemo } from "react"
 import { useRouter, usePathname } from "next/navigation"
-import Link from "next/link"
-import { motion, useReducedMotion } from "framer-motion"
+import { useReducedMotion } from "framer-motion"
 import type { Branch } from "@/lib/auth/types"
 import { useAuth } from "@/lib/auth/context"
 import { KuscuChat } from "@/components/kuscu-chat"
 import { NotesTasksQuickDrawer } from "@/components/notes-tasks/NotesTasksQuickDrawer"
-import { NotificationCenter } from "@/components/notification-panel"
-import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
+import { TooltipProvider } from "@/components/ui/tooltip"
 import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from "@/components/ui/tooltip"
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuRadioGroup,
-  DropdownMenuRadioItem,
-  DropdownMenuSeparator,
-  DropdownMenuSub,
-  DropdownMenuSubContent,
-  DropdownMenuSubTrigger,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu"
-import { Button } from "@/components/ui/button"
+  ErpShellChrome,
+  type ShellNavCategoryDef,
+  type ShellNavItemDef,
+} from "@/components/layout/erp-shell-chrome"
 import {
   NotificationProvider,
   useNotificationStore,
 } from "@/lib/context/NotificationContext"
 import { useLanguage } from "@/lib/context/LanguageContext"
-import { LOCALE_LABELS, type SupportedLocale } from "@/lib/i18n"
 import {
   resolveProductionFeatureFlags,
   isAnyProductionFeatureEnabled,
@@ -57,7 +39,6 @@ import { PARTNER_ROLE_NAME } from "@/lib/tourism/constants"
 import { SupportWidget } from "@/components/support-widget"
 import { initLogCapturer } from "@/lib/utils/log-capturer"
 import { OnboardingModal } from "@/components/shared/onboarding-modal"
-import { VendorBandrol } from "@/components/vendor-bandrol"
 import { SunumLogo } from "@/components/sunum-logo"
 import { DemoModeInterceptor } from "@/components/demo-interceptor"
 import {
@@ -69,11 +50,8 @@ import {
   IconFactory,
   IconFolder,
   IconGlobe,
-  IconLogOut,
   IconMegaphone,
-  IconMenu,
   IconMessageCircle,
-  IconSettings,
   IconShield,
   IconShoppingBag,
   IconTruck,
@@ -81,25 +59,8 @@ import {
 } from "@/components/ui/app-icons"
 import { safeText } from "@/lib/utils/safe-display"
 
-interface NavItemDef {
-  name: string
-  shortLabel: string
-  href: string
-  exact?: boolean
-  resource?: string
-  anyResources?: string[]
-  excludeSupplier?: boolean
-  adminOnly?: boolean
-  devOnly?: boolean
-  isLogout?: boolean
-}
-
-interface NavCategoryDef {
-  id: string
-  title: string
-  icon: React.ComponentType<{ size?: number | string; className?: string }>
-  items: NavItemDef[]
-}
+type NavItemDef = ShellNavItemDef
+type NavCategoryDef = ShellNavCategoryDef
 
 interface ShellContentProps {
   pathname: string
@@ -287,37 +248,37 @@ function ShellInner({
             resource: "omnichannel",
           },
           ...(logisticsFlags.lojistik_sevkiyat_rota &&
-          IMPLEMENTED_LOGISTICS_FLEET_HREFS.includes("/dashboard/sevkiyat")
+            IMPLEMENTED_LOGISTICS_FLEET_HREFS.includes("/dashboard/sevkiyat")
             ? [
-                {
-                  name: "Sevkiyat & Rota Planlama",
-                  shortLabel: "Sevkiyat",
-                  href: "/dashboard/sevkiyat",
-                  resource: "lojistik_sevkiyat_rota",
-                },
-              ]
+              {
+                name: "Sevkiyat & Rota Planlama",
+                shortLabel: "Sevkiyat",
+                href: "/dashboard/sevkiyat",
+                resource: "lojistik_sevkiyat_rota",
+              },
+            ]
             : []),
           ...(logisticsFlags.lojistik_filo &&
-          IMPLEMENTED_LOGISTICS_FLEET_HREFS.includes("/dashboard/filo")
+            IMPLEMENTED_LOGISTICS_FLEET_HREFS.includes("/dashboard/filo")
             ? [
-                {
-                  name: "Araç & Sürücü Filosu",
-                  shortLabel: "Filo",
-                  href: "/dashboard/filo",
-                  resource: "lojistik_filo",
-                },
-              ]
+              {
+                name: "Araç & Sürücü Filosu",
+                shortLabel: "Filo",
+                href: "/dashboard/filo",
+                resource: "lojistik_filo",
+              },
+            ]
             : []),
           ...(logisticsFlags.lojistik_iade &&
-          IMPLEMENTED_LOGISTICS_FLEET_HREFS.includes("/dashboard/iade")
+            IMPLEMENTED_LOGISTICS_FLEET_HREFS.includes("/dashboard/iade")
             ? [
-                {
-                  name: "İade & Ters Lojistik",
-                  shortLabel: "İade",
-                  href: "/dashboard/iade",
-                  resource: "lojistik_iade",
-                },
-              ]
+              {
+                name: "İade & Ters Lojistik",
+                shortLabel: "İade",
+                href: "/dashboard/iade",
+                resource: "lojistik_iade",
+              },
+            ]
             : []),
           {
             name: "AI Analiz & Stok Tahmini",
@@ -326,95 +287,95 @@ function ShellInner({
             resource: "stok-ai",
           },
           ...(showLogisticsReportsMenu &&
-          IMPLEMENTED_LOGISTICS_FLEET_HREFS.includes("/dashboard/lojistik-raporlar")
+            IMPLEMENTED_LOGISTICS_FLEET_HREFS.includes("/dashboard/lojistik-raporlar")
             ? [
-                {
-                  name: "Lojistik ve Filo Raporları",
-                  shortLabel: "Raporlar",
-                  href: "/dashboard/lojistik-raporlar",
-                  anyResources: [
-                    "lojistik_wms",
-                    "lojistik_tedarikci",
-                    "lojistik_sevkiyat_rota",
-                    "lojistik_filo",
-                    "lojistik_iade",
-                  ],
-                  excludeSupplier: true,
-                },
-              ]
+              {
+                name: "Lojistik ve Filo Raporları",
+                shortLabel: "Raporlar",
+                href: "/dashboard/lojistik-raporlar",
+                anyResources: [
+                  "lojistik_wms",
+                  "lojistik_tedarikci",
+                  "lojistik_sevkiyat_rota",
+                  "lojistik_filo",
+                  "lojistik_iade",
+                ],
+                excludeSupplier: true,
+              },
+            ]
             : []),
         ],
       },
       ...(showUretimCategory
         ? [
-            {
-              id: "uretim",
-              title: "Üretim Yönetimi",
-              icon: IconFactory,
-              items: [
-                ...(prodFlags.uretim_bom_rota
-                  ? [
-                      {
-                        name: "Ürün Ağacı (BOM) & Rotalar",
-                        shortLabel: "BOM & Rota",
-                        href: "/dashboard/uretim/bom-rota",
-                        resource: "uretim_bom_rota",
-                      },
-                    ]
-                  : []),
-                ...(prodFlags.uretim_mrp_mps
-                  ? [
-                      {
-                        name: "MRP & Ana Üretim Planlama",
-                        shortLabel: "MRP & Plan",
-                        href: "/dashboard/uretim/mrp-mps",
-                        resource: "uretim_mrp_mps",
-                      },
-                    ]
-                  : []),
-                ...(prodFlags.uretim_is_emri
-                  ? [
-                      {
-                        name: "Üretim Emirleri & Atölye",
-                        shortLabel: "İş Emirleri",
-                        href: "/dashboard/uretim/is-emirleri",
-                        resource: "uretim_is_emri",
-                      },
-                    ]
-                  : []),
-                ...(prodFlags.uretim_kapasite
-                  ? [
-                      {
-                        name: "İş Merkezleri & Kapasite",
-                        shortLabel: "Kapasite",
-                        href: "/dashboard/uretim/kapasite",
-                        resource: "uretim_kapasite",
-                      },
-                    ]
-                  : []),
-                ...(prodFlags.uretim_kalite
-                  ? [
-                      {
-                        name: "Kalite Kontrol & Fire",
-                        shortLabel: "Kalite",
-                        href: "/dashboard/uretim/kalite",
-                        resource: "uretim_kalite",
-                      },
-                    ]
-                  : []),
-                ...(prodFlags.uretim_bakim
-                  ? [
-                      {
-                        name: "Ekipman & Bakım Yönetimi",
-                        shortLabel: "Bakım",
-                        href: "/dashboard/uretim/bakim",
-                        resource: "uretim_bakim",
-                      },
-                    ]
-                  : []),
-              ],
-            } satisfies NavCategoryDef,
-          ]
+          {
+            id: "uretim",
+            title: "Üretim Yönetimi",
+            icon: IconFactory,
+            items: [
+              ...(prodFlags.uretim_bom_rota
+                ? [
+                  {
+                    name: "Ürün Ağacı (BOM) & Rotalar",
+                    shortLabel: "BOM & Rota",
+                    href: "/dashboard/uretim/bom-rota",
+                    resource: "uretim_bom_rota",
+                  },
+                ]
+                : []),
+              ...(prodFlags.uretim_mrp_mps
+                ? [
+                  {
+                    name: "MRP & Ana Üretim Planlama",
+                    shortLabel: "MRP & Plan",
+                    href: "/dashboard/uretim/mrp-mps",
+                    resource: "uretim_mrp_mps",
+                  },
+                ]
+                : []),
+              ...(prodFlags.uretim_is_emri
+                ? [
+                  {
+                    name: "Üretim Emirleri & Atölye",
+                    shortLabel: "İş Emirleri",
+                    href: "/dashboard/uretim/is-emirleri",
+                    resource: "uretim_is_emri",
+                  },
+                ]
+                : []),
+              ...(prodFlags.uretim_kapasite
+                ? [
+                  {
+                    name: "İş Merkezleri & Kapasite",
+                    shortLabel: "Kapasite",
+                    href: "/dashboard/uretim/kapasite",
+                    resource: "uretim_kapasite",
+                  },
+                ]
+                : []),
+              ...(prodFlags.uretim_kalite
+                ? [
+                  {
+                    name: "Kalite Kontrol & Fire",
+                    shortLabel: "Kalite",
+                    href: "/dashboard/uretim/kalite",
+                    resource: "uretim_kalite",
+                  },
+                ]
+                : []),
+              ...(prodFlags.uretim_bakim
+                ? [
+                  {
+                    name: "Ekipman & Bakım Yönetimi",
+                    shortLabel: "Bakım",
+                    href: "/dashboard/uretim/bakim",
+                    resource: "uretim_bakim",
+                  },
+                ]
+                : []),
+            ],
+          } satisfies NavCategoryDef,
+        ]
         : []),
       {
         id: "turizm-ve-otel",
@@ -430,76 +391,76 @@ function ShellInner({
             exact: true,
           },
           ...(tourismFlags.turizm_rentacar &&
-          IMPLEMENTED_TOURISM_HREFS.includes("/dashboard/arac-kiralama")
+            IMPLEMENTED_TOURISM_HREFS.includes("/dashboard/arac-kiralama")
             ? [
-                {
-                  name: "Araç Kiralama (Rent-a-Car)",
-                  shortLabel: "Rent-a-Car",
-                  href: "/dashboard/arac-kiralama",
-                  resource: "turizm_rentacar",
-                  excludeSupplier: true,
-                  exact: true,
-                },
-                {
-                  name: "Mobil Teslim & İade",
-                  shortLabel: "Teslim & İade",
-                  href: "/dashboard/arac-kiralama/teslim-iade",
-                  resource: "turizm_rentacar",
-                  excludeSupplier: true,
-                },
-              ]
+              {
+                name: "Araç Kiralama (Rent-a-Car)",
+                shortLabel: "Rent-a-Car",
+                href: "/dashboard/arac-kiralama",
+                resource: "turizm_rentacar",
+                excludeSupplier: true,
+                exact: true,
+              },
+              {
+                name: "Mobil Teslim & İade",
+                shortLabel: "Teslim & İade",
+                href: "/dashboard/arac-kiralama/teslim-iade",
+                resource: "turizm_rentacar",
+                excludeSupplier: true,
+              },
+            ]
             : []),
           ...(tourismFlags.turizm_otel &&
-          IMPLEMENTED_TOURISM_HREFS.includes("/dashboard/otel")
+            IMPLEMENTED_TOURISM_HREFS.includes("/dashboard/otel")
             ? [
-                {
-                  name: "Otel Ön Büro (Mini PMS)",
-                  shortLabel: "Otel PMS",
-                  href: "/dashboard/otel",
-                  resource: "turizm_otel",
-                  excludeSupplier: true,
-                  exact: true,
-                },
-                {
-                  name: "Housekeeping Görevleri",
-                  shortLabel: "Housekeeping",
-                  href: "/dashboard/otel/housekeeping",
-                  resource: "turizm_otel",
-                  excludeSupplier: true,
-                },
-              ]
+              {
+                name: "Otel Ön Büro (Mini PMS)",
+                shortLabel: "Otel PMS",
+                href: "/dashboard/otel",
+                resource: "turizm_otel",
+                excludeSupplier: true,
+                exact: true,
+              },
+              {
+                name: "Housekeeping Görevleri",
+                shortLabel: "Housekeeping",
+                href: "/dashboard/otel/housekeeping",
+                resource: "turizm_otel",
+                excludeSupplier: true,
+              },
+            ]
             : []),
           ...(tourismFlags.turizm_tur &&
-          IMPLEMENTED_TOURISM_HREFS.includes("/dashboard/tur")
+            IMPLEMENTED_TOURISM_HREFS.includes("/dashboard/tur")
             ? [
-                {
-                  name: "Tur Operatörlüğü & Paketler",
-                  shortLabel: "Turlar",
-                  href: "/dashboard/tur",
-                  resource: "turizm_tur",
-                  excludeSupplier: true,
-                  exact: true,
-                },
-                {
-                  name: "Rehber & Şoför Sahası",
-                  shortLabel: "Rehber Sahası",
-                  href: "/dashboard/tur/rehber",
-                  resource: "turizm_tur",
-                  excludeSupplier: true,
-                },
-              ]
+              {
+                name: "Tur Operatörlüğü & Paketler",
+                shortLabel: "Turlar",
+                href: "/dashboard/tur",
+                resource: "turizm_tur",
+                excludeSupplier: true,
+                exact: true,
+              },
+              {
+                name: "Rehber & Şoför Sahası",
+                shortLabel: "Rehber Sahası",
+                href: "/dashboard/tur/rehber",
+                resource: "turizm_tur",
+                excludeSupplier: true,
+              },
+            ]
             : []),
           ...(tourismFlags.turizm_b2b &&
-          IMPLEMENTED_TOURISM_HREFS.includes("/dashboard/partner-agi")
+            IMPLEMENTED_TOURISM_HREFS.includes("/dashboard/partner-agi")
             ? [
-                {
-                  name: "B2B Partner Ağı & Havuz",
-                  shortLabel: "Partner Ağı",
-                  href: "/dashboard/partner-agi",
-                  resource: "turizm_b2b",
-                  excludeSupplier: true,
-                },
-              ]
+              {
+                name: "B2B Partner Ağı & Havuz",
+                shortLabel: "Partner Ağı",
+                href: "/dashboard/partner-agi",
+                resource: "turizm_b2b",
+                excludeSupplier: true,
+              },
+            ]
             : []),
           {
             name: "Birleşik Turizm Raporları",
@@ -765,13 +726,13 @@ function ShellInner({
           },
           ...(process.env.NODE_ENV === "development"
             ? [
-                {
-                  name: "Token Önizleme (Dev)",
-                  shortLabel: "Tokenlar",
-                  href: "/dev/tokens",
-                  adminOnly: true,
-                },
-              ]
+              {
+                name: "Token Önizleme (Dev)",
+                shortLabel: "Tokenlar",
+                href: "/dev/tokens",
+                adminOnly: true,
+              },
+            ]
             : []),
           {
             name: t.nav.settings,
@@ -796,12 +757,12 @@ function ShellInner({
   )?.role?.name
   const isSupplierRole = Boolean(
     !isSuperAdmin &&
-      (session?.user?.supplierId || currentBranchRoleName === "Tedarikçi")
+    (session?.user?.supplierId || currentBranchRoleName === "Tedarikçi")
   )
   const isPartnerRole = Boolean(
     !isSuperAdmin &&
-      (session?.user?.partnerCompanyId ||
-        currentBranchRoleName === PARTNER_ROLE_NAME)
+    (session?.user?.partnerCompanyId ||
+      currentBranchRoleName === PARTNER_ROLE_NAME)
   )
   const isHousekeepingRole = Boolean(
     !isSuperAdmin && currentBranchRoleName === "Temizlik Personeli"
@@ -904,320 +865,32 @@ function ShellInner({
     .join("") || "KU"
 
   return (
-    <div
-      className="min-h-screen w-full flex text-[var(--text)]"
-      style={{
-        backgroundColor: "var(--page)",
-        backgroundImage: "var(--ambient-page)",
-        backgroundAttachment: "fixed",
-      }}
+    <ErpShellChrome
+      pathname={pathname}
+      availableCategories={availableCategories}
+      activeCategory={activeCategory}
+      isItemActive={isItemActive}
+      unreadCounts={unreadCounts}
+      mobileOpen={mobileOpen}
+      setMobileOpen={setMobileOpen}
+      prefersReducedMotion={prefersReducedMotion}
+      filteredUserBranches={filteredUserBranches}
+      currentBranch={currentBranch}
+      onBranchChange={onBranchChange}
+      locale={locale}
+      setLocale={setLocale}
+      isSuperAdmin={isSuperAdmin}
+      session={session}
+      userFullName={userFullName}
+      userInitials={userInitials}
+      onLogout={onLogout}
+      onTamper={onTamper}
+      dateTimeText={dateTimeText}
+      settingsLabel={t.nav.settings}
+      logoutLabel={t.nav.logout}
     >
-      {/* ══════════════════════════════════════════════════════════════════════
-          FAZ 3 YAN MENÜ: Dar (w-16), sade; yalnızca aktif öğe --brand-soft + --brand ikon
-          ══════════════════════════════════════════════════════════════════════ */}
-      <aside
-        aria-label="Ana modüller"
-        className="hidden lg:flex flex-col items-center justify-between w-16 shrink-0 sticky top-0 h-screen bg-[var(--muted-bg)] backdrop-blur-xl border-r border-[var(--line)] py-3 z-30"
-      >
-        {/* Üst Logo */}
-        <Link
-          href="/dashboard"
-          aria-label="Ana Sayfa"
-          className="flex items-center justify-center rounded-xl focus-visible:outline-2 focus-visible:outline-[var(--brand)]"
-        >
-          <SunumLogo className="size-9" showText={false} />
-        </Link>
-
-        {/* Modül İkonları */}
-        <nav className="flex-1 flex flex-col items-center gap-1.5 py-4 overflow-y-auto no-scrollbar w-full px-2">
-          {availableCategories.map((cat) => {
-            const Icon = cat.icon
-            const isActive = activeCategory?.id === cat.id
-            const firstHref = cat.items[0]?.href || "/dashboard"
-            const unread = cat.items.reduce(
-              (sum, it) =>
-                sum + (it.resource ? unreadCounts[it.resource] || 0 : 0),
-              0
-            )
-
-            return (
-              <Tooltip key={cat.id}>
-                <TooltipTrigger asChild>
-                  <Link
-                    href={firstHref}
-                    aria-label={cat.title}
-                    aria-current={isActive ? "page" : undefined}
-                    className={`relative flex size-10 items-center justify-center rounded-[12px] transition-colors duration-150 ${ isActive ? "bg-[var(--brand-soft)] text-[var(--brand)]" : "text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--muted-bg)]/80" }`}
-                  >
-                    <Icon size={19} />
-                    {unread > 0 && (
-                      <span className="absolute top-1.5 right-1.5 size-1.5 rounded-full bg-[var(--brand)]" />
-                    )}
-                  </Link>
-                </TooltipTrigger>
-                <TooltipContent side="right" sideOffset={10}>
-                  {cat.title}
-                </TooltipContent>
-              </Tooltip>
-            )
-          })}
-        </nav>
-
-        {/* Alt Köşe: Tek Ayar / Sistem Alanı + Kompakt Lisans Bandrolü */}
-        <div className="flex flex-col items-center gap-2 w-full px-2 shrink-0">
-          <DropdownMenu>
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <DropdownMenuTrigger asChild>
-                  <button
-                    type="button"
-                    aria-label="Sistem, Şube ve Dil Ayarları"
-                    className={`flex size-10 items-center justify-center rounded-[12px] transition-colors cursor-pointer ${ pathname.startsWith("/dashboard/settings") ? "bg-[var(--brand-soft)] text-[var(--brand)]" : "text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--muted-bg)]/80" }`}
-                  >
-                    <IconSettings size={18} />
-                  </button>
-                </DropdownMenuTrigger>
-              </TooltipTrigger>
-              <TooltipContent side="right" sideOffset={10}>
-                Ayarlar &amp; Şube
-              </TooltipContent>
-            </Tooltip>
-
-            <DropdownMenuContent side="right" align="end" className="w-56">
-              <DropdownMenuLabel>Sistem &amp; Çalışma Alanı</DropdownMenuLabel>
-
-              {filteredUserBranches.length > 0 && (
-                <DropdownMenuSub>
-                  <DropdownMenuSubTrigger>
-                    Şube: {safeText(currentBranch?.name, "Merkez")}
-                  </DropdownMenuSubTrigger>
-                  <DropdownMenuSubContent>
-                    <DropdownMenuRadioGroup
-                      value={currentBranch?.id || ""}
-                      onValueChange={(val) => {
-                        const found = filteredUserBranches.find(
-                          (b) => b.id === val
-                        )
-                        if (found) onBranchChange(found)
-                      }}
-                    >
-                      {filteredUserBranches.map((b) => (
-                        <DropdownMenuRadioItem key={b.id} value={b.id}>
-                          {safeText(b.name, "Şube")}
-                        </DropdownMenuRadioItem>
-                      ))}
-                    </DropdownMenuRadioGroup>
-                  </DropdownMenuSubContent>
-                </DropdownMenuSub>
-              )}
-
-              <DropdownMenuSub>
-                <DropdownMenuSubTrigger>
-                  Dil: {LOCALE_LABELS[locale].flag} {LOCALE_LABELS[locale].label}
-                </DropdownMenuSubTrigger>
-                <DropdownMenuSubContent>
-                  <DropdownMenuRadioGroup
-                    value={locale}
-                    onValueChange={(val) => setLocale(val as SupportedLocale)}
-                  >
-                    {(
-                      Object.entries(LOCALE_LABELS) as [
-                        SupportedLocale,
-                        { label: string; flag: string },
-                      ][]
-                    ).map(([code, { label, flag }]) => (
-                      <DropdownMenuRadioItem key={code} value={code}>
-                        {flag} {label}
-                      </DropdownMenuRadioItem>
-                    ))}
-                  </DropdownMenuRadioGroup>
-                </DropdownMenuSubContent>
-              </DropdownMenuSub>
-
-              <DropdownMenuItem asChild>
-                <Link href="/dashboard/settings">{t.nav.settings}</Link>
-              </DropdownMenuItem>
-
-              {process.env.NODE_ENV === "development" && isSuperAdmin && (
-                <DropdownMenuItem asChild>
-                  <Link href="/dev/tokens">Token &amp; Bileşen Önizleme</Link>
-                </DropdownMenuItem>
-              )}
-
-              <DropdownMenuSeparator />
-              <DropdownMenuItem variant="destructive" onSelect={onLogout}>
-                <IconLogOut size={15} />
-                {t.nav.logout}
-              </DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
-
-          <div className="w-full">
-            <VendorBandrol collapsed={true} onTamper={onTamper} />
-          </div>
-        </div>
-      </aside>
-
-      {/* ══════════════════════════════════════════════════════════════════════
-          MOBİL YAN ÇEKMECE (Dar ekranlarda taşmasız tam navigasyon)
-          ══════════════════════════════════════════════════════════════════════ */}
-      <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
-        <SheetContent side="left" className="w-[280px] p-0 flex flex-col">
-          <div className="h-16 px-4 border-b border-[var(--line)] flex items-center">
-            <SheetTitle className="sr-only">Gezinme Menüsü</SheetTitle>
-            <SunumLogo className="size-8" showText={true} />
-          </div>
-
-          <div className="flex-1 overflow-y-auto p-3 space-y-5">
-            {availableCategories.map((cat) => (
-              <div key={cat.id} className="space-y-1">
-                <p className="eyebrow-label px-2.5">{cat.title}</p>
-                <div className="space-y-0.5">
-                  {cat.items.map((item) => {
-                    const active = isItemActive(item)
-                    return (
-                      <Link
-                        key={item.href}
-                        href={item.href}
-                        onClick={() => setMobileOpen(false)}
-                        className={`flex items-center justify-between px-3 py-2 rounded-[10px] text-sm transition-colors ${ active ? "bg-[var(--brand-soft)] text-[var(--brand)] font-medium" : "text-[var(--text-2)] hover:bg-[var(--muted-bg)] hover:text-[var(--text)]" }`}
-                      >
-                        <span className="truncate">{item.shortLabel}</span>
-                      </Link>
-                    )
-                  })}
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div className="p-3 border-t border-[var(--line)] space-y-2">
-            <VendorBandrol collapsed={false} onTamper={onTamper} />
-          </div>
-        </SheetContent>
-      </Sheet>
-
-      {/* ══════════════════════════════════════════════════════════════════════
-          SAĞ ANA SÜTUN: h-16 Üst Bar + Sayfa İskeleti (max-w + px-8 py-6 + space-y-8)
-          ══════════════════════════════════════════════════════════════════════ */}
-      <div className="flex-1 flex flex-col min-w-0 min-h-screen">
-        {/* Üst Bar: tek satır, h-16, sol: modül içi sekmeler (alt çizgi --brand), sağ: tarih, bildirim, kullanıcı */}
-        <header className="sticky top-0 z-20 h-16 shrink-0 bg-white/80 backdrop-blur-xl border-b border-[var(--line)] px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
-          {/* Sol: Mobil Menü Tetikleyici + Modül İçi Sekmeler */}
-          <div className="flex items-center gap-2 min-w-0 h-full flex-1">
-            <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
-              <SheetTrigger asChild>
-                <Button
-                  variant="ghost"
-                  size="icon-sm"
-                  className="lg:hidden shrink-0"
-                  aria-label="Menüyü aç"
-                >
-                  <IconMenu size={18} />
-                </Button>
-              </SheetTrigger>
-            </Sheet>
-
-            <nav
-              aria-label="Modül bölümleri"
-              className="flex items-center gap-1 sm:gap-2 h-full overflow-x-auto no-scrollbar min-w-0"
-            >
-              {(activeCategory?.items || []).map((tab) => {
-                const active = isItemActive(tab)
-                return (
-                  <Link
-                    key={tab.href}
-                    href={tab.href}
-                    aria-current={active ? "page" : undefined}
-                    className={`relative h-full inline-flex items-center px-2.5 sm:px-3 text-sm whitespace-nowrap transition-colors duration-150 ${ active ? "text-[var(--brand)] font-semibold" : "text-[var(--text-2)] hover:text-[var(--text)] font-medium" }`}
-                  >
-                    <span>{tab.shortLabel}</span>
-                    {active &&
-                      (prefersReducedMotion ? (
-                        <span className="absolute bottom-0 inset-x-2 h-[2px] rounded-full bg-[var(--brand)]" />
-                      ) : (
-                        <motion.span
-                          layoutId="shell-header-underline"
-                          transition={{ duration: 0.2, ease: "easeOut" }}
-                          className="absolute bottom-0 inset-x-2 h-[2px] rounded-full bg-[var(--brand)]"
-                        />
-                      ))}
-                  </Link>
-                )
-              })}
-            </nav>
-          </div>
-
-          {/* Sağ: Düz Metin Tarih, Bildirim, Tek Kullanıcı Profili */}
-          <div className="flex items-center gap-2.5 sm:gap-3.5 shrink-0">
-            {dateTimeText && (
-              <span className="hidden md:inline-block text-xs text-[var(--text-muted)] font-normal select-none">
-                {dateTimeText}
-              </span>
-            )}
-
-            <NotificationCenter />
-
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <button
-                  type="button"
-                  aria-label={userFullName}
-                  className="inline-flex items-center gap-2 rounded-full p-0.5 pr-2 hover:bg-[var(--muted-bg)]/80 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[var(--brand)]"
-                >
-                  {session?.user?.avatarUrl ? (
-                    <img
-                      src={session.user.avatarUrl}
-                      alt={userFullName}
-                      className="size-8 rounded-full object-cover border border-[var(--line)]"
-                    />
-                  ) : (
-                    <span className="size-8 rounded-full bg-[var(--brand-soft)] text-[var(--brand)] border border-[var(--brand-line)] flex items-center justify-center text-xs font-semibold">
-                      {userInitials}
-                    </span>
-                  )}
-                  <span className="hidden xl:inline text-xs font-medium text-[var(--text)] max-w-[130px] truncate">
-                    {userFullName}
-                  </span>
-                </button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="w-56">
-                <DropdownMenuLabel className="space-y-0.5">
-                  <div className="text-xs font-semibold text-[var(--text)] truncate">
-                    {userFullName}
-                  </div>
-                  <div className="text-[11px] font-normal text-[var(--text-muted)] truncate">
-                    {safeText(currentBranch?.name, "Merkez Şube")}
-                  </div>
-                </DropdownMenuLabel>
-                <DropdownMenuSeparator />
-                <DropdownMenuItem asChild>
-                  <Link href="/dashboard/settings">Hesap &amp; Sistem Ayarları</Link>
-                </DropdownMenuItem>
-                <DropdownMenuSeparator />
-                <DropdownMenuItem variant="destructive" onSelect={onLogout}>
-                  <IconLogOut size={15} />
-                  {t.nav.logout}
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
-          </div>
-        </header>
-
-        {/* Sayfa İskeleti: Beyaz Tahta editöründe tam genişlik sonsuz çalışma alanı, diğer sayfalarda max-w + px-8 py-6 */}
-        <main className="flex-1 min-w-0">
-          {pathname.startsWith("/dashboard/beyaz-tahta/") ? (
-            <div className="w-full h-[calc(100vh-4rem)] overflow-hidden">
-              {children}
-            </div>
-          ) : (
-            <div className="max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-8">
-              {children}
-            </div>
-          )}
-        </main>
-      </div>
-    </div>
+      {children}
+    </ErpShellChrome>
   )
 }
 
@@ -1265,9 +938,9 @@ export default function DashboardLayout({
 
   const isSupplierOnlyAccount = Boolean(
     session &&
-      !isSuperAdmin &&
-      !isPlatformDeveloper &&
-      session.branches?.some((ur: any) => ur.role?.name === "Tedarikçi")
+    !isSuperAdmin &&
+    !isPlatformDeveloper &&
+    session.branches?.some((ur: any) => ur.role?.name === "Tedarikçi")
   )
 
   useEffect(() => {

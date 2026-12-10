@@ -31,7 +31,7 @@ export function ChartCard({
 }: ChartCardProps) {
   return (
     <div
-      className={`bg-white/80 backdrop-blur-xl border border-[var(--line)] rounded-[20px] p-5 shadow-card space-y-4 ${className}`.trim()}
+      className={`bg-[var(--surface-card)] backdrop-blur-[var(--blur-glass)] border border-[var(--line)] rounded-[var(--radius-card)] p-5 shadow-card space-y-4 ${className}`.trim()}
     >
       {/* BAŞLIK & AKSİYON */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
@@ -80,7 +80,7 @@ export function ChartGlassTooltip({
   if (!active || !payload || payload.length === 0) return null
 
   return (
-    <div className="bg-white/95 backdrop-blur-md border border-[var(--line)] rounded-xl px-3 py-2 shadow-lg text-xs space-y-1">
+    <div className="bg-[var(--surface-elevated)] backdrop-blur-md border border-[var(--line)] rounded-[var(--radius-control)] px-3 py-2 shadow-lg text-xs space-y-1">
       {label && <p className="font-medium text-[var(--text)] border-b border-[var(--line-soft)] pb-1">{label}</p>}
       {payload.map((item, idx) => (
         <div key={idx} className="flex items-center justify-between gap-4">

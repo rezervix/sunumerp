@@ -45,7 +45,7 @@ export function SunumLogo({
       {showText && (
         <div className={`flex flex-col leading-none overflow-hidden ${textClassName}`}>
           <div className="flex items-center gap-1.5">
-            <span className="font-semibold text-sm tracking-tight text-[var(--navy)] truncate">
+            <span className="sunum-logo-title font-semibold text-sm tracking-tight text-[var(--navy)] truncate">
               Sunum ERP
             </span>
             {badgeText && (

@@ -86,7 +86,7 @@ function WaveChartTooltip({ active, payload, label }: any) {
   const expVal = Number(expenseItem?.value || 0)
 
   return (
-    <div className="backdrop-blur-md bg-white/95 border border-[var(--line)] rounded-xl p-3 shadow-xl min-w-[175px]">
+    <div className="backdrop-blur-md bg-[var(--surface-elevated)] border border-[var(--line)] rounded-[var(--radius-control)] p-3 shadow-xl min-w-[175px]">
       <p className="text-[11px] uppercase tracking-[0.12em] text-[var(--text-muted)] font-medium mb-2">
         {label}
       </p>
@@ -307,7 +307,7 @@ export default function DashboardPage() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
 
         {/* Dual-Layer Monotone Spline AreaChart Card */}
-        <StaggerItem className="bg-white/80 backdrop-blur-xl border border-[var(--line)] rounded-[20px] p-6 shadow-sm lg:col-span-2 flex flex-col">
+        <StaggerItem className="bg-[var(--surface-card)] backdrop-blur-[var(--blur-glass)] border border-[var(--line)] rounded-[var(--radius-card)] p-6 shadow-[var(--shadow-card)] lg:col-span-2 flex flex-col">
           <div className="flex items-start justify-between gap-4 pb-6">
             <div>
               <p className="text-[11px] uppercase tracking-[0.12em] text-[var(--text-muted)] font-medium">
@@ -365,24 +365,24 @@ export default function DashboardPage() {
                   strokeDasharray="3 3"
                   vertical={false}
                   horizontal={true}
-                  stroke="#E3E8F0"
+                  stroke="var(--line)"
                 />
                 <XAxis
                   dataKey="period"
                   axisLine={false}
                   tickLine={false}
-                  tick={{ fontSize: 11, fill: "#5B6B82", fontWeight: 400 }}
+                  tick={{ fontSize: 11, fill: "var(--text-muted)", fontWeight: 400 }}
                   dy={6}
                 />
                 <YAxis
                   axisLine={false}
                   tickLine={false}
-                  tick={{ fontSize: 11, fill: "#5B6B82" }}
+                  tick={{ fontSize: 11, fill: "var(--text-muted)" }}
                   tickFormatter={formatCompactCurrency}
                   width={56}
                 />
                 <Tooltip
-                  cursor={{ stroke: "#BBD7FD", strokeWidth: 1, strokeDasharray: "4 4" }}
+                  cursor={{ stroke: "var(--brand-line)", strokeWidth: 1, strokeDasharray: "4 4" }}
                   content={<WaveChartTooltip />}
                 />
                 <Area
@@ -474,7 +474,7 @@ export default function DashboardPage() {
                     y1={y1}
                     x2={x2}
                     y2={y2}
-                    stroke={isLit ? "#1267E6" : "#E3E8F0"}
+                    stroke={isLit ? "var(--brand)" : "var(--line)"}
                     strokeWidth={1.75}
                     strokeLinecap="round"
                   />
@@ -485,7 +485,7 @@ export default function DashboardPage() {
               <path
                 d="M 32 104 A 78 78 0 0 1 188 104"
                 fill="none"
-                stroke="#EDF1F6"
+                stroke="var(--line-soft)"
                 strokeWidth={10}
                 strokeLinecap="round"
               />
@@ -561,7 +561,7 @@ export default function DashboardPage() {
                                 backgroundColor: accentColor,
                               }
                               : {
-                                backgroundColor: "#EDF1F6",
+                                backgroundColor: "var(--muted-bg)",
                               }) as any
                           }
                         />
@@ -649,7 +649,7 @@ export default function DashboardPage() {
       {/* Report Modal */}
       {isReportOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0B1B33]/40 backdrop-blur-sm">
-          <div className="bg-white border border-[var(--line)] rounded-[20px] w-full max-w-md overflow-hidden text-[var(--text)] shadow-2xl">
+          <div className="bg-[var(--surface-elevated)] border border-[var(--line)] rounded-[var(--radius-card)] w-full max-w-md overflow-hidden text-[var(--text)] shadow-[var(--shadow-modal)]">
             <div className="px-6 py-4 border-b border-[var(--line)] bg-[var(--page)] flex items-center justify-between">
               <div>
                 <h3 className="text-base font-semibold text-[var(--navy)]">
