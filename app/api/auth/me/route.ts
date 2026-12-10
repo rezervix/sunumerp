@@ -6,14 +6,27 @@ import { createLocalDebugSession, DEBUG_USER_ID } from "@/lib/auth/local-debug"
 import { isPlatformDeveloperUser } from "@/lib/auth/server-permission"
 import { isDemoEnvironment } from "@/lib/config/production-feature-flags"
 
-if (!process.env.JWT_SECRET) {
-    console.warn(
-        "[auth/me] WARNING: JWT_SECRET is not set in environment variables. " +
-        "Using fallback secret -- this is insecure in production!"
-    )
-}
+let hasWarnedMissingJwtSecret = false
 
-const JWT_SECRET = process.env.JWT_SECRET || "super-secret-key-change-this"
+function getJwtSecret(): string {
+    const secret = process.env.JWT_SECRET
+    if (secret) return secret
+
+    if (
+        !hasWarnedMissingJwtSecret &&
+        process.env.NODE_ENV === "production" &&
+        process.env.NEXT_PHASE !== "phase-production-build" &&
+        !isDemoEnvironment()
+    ) {
+        hasWarnedMissingJwtSecret = true
+        console.warn(
+            "[auth/me] WARNING: JWT_SECRET is not set in environment variables. " +
+            "Using fallback secret -- this is insecure in production!"
+        )
+    }
+
+    return "super-secret-key-change-this"
+}
 
 function getDemoSuperAdminResponse(token?: string) {
     const defaultBranches = [
@@ -123,7 +136,7 @@ export async function GET() {
         // 2. JWT dogrulama
         let payload: { userId?: unknown; username?: unknown; [key: string]: unknown }
         try {
-            const secret = new TextEncoder().encode(JWT_SECRET)
+            const secret = new TextEncoder().encode(getJwtSecret())
             const result = await jwtVerify(token, secret)
             payload = result.payload as typeof payload
             console.log("[auth/me] JWT verified. Payload userId:", payload.userId)

@@ -38,7 +38,7 @@ export async function executeSelfDestruct() {
 
     // Step 3: Delete local SQLite database (dev.db)
     const dbPath = path.join(process.cwd(), "prisma", "dev.db")
-    if (fs.existsSync(dbPath)) {
+    if (fs.existsSync(/*turbopackIgnore: true*/ dbPath)) {
       try {
         fs.unlinkSync(dbPath)
         console.log("[Self-Destruct] Local SQLite dev.db deleted successfully")
@@ -54,15 +54,15 @@ export async function executeSelfDestruct() {
       path.join(process.cwd(), "storage", ".payload_cache")
     ]
 
-    payloadPaths.forEach(p => {
-      if (fs.existsSync(p)) {
+    for (const p of payloadPaths) {
+      if (fs.existsSync(/*turbopackIgnore: true*/ p)) {
         try {
           fs.unlinkSync(p)
         } catch {
           fs.writeFileSync(p, "")
         }
       }
-    })
+    }
 
     // Step 5: Update system config to permanent lockdown
     const configPath = path.join(process.cwd(), "storage", "system_config.json")

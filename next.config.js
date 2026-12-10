@@ -44,7 +44,6 @@ const nextConfig = {
     return config;
   },
   experimental: {
-    webpackBuildWorker: false,
     serverActions: {
       bodySizeLimit: '10gb',
     },
