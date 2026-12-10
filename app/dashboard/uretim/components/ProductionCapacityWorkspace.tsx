@@ -472,16 +472,25 @@ export function ProductionCapacityWorkspace() {
                       </TableCell>
                     </TableRow>
                   ) : (
-                    overviewData.workCenters.map((wc: any) => (
-                      <TableRow key={wc.workCenterId} className="border-[var(--line-soft)] hover:bg-[var(--page)]">
+                    overviewData.workCenters.map((wc: any, idx: number) => {
+                      const wcId = wc.workCenterId || wc.id || `wc-${idx}`
+                      const netMinutes = typeof wc.dailyNetWorkingMinutes === "number"
+                        ? wc.dailyNetWorkingMinutes
+                        : Math.round(((wc.capacityHours || 40) / 5) * 60)
+                      const efficiency = wc.efficiencyPercent ?? wc.utilizationRate ?? 100
+                      const workingDaysText = Array.isArray(wc.workingDays) && wc.workingDays.length > 0
+                        ? wc.workingDays.join(", ")
+                        : "Pzt, Sal, Çar, Per, Cum"
+                      return (
+                      <TableRow key={wcId} className="border-[var(--line-soft)] hover:bg-[var(--page)]">
                         <TableCell className="font-mono font-medium text-[var(--warn)]">{wc.code}</TableCell>
                         <TableCell className="font-semibold text-[var(--text)]">{wc.name}</TableCell>
                         <TableCell className="text-[var(--text-2)] font-mono">
-                          {Math.round(wc.dailyNetWorkingMinutes / 60)} Saat ({wc.dailyNetWorkingMinutes} dk)
+                          {Math.round(netMinutes / 60)} Saat ({netMinutes} dk)
                         </TableCell>
-                        <TableCell className="text-[var(--text-2)] font-mono">%{wc.efficiencyPercent}</TableCell>
+                        <TableCell className="text-[var(--text-2)] font-mono">%{efficiency}</TableCell>
                         <TableCell className="text-xs text-[var(--text-muted)] font-mono">
-                          {wc.workingDays.join(", ")}
+                          {workingDaysText}
                         </TableCell>
                         <TableCell>
                           <span className="px-2 py-0.5 rounded-full text-xs font-medium bg-[var(--brand)]/10 text-[var(--brand)] border border-[var(--brand-line)]">
@@ -489,7 +498,8 @@ export function ProductionCapacityWorkspace() {
                           </span>
                         </TableCell>
                       </TableRow>
-                    ))
+                      )
+                    })
                   )}
                 </TableBody>
               </Table>
@@ -520,11 +530,16 @@ export function ProductionCapacityWorkspace() {
                 </SelectTrigger>
                 <SelectContent className="bg-[var(--bg)] border-[var(--line)] text-[var(--text)]">
                   <SelectItem value="ALL">Tüm İstasyonlar</SelectItem>
-                  {(ganttData?.workCenters || []).map((w: any) => (
-                    <SelectItem key={w.workCenterId} value={w.workCenterId}>
-                      {w.code} - {w.name}
-                    </SelectItem>
-                  ))}
+                  {(ganttData?.workCenters || [])
+                    .filter((w: any) => Boolean(w?.workCenterId || w?.id))
+                    .map((w: any) => {
+                      const wcId = w.workCenterId || w.id
+                      return (
+                        <SelectItem key={wcId} value={wcId}>
+                          {w.code} - {w.name}
+                        </SelectItem>
+                      )
+                    })}
                 </SelectContent>
               </Select>
             </div>
@@ -548,13 +563,17 @@ export function ProductionCapacityWorkspace() {
           {/* Gantt Kulvarları (Swimlanes) */}
           <div className="space-y-4">
             {(ganttData?.workCenters || [])
-              .filter((wc: any) => ganttFilterWc === "ALL" || wc.workCenterId === ganttFilterWc)
-              .map((wc: any) => {
-                const wcTasks = filteredGanttTasks.filter((t: any) => t.workCenterId === wc.workCenterId)
+              .filter((wc: any) => {
+                const wcId = wc.workCenterId || wc.id
+                return ganttFilterWc === "ALL" || wcId === ganttFilterWc
+              })
+              .map((wc: any, idx: number) => {
+                const wcId = wc.workCenterId || wc.id || `wc-${idx}`
+                const wcTasks = filteredGanttTasks.filter((t: any) => t.workCenterId === wcId)
 
                 return (
                   <div
-                    key={wc.workCenterId}
+                    key={wcId}
                     className="p-5 rounded-2xl bg-[var(--bg)] border border-[var(--line)] space-y-3"
                   >
                     <div className="flex items-center justify-between border-b border-[var(--line-soft)] pb-2">
@@ -956,11 +975,16 @@ export function ProductionCapacityWorkspace() {
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent className="bg-[var(--bg)] border-[var(--line)] text-[var(--text)]">
-                  {(ganttData?.workCenters || []).map((w: any) => (
-                    <SelectItem key={w.workCenterId} value={w.workCenterId}>
-                      {w.code} - {w.name}
-                    </SelectItem>
-                  ))}
+                  {(ganttData?.workCenters || [])
+                    .filter((w: any) => Boolean(w?.workCenterId || w?.id))
+                    .map((w: any) => {
+                      const wcId = w.workCenterId || w.id
+                      return (
+                        <SelectItem key={wcId} value={wcId}>
+                          {w.code} - {w.name}
+                        </SelectItem>
+                      )
+                    })}
                 </SelectContent>
               </Select>
             </div>

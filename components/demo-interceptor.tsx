@@ -160,26 +160,22 @@ export function DemoModeInterceptor() {
           if (view === "pareto") {
             return jsonResponse({
               success: true,
-              data: {
-                items: [
-                  { category: "Sap Eğriliği", count: 18, percentage: 45, cumulativePercentage: 45 },
-                  { category: "Yaprak Sararması", count: 12, percentage: 30, cumulativePercentage: 75 },
-                  { category: "Gonca Boyutu", count: 6, percentage: 15, cumulativePercentage: 90 },
-                  { category: "Diğer", count: 4, percentage: 10, cumulativePercentage: 100 },
-                ],
-              },
+              data: [
+                { category: "Sap Eğriliği", count: 18, percentage: 45, cumulativePercentage: 45, isVitalFew: true },
+                { category: "Yaprak Sararması", count: 12, percentage: 30, cumulativePercentage: 75, isVitalFew: true },
+                { category: "Gonca Boyutu", count: 6, percentage: 15, cumulativePercentage: 90, isVitalFew: false },
+                { category: "Diğer", count: 4, percentage: 10, cumulativePercentage: 100, isVitalFew: false },
+              ],
             })
           }
           if (view === "supplier_ratings") {
             return jsonResponse({
               success: true,
-              data: {
-                ratings: [
-                  { supplierName: "Ekvator Flora Direct Ltd.", acceptanceRate: 98.4, totalLots: 45, grade: "A+" },
-                  { supplierName: "Paşabahçe / Seramik Dünyası", acceptanceRate: 99.2, totalLots: 25, grade: "A+" },
-                  { supplierName: "Smithers Oasis Türkiye", acceptanceRate: 94.0, totalLots: 20, grade: "A" },
-                ],
-              },
+              data: [
+                { supplierName: "Ekvator Flora Direct Ltd.", totalInspections: 45, acceptanceRate: 98.4, qualityScore: 98, grade: "A+" },
+                { supplierName: "Paşabahçe / Seramik Dünyası", totalInspections: 25, acceptanceRate: 99.2, qualityScore: 99, grade: "A+" },
+                { supplierName: "Smithers Oasis Türkiye", totalInspections: 20, acceptanceRate: 94.0, qualityScore: 94, grade: "A" },
+              ],
             })
           }
           return jsonResponse(mockDatabase.getProductionQualityOverview())
@@ -190,7 +186,8 @@ export function DemoModeInterceptor() {
           const view = urlObj.searchParams.get("view") || "overview"
           if (view === "work_orders") return jsonResponse(mockDatabase.getProductionMaintenanceWorkOrders())
           if (view === "plans") return jsonResponse(mockDatabase.getProductionMaintenancePlans())
-          if (view === "machines") return jsonResponse(mockDatabase.getProductionMaintenanceMachines())
+          if (view === "machines" || view === "assets") return jsonResponse(mockDatabase.getProductionMaintenanceMachines())
+          if (view === "conflicts") return jsonResponse({ success: true, data: [] })
           if (view === "metrics") {
             return jsonResponse({
               success: true,

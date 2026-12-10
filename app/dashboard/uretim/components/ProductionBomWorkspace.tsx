@@ -91,7 +91,7 @@ export function ProductionBomWorkspace({
   const [bomsTotalCount, setBomsTotalCount] = useState(0)
   const [bomsSearch, setBomsSearch] = useState("")
   const [bomsStatusFilter, setBomsStatusFilter] = useState("ALL")
-  const [bomsPhantomFilter, setBomsPhantomFilter] = useState("")
+  const [bomsPhantomFilter, setBomsPhantomFilter] = useState("ALL")
 
   // Rotalar Durumu
   const [routings, setRoutings] = useState<RoutingHeaderRecord[]>([])
@@ -210,7 +210,7 @@ export function ProductionBomWorkspace({
       const bq = currentBranch?.id ? `&branchId=${encodeURIComponent(currentBranch.id)}` : ""
       const sq = bomsSearch ? `&search=${encodeURIComponent(bomsSearch)}` : ""
       const stq = bomsStatusFilter !== "ALL" ? `&status=${encodeURIComponent(bomsStatusFilter)}` : ""
-      const pq = bomsPhantomFilter !== "" ? `&isPhantom=${encodeURIComponent(bomsPhantomFilter)}` : ""
+      const pq = bomsPhantomFilter && bomsPhantomFilter !== "ALL" ? `&isPhantom=${encodeURIComponent(bomsPhantomFilter)}` : ""
       const res = await fetch(
         `/api/production/bom-rota?section=boms&page=${bomsPage}&pageSize=15${bq}${sq}${stq}${pq}`
       )
@@ -788,7 +788,7 @@ export function ProductionBomWorkspace({
                   <SelectValue placeholder="Reçete Tipi" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="">Tüm Tipler</SelectItem>
+                  <SelectItem value="ALL">Tüm Tipler</SelectItem>
                   <SelectItem value="false">Standart Mamul</SelectItem>
                   <SelectItem value="true">Hayalet (Phantom)</SelectItem>
                 </SelectContent>

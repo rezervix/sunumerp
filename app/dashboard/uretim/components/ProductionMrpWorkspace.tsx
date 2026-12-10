@@ -858,7 +858,7 @@ export function ProductionMrpWorkspace() {
                     onClick={() => setActiveRunId(r.id)}
                     className={`cursor-pointer hover:bg-[var(--page)] border-[var(--line-soft)] ${ activeRunId === r.id ? "bg-[var(--brand)]/[0.04]" : "" }`}
                   >
-                    <TableCell className="font-semibold text-[var(--text)]">{r.runCode}</TableCell>
+                    <TableCell className="font-semibold text-[var(--text)]">{r.runCode || r.runNumber}</TableCell>
                     <TableCell className="text-[var(--text-2)]">{r.runType}</TableCell>
                     <TableCell>
                       <span
@@ -867,12 +867,12 @@ export function ProductionMrpWorkspace() {
                         {r.status}
                       </span>
                     </TableCell>
-                    <TableCell className="text-[var(--text-2)]">{r.totalItemsPlanned}</TableCell>
-                    <TableCell className="text-[var(--brand)]">{r.totalOrdersGenerated}</TableCell>
-                    <TableCell className="text-[var(--warn)]">{r.totalActionMessages}</TableCell>
-                    <TableCell className="text-[var(--text-muted)]">{r.executionTimeMs} ms</TableCell>
+                    <TableCell className="text-[var(--text-2)]">{r.totalItemsPlanned ?? r.totalPlannedOrders ?? 0}</TableCell>
+                    <TableCell className="text-[var(--brand)]">{r.totalOrdersGenerated ?? r.totalPlannedOrders ?? 0}</TableCell>
+                    <TableCell className="text-[var(--warn)]">{r.totalActionMessages ?? 0}</TableCell>
+                    <TableCell className="text-[var(--text-muted)]">{r.executionTimeMs ?? r.executionDurationMs ?? 0} ms</TableCell>
                     <TableCell className="text-[var(--text-muted)] font-sans">
-                      {new Date(r.startedAt).toLocaleString("tr-TR")}
+                      {r.startedAt || r.executedAt ? new Date(r.startedAt || r.executedAt).toLocaleString("tr-TR") : "—"}
                     </TableCell>
                   </TableRow>
                 ))}
@@ -983,7 +983,7 @@ export function ProductionMrpWorkspace() {
                       )}
                     </TableCell>
                     <TableCell className="font-mono font-semibold text-[var(--text)]">
-                      {o.orderNumber}
+                      {o.orderNumber || o.id}
                     </TableCell>
                     <TableCell>
                       <span
@@ -993,23 +993,32 @@ export function ProductionMrpWorkspace() {
                       </span>
                     </TableCell>
                     <TableCell>
-                      <div className="font-medium text-[var(--text)]">{o.item?.sku}</div>
-                      <div className="text-[11px] text-[var(--text-muted)]">{o.item?.name}</div>
+                      <div className="font-medium text-[var(--text)]">{o.item?.sku || o.sku || "—"}</div>
+                      <div className="text-[11px] text-[var(--text-muted)]">{o.item?.name || o.itemName || "—"}</div>
                     </TableCell>
                     <TableCell className="font-mono text-right font-bold text-[var(--text)]">
                       {o.quantity} {o.unit}
                     </TableCell>
                     <TableCell className="font-mono text-[var(--text-2)]">
-                      {new Date(o.releaseDate).toISOString().split("T")[0]}
+                      {(() => {
+                        const raw = o.releaseDate || o.suggestedReleaseDate
+                        if (!raw) return "—"
+                        const d = new Date(raw)
+                        return Number.isNaN(d.getTime()) ? String(raw) : d.toISOString().split("T")[0]
+                      })()}
                     </TableCell>
                     <TableCell className="font-mono text-[var(--brand)] font-medium">
-                      {new Date(o.dueDate).toISOString().split("T")[0]}
+                      {(() => {
+                        if (!o.dueDate) return "—"
+                        const d = new Date(o.dueDate)
+                        return Number.isNaN(d.getTime()) ? String(o.dueDate) : d.toISOString().split("T")[0]
+                      })()}
                     </TableCell>
                     <TableCell>
                       <span
-                        className={`px-2 py-0.5 rounded text-[10px] font-medium ${ o.orderStatus === "CONVERTED" ? "bg-[var(--brand)]/10 text-[var(--brand)] border border-[var(--brand-line)]" : "bg-[var(--muted-bg)] text-[var(--text-2)]" }`}
+                        className={`px-2 py-0.5 rounded text-[10px] font-medium ${ (o.orderStatus || o.status) === "CONVERTED" ? "bg-[var(--brand)]/10 text-[var(--brand)] border border-[var(--brand-line)]" : "bg-[var(--muted-bg)] text-[var(--text-2)]" }`}
                       >
-                        {o.orderStatus === "CONVERTED" ? "DÖNÜŞTÜRÜLDÜ" : "PLANLANDI"}
+                        {(o.orderStatus || o.status) === "CONVERTED" ? "DÖNÜŞTÜRÜLDÜ" : "PLANLANDI"}
                       </span>
                     </TableCell>
                     <TableCell className="text-right">
@@ -1101,13 +1110,17 @@ export function ProductionMrpWorkspace() {
                         {msg.severity}
                       </span>
                       <span className="text-xs text-[var(--text-muted)]">
-                        {msg.item?.sku} - {msg.item?.name}
+                        {msg.item?.sku || msg.orderRef || ""} {(msg.item?.name || msg.itemName) ? `- ${msg.item?.name || msg.itemName}` : ""}
                       </span>
                     </div>
                     <p className="text-xs text-[var(--text-2)] mt-1">{msg.message}</p>
-                    {msg.suggestedDate && (
+                    {(msg.suggestedDate || msg.recommendedDate) && (
                       <div className="text-[11px] font-mono text-[var(--text-muted)] mt-1">
-                        Önerilen Tarih: {new Date(msg.suggestedDate).toISOString().split("T")[0]}
+                        Önerilen Tarih: {(() => {
+                          const raw = msg.suggestedDate || msg.recommendedDate
+                          const d = new Date(raw)
+                          return Number.isNaN(d.getTime()) ? String(raw) : d.toISOString().split("T")[0]
+                        })()}
                       </div>
                     )}
                   </div>

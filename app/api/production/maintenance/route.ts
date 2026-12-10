@@ -110,7 +110,8 @@ export async function GET(request: Request) {
       const view = searchParams.get("view") || "overview"
       if (view === "work_orders") return NextResponse.json(mockDatabase.getProductionMaintenanceWorkOrders())
       if (view === "plans") return NextResponse.json(mockDatabase.getProductionMaintenancePlans())
-      if (view === "machines") return NextResponse.json(mockDatabase.getProductionMaintenanceMachines())
+      if (view === "machines" || view === "assets") return NextResponse.json(mockDatabase.getProductionMaintenanceMachines())
+      if (view === "conflicts") return NextResponse.json({ success: true, data: [] })
       if (view === "metrics") {
         return NextResponse.json({
           success: true,

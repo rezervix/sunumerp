@@ -163,12 +163,16 @@ export function ProductionQualityWorkspace() {
         ])
 
       if (overviewData.success) setStats(overviewData.stats)
-      if (inspData.success) setInspections(inspData.data || [])
-      if (plansData.success) setPlans(plansData.data || [])
-      if (ncrData.success) setNcrs(ncrData.data || [])
-      if (calData.success) setCalibrations(calData.data || [])
-      if (paretoD.success) setParetoData(paretoD.data || [])
-      if (supD.success) setSupplierRatings(supD.data || [])
+      if (inspData.success) setInspections(Array.isArray(inspData.data) ? inspData.data : [])
+      if (plansData.success) setPlans(Array.isArray(plansData.data) ? plansData.data : [])
+      if (ncrData.success) setNcrs(Array.isArray(ncrData.data) ? ncrData.data : [])
+      if (calData.success) setCalibrations(Array.isArray(calData.data) ? calData.data : [])
+      if (paretoD.success) {
+        setParetoData(Array.isArray(paretoD.data) ? paretoD.data : Array.isArray(paretoD.data?.items) ? paretoD.data.items : [])
+      }
+      if (supD.success) {
+        setSupplierRatings(Array.isArray(supD.data) ? supD.data : Array.isArray(supD.data?.ratings) ? supD.data.ratings : [])
+      }
     } catch (err: any) {
       toast.error("Veriler yüklenirken hata oluştu: " + err.message)
     } finally {

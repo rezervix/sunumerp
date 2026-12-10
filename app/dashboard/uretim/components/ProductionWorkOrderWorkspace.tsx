@@ -231,8 +231,8 @@ export function ProductionWorkOrderWorkspace() {
     try {
       const res = await fetch("/api/production/bom-rota?section=boms")
       const data = await res.json()
-      if (data.success && data.boms) {
-        setBomList(data.boms)
+      if (data.success && (data.boms || data.items)) {
+        setBomList(data.boms || data.items)
       }
     } catch (err) {
       console.error(err)

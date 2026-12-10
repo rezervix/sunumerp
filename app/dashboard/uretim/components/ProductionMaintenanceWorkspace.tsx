@@ -141,28 +141,28 @@ export function ProductionMaintenanceWorkspace() {
       const woRes = await fetch("/api/production/maintenance?view=work_orders")
       const woJson = await woRes.json()
       if (woJson.success) {
-        setWorkOrders(woJson.data)
+        setWorkOrders(Array.isArray(woJson.data) ? woJson.data : [])
       }
 
       // 3. Planlar
       const planRes = await fetch("/api/production/maintenance?view=plans")
       const planJson = await planRes.json()
       if (planJson.success) {
-        setPlans(planJson.data)
+        setPlans(Array.isArray(planJson.data) ? planJson.data : [])
       }
 
       // 4. Ekipmanlar
       const assetRes = await fetch("/api/production/maintenance?view=assets")
       const assetJson = await assetRes.json()
       if (assetJson.success) {
-        setAssets(assetJson.data)
+        setAssets(Array.isArray(assetJson.data) ? assetJson.data : [])
       }
 
       // 5. Kapasite Çakışmaları
       const conflictRes = await fetch("/api/production/maintenance?view=conflicts")
       const conflictJson = await conflictRes.json()
       if (conflictJson.success) {
-        setConflicts(conflictJson.data)
+        setConflicts(Array.isArray(conflictJson.data) ? conflictJson.data : [])
       }
     } catch (err: any) {
       toast.error("Bakım modülü verileri yüklenirken hata oluştu.")

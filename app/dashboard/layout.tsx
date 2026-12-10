@@ -849,8 +849,13 @@ function ShellInner({
     const found = availableCategories.find((cat) =>
       cat.items.some((item) => isItemActive(item))
     )
-    return found || availableCategories[0] || null
-  }, [availableCategories, isItemActive])
+    if (found) return found
+    if (pathname === "/dashboard/uretim" || pathname.startsWith("/dashboard/uretim/")) {
+      const uretimCat = availableCategories.find((cat) => cat.id === "uretim")
+      if (uretimCat) return uretimCat
+    }
+    return availableCategories[0] || null
+  }, [availableCategories, isItemActive, pathname])
 
   const filteredUserBranches = isPlatformDeveloper
     ? userBranches
