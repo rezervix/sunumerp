@@ -1,6 +1,13 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   output: process.env.VERCEL ? undefined : "standalone",
+  outputFileTracingIncludes: {
+    "/**": [
+      "./storage/ajans-kutuphanesi/.local-db.json",
+      "./storage/system_config.json",
+      "./public/uploads/pod-demo/**/*",
+    ],
+  },
   typescript: {
     ignoreBuildErrors: true,
   },
@@ -22,6 +29,8 @@ const nextConfig = {
   },
   turbopack: {},
   webpack: (config, { isServer }) => {
+    // Windows pathlerinde kullanıcı adında ünlem (!) işareti varsa Webpack loader syntax ile çakışır.
+    // context ve cacheDirectory temizlenir/normalize edilir.
     if (!isServer) {
       config.resolve.fallback = {
         ...config.resolve.fallback,
@@ -35,7 +44,6 @@ const nextConfig = {
     return config;
   },
   experimental: {
-    webpackBuildWorker: true,
     serverActions: {
       bodySizeLimit: '10gb',
     },

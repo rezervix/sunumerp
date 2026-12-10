@@ -30,11 +30,16 @@ import {
 } from "@/components/ui/select"
 import { Label } from "@/components/ui/label"
 import { toast } from "sonner"
+import { safeCurrency, safeNumber, safeText } from "@/lib/utils/safe-display"
 
 export interface CountSessionRecord {
   id: string
   sessionNumber: string
   warehouseId: string
+  zoneId?: string | null
+  abcFilter?: string | null
+  scheduledDate?: string | null
+  tolerancePercent?: number | null
   countType: string
   hideSystemQty: boolean
   status: string
@@ -67,12 +72,16 @@ export interface CountSessionRecord {
 interface InventoryCountManagerProps {
   sessions: CountSessionRecord[]
   warehouses: Array<{ id: string; name: string }>
+  zones?: Array<{ id: string; warehouseId: string; code: string; name: string }>
+  selectedWarehouseId?: string
   onSessionUpdated: () => void
 }
 
 export function InventoryCountManager({
   sessions,
   warehouses,
+  zones = [],
+  selectedWarehouseId,
   onSessionUpdated
 }: InventoryCountManagerProps) {
   const [selectedSessionId, setSelectedSessionId] = useState<string>(sessions[0]?.id || "")
@@ -83,7 +92,17 @@ export function InventoryCountManager({
 
   // Yeni Sayım Modalı
   const [isNewSessionModalOpen, setIsNewSessionModalOpen] = useState(false)
-  const [newWhId, setNewWhId] = useState(warehouses[0]?.id || "")
+  const [newWhId, setNewWhId] = useState(
+    selectedWarehouseId && selectedWarehouseId !== "ALL"
+      ? selectedWarehouseId
+      : warehouses[0]?.id || ""
+  )
+  const [newZoneId, setNewZoneId] = useState<string>("ALL")
+  const [newAbcFilter, setNewAbcFilter] = useState<string>("ALL")
+  const [newScheduledDate, setNewScheduledDate] = useState<string>(
+    new Date().toISOString().slice(0, 10)
+  )
+  const [newTolerancePercent, setNewTolerancePercent] = useState<string>("5")
   const [newCountType, setNewCountType] = useState("BLIND_COUNT")
   const [newCounters, setNewCounters] = useState("Saha Sayım Ekibi")
   const [isCreatingSession, setIsCreatingSession] = useState(false)
@@ -136,7 +155,7 @@ export function InventoryCountManager({
   }
 
   // Mahsuplaşma Yap (Veritabanında Gerçek Stok ve Maliyet Eşitleme)
-  const handleReconcile = async () => {
+  const handleReconcile = async (forceApprove = false) => {
     if (!activeSession) return
     setIsReconciling(true)
     try {
@@ -144,17 +163,21 @@ export function InventoryCountManager({
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          action: "reconcile_count",
+          action: forceApprove ? "approve_count" : "reconcile_count",
           sessionId: activeSession.id,
-          reconciledBy: "Depo Sorumlusu"
+          reconciledBy: forceApprove ? "Depo Müdürü (Onaylı)" : "Depo Sorumlusu"
         })
       })
 
       const data = await res.json()
       if (data.success) {
-        toast.success(data.message || "Mahsuplaşma Başarıyla Tamamlandı!", {
-          description: `Muhasebe Fişi: ${data.reconciledJournalNo} • Fark Tutarı: ${data.totalVarianceValue} TL`
-        })
+        if (data.status === "PENDING_APPROVAL") {
+          toast.warning(data.message || "Tolerans eşiği aşıldığı için yönetici onayına alındı.")
+        } else {
+          toast.success(data.message || "Mahsuplaşma Başarıyla Tamamlandı!", {
+            description: `Muhasebe Fişi: ${data.reconciledJournalNo} • Fark Tutarı: ${data.totalVarianceValue} TL`
+          })
+        }
         onSessionUpdated()
       } else {
         toast.error("Mahsuplaşma hatası: " + (data.error || "İşlem başarısız"))
@@ -176,6 +199,10 @@ export function InventoryCountManager({
         body: JSON.stringify({
           action: "create_count_session",
           warehouseId: newWhId,
+          zoneId: newZoneId === "ALL" ? undefined : newZoneId,
+          abcFilter: newAbcFilter === "ALL" ? undefined : newAbcFilter,
+          scheduledDate: newScheduledDate || undefined,
+          tolerancePercent: Number(newTolerancePercent || 5),
           countType: newCountType,
           assignedCounters: newCounters
         })
@@ -196,24 +223,20 @@ export function InventoryCountManager({
     }
   }
 
-  const formatCurrency = (val: number) => {
-    return new Intl.NumberFormat("tr-TR", { style: "currency", currency: "TRY" }).format(val || 0)
-  }
-
   return (
     <div className="space-y-5">
       {/* ÜST FİLTRE VE EYLEM ÇUBUĞU */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 bg-[#111513]/90 backdrop-blur-xl border border-white/[0.06] p-4 rounded-[20px]">
-        <div className="flex items-center gap-3">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 bg-white/80 backdrop-blur-xl border border-[var(--line)] p-4 rounded-2xl shadow-sm">
+        <div className="flex flex-wrap items-center gap-3">
           {/* Oturum Seçici */}
           <Select
             value={activeSession?.id || ""}
             onValueChange={setSelectedSessionId}
           >
-            <SelectTrigger className="w-64 text-xs bg-white/[0.03] border-white/[0.08] text-white rounded-xl h-9.5 font-medium">
+            <SelectTrigger className="w-64 text-xs bg-[var(--page)] border-[var(--line)] text-[var(--text)] rounded-xl h-9.5 font-medium">
               <SelectValue placeholder="Sayım Oturumu Seçiniz" />
             </SelectTrigger>
-            <SelectContent className="bg-[#111513] border-white/[0.08] text-white backdrop-blur-xl">
+            <SelectContent className="bg-white border-[var(--line)] text-[var(--text)] shadow-xl">
               {sessions.map(s => (
                 <SelectItem key={s.id} value={s.id} className="text-xs">
                   {s.sessionNumber} ({s.countType === "BLIND_COUNT" ? "Kör Sayım" : "Tam Sayım"})
@@ -224,13 +247,19 @@ export function InventoryCountManager({
 
           {activeSession && (
             <span
-              className={`rounded-full px-3 py-0.5 text-xs font-semibold border ${
-                activeSession.status === "RECONCILED"
-                  ? "bg-emerald-500/10 text-[#34D399] border-emerald-500/20"
-                  : "bg-white/[0.05] text-zinc-300 border-white/[0.08]"
-              }`}
+              className={`rounded-full px-3 py-0.5 text-xs font-semibold border ${activeSession.status === "RECONCILED" ? "bg-[var(--ok-soft)] text-[var(--ok)] border-[var(--ok-fill)]/20" : activeSession.status === "PENDING_APPROVAL" ? "bg-[var(--warn-soft)] text-[var(--warn)] border-[var(--warn-fill)]/30" : "bg-[var(--page)] text-[var(--text-muted)] border-[var(--line)]" }`}
             >
-              {activeSession.status === "RECONCILED" ? "Mahsuplaştı" : "Devam Ediyor"}
+              {activeSession.status === "RECONCILED"
+                ? "Mahsuplaştı"
+                : activeSession.status === "PENDING_APPROVAL"
+                  ? "Tolerans Aşımı (Onay Bekliyor)"
+                  : "Devam Ediyor"}
+            </span>
+          )}
+          {activeSession?.tolerancePercent != null && (
+            <span className="text-[11px] font-mono text-[var(--text-muted)]">
+              Tolerans: %{safeNumber(activeSession.tolerancePercent, 5)}
+              {activeSession.abcFilter ? ` • ABC: ${activeSession.abcFilter}` : ""}
             </span>
           )}
         </div>
@@ -242,10 +271,10 @@ export function InventoryCountManager({
               size="sm"
               variant="outline"
               onClick={() => setIsRevealMode(prev => !prev)}
-              className="text-xs border-white/[0.08] bg-white/[0.04] hover:bg-white/[0.08] text-zinc-300 hover:text-white rounded-full gap-1.5 h-9 px-3.5"
+              className="text-xs border-[var(--line)] bg-white hover:bg-[var(--muted-bg)] text-[var(--text-2)] rounded-full gap-1.5 h-9 px-3.5 cursor-pointer"
               title="Yönetici Gözü: Kör sayımda sistem miktarlarını göster/gizle"
             >
-              {isRevealMode ? <EyeOff className="h-3.5 w-3.5 text-zinc-400" /> : <Eye className="h-3.5 w-3.5 text-[#34D399]" />}
+              {isRevealMode ? <EyeOff className="h-3.5 w-3.5 text-[var(--text-muted)]" /> : <Eye className="h-3.5 w-3.5 text-[var(--brand)]" />}
               <span>{isRevealMode ? "Miktarları Gizle" : "Miktarları Göster"}</span>
             </Button>
           )}
@@ -253,18 +282,30 @@ export function InventoryCountManager({
           <Button
             size="sm"
             onClick={() => setIsNewSessionModalOpen(true)}
-            className="h-9 px-4 text-xs bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] text-zinc-300 hover:text-white font-medium rounded-full gap-1.5"
+            className="h-9 px-4 text-xs bg-white hover:bg-[var(--muted-bg)] border border-[var(--line)] text-[var(--text-2)] font-medium rounded-full gap-1.5 cursor-pointer"
           >
-            <Plus className="h-3.5 w-3.5 text-zinc-400" />
+            <Plus className="h-3.5 w-3.5 text-[var(--brand)]" />
             <span>Yeni Sayım</span>
           </Button>
 
-          {activeSession && activeSession.status !== "RECONCILED" && (
+          {activeSession && activeSession.status === "PENDING_APPROVAL" && (
             <Button
               size="sm"
               disabled={isReconciling}
-              onClick={handleReconcile}
-              className="h-9 px-4 text-xs bg-[#34D399] hover:bg-[#34D399]/90 text-[#061811] font-semibold rounded-full gap-1.5 shadow-lg shadow-emerald-500/20 cursor-pointer"
+              onClick={() => handleReconcile(true)}
+              className="h-9 px-4 text-xs bg-[var(--warn-fill)] hover:bg-[var(--warn-fill)]/90 text-[var(--text)] font-semibold rounded-full gap-1.5 shadow-sm cursor-pointer"
+            >
+              <CheckCircle2 className="h-3.5 w-3.5" />
+              <span>Yönetici Onayı ile Mahsuplaştır</span>
+            </Button>
+          )}
+
+          {activeSession && activeSession.status !== "RECONCILED" && activeSession.status !== "PENDING_APPROVAL" && (
+            <Button
+              size="sm"
+              disabled={isReconciling}
+              onClick={() => handleReconcile(false)}
+              className="h-9 px-4 text-xs bg-[var(--brand)] hover:bg-[var(--brand-hover)] text-white font-semibold rounded-full gap-1.5 shadow-sm cursor-pointer disabled:opacity-50"
             >
               {isReconciling ? (
                 <RefreshCw className="h-3.5 w-3.5 animate-spin" />
@@ -279,14 +320,14 @@ export function InventoryCountManager({
 
       {/* KÖR SAYIM BİLGİLENDİRME AFİŞİ */}
       {isBlindActive && (
-        <div className="p-4 bg-amber-500/[0.06] border border-amber-500/20 backdrop-blur-md rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-amber-200">
+        <div className="p-4 bg-[var(--warn-soft)] border border-[var(--warn-fill)]/20 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[var(--warn)]">
           <div className="flex items-center gap-2.5">
-            <AlertTriangle className="h-4 w-4 text-amber-400 shrink-0" />
+            <AlertTriangle className="h-4 w-4 text-[var(--warn)] shrink-0" />
             <span>
-              <strong className="text-amber-300">Kör Sayım Modu Aktif:</strong> Personelin manipüle etmemesi için sistemdeki beklenen miktarlar gizlenmiştir.
+              <strong>Kör Sayım Modu Aktif:</strong> Personelin manipüle etmemesi için sistemdeki beklenen miktarlar gizlenmiştir.
             </span>
           </div>
-          <span className="text-[11px] text-amber-300 font-medium font-mono bg-amber-500/10 border border-amber-500/20 px-2.5 py-0.5 rounded-full">
+          <span className="text-[11px] font-medium font-mono bg-white/70 border border-[var(--warn-fill)]/30 px-2.5 py-0.5 rounded-full">
             Sistem Miktarı: [GİZLİ]
           </span>
         </div>
@@ -294,22 +335,22 @@ export function InventoryCountManager({
 
       {/* SAYIM SATIRLARI TABLOSU */}
       {!activeSession || !activeSession.lines || activeSession.lines.length === 0 ? (
-        <div className="bg-[#111513]/90 border border-white/[0.06] rounded-[20px] p-10 text-center text-xs text-zinc-500">
+        <div className="bg-white border border-[var(--line)] rounded-2xl p-10 text-center text-xs text-[var(--text-muted)] shadow-sm">
           Aktif sayım satırı bulunmuyor.
         </div>
       ) : (
-        <div className="bg-[#111513]/90 backdrop-blur-xl border border-white/[0.06] rounded-[20px] overflow-hidden shadow-2xl">
+        <div className="bg-white border border-[var(--line)] rounded-2xl overflow-hidden shadow-sm">
           <div className="overflow-x-auto">
             <table className="w-full text-xs text-left border-collapse">
               <thead>
-                <tr className="bg-white/[0.02] border-b border-white/[0.06] text-[11px] text-zinc-400 uppercase font-medium">
-                  <th className="py-4 px-5">Raf Hücresi</th>
-                  <th className="py-4 px-3">Ürün Bilgisi</th>
-                  <th className="py-4 px-3 text-right">Sistem Miktarı</th>
-                  <th className="py-4 px-3 text-center">Sayılan Miktar</th>
-                  <th className="py-4 px-3 text-right">Fark</th>
-                  <th className="py-4 px-3 text-right">Fark Tutarı</th>
-                  <th className="py-4 px-5 text-center">İşlem</th>
+                <tr className="bg-[var(--page)] border-b border-[var(--line)] text-[11px] text-[var(--text-muted)] uppercase font-semibold">
+                  <th className="py-3.5 px-5">Raf Hücresi</th>
+                  <th className="py-3.5 px-3">Ürün Bilgisi</th>
+                  <th className="py-3.5 px-3 text-right">Sistem Miktarı</th>
+                  <th className="py-3.5 px-3 text-center">Sayılan Miktar</th>
+                  <th className="py-3.5 px-3 text-right">Fark</th>
+                  <th className="py-3.5 px-3 text-right">Fark Tutarı</th>
+                  <th className="py-3.5 px-5 text-center">İşlem</th>
                 </tr>
               </thead>
               <tbody>
@@ -321,32 +362,32 @@ export function InventoryCountManager({
                   return (
                     <tr
                       key={line.id}
-                      className="border-b border-white/[0.04] border-l-2 border-l-transparent hover:border-l-emerald-400 hover:bg-white/[0.02] transition-colors"
+                      className="border-b border-[var(--line-soft)] hover:bg-[var(--brand-soft)]/40 transition-colors"
                     >
                       {/* Raf Hücresi */}
-                      <td className="py-4 px-5 font-mono font-semibold text-white">
+                      <td className="py-3.5 px-5 font-mono font-semibold text-[var(--text)]">
                         {line.binCode}
                       </td>
 
                       {/* Ürün */}
-                      <td className="py-4 px-3">
-                        <div className="font-medium text-white">{line.itemName}</div>
-                        <div className="text-[11px] text-zinc-500 font-mono">SKU: {line.sku}</div>
+                      <td className="py-3.5 px-3">
+                        <div className="font-medium text-[var(--text)]">{line.itemName}</div>
+                        <div className="text-[11px] text-[var(--text-muted)] font-mono">SKU: {safeText(line.sku)}</div>
                       </td>
 
                       {/* Sistem Miktarı */}
-                      <td className="py-4 px-3 text-right font-mono font-medium text-zinc-300">
+                      <td className="py-3.5 px-3 text-right font-mono font-medium text-[var(--text-2)]">
                         {isBlindActive ? (
-                          <span className="text-zinc-600 italic">***</span>
+                          <span className="text-[var(--text-muted)] italic">***</span>
                         ) : (
-                          `${line.systemQty} Adet`
+                          `${safeNumber(line.systemQty, 0)} Adet`
                         )}
                       </td>
 
                       {/* Sayılan Miktar Girişi */}
-                      <td className="py-4 px-3 text-center">
+                      <td className="py-3.5 px-3 text-center">
                         {activeSession.status === "RECONCILED" ? (
-                          <span className="font-semibold font-mono text-white">
+                          <span className="font-semibold font-mono text-[var(--text)]">
                             {line.countedQty ?? line.systemQty} Adet
                           </span>
                         ) : (
@@ -357,14 +398,14 @@ export function InventoryCountManager({
                               placeholder={isCounted ? String(line.countedQty) : "Girin"}
                               value={countInputs[line.id] !== undefined ? countInputs[line.id] : (isCounted ? String(line.countedQty) : "")}
                               onChange={e => setCountInputs({ ...countInputs, [line.id]: e.target.value })}
-                              className="h-8 w-20 text-center font-bold font-mono text-xs bg-white/[0.04] border-white/[0.08] text-white rounded-lg"
+                              className="h-8 w-20 text-center font-bold font-mono text-xs bg-[var(--page)] border-[var(--line)] text-[var(--text)] rounded-lg"
                             />
                             <Button
                               size="sm"
                               variant="outline"
                               disabled={isSaving}
                               onClick={() => handleSaveLine(line.id)}
-                              className="h-8 px-2.5 text-xs border-white/[0.08] bg-white/[0.04] hover:bg-emerald-500/10 hover:text-[#34D399] text-zinc-300 rounded-lg"
+                              className="h-8 px-2.5 text-xs border-[var(--line)] bg-white hover:bg-[var(--brand-soft)] hover:text-[var(--brand)] text-[var(--text-2)] rounded-lg cursor-pointer"
                             >
                               {isSaving ? <RefreshCw className="h-3 w-3 animate-spin" /> : <Save className="h-3 w-3" />}
                             </Button>
@@ -373,44 +414,44 @@ export function InventoryCountManager({
                       </td>
 
                       {/* Fark */}
-                      <td className="py-4 px-3 text-right font-mono font-semibold">
+                      <td className="py-3.5 px-3 text-right font-mono font-semibold">
                         {isBlindActive ? (
-                          <span className="text-zinc-600 italic">***</span>
+                          <span className="text-[var(--text-muted)] italic">***</span>
                         ) : isCounted ? (
-                          <span className={variance < 0 ? "text-rose-400" : variance > 0 ? "text-[#34D399]" : "text-zinc-400"}>
+                          <span className={variance < 0 ? "text-[var(--bad)]" : variance > 0 ? "text-[var(--ok)]" : "text-[var(--text-muted)]"}>
                             {variance > 0 ? `+${variance}` : variance}
                           </span>
                         ) : (
-                          <span className="text-zinc-600">-</span>
+                          <span className="text-[var(--text-muted)]">-</span>
                         )}
                       </td>
 
                       {/* Fark Tutarı */}
-                      <td className="py-4 px-3 text-right font-mono font-medium">
+                      <td className="py-3.5 px-3 text-right font-mono font-medium">
                         {isBlindActive ? (
-                          <span className="text-zinc-600 italic">***</span>
+                          <span className="text-[var(--text-muted)] italic">***</span>
                         ) : isCounted ? (
-                          <span className={variance < 0 ? "text-rose-400" : variance > 0 ? "text-[#34D399]" : "text-zinc-400"}>
-                            {formatCurrency(Number(line.varianceAmount || 0))}
+                          <span className={variance < 0 ? "text-[var(--bad)]" : variance > 0 ? "text-[var(--ok)]" : "text-[var(--text-muted)]"}>
+                            {safeCurrency(Number(line.varianceAmount || 0))}
                           </span>
                         ) : (
-                          <span className="text-zinc-600">-</span>
+                          <span className="text-[var(--text-muted)]">-</span>
                         )}
                       </td>
 
                       {/* Durum Rozeti */}
-                      <td className="py-4 px-5 text-center">
+                      <td className="py-3.5 px-5 text-center">
                         {line.isReconciled ? (
-                          <span className="inline-flex items-center bg-emerald-500/10 text-[#34D399] border border-emerald-500/20 rounded-full px-2.5 py-0.5 text-xs font-medium">
+                          <span className="inline-flex items-center bg-[var(--ok-soft)] text-[var(--ok)] border border-[var(--ok-fill)]/20 rounded-full px-2.5 py-0.5 text-xs font-medium">
                             <CheckCircle2 className="h-3 w-3 mr-1" />
                             İşlendi
                           </span>
                         ) : isCounted ? (
-                          <span className="inline-flex items-center bg-white/[0.06] text-zinc-300 border border-white/[0.08] rounded-full px-2.5 py-0.5 text-xs font-medium">
+                          <span className="inline-flex items-center bg-[var(--brand-soft)] text-[var(--brand)] border border-[var(--brand-line)] rounded-full px-2.5 py-0.5 text-xs font-medium">
                             Sayıldı
                           </span>
                         ) : (
-                          <span className="inline-flex items-center bg-white/[0.04] text-zinc-500 border border-white/[0.06] rounded-full px-2.5 py-0.5 text-xs font-medium">
+                          <span className="inline-flex items-center bg-[var(--page)] text-[var(--text-muted)] border border-[var(--line)] rounded-full px-2.5 py-0.5 text-xs font-medium">
                             Bekliyor
                           </span>
                         )}
@@ -426,24 +467,24 @@ export function InventoryCountManager({
 
       {/* YENİ SAYIM BAŞLATMA MODALI */}
       <Dialog open={isNewSessionModalOpen} onOpenChange={setIsNewSessionModalOpen}>
-        <DialogContent className="sm:max-w-md backdrop-blur-xl bg-[#111513] border border-white/[0.08] rounded-2xl shadow-2xl text-white">
+        <DialogContent className="sm:max-w-md bg-white border border-[var(--line)] rounded-2xl shadow-2xl text-[var(--text)] p-6">
           <DialogHeader>
-            <DialogTitle className="text-base font-semibold text-white">
+            <DialogTitle className="text-base font-semibold text-[var(--text)]">
               Yeni Sayım Oturumu Başlat
             </DialogTitle>
-            <DialogDescription className="text-xs text-zinc-400">
+            <DialogDescription className="text-xs text-[var(--text-muted)]">
               Kör sayım veya tam depo sayımı başlatarak gerçek envanteri doğrulayın.
             </DialogDescription>
           </DialogHeader>
 
           <div className="space-y-3.5 py-2 text-xs">
             <div className="space-y-1.5">
-              <Label className="text-xs text-zinc-300">Sayılacak Depo</Label>
+              <Label className="text-xs text-[var(--text-muted)]">Sayılacak Depo</Label>
               <Select value={newWhId} onValueChange={setNewWhId}>
-                <SelectTrigger className="text-xs bg-white/[0.03] border-white/[0.08] text-white rounded-xl h-9.5">
+                <SelectTrigger className="text-xs bg-[var(--page)] border-[var(--line)] text-[var(--text)] rounded-xl h-9.5">
                   <SelectValue placeholder="Depo Seçiniz" />
                 </SelectTrigger>
-                <SelectContent className="bg-[#111513] border-white/[0.08] text-white backdrop-blur-xl">
+                <SelectContent className="bg-white border-[var(--line)] text-[var(--text)] shadow-xl">
                   {warehouses.map(w => (
                     <SelectItem key={w.id} value={w.id} className="text-xs">
                       {w.name}
@@ -454,13 +495,13 @@ export function InventoryCountManager({
             </div>
 
             <div className="space-y-1.5">
-              <Label className="text-xs text-zinc-300">Sayım Türü</Label>
+              <Label className="text-xs text-[var(--text-muted)]">Sayım Türü</Label>
               <Select value={newCountType} onValueChange={setNewCountType}>
-                <SelectTrigger className="text-xs bg-white/[0.03] border-white/[0.08] text-white rounded-xl h-9.5">
+                <SelectTrigger className="text-xs bg-[var(--page)] border-[var(--line)] text-[var(--text)] rounded-xl h-9.5">
                   <SelectValue />
                 </SelectTrigger>
-                <SelectContent className="bg-[#111513] border-white/[0.08] text-white backdrop-blur-xl">
-                  <SelectItem value="BLIND_COUNT" className="text-xs font-medium text-[#34D399]">
+                <SelectContent className="bg-white border-[var(--line)] text-[var(--text)] shadow-xl">
+                  <SelectItem value="BLIND_COUNT" className="text-xs font-medium text-[var(--brand)]">
                     Kör Sayım (Sistem Miktarları Gizli - Tavsiye Edilen)
                   </SelectItem>
                   <SelectItem value="FULL_COUNT" className="text-xs">
@@ -473,23 +514,76 @@ export function InventoryCountManager({
               </Select>
             </div>
 
+            <div className="grid grid-cols-2 gap-2.5">
+              <div className="space-y-1.5">
+                <Label className="text-xs text-[var(--text-muted)]">Bölge Kapsamı</Label>
+                <select
+                  value={newZoneId}
+                  onChange={e => setNewZoneId(e.target.value)}
+                  className="w-full h-9.5 text-xs bg-[var(--page)] border border-[var(--line)] text-[var(--text)] rounded-xl px-2.5"
+                >
+                  <option value="ALL" className="bg-white text-[var(--text)]">Tüm Bölgeler</option>
+                  {zones.filter(z => z.warehouseId === newWhId).map(z => (
+                    <option key={z.id} value={z.id} className="bg-white text-[var(--text)]">{z.name}</option>
+                  ))}
+                </select>
+              </div>
+              <div className="space-y-1.5">
+                <Label className="text-xs text-[var(--text-muted)]">ABC Hız Filtresi</Label>
+                <select
+                  value={newAbcFilter}
+                  onChange={e => setNewAbcFilter(e.target.value)}
+                  className="w-full h-9.5 text-xs bg-[var(--page)] border border-[var(--line)] text-[var(--text)] rounded-xl px-2.5"
+                >
+                  <option value="ALL" className="bg-white text-[var(--text)]">Tüm Sınıflar</option>
+                  <option value="A" className="bg-white text-[var(--text)]">Sınıf A (Hızlı)</option>
+                  <option value="B" className="bg-white text-[var(--text)]">Sınıf B (Orta)</option>
+                  <option value="C" className="bg-white text-[var(--text)]">Sınıf C (Yavaş)</option>
+                </select>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 gap-2.5">
+              <div className="space-y-1.5">
+                <Label className="text-xs text-[var(--text-muted)]">Planlanan Tarih</Label>
+                <Input
+                  type="date"
+                  value={newScheduledDate}
+                  onChange={e => setNewScheduledDate(e.target.value)}
+                  className="text-xs bg-[var(--page)] border-[var(--line)] text-[var(--text)] rounded-xl h-9.5"
+                />
+              </div>
+              <div className="space-y-1.5">
+                <Label className="text-xs text-[var(--text-muted)]">Tolerans Eşiği (%)</Label>
+                <Input
+                  type="number"
+                  min="0"
+                  max="100"
+                  step="0.5"
+                  value={newTolerancePercent}
+                  onChange={e => setNewTolerancePercent(e.target.value)}
+                  className="text-xs bg-[var(--page)] border-[var(--line)] text-[var(--text)] rounded-xl h-9.5 font-mono"
+                />
+              </div>
+            </div>
+
             <div className="space-y-1.5">
-              <Label className="text-xs text-zinc-300">Görevli Sayım Ekibi</Label>
+              <Label className="text-xs text-[var(--text-muted)]">Görevli Sayım Ekibi</Label>
               <Input
                 value={newCounters}
                 onChange={e => setNewCounters(e.target.value)}
                 placeholder="Örn: Ahmet Yılmaz, Elif Demir"
-                className="text-xs bg-white/[0.03] border-white/[0.08] text-white rounded-xl h-9.5"
+                className="text-xs bg-[var(--page)] border-[var(--line)] text-[var(--text)] rounded-xl h-9.5"
               />
             </div>
           </div>
 
-          <DialogFooter className="gap-2">
+          <DialogFooter className="gap-2 pt-2">
             <Button
               variant="outline"
               size="sm"
               onClick={() => setIsNewSessionModalOpen(false)}
-              className="text-xs border-white/[0.08] bg-white/[0.04] hover:bg-white/[0.08] text-zinc-300 rounded-full h-9 px-4"
+              className="text-xs border-[var(--line)] bg-white hover:bg-[var(--muted-bg)] text-[var(--text-2)] rounded-full h-9 px-4 cursor-pointer"
             >
               Vazgeç
             </Button>
@@ -497,7 +591,7 @@ export function InventoryCountManager({
               size="sm"
               disabled={isCreatingSession}
               onClick={handleCreateSession}
-              className="text-xs bg-[#34D399] hover:bg-[#34D399]/90 text-[#061811] font-semibold rounded-full shadow-lg shadow-emerald-500/20 h-9 px-4 cursor-pointer"
+              className="text-xs bg-[var(--brand)] hover:bg-[var(--brand-hover)] text-white font-semibold rounded-full shadow-sm h-9 px-4 cursor-pointer disabled:opacity-50"
             >
               {isCreatingSession ? "Başlatılıyor..." : "Sayımı Başlat"}
             </Button>

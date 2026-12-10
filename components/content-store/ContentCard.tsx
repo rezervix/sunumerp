@@ -141,9 +141,7 @@ export function ContentCard({
   return (
     <>
       <div
-        className={`group relative flex flex-col rounded-[20px] border bg-[#111513]/90 text-card-foreground shadow-2xl transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_10px_30px_rgba(0,0,0,0.5)] overflow-hidden ${
-          isSelected ? "border-emerald-500/60 ring-2 ring-emerald-500/20" : "border-white/[0.06] hover:border-white/[0.15]"
-        }`}
+        className={`group relative flex flex-col rounded-[20px] border bg-white/90 text-card-foreground shadow-2xl transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_10px_30px_rgba(0,0,0,0.5)] overflow-hidden ${ isSelected ? "border-[var(--brand)]/60 ring-2 ring-[var(--brand-line)]" : "border-[var(--line)] hover:border-[var(--line)]" }`}
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => {
           setIsHovered(false)
@@ -157,12 +155,12 @@ export function ContentCard({
               e.stopPropagation()
               onToggleSelect(item.id)
             }}
-            className="absolute top-2 left-2 z-30 p-0.5 rounded text-white drop-shadow animate-in fade-in duration-200"
+            className="absolute top-2 left-2 z-30 p-0.5 rounded-md bg-white/90 text-[var(--text-2)] hover:text-[var(--brand)] border border-[var(--line)] shadow-xs animate-in fade-in duration-200 cursor-pointer"
           >
             {isSelected ? (
-              <CheckSquare size={20} className="text-primary fill-primary" />
+              <CheckSquare size={18} className="text-[var(--brand)]" />
             ) : (
-              <Square size={20} className="text-white/80 drop-shadow" />
+              <Square size={18} className="text-[var(--text-muted)]" />
             )}
           </button>
         )}
@@ -190,7 +188,7 @@ export function ContentCard({
             ) : (
               <div className="relative h-full w-full flex items-center justify-center bg-black/80">
                 <VideoIcon size={32} className="text-white/60" />
-                <span className="absolute bottom-2 right-2 text-[10px] bg-black/60 text-white px-1.5 py-0.5 rounded font-mono">
+                <span className="absolute bottom-2 right-2 text-[10px] bg-black/60 text-[var(--text)] px-1.5 py-0.5 rounded font-mono">
                   VIDEO
                 </span>
               </div>
@@ -205,7 +203,7 @@ export function ContentCard({
           )}
 
           {/* Niche Badge */}
-          <span className="absolute top-2 right-2 inline-flex items-center rounded-full bg-black/60 backdrop-blur-xs px-2.5 py-0.5 text-xs font-semibold text-white border border-white/10">
+          <span className="absolute top-2 right-2 inline-flex items-center rounded-full bg-black/60 backdrop-blur-xs px-2.5 py-0.5 text-xs font-semibold text-[var(--text)] border border-[var(--line)]">
             {item.niche.name}
           </span>
 
@@ -213,7 +211,7 @@ export function ContentCard({
           {item.status !== "approved" && (
             <div className="absolute top-2 left-2 ml-10 inline-flex gap-1 z-10">
               {item.status === "pending_approval" && (
-                <span className="inline-flex items-center gap-1 rounded bg-amber-500/90 text-white px-1.5 py-0.5 text-[10px] font-bold uppercase shadow">
+                <span className="inline-flex items-center gap-1 rounded bg-amber-500/90 text-[var(--text)] px-1.5 py-0.5 text-[10px] font-bold uppercase shadow">
                   <Clock size={10} />
                   Bekliyor
                 </span>
@@ -233,7 +231,7 @@ export function ContentCard({
           {/* Duplicate Indicator */}
           {item.duplicateOfContentId && (
             <span
-              className="absolute bottom-2 left-2 z-10 size-6 bg-amber-500 text-white border border-white/20 rounded-full flex items-center justify-center shadow"
+              className="absolute bottom-2 left-2 z-10 size-6 bg-amber-500 text-white border border-[var(--line)] rounded-full flex items-center justify-center shadow"
               title="Mükerrer dosya (Yeni kayıt olarak yüklendi)"
             >
               <AlertTriangle size={12} />
@@ -242,7 +240,7 @@ export function ContentCard({
 
           {/* Version Indicator */}
           {versionNum > 1 && (
-            <span className="absolute bottom-2 right-2 text-[10px] bg-black/60 text-white px-1.5 py-0.5 rounded font-mono">
+            <span className="absolute bottom-2 right-2 text-[10px] bg-black/60 text-[var(--text)] px-1.5 py-0.5 rounded font-mono">
               v{versionNum}
             </span>
           )}
@@ -261,7 +259,7 @@ export function ContentCard({
                 href={previewUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="bg-black/60 hover:bg-black/80 text-white border border-white/20 rounded-lg p-2.5 shadow-lg flex items-center justify-center transition-all hover:scale-105"
+                className="bg-black/60 hover:bg-black/80 text-white border border-[var(--line)] rounded-lg p-2.5 shadow-lg flex items-center justify-center transition-all hover:scale-105"
                 title="Yeni Sekmede Aç"
               >
                 <ExternalLink size={15} />
@@ -273,7 +271,7 @@ export function ContentCard({
         {/* Card Info Section */}
         <div className="flex flex-col flex-1 p-3">
           {item.status === "rejected" && item.rejectionReason && (
-            <div className="mb-2 p-2 bg-red-50 dark:bg-red-950/20 border border-red-200 dark:border-red-900 rounded-lg text-xs text-red-700 dark:text-red-300 animate-in slide-in-from-top-1">
+            <div className="mb-2 p-2 bg-red-50 border border-red-200 rounded-lg text-xs text-red-700 animate-in slide-in-from-top-1">
               <span className="font-semibold">Red Gerekçesi:</span> {item.rejectionReason}
               {isRejectedAndOwner && (
                 <button
@@ -322,7 +320,7 @@ export function ContentCard({
                     <>
                       <button
                         onClick={handleApprove}
-                        className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-md text-xs hover:bg-emerald-500/10 text-emerald-600 text-left transition-colors font-semibold"
+                        className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-md text-xs hover:bg-[var(--brand)]/10 text-[var(--brand)] text-left transition-colors font-semibold"
                       >
                         <CheckCircle size={13} />
                         Onayla
@@ -333,7 +331,7 @@ export function ContentCard({
                           setShowRejectModal(true)
                           setShowMenu(false)
                         }}
-                        className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-md text-xs hover:bg-red-500/10 text-red-600 text-left transition-colors font-semibold"
+                        className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-md text-xs hover:bg-[var(--bad-soft)] text-red-600 text-left transition-colors font-semibold"
                       >
                         <XCircle size={13} />
                         Reddet
@@ -383,7 +381,7 @@ export function ContentCard({
                   {canDelete && (
                     <button
                       onClick={handleDeleteClick}
-                      className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-md text-xs hover:bg-red-500/10 text-red-500 text-left transition-colors font-medium"
+                      className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-md text-xs hover:bg-[var(--bad-soft)] text-red-500 text-left transition-colors font-medium"
                     >
                       <Trash2 size={13} />
                       Sil

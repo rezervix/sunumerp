@@ -1,14 +1,15 @@
 'use client'
 
-import { useTheme } from 'next-themes'
 import { Toaster as Sonner, ToasterProps } from 'sonner'
+import { useOptionalAppearance } from '@/lib/appearance/context'
 
 const Toaster = ({ ...props }: ToasterProps) => {
-  const { theme = 'system' } = useTheme()
+  const appearance = useOptionalAppearance()
+  const toastTheme = appearance?.mode === 'dark' ? 'dark' : 'light'
 
   return (
     <Sonner
-      theme={theme as ToasterProps['theme']}
+      theme={toastTheme}
       className="toaster group"
       richColors
       position="top-right"

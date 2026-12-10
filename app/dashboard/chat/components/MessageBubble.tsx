@@ -10,18 +10,18 @@ import {
 import { toast } from "sonner"
 
 const STATUS_META_LOCAL: Record<string, { label: string; color: string; bg: string }> = {
-  draft:            { label: "Taslak",           color: "text-slate-600 dark:text-slate-300",   bg: "bg-slate-100 dark:bg-slate-800" },
-  awaiting_shoot:   { label: "Çekim Bekleniyor", color: "text-amber-600 dark:text-amber-300",   bg: "bg-amber-100 dark:bg-amber-900/30" },
-  in_editing:       { label: "Editleniyor",       color: "text-blue-600 dark:text-blue-350",    bg: "bg-blue-100 dark:bg-blue-900/30" },
-  pending_approval: { label: "Onay Bekliyor",     color: "text-violet-600 dark:text-violet-300",  bg: "bg-violet-100 dark:bg-violet-900/30" },
-  scheduled:        { label: "Planlandı",         color: "text-sky-600 dark:text-sky-300",     bg: "bg-sky-100 dark:bg-sky-900/30" },
-  published:        { label: "Yayınlandı",        color: "text-emerald-600 dark:text-emerald-300", bg: "bg-emerald-100 dark:bg-emerald-900/30" },
-  cancelled:        { label: "İptal Edildi",      color: "text-red-600 dark:text-red-300",     bg: "bg-red-100 dark:bg-red-900/30" },
-  missed:           { label: "Kaçırıldı",         color: "text-orange-650 dark:text-orange-300",  bg: "bg-orange-100 dark:bg-orange-900/30" },
-  planned:          { label: "Planlandı",         color: "text-sky-600 dark:text-sky-300",     bg: "bg-sky-100 dark:bg-sky-900/30" },
-  shot:             { label: "Çekildi",           color: "text-emerald-600 dark:text-emerald-300", bg: "bg-emerald-100 dark:bg-emerald-900/30" },
-  completed:        { label: "Tamamlandı",        color: "text-emerald-650 dark:text-emerald-300", bg: "bg-emerald-100 dark:bg-emerald-900/30" },
-  postponed:        { label: "Ertelendi",         color: "text-amber-600 dark:text-amber-300",   bg: "bg-amber-100 dark:bg-amber-900/30" },
+  draft:            { label: "Taslak",           color: "text-slate-600",   bg: "bg-slate-100" },
+  awaiting_shoot:   { label: "Çekim Bekleniyor", color: "text-amber-600 ",   bg: "bg-amber-100 " },
+  in_editing:       { label: "Editleniyor",       color: "text-blue-600 ",    bg: "bg-blue-100 " },
+  pending_approval: { label: "Onay Bekliyor",     color: "text-[var(--brand)]",  bg: "bg-[var(--brand-soft)]" },
+  scheduled:        { label: "Planlandı",         color: "text-sky-600 ",     bg: "bg-sky-100 " },
+  published:        { label: "Yayınlandı",        color: "text-[var(--ok)]", bg: "bg-[var(--ok-soft)]" },
+  cancelled:        { label: "İptal Edildi",      color: "text-red-600 ",     bg: "bg-red-100 " },
+  missed:           { label: "Kaçırıldı",         color: "text-orange-650 ",  bg: "bg-orange-100 " },
+  planned:          { label: "Planlandı",         color: "text-sky-600 ",     bg: "bg-sky-100 " },
+  shot:             { label: "Çekildi",           color: "text-[var(--ok)]", bg: "bg-[var(--ok-soft)]" },
+  completed:        { label: "Tamamlandı",        color: "text-[var(--ok)]", bg: "bg-[var(--ok-soft)]" },
+  postponed:        { label: "Ertelendi",         color: "text-amber-600 ",   bg: "bg-amber-100 " },
 }
 
 interface MessageBubbleProps {
@@ -255,7 +255,7 @@ export function MessageBubble({
   if (isSystem) {
     return (
       <div className="flex justify-center my-3">
-        <span className="px-4 py-1.5 rounded-full text-[11px] font-semibold bg-gray-100 dark:bg-white/5 border border-gray-200/50 dark:border-gray-800 text-gray-500 tracking-wide select-none shadow-xs">
+        <span className="px-4 py-1.5 rounded-full text-[11px] font-semibold bg-gray-100 border border-gray-200/50 text-[var(--text-muted)] tracking-wide select-none shadow-xs">
           {msg.content}
         </span>
       </div>
@@ -276,13 +276,11 @@ export function MessageBubble({
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.2 }}
-      className={`flex flex-col group/bubble relative ${
-        isMe ? "items-end" : "items-start"
-      } mb-4 max-w-[85%] ${isMe ? "ml-auto" : "mr-auto"}`}
+      className={`flex flex-col group/bubble relative ${ isMe ? "items-end" : "items-start" } mb-4 max-w-[85%] ${isMe ? "ml-auto" : "mr-auto"}`}
     >
       {/* Sender Name (for groups/channels) */}
       {!isMe && msg.conversation?.type !== "dm" && (
-        <span className="text-[11px] font-semibold text-zinc-400 mb-1 ml-2 uppercase tracking-wider">
+        <span className="text-[11px] font-semibold text-[var(--text-muted)] mb-1 ml-2 uppercase tracking-wider">
           {msg.fromUser?.fullName}
         </span>
       )}
@@ -291,11 +289,9 @@ export function MessageBubble({
       {msg.replyToMessageId && (
         <button
           onClick={() => onSelectRepliedMessage(msg.replyToMessageId)}
-          className={`flex flex-col text-left px-3 py-2 rounded-t-2xl border-l-2 bg-white/[0.04] text-xs text-zinc-400 max-w-full truncate transition-all hover:bg-white/[0.08] ${
-            isMe ? "border-emerald-400" : "border-zinc-600"
-          }`}
+          className={`flex flex-col text-left px-3 py-2 rounded-t-2xl border-l-2 bg-[var(--muted-bg)] text-xs text-[var(--text-muted)] max-w-full truncate transition-all hover:bg-[var(--muted-bg)] ${ isMe ? "border-[var(--brand)]" : "border-[var(--line)]" }`}
         >
-          <span className="font-semibold text-[10px] text-emerald-400">
+          <span className="font-semibold text-[10px] text-[var(--brand)]">
             {msg.replyFromUserId === currentUserId ? "Sen" : msg.replyToMessage?.fromUser?.fullName || "Kullanıcı"}
           </span>
           <span className="truncate opacity-80">
@@ -314,34 +310,34 @@ export function MessageBubble({
           <div className="opacity-0 group-hover/bubble:opacity-100 transition-opacity flex items-center gap-1">
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <button className="w-8 h-8 rounded-full flex items-center justify-center hover:bg-white/10 text-zinc-400">
+                <button className="w-8 h-8 rounded-full flex items-center justify-center hover:bg-[var(--muted-bg)] text-[var(--text-muted)]">
                   <span className="material-symbols-outlined text-[20px]">more_vert</span>
                 </button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent className="bg-[#111513] border border-white/[0.08] text-white rounded-xl p-1 shadow-2xl">
-                <DropdownMenuItem onClick={onReply} className="rounded-lg gap-2 cursor-pointer py-2 hover:bg-white/10">
+              <DropdownMenuContent className="bg-white border border-[var(--line)] text-[var(--text)] rounded-xl p-1 shadow-2xl">
+                <DropdownMenuItem onClick={onReply} className="rounded-lg gap-2 cursor-pointer py-2 hover:bg-[var(--muted-bg)]">
                   <span className="material-symbols-outlined text-[18px]">reply</span> Yanıtla
                 </DropdownMenuItem>
-                <DropdownMenuItem onClick={onForward} className="rounded-lg gap-2 cursor-pointer py-2 hover:bg-white/10">
+                <DropdownMenuItem onClick={onForward} className="rounded-lg gap-2 cursor-pointer py-2 hover:bg-[var(--muted-bg)]">
                   <span className="material-symbols-outlined text-[18px]">forward</span> İlet
                 </DropdownMenuItem>
-                <DropdownMenuItem onClick={onStar} className="rounded-lg gap-2 cursor-pointer py-2 hover:bg-white/10">
+                <DropdownMenuItem onClick={onStar} className="rounded-lg gap-2 cursor-pointer py-2 hover:bg-[var(--muted-bg)]">
                   <span className="material-symbols-outlined text-[18px]">star</span> Yıldızla
                 </DropdownMenuItem>
-                <DropdownMenuItem onClick={onPin} className="rounded-lg gap-2 cursor-pointer py-2 hover:bg-white/10">
+                <DropdownMenuItem onClick={onPin} className="rounded-lg gap-2 cursor-pointer py-2 hover:bg-[var(--muted-bg)]">
                   <span className="material-symbols-outlined text-[18px]">push_pin</span> Sabitle
                 </DropdownMenuItem>
                 {msg.contentType === "text" && !isDeleted && (
-                  <DropdownMenuItem onClick={() => setIsEditing(true)} className="rounded-lg gap-2 cursor-pointer py-2 hover:bg-white/10">
+                  <DropdownMenuItem onClick={() => setIsEditing(true)} className="rounded-lg gap-2 cursor-pointer py-2 hover:bg-[var(--muted-bg)]">
                     <span className="material-symbols-outlined text-[18px]">edit</span> Düzenle
                   </DropdownMenuItem>
                 )}
                 {!isDeleted && (
                   <>
-                    <DropdownMenuItem onClick={() => onDelete(false)} className="rounded-lg gap-2 cursor-pointer py-2 text-rose-400 hover:bg-rose-500/10">
+                    <DropdownMenuItem onClick={() => onDelete(false)} className="rounded-lg gap-2 cursor-pointer py-2 text-[var(--bad)] hover:bg-[var(--bad-soft)]">
                       <span className="material-symbols-outlined text-[18px]">delete</span> Benden Sil
                     </DropdownMenuItem>
-                    <DropdownMenuItem onClick={() => onDelete(true)} className="rounded-lg gap-2 cursor-pointer py-2 text-rose-400 hover:bg-rose-500/10 font-semibold">
+                    <DropdownMenuItem onClick={() => onDelete(true)} className="rounded-lg gap-2 cursor-pointer py-2 text-[var(--bad)] hover:bg-[var(--bad-soft)] font-semibold">
                       <span className="material-symbols-outlined text-[18px]">delete_forever</span> Herkesten Sil
                     </DropdownMenuItem>
                   </>
@@ -353,16 +349,12 @@ export function MessageBubble({
 
         {/* Balloon Body */}
         <div
-          className={`relative rounded-3xl shadow-sm overflow-hidden flex flex-col p-3.5 border ${
-            isMe
-              ? "bg-[#34D399] text-[#061811] font-normal border-emerald-300/30 rounded-tr-none shadow-emerald-500/10"
-              : "bg-[#111513] text-zinc-200 border-white/[0.08] rounded-tl-none shadow-xl"
-          }`}
+          className={`relative rounded-3xl shadow-sm overflow-hidden flex flex-col p-3.5 border ${ isMe ? "bg-gradient-to-r from-[var(--brand)] to-[var(--blue)] text-white font-normal border-[var(--brand-line)] rounded-tr-none shadow-xs" : "bg-white text-[var(--text)] border-[var(--line)] rounded-tl-none shadow-xl" }`}
           style={{ minWidth: "120px" }}
         >
           {/* Starred tag */}
           {msg.isStarred && (
-            <div className="absolute top-2 right-2 flex items-center text-amber-400 select-none">
+            <div className="absolute top-2 right-2 flex items-center text-[var(--warn)] select-none">
               <span className="material-symbols-outlined text-[14px]">star</span>
             </div>
           )}
@@ -380,7 +372,7 @@ export function MessageBubble({
               <textarea
                 value={editContent}
                 onChange={(e) => setEditContent(e.target.value)}
-                className="w-full bg-black/5 dark:bg-black/20 text-sm focus:outline-none p-2 rounded-xl resize-none text-inherit"
+                className="w-full bg-black/5 text-sm focus:outline-none p-2 rounded-xl resize-none text-inherit"
                 rows={2}
               />
               <div className="flex justify-end gap-2">
@@ -395,7 +387,7 @@ export function MessageBubble({
                     onEdit(editContent)
                     setIsEditing(false)
                   }}
-                  className="px-2 py-1 text-xs bg-white text-black dark:bg-primary-foreground dark:text-primary rounded-lg font-semibold"
+                  className="px-2 py-1 text-xs bg-white text-black rounded-lg font-semibold"
                 >
                   Kaydet
                 </button>
@@ -413,7 +405,7 @@ export function MessageBubble({
                 <>
                   {/* File / Media Render */}
                   {msg.fileUrl && (
-                    <div className="mb-2 rounded-2xl overflow-hidden bg-black/5 dark:bg-black/20 shrink-0 max-w-[280px]">
+                    <div className="mb-2 rounded-2xl overflow-hidden bg-black/5 shrink-0 max-w-[280px]">
                       {msg.contentType === "image" ? (
                         <a href={msg.fileUrl} target="_blank" rel="noreferrer" className="block relative group/media">
                           <img
@@ -422,7 +414,7 @@ export function MessageBubble({
                             className="max-h-[220px] w-full object-cover transition-transform group-hover/media:scale-101 duration-300"
                           />
                           <div className="absolute inset-0 bg-black/10 opacity-0 group-hover/media:opacity-100 transition-opacity flex items-center justify-center">
-                            <span className="material-symbols-outlined text-white text-3xl">open_in_new</span>
+                            <span className="material-symbols-outlined text-[var(--text)] text-3xl">open_in_new</span>
                           </div>
                         </a>
                       ) : msg.contentType === "video" ? (
@@ -432,9 +424,7 @@ export function MessageBubble({
                           <div className="flex items-center gap-2">
                             <button
                               onClick={togglePlay}
-                              className={`w-8 h-8 rounded-full flex items-center justify-center ${
-                                isMe ? "bg-white text-primary" : "bg-primary text-white"
-                              }`}
+                              className={`w-8 h-8 rounded-full flex items-center justify-center ${ isMe ? "bg-white text-primary" : "bg-primary text-white" }`}
                             >
                               <span className="material-symbols-outlined text-[20px]">
                                 {isPlaying ? "pause" : "play_arrow"}
@@ -444,7 +434,7 @@ export function MessageBubble({
                               {formatTime(currentTime)} / {formatTime(duration)}
                             </span>
                           </div>
-                          <div className="w-full bg-gray-200 dark:bg-gray-700 h-1.5 rounded-full overflow-hidden">
+                          <div className="w-full bg-gray-200 h-1.5 rounded-full overflow-hidden">
                             <div
                               className="bg-primary h-full transition-all duration-100"
                               style={{ width: `${progressPercent}%` }}
@@ -457,9 +447,7 @@ export function MessageBubble({
                           {/* Play/Pause Button */}
                           <button
                             onClick={togglePlay}
-                            className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 shadow-sm transition-transform hover:scale-105 ${
-                              isMe ? "bg-white text-primary" : "bg-primary text-white"
-                            }`}
+                            className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 shadow-sm transition-transform hover:scale-105 ${ isMe ? "bg-white text-primary" : "bg-primary text-white" }`}
                           >
                             <span className="material-symbols-outlined text-[24px]">
                               {isPlaying ? "pause" : "play_arrow"}
@@ -495,11 +483,7 @@ export function MessageBubble({
                           <div className="flex flex-col gap-1 items-end shrink-0 select-none">
                             <button
                               onClick={changePlaybackRate}
-                              className={`px-2 py-0.5 rounded-md text-[9px] font-bold border transition ${
-                                isMe
-                                  ? "border-white/30 hover:bg-white/10"
-                                  : "border-gray-200 dark:border-gray-800 hover:bg-gray-50 dark:hover:bg-white/5"
-                              }`}
+                              className={`px-2 py-0.5 rounded-md text-[9px] font-bold border transition ${ isMe ? "border-[var(--line-soft)] hover:bg-[var(--muted-bg)]" : "border-[var(--line)] hover:bg-gray-50" }`}
                             >
                               {playRate}x
                             </button>
@@ -515,12 +499,10 @@ export function MessageBubble({
                           download
                           target="_blank"
                           rel="noreferrer"
-                          className="flex items-center gap-3 p-3 hover:bg-black/5 dark:hover:bg-white/5 transition group/doc min-w-[200px]"
+                          className="flex items-center gap-3 p-3 hover:bg-black/5 transition group/doc min-w-[200px]"
                         >
                           <div
-                            className={`p-2.5 rounded-xl ${
-                              isMe ? "bg-white/20" : "bg-gray-100 dark:bg-gray-850"
-                            }`}
+                            className={`p-2.5 rounded-xl ${ isMe ? "bg-[var(--muted-bg)]" : "bg-gray-100 " }`}
                           >
                             <span className="material-symbols-outlined text-[24px]">description</span>
                           </div>
@@ -546,7 +528,7 @@ export function MessageBubble({
                       href={`https://www.google.com/maps/search/?api=1&query=${msg.locationLat},${msg.locationLng}`}
                       target="_blank"
                       rel="noreferrer"
-                      className="mb-2 overflow-hidden rounded-2xl block border border-gray-250 dark:border-gray-750 bg-gray-50 dark:bg-black/10 transition hover:opacity-95 max-w-[280px]"
+                      className="mb-2 overflow-hidden rounded-2xl block border border-gray-250 bg-gray-50 transition hover:opacity-95 max-w-[280px]"
                     >
                       <div className="h-32 bg-sky-100 flex items-center justify-center relative">
                         <span className="material-symbols-outlined text-red-500 text-4xl animate-bounce">
@@ -560,7 +542,7 @@ export function MessageBubble({
                         <div className="font-bold text-xs truncate">
                           {msg.locationName || "Konum Paylaşıldı"}
                         </div>
-                        <div className="text-[10px] text-gray-500 dark:text-gray-400 mt-0.5 truncate">
+                        <div className="text-[10px] text-[var(--text-muted)] mt-0.5 truncate">
                           {msg.locationAddress || `${msg.locationLat.toFixed(5)}, ${msg.locationLng.toFixed(5)}`}
                         </div>
                       </div>
@@ -591,10 +573,10 @@ export function MessageBubble({
                             totalVotes > 0 ? Math.round((votes.length / totalVotes) * 100) : 0
 
                           return (
-                            <div key={opt.id} className="relative overflow-hidden rounded-xl border border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-black/20 p-2.5">
+                            <div key={opt.id} className="relative overflow-hidden rounded-xl border border-[var(--line)] bg-gray-50 p-2.5">
                               {/* Percentage Progress Bar */}
                               <div
-                                className="absolute top-0 left-0 bottom-0 bg-primary/10 dark:bg-primary/20 transition-all duration-300 pointer-events-none"
+                                className="absolute top-0 left-0 bottom-0 bg-primary/10 transition-all duration-300 pointer-events-none"
                                 style={{ width: `${percentage}%` }}
                               />
 
@@ -609,7 +591,7 @@ export function MessageBubble({
                                   <span className="text-xs font-semibold">{opt.text}</span>
                                 </button>
 
-                                <span className="text-[10px] font-bold text-gray-500">
+                                <span className="text-[10px] font-bold text-[var(--text-muted)]">
                                   {votes.length} ({percentage}%)
                                 </span>
                               </div>
@@ -618,7 +600,7 @@ export function MessageBubble({
                               {!JSON.parse(msg.pollData).isAnonymous && votes.length > 0 && (
                                 <div className="mt-1 flex items-center gap-1">
                                   {/* Just show simple count/dots or simple initials */}
-                                  <span className="text-[9px] text-gray-400 font-semibold uppercase tracking-wider">
+                                  <span className="text-[9px] text-[var(--text-muted)] font-semibold uppercase tracking-wider">
                                     {votes.length} oy verildi
                                   </span>
                                 </div>
@@ -632,19 +614,19 @@ export function MessageBubble({
 
                   {/* Task Card View (if pollData holds content_task_card) */}
                   {taskCardData ? (
-                    <div className="flex flex-col gap-3 p-3 text-xs min-w-[280px] max-w-[340px] select-none bg-muted/20 dark:bg-muted/10 rounded-2xl border border-border/50">
+                    <div className="flex flex-col gap-3 p-3 text-xs min-w-[280px] max-w-[340px] select-none bg-muted/20 rounded-2xl border border-border/50">
                       {/* Firma & Rol */}
                       <div className="flex items-center justify-between gap-2 border-b border-border/40 pb-2">
-                        <span className="font-bold text-[13px] text-foreground truncate max-w-[180px] dark:text-white">
+                        <span className="font-bold text-[13px] text-foreground truncate max-w-[180px]">
                           {taskCardData.title}
                         </span>
-                        <span className="px-2 py-0.5 rounded bg-primary/10 text-primary dark:bg-white/10 dark:text-primary-foreground font-bold text-[10px] tracking-wide uppercase shrink-0">
+                        <span className="px-2 py-0.5 rounded bg-primary/10 text-primary font-bold text-[10px] tracking-wide uppercase shrink-0">
                           {taskCardData.role}
                         </span>
                       </div>
 
                       {/* Bilgiler */}
-                      <div className="space-y-1.5 text-foreground/80 dark:text-gray-300">
+                      <div className="space-y-1.5 text-foreground/80">
                         <div className="flex items-center gap-1.5">
                           <span className="material-symbols-outlined text-[15px] opacity-70">calendar_today</span>
                           <span>Tarih: {taskCardData.date}</span>
@@ -656,7 +638,7 @@ export function MessageBubble({
                           </div>
                         )}
                         {taskCardData.extraNote && (
-                          <div className="flex flex-col gap-0.5 mt-1 p-2 bg-muted/40 dark:bg-black/20 rounded-lg text-foreground/75 dark:text-gray-300">
+                          <div className="flex flex-col gap-0.5 mt-1 p-2 bg-muted/40 rounded-lg text-foreground/75">
                             <span className="font-semibold text-[10px] text-muted-foreground uppercase">Görev Notu:</span>
                             <span className="italic">"{taskCardData.extraNote}"</span>
                           </div>
@@ -664,13 +646,9 @@ export function MessageBubble({
                       </div>
 
                       {/* Canlı Durum */}
-                      <div className="flex items-center justify-between gap-2 bg-muted/40 dark:bg-black/10 p-2 rounded-xl border border-border/30">
-                        <span className="text-muted-foreground dark:text-gray-400 font-medium">Güncel Durum:</span>
-                        <span className={`font-bold px-2.5 py-0.5 rounded-full text-[11px] ${
-                          entityStatus ? (STATUS_META_LOCAL[entityStatus]?.bg || "bg-slate-100") : "bg-slate-100"
-                        } ${
-                          entityStatus ? (STATUS_META_LOCAL[entityStatus]?.color || "text-slate-700") : "text-slate-700"
-                        }`}>
+                      <div className="flex items-center justify-between gap-2 bg-muted/40 p-2 rounded-xl border border-border/30">
+                        <span className="text-muted-foreground font-medium">Güncel Durum:</span>
+                        <span className={`font-bold px-2.5 py-0.5 rounded-full text-[11px] ${ entityStatus ? (STATUS_META_LOCAL[entityStatus]?.bg || "bg-slate-100") : "bg-slate-100" } ${ entityStatus ? (STATUS_META_LOCAL[entityStatus]?.color || "text-slate-700") : "text-slate-700" }`}>
                           {entityStatus ? (STATUS_META_LOCAL[entityStatus]?.label || entityStatus) : "Taslak"}
                         </span>
                       </div>
@@ -698,11 +676,7 @@ export function MessageBubble({
                                 key={opt}
                                 disabled={isUpdatingStatus || isActive}
                                 onClick={() => handleTaskStatusChange(opt)}
-                                className={`flex-1 min-w-[70px] px-2 py-1.5 rounded-lg border text-[10px] font-bold text-center transition-all ${
-                                  isActive
-                                    ? "bg-foreground text-background border-foreground dark:bg-white dark:text-black opacity-100 cursor-default scale-100"
-                                    : "border-border/60 hover:bg-muted/50 text-foreground/85 dark:text-gray-200"
-                                }`}
+                                className={`flex-1 min-w-[70px] px-2 py-1.5 rounded-lg border text-[10px] font-bold text-center transition-all ${ isActive ? "bg-foreground text-background border-foreground opacity-100 cursor-default scale-100" : "border-border/60 hover:bg-muted/50 text-foreground/85" }`}
                               >
                                 {meta.label}
                               </button>
@@ -727,7 +701,7 @@ export function MessageBubble({
           {/* Balloon Footer (Time, Edit Status, Single/Double Ticks) */}
           <div className="flex items-center justify-end gap-1 px-1 mt-1 opacity-70 select-none">
             {msg.importedFrom === "whatsapp" && (
-              <span className="text-[9px] text-emerald-500 font-bold flex items-center gap-0.5 mr-1" title="WhatsApp'tan içe aktarıldı">
+              <span className="text-[9px] text-[var(--brand)] font-bold flex items-center gap-0.5 mr-1" title="WhatsApp'tan içe aktarıldı">
                 <svg className="w-3 h-3 fill-current" viewBox="0 0 24 24">
                   <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.455L0 24zm6.59-4.846c1.62.962 3.21 1.493 4.904 1.496 5.55.003 10.067-4.509 10.07-10.066.002-2.693-1.041-5.225-2.939-7.126-1.898-1.9-4.426-2.946-7.124-2.947-5.557 0-10.069 4.512-10.072 10.07-.001 1.761.461 3.48 1.337 5.008l-.998 3.645 3.73-.978zm11.235-7.67c-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.521.15-.173.198-.297.298-.495.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.568-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414-.074-.124-.272-.198-.57-.347z"/>
                 </svg>
@@ -759,11 +733,11 @@ export function MessageBubble({
           <div className="opacity-0 group-hover/bubble:opacity-100 transition-opacity flex items-center gap-1">
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <button className="w-8 h-8 rounded-full flex items-center justify-center hover:bg-gray-100 dark:hover:bg-white/5 text-gray-400">
+                <button className="w-8 h-8 rounded-full flex items-center justify-center hover:bg-gray-100 text-[var(--text-muted)]">
                   <span className="material-symbols-outlined text-[20px]">more_vert</span>
                 </button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent className="bg-white dark:bg-[#1a1a1a] border border-gray-200 dark:border-gray-800 rounded-xl p-1 shadow-lg">
+              <DropdownMenuContent className="bg-white border border-[var(--line)] rounded-xl p-1 shadow-lg">
                 <DropdownMenuItem onClick={onReply} className="rounded-lg gap-2 cursor-pointer py-2">
                   <span className="material-symbols-outlined text-[18px]">reply</span> Yanıtla
                 </DropdownMenuItem>
@@ -788,13 +762,13 @@ export function MessageBubble({
             <div className="relative">
               <button
                 onClick={() => setReactionSelectorOpen(!reactionSelectorOpen)}
-                className="w-7 h-7 rounded-full flex items-center justify-center hover:bg-gray-100 dark:hover:bg-white/5 text-gray-400 text-base"
+                className="w-7 h-7 rounded-full flex items-center justify-center hover:bg-gray-100 text-[var(--text-muted)] text-base"
               >
                 😊
               </button>
 
               {reactionSelectorOpen && (
-                <div className="absolute bottom-9 left-0 bg-white dark:bg-[#1f1f1f] border border-gray-250 dark:border-gray-750 p-1.5 rounded-full flex gap-1 shadow-xl z-20 animate-in slide-in-from-bottom-2 duration-150">
+                <div className="absolute bottom-9 left-0 bg-white border border-gray-250 p-1.5 rounded-full flex gap-1 shadow-xl z-20 animate-in slide-in-from-bottom-2 duration-150">
                   {quickEmojis.map((e) => (
                     <button
                       key={e}
@@ -817,13 +791,11 @@ export function MessageBubble({
       {/* Floating Reactions display at balloon bottom */}
       {(msg.reactions || []).length > 0 && (
         <div
-          className={`flex items-center gap-1 mt-[-6px] bg-[#111513] border border-white/[0.08] rounded-full px-2 py-0.5 shadow-lg z-10 select-none ${
-            isMe ? "mr-3" : "ml-3"
-          }`}
+          className={`flex items-center gap-1 mt-[-6px] bg-white border border-[var(--line)] rounded-full px-2 py-0.5 shadow-lg z-10 select-none ${ isMe ? "mr-3" : "ml-3" }`}
         >
           {Object.entries(reactionsMap).map(([emoji, count]) => (
             <span key={emoji} className="text-xs">
-              {emoji} <span className="text-[10px] font-bold text-zinc-400">{count as number}</span>
+              {emoji} <span className="text-[10px] font-bold text-[var(--text-muted)]">{count as number}</span>
             </span>
           ))}
         </div>

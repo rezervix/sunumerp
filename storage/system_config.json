@@ -39,11 +39,27 @@
     "expiresAt": "2026-08-23T13:47:22.103Z",
     "iyzicoSubscriptionId": "sub_mock_ilptj3lh"
   },
+  "featureFlags": {
+    "uretim_bom_rota": true,
+    "uretim_mrp_mps": true,
+    "uretim_is_emri": true,
+    "uretim_kapasite": true,
+    "uretim_kalite": true,
+    "uretim_bakim": true
+  },
   "tamperDetected": false,
   "securityDisabled": true,
   "hasLogo": true,
   "hasBgRemovedLogo": true,
   "notifications": {
     "pushNotificationsEnabled": true
+  },
+  "productionFeatureFlags": {
+    "uretim_bom_rota": true,
+    "uretim_mrp_mps": true,
+    "uretim_is_emri": true,
+    "uretim_kapasite": true,
+    "uretim_kalite": true,
+    "uretim_bakim": true
   }
 }

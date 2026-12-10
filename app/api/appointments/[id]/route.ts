@@ -71,6 +71,40 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ id: st
       },
     })
 
+    if (rest.status === "completed") {
+      try {
+        const { publishActivityEvent } = await import("@/lib/notes-tasks/eventPublisher")
+        await publishActivityEvent({
+          eventType: "MeetingCompleted",
+          entityType: "record",
+          entityId: appointment.id,
+          actorUserId: session.userId,
+          branchId: appointment.branchId ?? null,
+          title: `Toplantı tamamlandı: ${appointment.title}`,
+          summary: appointment.customerName ? `Müşteri: ${appointment.customerName}` : null,
+          metadata: { appointmentId: appointment.id, completedAt: new Date().toISOString() },
+          followerNotificationChannel: "none",
+          link: "/dashboard/takvim",
+          moduleType: "notes",
+        })
+      } catch (hookErr) {
+        console.warn("[Appointments] MeetingCompleted olay kancası hatası (ana işlem korundu):", hookErr)
+      }
+    }
+
+    // Çift yönlü Beyaz Tahta senkronizasyonu (Takvim → Pano)
+    import("@/lib/whiteboard/erpIntegration")
+      .then(({ syncErpRecordToBoards }) =>
+        syncErpRecordToBoards("calendar_event", id, {
+          title: appointment.title,
+          description: (appointment as any).notes ?? appointment.description,
+          status: appointment.status,
+          startDate: appointment.startDate ? String(appointment.startDate) : (appointment as any).startTime,
+          dueDate: appointment.endDate ? String(appointment.endDate) : (appointment as any).endTime,
+        })
+      )
+      .catch(() => {})
+
     return NextResponse.json(appointment)
   } catch {
     return NextResponse.json({ error: "Sunucu hatası" }, { status: 500 })

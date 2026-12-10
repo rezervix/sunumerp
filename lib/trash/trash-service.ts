@@ -16,6 +16,12 @@ export interface MoveToTrashParams {
 
 const QUARANTINE_DIR = path.join(process.cwd(), "storage", "trash_quarantine")
 
+function resolveTrashFilePath(relOrAbsPath: string): string {
+  return path.isAbsolute(relOrAbsPath)
+    ? relOrAbsPath
+    : path.join(/*turbopackIgnore: true*/ process.cwd(), relOrAbsPath)
+}
+
 function ensureQuarantineDir(trashId: string) {
   const dir = path.join(QUARANTINE_DIR, trashId)
   if (!fs.existsSync(dir)) {
@@ -57,11 +63,9 @@ export class TrashService {
       const qDir = ensureQuarantineDir(trashItem.id)
       for (const relOrAbsPath of params.filePaths) {
         try {
-          const absPath = path.isAbsolute(relOrAbsPath)
-            ? relOrAbsPath
-            : path.join(process.cwd(), relOrAbsPath)
+          const absPath = resolveTrashFilePath(relOrAbsPath)
 
-          if (fs.existsSync(absPath)) {
+          if (fs.existsSync(/*turbopackIgnore: true*/ absPath)) {
             const fileName = path.basename(absPath)
             const destPath = path.join(qDir, fileName)
             fs.copyFileSync(absPath, destPath)
@@ -120,12 +124,10 @@ export class TrashService {
           const qFilePath = path.join(qDir, fileName)
 
           if (fs.existsSync(qFilePath)) {
-            const destPath = path.isAbsolute(relOrAbsPath)
-              ? relOrAbsPath
-              : path.join(process.cwd(), relOrAbsPath)
+            const destPath = resolveTrashFilePath(relOrAbsPath)
 
             const destDir = path.dirname(destPath)
-            if (!fs.existsSync(destDir)) {
+            if (!fs.existsSync(/*turbopackIgnore: true*/ destDir)) {
               fs.mkdirSync(destDir, { recursive: true })
             }
 

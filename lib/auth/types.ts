@@ -7,6 +7,8 @@ export interface User {
   fullName: string
   phone?: string
   avatarUrl?: string
+  supplierId?: string | null
+  partnerCompanyId?: string | null
   isActive: boolean
   createdAt: string
   updatedAt: string
@@ -53,10 +55,18 @@ export interface Permissions {
   chat?: string[]
   announcements?: string[]
   takvim?: string[]
+  notes?: string[]
+  todos?: string[]
   ai?: string[]
   "ajans-kutuphanesi"?: string[]
   "personel-talepleri"?: string[]
   "icerik-takvimi"?: string[]
+  turizm?: string[]
+  turizm_rentacar?: string[]
+  turizm_otel?: string[]
+  turizm_tur?: string[]
+  turizm_b2b?: string[]
+  partner_portali?: string[]
 }
 
 export interface UserBranchRole {
@@ -77,4 +87,4 @@ export interface AuthSession {
   isPlatformDeveloper?: boolean
 }
 
-export type RoleName = "Super Admin" | "Branch Admin" | "Employee" | "Field Staff" | "Accountant"
+export type RoleName = "Super Admin" | "Branch Admin" | "Employee" | "Field Staff" | "Accountant" | "Tedarikçi" | "Partner"

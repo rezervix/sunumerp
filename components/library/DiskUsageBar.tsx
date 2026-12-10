@@ -27,8 +27,8 @@ function formatBytes(bytes: number) {
 
 const TYPE_COLORS: Record<string, string> = {
   image: "bg-blue-400",
-  video: "bg-purple-400",
-  audio: "bg-pink-400",
+  video: "bg-[var(--brand-soft)]",
+  audio: "bg-[var(--brand-soft)]",
   document: "bg-red-400",
   archive: "bg-yellow-400",
   other: "bg-muted-foreground",
@@ -90,7 +90,7 @@ export function DiskUsageBar({ branchId, refreshTrigger }: DiskUsageBarProps) {
         <div className="bg-muted/50 rounded-lg p-2.5">
           <p className="text-label text-muted-foreground mb-1">Dosyalar</p>
           <div className="flex items-center gap-1.5">
-            <FileText size={13} className="text-emerald-400" />
+            <FileText size={13} className="text-[var(--brand)]" />
             <span className="text-sm font-semibold">{stats.fileCount.toLocaleString("tr")}</span>
           </div>
         </div>
@@ -114,7 +114,7 @@ export function DiskUsageBar({ branchId, refreshTrigger }: DiskUsageBarProps) {
       {stats.typeBreakdown.length > 0 && totalSegments > 0 && (
         <div>
           {/* Renk çubuğu - Animasyonlu Dolum */}
-          <div className="flex h-2.5 rounded-full overflow-hidden gap-0.5 mb-2.5 bg-white/[0.04] p-0.5 border border-white/[0.06]">
+          <div className="flex h-2.5 rounded-full overflow-hidden gap-0.5 mb-2.5 bg-[var(--muted-bg)] p-0.5 border border-[var(--line)]">
             {stats.typeBreakdown
               .filter((t) => t.sizeBytes > 0)
               .map((t) => (
@@ -123,7 +123,7 @@ export function DiskUsageBar({ branchId, refreshTrigger }: DiskUsageBarProps) {
                   initial={{ width: 0 }}
                   animate={{ width: `${(t.sizeBytes / totalSegments) * 100}%` }}
                   transition={{ duration: 0.9, ease: "easeOut" }}
-                  className={cn("h-full rounded-full", TYPE_COLORS[t.type] ?? "bg-zinc-600")}
+                  className={cn("h-full rounded-full", TYPE_COLORS[t.type] ?? "bg-[var(--muted-bg)]")}
                   title={`${TYPE_LABELS[t.type] ?? t.type}: ${formatBytes(t.sizeBytes)}`}
                 />
               ))}

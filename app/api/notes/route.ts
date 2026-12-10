@@ -10,12 +10,23 @@ export async function GET(req: Request) {
     const userId = auth.payload.userId
 
     try {
+        const { searchParams } = new URL(req.url)
+        const search = (searchParams.get("search") || searchParams.get("q") || "").trim().toLowerCase()
+
         const notes = await prisma.note.findMany({
             where: { userId, isDeleted: false },
             orderBy: { updatedAt: "desc" },
         })
 
-        return NextResponse.json(notes)
+        if (!search) {
+            return NextResponse.json(notes)
+        }
+
+        const filtered = notes.filter((n: any) => {
+            const hay = `${n.title || ""} ${String(n.content || "").replace(/<[^>]+>/g, " ")}`.toLowerCase()
+            return hay.includes(search)
+        })
+        return NextResponse.json(filtered)
     } catch (error) {
         console.error("Error fetching notes:", error)
         return NextResponse.json({ error: "Internal Server Error" }, { status: 500 })

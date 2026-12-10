@@ -1,7 +1,10 @@
 "use client"
 
-import React, { useEffect, useRef } from "react"
+import React, { useEffect, useLayoutEffect, useRef } from "react"
 import { VENDOR_CONFIG } from "@/lib/config/vendor.config"
+
+const useIsomorphicLayoutEffect =
+  typeof window !== "undefined" ? useLayoutEffect : useEffect
 
 // Register the custom element once on client-side
 if (typeof window !== "undefined" && !customElements.get("vendor-bandrol")) {
@@ -47,18 +50,18 @@ if (typeof window !== "undefined" && !customElements.get("vendor-bandrol")) {
               gap: 10px;
               padding: 8px 12px;
               text-decoration: none;
-              color: #ffffff;
-              background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
-              border: 1px solid rgba(255, 255, 255, 0.08);
+              color: var(--text, #0B1B33);
+              background: var(--bg, #FFFFFF);
+              border: 1px solid var(--line, #E3E8F0);
               border-radius: 12px;
-              transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-              box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+              transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+              box-shadow: 0 1px 2px rgba(11, 27, 51, 0.04);
             }
             .bandrol-link:hover {
               transform: translateY(-1px);
-              background: linear-gradient(135deg, #334155 0%, #1e293b 100%);
-              border-color: rgba(255, 255, 255, 0.15);
-              box-shadow: 0 6px 16px rgba(59, 130, 246, 0.2);
+              background: var(--brand-soft, #EEF5FF);
+              border-color: var(--brand-line, #BBD7FD);
+              box-shadow: 0 4px 12px rgba(18, 103, 230, 0.12);
             }
             .logo {
               width: ${collapsed ? "24px" : "20px"};
@@ -73,22 +76,25 @@ if (typeof window !== "undefined" && !customElements.get("vendor-bandrol")) {
               font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
               font-size: 11px;
               font-weight: 600;
-              color: rgba(255, 255, 255, 0.9);
+              color: var(--text, #0B1B33);
               white-space: nowrap;
               overflow: hidden;
               text-overflow: ellipsis;
               display: ${collapsed ? "none" : "block"};
             }
+            .bandrol-link:hover .text {
+              color: var(--brand, #1267E6);
+            }
             .arrow {
               margin-left: auto;
-              color: rgba(255, 255, 255, 0.4);
+              color: var(--text-muted, #5B6B82);
               font-size: 10px;
               display: ${collapsed ? "none" : "block"};
-              transition: transform 0.3s ease;
+              transition: transform 0.3s ease, color 0.2s ease;
             }
             .bandrol-link:hover .arrow {
               transform: translateX(2px);
-              color: rgba(255, 255, 255, 0.8);
+              color: var(--brand, #1267E6);
             }
           </style>
           <a href="${websiteUrl}" target="_blank" rel="noopener noreferrer" class="bandrol-link">
@@ -110,7 +116,7 @@ interface VendorBandrolProps {
 export function VendorBandrol({ collapsed = false, onTamper }: VendorBandrolProps) {
   const containerRef = useRef<HTMLDivElement>(null)
 
-  useEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     if (typeof window === "undefined") return
 
     const container = containerRef.current

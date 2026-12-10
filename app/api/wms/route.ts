@@ -1,5 +1,16 @@
 import { NextResponse } from "next/server"
 import { prisma } from "@/lib/db"
+import { mockDatabase } from "@/lib/data/mockDatabase"
+import { isDemoEnvironment } from "@/lib/config/production-feature-flags"
+import { requirePermission } from "@/lib/auth/server-permission"
+import {
+  getLogisticsScopeContext,
+  requireLogisticsAccess,
+} from "@/lib/logistics/security"
+import {
+  checkRateLimit,
+  resolveRequestClientIp,
+} from "@/lib/security/rateLimiter"
 import {
   seedRealisticWmsData,
   getWmsOverviewStats,
@@ -10,16 +21,54 @@ import {
   advanceTransferOrderStatus,
   processOfflineWmsOperations
 } from "@/lib/services/wmsServerDb"
+import {
+  handleWmsExtendedGet,
+  handleWmsExtendedPost,
+} from "@/lib/logistics/wms/apiHandlers"
 
 export async function GET(request: Request) {
   try {
     const { searchParams } = new URL(request.url)
     const section = searchParams.get("section") || "all"
+    const demoMode = isDemoEnvironment()
 
-    // 1. Veritabanı boşsa otomatik tohumla
-    const taskCount = await (prisma as any).wmsTask.count().catch(() => 0)
-    if (taskCount === 0) {
-      await seedRealisticWmsData()
+    // 1. Demo ortamında veritabanı boşsa otomatik tohumla (gerçek kurulumda asla otomatik seed yapılmaz)
+    if (demoMode) {
+      const taskCount = await (prisma as any).wmsTask.count().catch(() => 0)
+      if (taskCount === 0) {
+        await seedRealisticWmsData()
+      }
+    }
+
+    // Faz 2 genişletilmiş WMS sorguları (hiyerarşi, direktifler, FEFO/FIFO, rezervasyon, LPN/SSCC, etiket, cross-dock, kitting, defter, KPI, RFID)
+    const extendedResponse = await handleWmsExtendedGet(section, searchParams)
+    if (extendedResponse) {
+      return extendedResponse
+    }
+
+    // Gerçek müşteri kurulumunda (demo kapalıyken) ana WMS GET ucu da oturum/yetki ister
+    if (!demoMode) {
+      const wmsAuth = await requirePermission("wms", "read")
+      let authPayload = wmsAuth instanceof NextResponse ? null : wmsAuth.payload
+      if (wmsAuth instanceof NextResponse) {
+        if (wmsAuth.status !== 403) return wmsAuth
+        const invAuth = await requirePermission("inventory", "read")
+        if (invAuth instanceof NextResponse) return wmsAuth
+        authPayload = invAuth.payload
+      }
+      if (authPayload) {
+        const scope = await getLogisticsScopeContext(authPayload, authPayload.branchId)
+        if (scope.isSupplierScoped) {
+          return NextResponse.json(
+            {
+              success: false,
+              code: "FORBIDDEN_SUPPLIER_SCOPE",
+              error: "Tedarikçi portal oturumu ile şirket içi depo ve WMS verilerine erişilemez.",
+            },
+            { status: 403 }
+          )
+        }
+      }
     }
 
     // A. BARKOD / SKU / ÜRÜN SORGULAMA (Mobil El Terminali ve Barkod Tabancası İçin)
@@ -30,6 +79,49 @@ export async function GET(request: Request) {
       }
 
       const cleanCode = barcode.trim()
+      const strippedRmaCode = cleanCode.replace(/^RMA\|/i, "").trim()
+
+      // RMA belgesi, barkodu (RMA|...) veya kargo takip kodu eşleştirmesi
+      const rmaMatch = await (prisma as any).returnRmaRecord
+        .findFirst({
+          where: {
+            OR: [
+              { labelCode: cleanCode },
+              { rmaNumber: strippedRmaCode },
+              { returnTrackingNo: cleanCode },
+            ],
+          },
+          include: { lines: true },
+        })
+        .catch(() => null)
+
+      if (rmaMatch) {
+        return NextResponse.json({
+          success: true,
+          lookupType: "RMA",
+          rma: rmaMatch,
+          item: {
+            id: rmaMatch.id,
+            sku: rmaMatch.sku,
+            name: `${rmaMatch.rmaNumber} — ${rmaMatch.itemName}`,
+            barcode: cleanCode,
+            baseUnit: "Adet",
+            category: "RMA İade Kabul",
+            salesPrice: 0,
+            totalStock: Number(rmaMatch.returnQty || 0),
+            bins: [
+              {
+                binCode: rmaMatch.targetBinCode || "Q-01-01",
+                binPosition: "Karantina / İade",
+                warehouseName: "Karantina Bölgesi",
+                onHandQty: Number(rmaMatch.returnQty || 0),
+              },
+            ],
+            lotSerials: [],
+          },
+        })
+      }
+
       const item = await (prisma as any).inventoryItem.findFirst({
         where: {
           OR: [
@@ -158,10 +250,29 @@ export async function GET(request: Request) {
       (prisma as any).warehouse.findMany().catch(() => []),
       getWmsOverviewStats(),
       (prisma as any).inventoryItem.findMany({
-        select: { id: true, name: true, sku: true, barcode: true, baseUnit: true },
+        select: {
+          id: true,
+          name: true,
+          sku: true,
+          barcode: true,
+          gtin: true,
+          baseUnit: true,
+          abcClass: true,
+          pickPolicy: true,
+          trackLot: true,
+          trackSerial: true,
+          trackExpiry: true,
+          rfidEpcPrefix: true,
+          standardCost: true,
+          valuationMethod: true,
+        },
         orderBy: { name: "asc" }
       }).catch(() => [])
     ])
+
+    if (tasks.length === 0 && demoMode) {
+      return NextResponse.json(mockDatabase.getWmsOverview())
+    }
 
     return NextResponse.json({
       success: true,
@@ -175,9 +286,12 @@ export async function GET(request: Request) {
       items
     })
   } catch (error: any) {
-    console.error("GET /api/wms error:", error)
+    if (isDemoEnvironment()) {
+      console.warn("GET /api/wms fallback to mockDatabase:", error)
+      return NextResponse.json(mockDatabase.getWmsOverview())
+    }
     return NextResponse.json(
-      { success: false, error: error.message || "WMS verileri alınamadı" },
+      { success: false, error: "WMS verileri alınamadı." },
       { status: 500 }
     )
   }
@@ -185,8 +299,40 @@ export async function GET(request: Request) {
 
 export async function POST(request: Request) {
   try {
+    const ip = resolveRequestClientIp(request.headers)
+    const rl = checkRateLimit(`wms-post:${ip}`, 120, 60_000)
+    if (!rl.allowed) {
+      return NextResponse.json(
+        { success: false, code: "RATE_LIMIT_EXCEEDED", error: "Çok fazla WMS isteği gönderildi." },
+        { status: 429, headers: { "Retry-After": String(rl.retryAfterSec) } }
+      )
+    }
+
     const body = await request.json()
     const { action } = body
+
+    const extendedPostResponse = await handleWmsExtendedPost(String(action || ""), body)
+    if (extendedPostResponse) {
+      return extendedPostResponse
+    }
+
+    const access = await requireLogisticsAccess({
+      flagKey: "lojistik_wms",
+      resource: "inventory",
+      action: "update",
+    })
+    if (access instanceof NextResponse) return access
+
+    if (access.scope.isSupplierScoped) {
+      return NextResponse.json(
+        {
+          success: false,
+          code: "FORBIDDEN_SUPPLIER_SCOPE",
+          error: "Tedarikçi portal oturumu ile şirket içi WMS işlemi yapılamaz.",
+        },
+        { status: 403 }
+      )
+    }
 
     // 1. GÖREVİ İLERLET (Adım Adım Sihirbaz)
     if (action === "advance_task") {
@@ -340,6 +486,16 @@ export async function POST(request: Request) {
 
     // 9. TOHUM VERİLERİNİ SIFIRLA / YENİDEN OLUŞTUR
     if (action === "seed_reset") {
+      if (!isDemoEnvironment()) {
+        return NextResponse.json(
+          {
+            success: false,
+            code: "DEMO_MODE_DISABLED",
+            error: "Örnek veri yükleme yalnızca demo ortamında kullanılabilir.",
+          },
+          { status: 403 }
+        )
+      }
       const result = await seedRealisticWmsData()
       return NextResponse.json(result)
     }
