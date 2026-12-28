@@ -1,6 +1,7 @@
 import { PrismaClient } from "@prisma/client"
 import fs from "fs"
 import path from "path"
+import { isDemoEnvironment } from "@/lib/config/production-feature-flags"
 
 const globalForPrisma = globalThis as unknown as {
   prisma: PrismaClient | undefined
@@ -14,10 +15,12 @@ const rawPrisma =
 
 if (process.env.NODE_ENV !== "production") globalForPrisma.prisma = rawPrisma
 
-// Start the Content Cron Service automatically on boot
-import("@/lib/services/cronService").catch((err) => {
-  console.error("Content Cron Service startup failed:", err)
-})
+// Start the Content Cron Service automatically on boot (unless CLI script explicitly opts out)
+if (process.env.SUNUM_DISABLE_CRON !== "1") {
+  import("@/lib/services/cronService").catch((err) => {
+    console.error("Content Cron Service startup failed:", err)
+  })
+}
 
 // ═══════════════════════════════════════════════════════════════════════════════
 // DEVRESILIENCE: YEREL HAFİF VERİTABANI VE İLİŞKİ SİMÜLATÖRÜ (JSON DB FALLBACK)
@@ -147,6 +150,282 @@ interface JsonDbData {
   purchaseRequisitionLine: any[]
   orderShipmentLine: any[]
   licensePlateContent: any[]
+  // ── Üretim Modülleri: Ana Veriler ve 1-1 Stok Üretim Profili ──
+  uretimWorkCalendar?: any[]
+  uretimShift?: any[]
+  uretimCalendarHoliday?: any[]
+  uretimWorkCenter?: any[]
+  uretimCalendarException?: any[]
+  uretimMachineAsset?: any[]
+  uretimParameters?: any[]
+  uretimItemProfile?: any[]
+  // ── Üretim Modülleri: Faz 3 BOM & Rotalar ──
+  uretimBomHeader?: any[]
+  uretimBomItem?: any[]
+  uretimBomSubstitute?: any[]
+  uretimBomRevisionLog?: any[]
+  uretimRoutingHeader?: any[]
+  uretimOperation?: any[]
+  uretimOperationAlternativeWorkCenter?: any[]
+  uretimOperationMaterial?: any[]
+  // ── Üretim Modülleri: Faz 4 MRP & MPS ──
+  uretimMpsPlan?: any[]
+  uretimMpsPlanItem?: any[]
+  uretimMrpRun?: any[]
+  uretimMrpPlannedOrder?: any[]
+  uretimMrpActionMessage?: any[]
+  // ── Üretim Modülleri: Faz 5 İş Emri & Atölye İcra ──
+  uretimWorkOrder?: any[]
+  uretimWorkOrderOperation?: any[]
+  uretimWorkOrderMaterial?: any[]
+  uretimWorkOrderLabor?: any[]
+  uretimWorkOrderStoppage?: any[]
+  uretimIotStaging?: any[]
+  // ── Üretim Modülleri: Faz 6 Kapasite Planlama & Çizelgeleme ──
+  uretimCapacityPlan?: any[]
+  uretimCapacityPlanItem?: any[]
+  uretimScheduledTask?: any[]
+  uretimCapacityAlert?: any[]
+  uretimCtpSimulation?: any[]
+  uretimOperationTimeVariance?: any[]
+  // ── Üretim Modülleri: Faz 7 Kalite Kontrol & Muayene ──
+  uretimQualityCalibration?: any[]
+  uretimQualityPlan?: any[]
+  uretimQualityPlanItem?: any[]
+  uretimQualityInspection?: any[]
+  uretimQualityInspectionResult?: any[]
+  uretimQualityNcr?: any[]
+  // ── Üretim Modülleri: Faz 8 Ekipman & Bakım Yönetimi ──
+  uretimMachineSparePart?: any[]
+  uretimMaintenancePlan?: any[]
+  uretimMaintenancePlanChecklist?: any[]
+  uretimMaintenanceWorkOrder?: any[]
+  uretimMaintenanceWorkOrderSparePart?: any[]
+  uretimMaintenanceChecklistResult?: any[]
+  uretimMaintenanceConditionReading?: any[]
+  // ── Üretim Modülleri: Faz 9 Entegrasyon, Bildirim & Dashboard ──
+  uretimNotificationRule?: any[]
+  uretimNotificationPreference?: any[]
+  // ── Lojistik & Depo Modülleri (Faz 2–8 additive koleksiyonları) ──
+  lojistikTelemetryLog?: any[]
+  lojistikStockReservation?: any[]
+  lojistikCrossDockOrder?: any[]
+  lojistikKitOrder?: any[]
+  lojistikKitOrderComponent?: any[]
+  lojistikRfidTagEvent?: any[]
+  lojistikSupplierItemLink?: any[]
+  lojistikSupplierDocument?: any[]
+  lojistikRfq?: any[]
+  lojistikRfqItem?: any[]
+  lojistikRfqQuote?: any[]
+  lojistikRfqQuoteLine?: any[]
+  lojistikPurchaseOrder?: any[]
+  lojistikPurchaseOrderLine?: any[]
+  lojistikPoApprovalStep?: any[]
+  lojistikSupplierAsn?: any[]
+  lojistikSupplierAsnLine?: any[]
+  lojistikSupplierScoreConfig?: any[]
+  lojistikSupplierScoreSnapshot?: any[]
+  lojistikSupplierPortalInvite?: any[]
+  lojistikRmaLine?: any[]
+  lojistikRmaEventLog?: any[]
+  lojistikRmaCreditNote?: any[]
+  lojistikReturnPolicy?: any[]
+  lojistikRmaWebhookLog?: any[]
+  lojistikVehicle?: any[]
+  lojistikVehicleLease?: any[]
+  lojistikDriver?: any[]
+  lojistikVehicleDocument?: any[]
+  lojistikTrafficPenalty?: any[]
+  lojistikVehicleMaintenancePlan?: any[]
+  lojistikVehicleMaintenanceWorkOrder?: any[]
+  lojistikVehicleMaintenanceSparePart?: any[]
+  lojistikVehicleMaintenanceChecklistResult?: any[]
+  lojistikVehicleFaultLog?: any[]
+  lojistikVehicleTire?: any[]
+  lojistikFuelLog?: any[]
+  lojistikCo2EmissionFactor?: any[]
+  lojistikTelematicConnection?: any[]
+  lojistikVehicleTelematicMap?: any[]
+  lojistikTelemetryEvent?: any[]
+  lojistikTelematicErrorLog?: any[]
+  lojistikShipmentTrip?: any[]
+  lojistikShipmentStop?: any[]
+  lojistikDeliveryProof?: any[]
+  lojistikRouteOptimizationJob?: any[]
+  lojistikTrackingEvent?: any[]
+  // ── Turizm, Rent-a-Car, Otel PMS & B2B Partner Modülleri (Faz 1 & Faz 2 additive koleksiyonları) ──
+  turizmPartnerCompany?: any[]
+  turizmPartnership?: any[]
+  turizmSharedResource?: any[]
+  turizmCrossReservation?: any[]
+  turizmRentVehicleClass?: any[]
+  turizmRentTariff?: any[]
+  turizmRentExtraService?: any[]
+  turizmRentPolicyConfig?: any[]
+  turizmRentReservation?: any[]
+  turizmRentConflictAttemptLog?: any[]
+  turizmRentContract?: any[]
+  turizmRentInspectionForm?: any[]
+  turizmRentDepositAndCharge?: any[]
+  turizmRentTollPassLog?: any[]
+  turizmRentKabisRecord?: any[]
+  // ── Turizm Faz 3: Otel Yönetimi (Mini PMS) additive koleksiyonları ──
+  turizmHotelRoomType?: any[]
+  turizmHotelRoom?: any[]
+  turizmHotelTariff?: any[]
+  turizmHotelPolicyConfig?: any[]
+  turizmHotelAllotment?: any[]
+  turizmHotelReservation?: any[]
+  turizmHotelConflictAttemptLog?: any[]
+  turizmHotelFolioItem?: any[]
+  turizmHotelHousekeepingTask?: any[]
+  turizmHotelKbsRecord?: any[]
+  // ── Turizm Faz 4: Tur Operatörlüğü additive koleksiyonları ──
+  turizmTourGuide?: any[]
+  turizmTourAgency?: any[]
+  turizmTourSeatLayout?: any[]
+  turizmTourPackage?: any[]
+  turizmTourPickupStop?: any[]
+  turizmTourBooking?: any[]
+  turizmTourPassenger?: any[]
+  turizmTourExpenseItem?: any[]
+  turizmTourConflictLog?: any[]
+  turizmTourFieldLog?: any[]
+  // ── Turizm Faz 5: B2B Partner Ağı additive koleksiyonları ──
+  turizmPartnershipHistoryLog?: any[]
+  turizmPartnerSettlement?: any[]
+  turizmPartnerLedgerEntry?: any[]
+  turizmPartnerMessage?: any[]
+  turizmPartnerConflictLog?: any[]
+  // ── Notlar ve Yapılacaklar Faz 1: Ortak Temel koleksiyonları ──
+  noteFolder?: any[]
+  noteTemplate?: any[]
+  noteVersion?: any[]
+  noteAttachment?: any[]
+  noteShare?: any[]
+  tag?: any[]
+  tagLink?: any[]
+  follow?: any[]
+  mention?: any[]
+  activityEvent?: any[]
+  taskStatusConfig?: any[]
+  taskChecklist?: any[]
+  checklistItem?: any[]
+  taskDependency?: any[]
+  taskComment?: any[]
+  noteWorkspaceConfig?: any[]
+  taskSavedView?: any[]
+  taskAutomationRule?: any[]
+  taskAutomationRunLog?: any[]
+  taskTimeEntry?: any[]
+  taskAnalyticsConfig?: any[]
+  userNotesTasksPrefs?: any[]
+  notesTasksAiConfig?: any[]
+  notesTasksAiConsent?: any[]
+  notesTasksAiUsageLog?: any[]
+  notesTasksAiDemoOutput?: any[]
+  // ── Hesaplama ve Teklif Motoru v2 (Parça 1 — Additive) ──
+  calcEngineSetting?: any[]
+  pricingModelConfig?: any[]
+  priceTier?: any[]
+  rateCard?: any[]
+  unitOfMeasure?: any[]
+  unitOfMeasureConversion?: any[]
+  bundle?: any[]
+  bundleItem?: any[]
+  subscriptionPlan?: any[]
+  costComponent?: any[]
+  taxRate?: any[]
+  withholdingRate?: any[]
+  exchangeRate?: any[]
+  calcVariable?: any[]
+  pricingRule?: any[]
+  templateCategory?: any[]
+  calcTemplate?: any[]
+  questionnaireForm?: any[]
+  question?: any[]
+  calcLine?: any[]
+  // ── Hesaplama ve Teklif Motoru v2 (Parça 2 — Additive) ──
+  quoteScenario?: any[]
+  quoteTermsTemplate?: any[]
+  quoteApprovalRequest?: any[]
+  quoteShareToken?: any[]
+  quoteCustomerResponse?: any[]
+  quotePdfArchive?: any[]
+  quoteConversionLog?: any[]
+  subscriptionBillingSchedule?: any[]
+  quoteActivityLog?: any[]
+  // ── Takvim Modülü Parça 1 (Additive) ──
+  calendarCategory?: any[]
+  calendarAttendee?: any[]
+  calendarResource?: any[]
+  calendarResourceBooking?: any[]
+  calendarRecurrenceException?: any[]
+  calendarWorkingHours?: any[]
+  calendarHoliday?: any[]
+  calendarFeedToken?: any[]
+  calendarSavedFilter?: any[]
+  // ── Takvim Modülü Parça 2 (Additive) ──
+  calendarShare?: any[]
+  calendarApprovalRule?: any[]
+  calendarReminder?: any[]
+  calendarReminderLog?: any[]
+  calendarMeetingTemplate?: any[]
+  calendarAgendaItem?: any[]
+  calendarSyncConfig?: any[]
+  calendarWebhookSubscription?: any[]
+  calendarWebhookDeliveryLog?: any[]
+  // ── Kurumsal Finans & Muhasebe Paketi (Additive) ──
+  finCompany?: any[]
+  finFiscalPeriod?: any[]
+  finAccount?: any[]
+  finJournalEntry?: any[]
+  finJournalLine?: any[]
+  finCurrentAccount?: any[]
+  finCurrentAccountMovement?: any[]
+  finCashBankAccount?: any[]
+  finCashBankTransaction?: any[]
+  finBankStatementLine?: any[]
+  finBankMatchingRule?: any[]
+  finPaymentOrder?: any[]
+  finCashCount?: any[]
+  finCheckNote?: any[]
+  finLoan?: any[]
+  finLoanInstallment?: any[]
+  finInvoice?: any[]
+  finBudget?: any[]
+  finCostCenter?: any[]
+  finCostAllocation?: any[]
+  finFixedAsset?: any[]
+  finReconciliation?: any[]
+  finApprovalRule?: any[]
+  finApprovalRequest?: any[]
+  finAnomalyAlert?: any[]
+  finSimulationScenario?: any[]
+  finSmartDocument?: any[]
+  finPersonnelExpense?: any[]
+  finAuditChain?: any[]
+  finTeamMetric?: any[]
+  finRecurringSchedule?: any[]
+  // ── Akıllı Beyaz Tahta & Zihin Haritası Modülü (Additive) ──
+  board?: any[]
+  boardMember?: any[]
+  boardPermission?: any[]
+  boardObject?: any[]
+  boardConnection?: any[]
+  boardFrame?: any[]
+  boardLayer?: any[]
+  boardComment?: any[]
+  boardTag?: any[]
+  boardTemplate?: any[]
+  boardVersion?: any[]
+  boardHistory?: any[]
+  boardErpLink?: any[]
+  boardAttachment?: any[]
+  boardPresence?: any[]
+  // ── Çoklu Arayüz Tasarım Sistemi (Kullanıcı Arayüz Tercihleri — Additive) ──
+  userUiPreference?: any[]
 }
 
 const initialData: JsonDbData = {
@@ -276,15 +555,245 @@ const initialData: JsonDbData = {
   transferOrderLine: [],
   purchaseRequisitionLine: [],
   orderShipmentLine: [],
-  licensePlateContent: []
+  licensePlateContent: [],
+  lojistikTelemetryLog: [],
+  lojistikStockReservation: [],
+  lojistikCrossDockOrder: [],
+  lojistikKitOrder: [],
+  lojistikKitOrderComponent: [],
+  lojistikRfidTagEvent: [],
+  lojistikSupplierItemLink: [],
+  lojistikSupplierDocument: [],
+  lojistikRfq: [],
+  lojistikRfqItem: [],
+  lojistikRfqQuote: [],
+  lojistikRfqQuoteLine: [],
+  lojistikPurchaseOrder: [],
+  lojistikPurchaseOrderLine: [],
+  lojistikPoApprovalStep: [],
+  lojistikSupplierAsn: [],
+  lojistikSupplierAsnLine: [],
+  lojistikSupplierScoreConfig: [],
+  lojistikSupplierScoreSnapshot: [],
+  lojistikSupplierPortalInvite: [],
+  lojistikRmaLine: [],
+  lojistikRmaEventLog: [],
+  lojistikRmaCreditNote: [],
+  lojistikReturnPolicy: [],
+  lojistikRmaWebhookLog: [],
+  lojistikVehicle: [],
+  lojistikVehicleLease: [],
+  lojistikDriver: [],
+  lojistikVehicleDocument: [],
+  lojistikTrafficPenalty: [],
+  lojistikVehicleMaintenancePlan: [],
+  lojistikVehicleMaintenanceWorkOrder: [],
+  lojistikVehicleMaintenanceSparePart: [],
+  lojistikVehicleMaintenanceChecklistResult: [],
+  lojistikVehicleFaultLog: [],
+  lojistikVehicleTire: [],
+  lojistikFuelLog: [],
+  lojistikCo2EmissionFactor: [],
+  lojistikTelematicConnection: [],
+  lojistikVehicleTelematicMap: [],
+  lojistikTelemetryEvent: [],
+  lojistikTelematicErrorLog: [],
+  turizmPartnerCompany: [],
+  turizmPartnership: [],
+  turizmSharedResource: [],
+  turizmCrossReservation: [],
+  turizmRentVehicleClass: [],
+  turizmRentTariff: [],
+  turizmRentExtraService: [],
+  turizmRentPolicyConfig: [],
+  turizmRentReservation: [],
+  turizmRentConflictAttemptLog: [],
+  turizmRentContract: [],
+  turizmRentInspectionForm: [],
+  turizmRentDepositAndCharge: [],
+  turizmRentTollPassLog: [],
+  turizmRentKabisRecord: [],
+  turizmHotelRoomType: [],
+  turizmHotelRoom: [],
+  turizmHotelTariff: [],
+  turizmHotelPolicyConfig: [],
+  turizmHotelAllotment: [],
+  turizmHotelReservation: [],
+  turizmHotelConflictAttemptLog: [],
+  turizmHotelFolioItem: [],
+  turizmHotelHousekeepingTask: [],
+  turizmHotelKbsRecord: [],
+  turizmTourGuide: [],
+  turizmTourAgency: [],
+  turizmTourSeatLayout: [],
+  turizmTourPackage: [],
+  turizmTourPickupStop: [],
+  turizmTourBooking: [],
+  turizmTourPassenger: [],
+  turizmTourExpenseItem: [],
+  turizmTourConflictLog: [],
+  turizmTourFieldLog: [],
+  turizmPartnershipHistoryLog: [],
+  turizmPartnerSettlement: [],
+  turizmPartnerLedgerEntry: [],
+  turizmPartnerMessage: [],
+  turizmPartnerConflictLog: [],
+  noteFolder: [],
+  noteTemplate: [],
+  noteVersion: [],
+  noteAttachment: [],
+  noteShare: [],
+  tag: [],
+  tagLink: [],
+  follow: [],
+  mention: [],
+  activityEvent: [],
+  taskStatusConfig: [],
+  taskChecklist: [],
+  checklistItem: [],
+  taskDependency: [],
+  taskComment: [],
+  noteWorkspaceConfig: [],
+  taskSavedView: [],
+  taskAutomationRule: [],
+  taskAutomationRunLog: [],
+  taskTimeEntry: [],
+  taskAnalyticsConfig: [],
+  userNotesTasksPrefs: [],
+  notesTasksAiConfig: [],
+  notesTasksAiConsent: [],
+  notesTasksAiUsageLog: [],
+  notesTasksAiDemoOutput: [],
+  // ── Hesaplama ve Teklif Motoru v2 (Parça 1 — Additive) ──
+  calcEngineSetting: [],
+  pricingModelConfig: [],
+  priceTier: [],
+  rateCard: [],
+  unitOfMeasure: [],
+  unitOfMeasureConversion: [],
+  bundle: [],
+  bundleItem: [],
+  subscriptionPlan: [],
+  costComponent: [],
+  taxRate: [],
+  withholdingRate: [],
+  exchangeRate: [],
+  calcVariable: [],
+  pricingRule: [],
+  templateCategory: [],
+  calcTemplate: [],
+  questionnaireForm: [],
+  question: [],
+  calcLine: [],
+  // ── Hesaplama ve Teklif Motoru v2 (Parça 2 — Additive) ──
+  quoteScenario: [],
+  quoteTermsTemplate: [],
+  quoteApprovalRequest: [],
+  quoteShareToken: [],
+  quoteCustomerResponse: [],
+  quotePdfArchive: [],
+  quoteConversionLog: [],
+  subscriptionBillingSchedule: [],
+  quoteActivityLog: [],
+  // ── Takvim Modülü Parça 1 (Additive) ──
+  calendarCategory: [],
+  calendarAttendee: [],
+  calendarResource: [],
+  calendarResourceBooking: [],
+  calendarRecurrenceException: [],
+  calendarWorkingHours: [],
+  calendarHoliday: [],
+  calendarFeedToken: [],
+  calendarSavedFilter: [],
+  // ── Takvim Modülü Parça 2 (Additive) ──
+  calendarShare: [],
+  calendarApprovalRule: [],
+  calendarReminder: [],
+  calendarReminderLog: [],
+  calendarMeetingTemplate: [],
+  calendarAgendaItem: [],
+  calendarSyncConfig: [],
+  calendarWebhookSubscription: [],
+  calendarWebhookDeliveryLog: [],
+  // ── Kurumsal Finans & Muhasebe Paketi (Additive) ──
+  finCompany: [],
+  finFiscalPeriod: [],
+  finAccount: [],
+  finJournalEntry: [],
+  finJournalLine: [],
+  finCurrentAccount: [],
+  finCurrentAccountMovement: [],
+  finCashBankAccount: [],
+  finCashBankTransaction: [],
+  finBankStatementLine: [],
+  finBankMatchingRule: [],
+  finPaymentOrder: [],
+  finCashCount: [],
+  finCheckNote: [],
+  finLoan: [],
+  finLoanInstallment: [],
+  finInvoice: [],
+  finBudget: [],
+  finCostCenter: [],
+  finCostAllocation: [],
+  finFixedAsset: [],
+  finReconciliation: [],
+  finApprovalRule: [],
+  finApprovalRequest: [],
+  finAnomalyAlert: [],
+  finSimulationScenario: [],
+  finSmartDocument: [],
+  finPersonnelExpense: [],
+  finAuditChain: [],
+  finTeamMetric: [],
+  finRecurringSchedule: [],
+  // ── Akıllı Beyaz Tahta & Zihin Haritası Modülü (Additive) ──
+  board: [],
+  boardMember: [],
+  boardPermission: [],
+  boardObject: [],
+  boardConnection: [],
+  boardFrame: [],
+  boardLayer: [],
+  boardComment: [],
+  boardTag: [],
+  boardTemplate: [],
+  boardVersion: [],
+  boardHistory: [],
+  boardErpLink: [],
+  boardAttachment: [],
+  boardPresence: [],
+  // ── Çoklu Arayüz Tasarım Sistemi (Additive) ──
+  userUiPreference: []
 }
 
-// JSON DB Yardımcıları
+const globalForJsonDb = globalThis as unknown as {
+  __sunumEphemeralJsonDb?: JsonDbData
+  __sunumReadOnlyFs?: boolean
+}
+
+function isReadOnlyFsError(err: any): boolean {
+  const code = err?.code
+  return code === "EROFS" || code === "EACCES" || code === "EPERM"
+}
+
+// JSON DB Yardımcıları (Vercel salt-okunur dosya sistemi için bellek içi fallback destekli)
 function readJsonDb(): JsonDbData {
+  if (globalForJsonDb.__sunumReadOnlyFs && globalForJsonDb.__sunumEphemeralJsonDb) {
+    return globalForJsonDb.__sunumEphemeralJsonDb
+  }
   try {
     if (!fs.existsSync(JSON_DB_PATH)) {
-      fs.mkdirSync(path.dirname(JSON_DB_PATH), { recursive: true })
-      fs.writeFileSync(JSON_DB_PATH, JSON.stringify(initialData, null, 2), "utf8")
+      try {
+        fs.mkdirSync(path.dirname(JSON_DB_PATH), { recursive: true })
+        fs.writeFileSync(JSON_DB_PATH, JSON.stringify(initialData, null, 2), "utf8")
+      } catch (writeErr: any) {
+        if (isReadOnlyFsError(writeErr)) {
+          globalForJsonDb.__sunumReadOnlyFs = true
+          globalForJsonDb.__sunumEphemeralJsonDb = JSON.parse(JSON.stringify(initialData))
+          return globalForJsonDb.__sunumEphemeralJsonDb!
+        }
+      }
       return initialData
     }
     const content = fs.readFileSync(JSON_DB_PATH, "utf8")
@@ -296,41 +805,63 @@ function readJsonDb(): JsonDbData {
         changed = true
       }
     }
-    if (changed) {
+    if (changed && !globalForJsonDb.__sunumReadOnlyFs) {
       writeJsonDb(parsed)
     }
     return parsed
   } catch (err) {
     console.error("[DEVRESILIENCE] JSON DB okuma hatası, varsayılan veri dönüyor:", err)
-    return initialData
+    return globalForJsonDb.__sunumEphemeralJsonDb ?? initialData
   }
 }
 
 function writeJsonDb(data: JsonDbData) {
+  if (globalForJsonDb.__sunumReadOnlyFs) {
+    globalForJsonDb.__sunumEphemeralJsonDb = data
+    return
+  }
   try {
     fs.mkdirSync(path.dirname(JSON_DB_PATH), { recursive: true })
     fs.writeFileSync(JSON_DB_PATH, JSON.stringify(data, null, 2), "utf8")
-  } catch (err) {
+  } catch (err: any) {
+    if (isReadOnlyFsError(err)) {
+      globalForJsonDb.__sunumReadOnlyFs = true
+      globalForJsonDb.__sunumEphemeralJsonDb = data
+      console.warn("[DEVRESILIENCE] Salt-okunur dosya sistemi tespit edildi; demo değişiklikleri oturum belleğinde tutuluyor.")
+      return
+    }
     console.error("[DEVRESILIENCE] JSON DB yazma hatası:", err)
   }
 }
 
 // Prisma metodlarını simüle eden nesne
 class ModelSimulate {
-  constructor(private modelName: keyof JsonDbData) {}
+  constructor(private modelName: keyof JsonDbData) { }
+
+  private isLazyModuleCollection(): boolean {
+    const name = String(this.modelName)
+    return name.startsWith("uretim") || name.startsWith("lojistik") || name.startsWith("turizm")
+  }
 
   private getCollection(): any[] {
     const db = readJsonDb()
     if (!db[this.modelName]) {
+      if (this.isLazyModuleCollection()) {
+        return []
+      }
       db[this.modelName] = []
       writeJsonDb(db)
     }
-    return db[this.modelName]
+    return db[this.modelName] as any[]
   }
 
   private saveCollection(collection: any[]) {
     const db = readJsonDb()
-    db[this.modelName] = collection
+    if (this.isLazyModuleCollection() && collection.length === 0 && !(this.modelName in initialData)) {
+      delete db[this.modelName]
+    } else {
+      db[this.modelName] = collection
+    }
     writeJsonDb(db)
   }
 
@@ -351,7 +882,7 @@ class ModelSimulate {
 
       for (const [key, value] of Object.entries(where)) {
         if (value === undefined || key === "OR" || key === "AND") continue
-        
+
         // nested objects like { in: [...] }, { contains: "text" }, { gte/lte }, veya bileşik anahtar { itemId, warehouseId, storageBinId }
         if (value && typeof value === "object" && !Array.isArray(value) && !(value instanceof Date)) {
           const valObj = value as any
@@ -422,7 +953,7 @@ class ModelSimulate {
         } else if (itemVal === undefined) {
           itemVal = null
         }
-        
+
         const queryVal = value === undefined ? null : value
         if (itemVal !== queryVal) return false
       }
@@ -430,8 +961,8 @@ class ModelSimulate {
     })
   }
 
-  private enrichItem(item: any, include: any): any {
-    const db = readJsonDb()
+  private enrichItem(item: any, include: any, preloadedDb?: JsonDbData): any {
+    const db = preloadedDb ?? readJsonDb()
     const enriched = { ...item }
 
     // Dinamik _count hesaplamaları
@@ -489,6 +1020,18 @@ class ModelSimulate {
             role: matchedRole ?? { id: ubr.roleId, name: roleName, permissions: "{}" }
           }
         })
+      }
+    }
+
+    if (this.modelName === "userBranchRole" && include) {
+      if (include.role) {
+        enriched.role = (db.role || []).find((r: any) => r.id === item.roleId) ?? null
+      }
+      if (include.branch) {
+        enriched.branch = (db.branch || []).find((b: any) => b.id === item.branchId) ?? null
+      }
+      if (include.user) {
+        enriched.user = (db.user || []).find((u: any) => u.id === item.userId) ?? null
       }
     }
 
@@ -731,6 +1274,34 @@ class ModelSimulate {
       }
       if (include.lotSerials) enriched.lotSerials = (db.lotSerialRecord || []).filter((l: any) => l.itemId === item.id)
       if (include.costLayers) enriched.costLayers = (db.costLayer || []).filter((c: any) => c.itemId === item.id)
+      if (include.bomHeaders) {
+        enriched.bomHeaders = (db.bomHeader || []).filter((b: any) => b.finishedItemId === item.id).map((b: any) => ({
+          ...b,
+          components: (db.bomComponent || []).filter((c: any) => c.bomId === b.id).map((c: any) => ({
+            ...c,
+            componentItem: (db.inventoryItem || []).find((it: any) => it.id === c.componentItemId) ?? null
+          }))
+        }))
+      }
+      if (include.uretimProfile) {
+        const prof = (db.uretimItemProfile || []).find((p: any) => p.itemId === item.id) ?? null
+        enriched.uretimProfile = prof
+          ? {
+            ...prof,
+            defaultBom: prof.defaultBomId ? ((db.bomHeader || []).find((b: any) => b.id === prof.defaultBomId) ?? null) : null,
+            defaultWorkCenter: prof.defaultWorkCenterId ? ((db.uretimWorkCenter || []).find((wc: any) => wc.id === prof.defaultWorkCenterId) ?? null) : null
+          }
+          : null
+      }
+      if (include.uretimBomHeaders) enriched.uretimBomHeaders = (db.uretimBomHeader || []).filter((b: any) => b.finishedItemId === item.id)
+      if (include.uretimBomComponents) enriched.uretimBomComponents = (db.uretimBomItem || []).filter((c: any) => c.componentItemId === item.id)
+      if (include.uretimBomSubstitutes) enriched.uretimBomSubstitutes = (db.uretimBomSubstitute || []).filter((s: any) => s.substituteItemId === item.id)
+      if (include.uretimRoutings) enriched.uretimRoutings = (db.uretimRoutingHeader || []).filter((r: any) => r.finishedItemId === item.id)
+      if (include.uretimMpsPlanItems) enriched.uretimMpsPlanItems = (db.uretimMpsPlanItem || []).filter((pi: any) => pi.itemId === item.id)
+      if (include.uretimMrpPlannedOrders) enriched.uretimMrpPlannedOrders = (db.uretimMrpPlannedOrder || []).filter((po: any) => po.itemId === item.id)
+      if (include.uretimMrpActionMessages) enriched.uretimMrpActionMessages = (db.uretimMrpActionMessage || []).filter((m: any) => m.itemId === item.id)
+      if (include.uretimWorkOrders) enriched.uretimWorkOrders = (db.uretimWorkOrder || []).filter((wo: any) => wo.itemId === item.id)
+      if (include.uretimWorkOrderMaterials) enriched.uretimWorkOrderMaterials = (db.uretimWorkOrderMaterial || []).filter((wom: any) => wom.itemId === item.id)
     }
 
     if (this.modelName === "warehouse" && include) {
@@ -822,6 +1393,529 @@ class ModelSimulate {
       if (include.order) enriched.order = (db.omnichannelOrder || []).find((o: any) => o.id === item.orderId) ?? null
     }
 
+    if (this.modelName === "uretimWorkCalendar" && include) {
+      if (include.shifts) enriched.shifts = (db.uretimShift || []).filter((s: any) => s.calendarId === item.id)
+      if (include.holidays) enriched.holidays = (db.uretimCalendarHoliday || []).filter((h: any) => h.calendarId === item.id)
+      if (include.exceptions) {
+        enriched.exceptions = (db.uretimCalendarException || []).filter((e: any) => e.calendarId === item.id).map((e: any) => ({
+          ...e,
+          workCenter: (db.uretimWorkCenter || []).find((wc: any) => wc.id === e.workCenterId) ?? null
+        }))
+      }
+      if (include.workCenters) enriched.workCenters = (db.uretimWorkCenter || []).filter((wc: any) => wc.calendarId === item.id)
+    }
+
+    if (this.modelName === "uretimShift" && include) {
+      if (include.calendar) enriched.calendar = (db.uretimWorkCalendar || []).find((c: any) => c.id === item.calendarId) ?? null
+      if (include.workCenters) enriched.workCenters = (db.uretimWorkCenter || []).filter((wc: any) => wc.defaultShiftId === item.id)
+    }
+
+    if (this.modelName === "uretimWorkCenter" && include) {
+      if (include.calendar) enriched.calendar = (db.uretimWorkCalendar || []).find((c: any) => c.id === item.calendarId) ?? null
+      if (include.defaultShift) enriched.defaultShift = (db.uretimShift || []).find((s: any) => s.id === item.defaultShiftId) ?? null
+      if (include.machines) enriched.machines = (db.uretimMachineAsset || []).filter((m: any) => m.workCenterId === item.id)
+      if (include.calendarExceptions) enriched.calendarExceptions = (db.uretimCalendarException || []).filter((e: any) => e.workCenterId === item.id)
+    }
+
+    if (this.modelName === "uretimCalendarException" && include) {
+      if (include.calendar) enriched.calendar = (db.uretimWorkCalendar || []).find((c: any) => c.id === item.calendarId) ?? null
+      if (include.workCenter) enriched.workCenter = (db.uretimWorkCenter || []).find((wc: any) => wc.id === item.workCenterId) ?? null
+    }
+
+    if (this.modelName === "uretimMachineAsset" && include) {
+      if (include.workCenter) enriched.workCenter = (db.uretimWorkCenter || []).find((wc: any) => wc.id === item.workCenterId) ?? null
+      if (include.parentAsset) enriched.parentAsset = (db.uretimMachineAsset || []).find((ma: any) => ma.id === item.parentAssetId) ?? null
+      if (include.subAssets) enriched.subAssets = (db.uretimMachineAsset || []).filter((ma: any) => ma.parentAssetId === item.id)
+      if (include.spareParts) enriched.spareParts = (db.uretimMachineSparePart || []).filter((sp: any) => sp.machineAssetId === item.id)
+      if (include.maintenancePlans) enriched.maintenancePlans = (db.uretimMaintenancePlan || []).filter((mp: any) => mp.machineAssetId === item.id)
+      if (include.maintenanceWorkOrders) enriched.maintenanceWorkOrders = (db.uretimMaintenanceWorkOrder || []).filter((wo: any) => wo.machineAssetId === item.id)
+      if (include.conditionReadings) enriched.conditionReadings = (db.uretimMaintenanceConditionReading || []).filter((cr: any) => cr.machineAssetId === item.id)
+    }
+
+    if (this.modelName === "uretimItemProfile" && include) {
+      if (include.item) enriched.item = (db.inventoryItem || []).find((it: any) => it.id === item.itemId) ?? null
+      if (include.defaultBom) enriched.defaultBom = (db.bomHeader || []).find((b: any) => b.id === item.defaultBomId) ?? null
+      if (include.defaultWorkCenter) enriched.defaultWorkCenter = (db.uretimWorkCenter || []).find((wc: any) => wc.id === item.defaultWorkCenterId) ?? null
+    }
+
+    if (this.modelName === "uretimBomHeader" && include) {
+      if (include.finishedItem) enriched.finishedItem = (db.inventoryItem || []).find((it: any) => it.id === item.finishedItemId) ?? null
+      if (include.components) {
+        enriched.components = (db.uretimBomItem || []).filter((c: any) => c.bomId === item.id).map((c: any) => ({
+          ...c,
+          componentItem: (db.inventoryItem || []).find((it: any) => it.id === c.componentItemId) ?? null,
+          substitutes: (db.uretimBomSubstitute || []).filter((s: any) => s.bomItemId === c.id).map((s: any) => ({
+            ...s,
+            substituteItem: (db.inventoryItem || []).find((it: any) => it.id === s.substituteItemId) ?? null
+          }))
+        }))
+      }
+      if (include.routings) enriched.routings = (db.uretimRoutingHeader || []).filter((r: any) => r.bomId === item.id)
+      if (include.revisionLogs) enriched.revisionLogs = (db.uretimBomRevisionLog || []).filter((l: any) => l.bomId === item.id)
+    }
+
+    if (this.modelName === "uretimBomItem" && include) {
+      if (include.bom) enriched.bom = (db.uretimBomHeader || []).find((b: any) => b.id === item.bomId) ?? null
+      if (include.componentItem) enriched.componentItem = (db.inventoryItem || []).find((it: any) => it.id === item.componentItemId) ?? null
+      if (include.substitutes) {
+        enriched.substitutes = (db.uretimBomSubstitute || []).filter((s: any) => s.bomItemId === item.id).map((s: any) => ({
+          ...s,
+          substituteItem: (db.inventoryItem || []).find((it: any) => it.id === s.substituteItemId) ?? null
+        }))
+      }
+    }
+
+    if (this.modelName === "uretimRoutingHeader" && include) {
+      if (include.finishedItem) enriched.finishedItem = (db.inventoryItem || []).find((it: any) => it.id === item.finishedItemId) ?? null
+      if (include.bom) enriched.bom = (db.uretimBomHeader || []).find((b: any) => b.id === item.bomId) ?? null
+      if (include.operations) {
+        enriched.operations = (db.uretimOperation || []).filter((op: any) => op.routingId === item.id).map((op: any) => ({
+          ...op,
+          workCenter: (db.uretimWorkCenter || []).find((wc: any) => wc.id === op.workCenterId) ?? null,
+          alternativeWorkCenters: (db.uretimOperationAlternativeWorkCenter || []).filter((alt: any) => alt.operationId === op.id).map((alt: any) => ({
+            ...alt,
+            workCenter: (db.uretimWorkCenter || []).find((wc: any) => wc.id === alt.workCenterId) ?? null
+          })),
+          materialAllocations: (db.uretimOperationMaterial || []).filter((m: any) => m.operationId === op.id)
+        }))
+      }
+    }
+
+    if (this.modelName === "uretimOperation" && include) {
+      if (include.routing) enriched.routing = (db.uretimRoutingHeader || []).find((r: any) => r.id === item.routingId) ?? null
+      if (include.workCenter) enriched.workCenter = (db.uretimWorkCenter || []).find((wc: any) => wc.id === item.workCenterId) ?? null
+      if (include.alternativeWorkCenters) {
+        enriched.alternativeWorkCenters = (db.uretimOperationAlternativeWorkCenter || []).filter((alt: any) => alt.operationId === item.id).map((alt: any) => ({
+          ...alt,
+          workCenter: (db.uretimWorkCenter || []).find((wc: any) => wc.id === alt.workCenterId) ?? null
+        }))
+      }
+    }
+
+    if (this.modelName === "uretimMpsPlan" && include) {
+      if (include.items) {
+        enriched.items = (db.uretimMpsPlanItem || []).filter((it: any) => it.mpsPlanId === item.id).map((pi: any) => ({
+          ...pi,
+          item: (db.inventoryItem || []).find((inv: any) => inv.id === pi.itemId) ?? null
+        }))
+      }
+      if (include.mrpRuns) enriched.mrpRuns = (db.uretimMrpRun || []).filter((r: any) => r.mpsPlanId === item.id)
+    }
+
+    if (this.modelName === "uretimMpsPlanItem" && include) {
+      if (include.mpsPlan) enriched.mpsPlan = (db.uretimMpsPlan || []).find((p: any) => p.id === item.mpsPlanId) ?? null
+      if (include.item) enriched.item = (db.inventoryItem || []).find((inv: any) => inv.id === item.itemId) ?? null
+    }
+
+    if (this.modelName === "uretimMrpRun" && include) {
+      if (include.mpsPlan) enriched.mpsPlan = (db.uretimMpsPlan || []).find((p: any) => p.id === item.mpsPlanId) ?? null
+      if (include.plannedOrders) {
+        enriched.plannedOrders = (db.uretimMrpPlannedOrder || []).filter((po: any) => po.mrpRunId === item.id).map((po: any) => ({
+          ...po,
+          item: (db.inventoryItem || []).find((inv: any) => inv.id === po.itemId) ?? null
+        }))
+      }
+      if (include.actionMessages) enriched.actionMessages = (db.uretimMrpActionMessage || []).filter((m: any) => m.mrpRunId === item.id)
+    }
+
+    if (this.modelName === "uretimMrpPlannedOrder" && include) {
+      if (include.mrpRun) enriched.mrpRun = (db.uretimMrpRun || []).find((r: any) => r.id === item.mrpRunId) ?? null
+      if (include.item) enriched.item = (db.inventoryItem || []).find((inv: any) => inv.id === item.itemId) ?? null
+      if (include.actionMessages) enriched.actionMessages = (db.uretimMrpActionMessage || []).filter((m: any) => m.plannedOrderId === item.id)
+    }
+
+    if (this.modelName === "uretimMrpActionMessage" && include) {
+      if (include.mrpRun) enriched.mrpRun = (db.uretimMrpRun || []).find((r: any) => r.id === item.mrpRunId) ?? null
+      if (include.item) enriched.item = (db.inventoryItem || []).find((inv: any) => inv.id === item.itemId) ?? null
+      if (include.plannedOrder) enriched.plannedOrder = (db.uretimMrpPlannedOrder || []).find((po: any) => po.id === item.plannedOrderId) ?? null
+    }
+
+    if (this.modelName === "uretimWorkOrder" && include) {
+      if (include.item) enriched.item = (db.inventoryItem || []).find((inv: any) => inv.id === item.itemId) ?? null
+      if (include.operations) {
+        enriched.operations = (db.uretimWorkOrderOperation || [])
+          .filter((op: any) => op.workOrderId === item.id)
+          .map((op: any) => ({
+            ...op,
+            workCenter: (db.uretimWorkCenter || []).find((wc: any) => wc.id === op.workCenterId) ?? null,
+            stoppages: (db.uretimWorkOrderStoppage || []).filter((s: any) => s.operationId === op.id),
+            laborLogs: (db.uretimWorkOrderLabor || []).filter((l: any) => l.operationId === op.id),
+            materials: (db.uretimWorkOrderMaterial || []).filter((m: any) => m.operationId === op.id)
+          }))
+      }
+      if (include.materials) {
+        enriched.materials = (db.uretimWorkOrderMaterial || [])
+          .filter((m: any) => m.workOrderId === item.id)
+          .map((m: any) => ({
+            ...m,
+            item: (db.inventoryItem || []).find((inv: any) => inv.id === m.itemId) ?? null
+          }))
+      }
+      if (include.stoppages) enriched.stoppages = (db.uretimWorkOrderStoppage || []).filter((s: any) => s.workOrderId === item.id)
+      if (include.laborLogs) enriched.laborLogs = (db.uretimWorkOrderLabor || []).filter((l: any) => l.workOrderId === item.id)
+      if (include.iotRecords) enriched.iotRecords = (db.uretimIotStaging || []).filter((r: any) => r.workOrderId === item.id)
+    }
+
+    if (this.modelName === "uretimWorkOrderOperation" && include) {
+      if (include.workOrder) enriched.workOrder = (db.uretimWorkOrder || []).find((wo: any) => wo.id === item.workOrderId) ?? null
+      if (include.workCenter) enriched.workCenter = (db.uretimWorkCenter || []).find((wc: any) => wc.id === item.workCenterId) ?? null
+      if (include.stoppages) enriched.stoppages = (db.uretimWorkOrderStoppage || []).filter((s: any) => s.operationId === item.id)
+      if (include.laborLogs) enriched.laborLogs = (db.uretimWorkOrderLabor || []).filter((l: any) => l.operationId === item.id)
+      if (include.materials) enriched.materials = (db.uretimWorkOrderMaterial || []).filter((m: any) => m.operationId === item.id)
+    }
+
+    if (this.modelName === "uretimWorkOrderMaterial" && include) {
+      if (include.workOrder) enriched.workOrder = (db.uretimWorkOrder || []).find((wo: any) => wo.id === item.workOrderId) ?? null
+      if (include.operation) enriched.operation = (db.uretimWorkOrderOperation || []).find((op: any) => op.id === item.operationId) ?? null
+      if (include.item) enriched.item = (db.inventoryItem || []).find((inv: any) => inv.id === item.itemId) ?? null
+    }
+
+    if (this.modelName === "uretimWorkOrderLabor" && include) {
+      if (include.workOrder) enriched.workOrder = (db.uretimWorkOrder || []).find((wo: any) => wo.id === item.workOrderId) ?? null
+      if (include.operation) enriched.operation = (db.uretimWorkOrderOperation || []).find((op: any) => op.id === item.operationId) ?? null
+    }
+
+    if (this.modelName === "uretimWorkOrderStoppage" && include) {
+      if (include.workOrder) enriched.workOrder = (db.uretimWorkOrder || []).find((wo: any) => wo.id === item.workOrderId) ?? null
+      if (include.operation) enriched.operation = (db.uretimWorkOrderOperation || []).find((op: any) => op.id === item.operationId) ?? null
+    }
+
+    if (this.modelName === "uretimIotStaging" && include) {
+      if (include.workOrder) enriched.workOrder = (db.uretimWorkOrder || []).find((wo: any) => wo.id === item.workOrderId) ?? null
+    }
+
+    if (this.modelName === "uretimCapacityPlan" && include) {
+      if (include.items) enriched.items = (db.uretimCapacityPlanItem || []).filter((i: any) => i.planId === item.id)
+      if (include.scheduledTasks) enriched.scheduledTasks = (db.uretimScheduledTask || []).filter((t: any) => t.planId === item.id)
+    }
+
+    if (this.modelName === "uretimCapacityPlanItem" && include) {
+      if (include.plan) enriched.plan = (db.uretimCapacityPlan || []).find((p: any) => p.id === item.planId) ?? null
+      if (include.workCenter) enriched.workCenter = (db.uretimWorkCenter || []).find((wc: any) => wc.id === item.workCenterId) ?? null
+    }
+
+    if (this.modelName === "uretimScheduledTask" && include) {
+      if (include.plan) enriched.plan = (db.uretimCapacityPlan || []).find((p: any) => p.id === item.planId) ?? null
+      if (include.workOrder) enriched.workOrder = (db.uretimWorkOrder || []).find((wo: any) => wo.id === item.workOrderId) ?? null
+      if (include.operation) enriched.operation = (db.uretimWorkOrderOperation || []).find((op: any) => op.id === item.operationId) ?? null
+      if (include.workCenter) enriched.workCenter = (db.uretimWorkCenter || []).find((wc: any) => wc.id === item.workCenterId) ?? null
+    }
+
+    if (this.modelName === "uretimCapacityAlert" && include) {
+      if (include.workCenter) enriched.workCenter = (db.uretimWorkCenter || []).find((wc: any) => wc.id === item.workCenterId) ?? null
+      if (include.workOrder) enriched.workOrder = (db.uretimWorkOrder || []).find((wo: any) => wo.id === item.workOrderId) ?? null
+      if (include.operation) enriched.operation = (db.uretimWorkOrderOperation || []).find((op: any) => op.id === item.operationId) ?? null
+    }
+
+    if (this.modelName === "uretimCtpSimulation" && include) {
+      if (include.item) enriched.item = (db.inventoryItem || []).find((i: any) => i.id === item.itemId) ?? null
+    }
+
+    if (this.modelName === "uretimOperationTimeVariance" && include) {
+      if (include.workCenter) enriched.workCenter = (db.uretimWorkCenter || []).find((wc: any) => wc.id === item.workCenterId) ?? null
+    }
+
+    if (this.modelName === "uretimQualityPlan" && include) {
+      if (include.item) enriched.item = (db.inventoryItem || []).find((i: any) => i.id === item.itemId) ?? null
+      if (include.items) enriched.items = (db.uretimQualityPlanItem || []).filter((i: any) => i.planId === item.id)
+      if (include.inspections) enriched.inspections = (db.uretimQualityInspection || []).filter((ins: any) => ins.planId === item.id)
+    }
+
+    if (this.modelName === "uretimQualityPlanItem" && include) {
+      if (include.plan) enriched.plan = (db.uretimQualityPlan || []).find((p: any) => p.id === item.planId) ?? null
+      if (include.calibrationDevice) enriched.calibrationDevice = (db.uretimQualityCalibration || []).find((c: any) => c.id === item.calibrationDeviceId) ?? null
+      if (include.results) enriched.results = (db.uretimQualityInspectionResult || []).filter((r: any) => r.planItemId === item.id)
+    }
+
+    if (this.modelName === "uretimQualityCalibration" && include) {
+      if (include.planItems) enriched.planItems = (db.uretimQualityPlanItem || []).filter((i: any) => i.calibrationDeviceId === item.id)
+      if (include.inspectionResults) enriched.inspectionResults = (db.uretimQualityInspectionResult || []).filter((r: any) => r.calibrationDeviceId === item.id)
+    }
+
+    if (this.modelName === "uretimQualityInspection" && include) {
+      if (include.plan) enriched.plan = (db.uretimQualityPlan || []).find((p: any) => p.id === item.planId) ?? null
+      if (include.item) enriched.item = (db.inventoryItem || []).find((i: any) => i.id === item.itemId) ?? null
+      if (include.workOrder) enriched.workOrder = (db.uretimWorkOrder || []).find((wo: any) => wo.id === item.workOrderId) ?? null
+      if (include.workOrderOperation) enriched.workOrderOperation = (db.uretimWorkOrderOperation || []).find((op: any) => op.id === item.workOrderOperationId) ?? null
+      if (include.results) enriched.results = (db.uretimQualityInspectionResult || []).filter((r: any) => r.inspectionId === item.id)
+      if (include.ncrs) enriched.ncrs = (db.uretimQualityNcr || []).filter((n: any) => n.inspectionId === item.id)
+    }
+
+    if (this.modelName === "uretimQualityInspectionResult" && include) {
+      if (include.inspection) enriched.inspection = (db.uretimQualityInspection || []).find((i: any) => i.id === item.inspectionId) ?? null
+      if (include.planItem) enriched.planItem = (db.uretimQualityPlanItem || []).find((pi: any) => pi.id === item.planItemId) ?? null
+      if (include.calibrationDevice) enriched.calibrationDevice = (db.uretimQualityCalibration || []).find((c: any) => c.id === item.calibrationDeviceId) ?? null
+    }
+
+    if (this.modelName === "uretimQualityNcr" && include) {
+      if (include.inspection) enriched.inspection = (db.uretimQualityInspection || []).find((i: any) => i.id === item.inspectionId) ?? null
+      if (include.workOrder) enriched.workOrder = (db.uretimWorkOrder || []).find((wo: any) => wo.id === item.workOrderId) ?? null
+      if (include.item) enriched.item = (db.inventoryItem || []).find((i: any) => i.id === item.itemId) ?? null
+    }
+
+    // ── Üretim Modülleri: Faz 8 Ekipman & Bakım Yönetimi ──
+    if (this.modelName === "uretimMachineSparePart" && include) {
+      if (include.machineAsset) enriched.machineAsset = (db.uretimMachineAsset || []).find((ma: any) => ma.id === item.machineAssetId) ?? null
+      if (include.item) enriched.item = (db.inventoryItem || []).find((i: any) => i.id === item.itemId) ?? null
+    }
+
+    if (this.modelName === "uretimMaintenancePlan" && include) {
+      if (include.machineAsset) enriched.machineAsset = (db.uretimMachineAsset || []).find((ma: any) => ma.id === item.machineAssetId) ?? null
+      if (include.checklists) enriched.checklists = (db.uretimMaintenancePlanChecklist || []).filter((cl: any) => cl.planId === item.id)
+      if (include.workOrders) enriched.workOrders = (db.uretimMaintenanceWorkOrder || []).filter((wo: any) => wo.planId === item.id)
+    }
+
+    if (this.modelName === "uretimMaintenancePlanChecklist" && include) {
+      if (include.plan) enriched.plan = (db.uretimMaintenancePlan || []).find((p: any) => p.id === item.planId) ?? null
+    }
+
+    if (this.modelName === "uretimMaintenanceWorkOrder" && include) {
+      if (include.plan) enriched.plan = (db.uretimMaintenancePlan || []).find((p: any) => p.id === item.planId) ?? null
+      if (include.machineAsset) enriched.machineAsset = (db.uretimMachineAsset || []).find((ma: any) => ma.id === item.machineAssetId) ?? null
+      if (include.workCenter) enriched.workCenter = (db.uretimWorkCenter || []).find((wc: any) => wc.id === item.workCenterId) ?? null
+      if (include.sparePartsUsed) enriched.sparePartsUsed = (db.uretimMaintenanceWorkOrderSparePart || []).filter((sp: any) => sp.workOrderId === item.id)
+      if (include.checklistResults) enriched.checklistResults = (db.uretimMaintenanceChecklistResult || []).filter((cr: any) => cr.workOrderId === item.id)
+    }
+
+    if (this.modelName === "uretimMaintenanceWorkOrderSparePart" && include) {
+      if (include.maintenanceWorkOrder) enriched.maintenanceWorkOrder = (db.uretimMaintenanceWorkOrder || []).find((wo: any) => wo.id === item.workOrderId) ?? null
+      if (include.item) enriched.item = (db.inventoryItem || []).find((i: any) => i.id === item.itemId) ?? null
+    }
+
+    if (this.modelName === "uretimMaintenanceChecklistResult" && include) {
+      if (include.maintenanceWorkOrder) enriched.maintenanceWorkOrder = (db.uretimMaintenanceWorkOrder || []).find((wo: any) => wo.id === item.workOrderId) ?? null
+    }
+
+    if (this.modelName === "uretimMaintenanceConditionReading" && include) {
+      if (include.machineAsset) enriched.machineAsset = (db.uretimMachineAsset || []).find((ma: any) => ma.id === item.machineAssetId) ?? null
+    }
+
+    if (this.modelName === "lojistikKitOrder" && include) {
+      if (include.components) {
+        enriched.components = (db.lojistikKitOrderComponent || [])
+          .filter((c: any) => c.kitOrderId === item.id)
+          .map((c: any) => ({
+            ...c,
+            componentItem: (db.inventoryItem || []).find((i: any) => i.id === c.componentItemId) ?? null,
+          }))
+      }
+      if (include.kitItem) enriched.kitItem = (db.inventoryItem || []).find((i: any) => i.id === item.kitItemId) ?? null
+      if (include.warehouse) enriched.warehouse = (db.warehouse || []).find((w: any) => w.id === item.warehouseId) ?? null
+    }
+
+    if (this.modelName === "lojistikRfq" && include) {
+      if (include.items) {
+        enriched.items = (db.lojistikRfqItem || []).filter((i: any) => i.rfqId === item.id)
+      }
+      if (include.quotes) {
+        enriched.quotes = (db.lojistikRfqQuote || [])
+          .filter((q: any) => q.rfqId === item.id)
+          .map((q: any) => ({
+            ...q,
+            lines: (db.lojistikRfqQuoteLine || []).filter((l: any) => l.quoteId === q.id),
+            supplier: (db.supplier || []).find((s: any) => s.id === q.supplierId) ?? null,
+          }))
+      }
+      if (include.warehouse) enriched.warehouse = (db.warehouse || []).find((w: any) => w.id === item.warehouseId) ?? null
+    }
+
+    if (this.modelName === "lojistikRfqQuote" && include) {
+      if (include.lines) enriched.lines = (db.lojistikRfqQuoteLine || []).filter((l: any) => l.quoteId === item.id)
+      if (include.rfq) enriched.rfq = (db.lojistikRfq || []).find((r: any) => r.id === item.rfqId) ?? null
+      if (include.supplier) enriched.supplier = (db.supplier || []).find((s: any) => s.id === item.supplierId) ?? null
+    }
+
+    if (this.modelName === "lojistikPurchaseOrder" && include) {
+      if (include.lines) enriched.lines = (db.lojistikPurchaseOrderLine || []).filter((l: any) => l.poId === item.id)
+      if (include.approvals) {
+        enriched.approvals = (db.lojistikPoApprovalStep || [])
+          .filter((a: any) => a.poId === item.id)
+          .sort((a: any, b: any) => Number(a.stepOrder) - Number(b.stepOrder))
+      }
+      if (include.supplier) enriched.supplier = (db.supplier || []).find((s: any) => s.id === item.supplierId) ?? null
+      if (include.warehouse) enriched.warehouse = (db.warehouse || []).find((w: any) => w.id === item.warehouseId) ?? null
+    }
+
+    if (this.modelName === "lojistikSupplierAsn" && include) {
+      if (include.lines) enriched.lines = (db.lojistikSupplierAsnLine || []).filter((l: any) => l.asnId === item.id)
+      if (include.supplier) enriched.supplier = (db.supplier || []).find((s: any) => s.id === item.supplierId) ?? null
+      if (include.warehouse) enriched.warehouse = (db.warehouse || []).find((w: any) => w.id === item.warehouseId) ?? null
+    }
+
+    if (this.modelName === "supplier" && include) {
+      if (include.documents) enriched.documents = (db.lojistikSupplierDocument || []).filter((d: any) => d.supplierId === item.id)
+      if (include.itemLinks) enriched.itemLinks = (db.lojistikSupplierItemLink || []).filter((l: any) => l.supplierId === item.id)
+      if (include.scoreSnapshots) enriched.scoreSnapshots = (db.lojistikSupplierScoreSnapshot || []).filter((s: any) => s.supplierId === item.id)
+    }
+
+    if (this.modelName === "returnRmaRecord" && include) {
+      if (include.lines) {
+        enriched.lines = (db.lojistikRmaLine || []).filter((l: any) => l.rmaId === item.id)
+      }
+      if (include.events) {
+        enriched.events = (db.lojistikRmaEventLog || [])
+          .filter((e: any) => e.rmaId === item.id)
+          .sort((a: any, b: any) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
+      }
+      if (include.creditNotes) {
+        enriched.creditNotes = (db.lojistikRmaCreditNote || []).filter((c: any) => c.rmaId === item.id)
+      }
+    }
+
+    if (this.modelName === "lojistikRmaCreditNote" && include) {
+      if (include.rma) {
+        enriched.rma = (db.returnRmaRecord || []).find((r: any) => r.id === item.rmaId) ?? null
+      }
+    }
+
+    if (this.modelName === "turizmRentTariff" && include) {
+      if (include.vehicleClass) {
+        enriched.vehicleClass =
+          (db.turizmRentVehicleClass || []).find((c: any) => c.id === item.vehicleClassId) ?? null
+      }
+    }
+
+    if (this.modelName === "turizmRentReservation" && include) {
+      if (include.vehicle) {
+        enriched.vehicle =
+          (db.lojistikVehicle || []).find((v: any) => v.id === item.vehicleId) ?? null
+      }
+      if (include.vehicleClass) {
+        enriched.vehicleClass =
+          (db.turizmRentVehicleClass || []).find((c: any) => c.id === item.vehicleClassId) ?? null
+      }
+      if (include.tariff && item.tariffId) {
+        enriched.tariff =
+          (db.turizmRentTariff || []).find((t: any) => t.id === item.tariffId) ?? null
+      }
+      if (include.customer) {
+        enriched.customer =
+          (db.customer || []).find((c: any) => c.id === item.customerId) ?? null
+      }
+      if (include.contract) {
+        enriched.contract =
+          (db.turizmRentContract || []).find((c: any) => c.reservationId === item.id) ?? null
+      }
+      if (include.inspectionForms) {
+        enriched.inspectionForms = (db.turizmRentInspectionForm || []).filter(
+          (f: any) => f.reservationId === item.id
+        )
+      }
+      if (include.depositCharges) {
+        enriched.depositCharges = (db.turizmRentDepositAndCharge || []).filter(
+          (d: any) => d.reservationId === item.id
+        )
+      }
+      if (include.kabisRecords) {
+        enriched.kabisRecords = (db.turizmRentKabisRecord || []).filter(
+          (k: any) => k.reservationId === item.id
+        )
+      }
+    }
+
+    if (this.modelName === "turizmRentContract" && include) {
+      if (include.reservation) {
+        enriched.reservation =
+          (db.turizmRentReservation || []).find((r: any) => r.id === item.reservationId) ?? null
+      }
+      if (include.vehicle) {
+        enriched.vehicle =
+          (db.lojistikVehicle || []).find((v: any) => v.id === item.vehicleId) ?? null
+      }
+      if (include.customer) {
+        enriched.customer =
+          (db.customer || []).find((c: any) => c.id === item.customerId) ?? null
+      }
+      if (include.inspectionForms) {
+        enriched.inspectionForms = (db.turizmRentInspectionForm || []).filter(
+          (f: any) => f.contractId === item.id || f.reservationId === item.reservationId
+        )
+      }
+      if (include.depositCharges) {
+        enriched.depositCharges = (db.turizmRentDepositAndCharge || []).filter(
+          (d: any) => d.contractId === item.id || d.reservationId === item.reservationId
+        )
+      }
+    }
+
+    if (this.modelName === "turizmHotelRoom" && include) {
+      if (include.roomType) {
+        enriched.roomType =
+          (db.turizmHotelRoomType || []).find((rt: any) => rt.id === item.roomTypeId) ?? null
+      }
+    }
+
+    if (this.modelName === "turizmHotelTariff" && include) {
+      if (include.roomType) {
+        enriched.roomType =
+          (db.turizmHotelRoomType || []).find((rt: any) => rt.id === item.roomTypeId) ?? null
+      }
+    }
+
+    if (this.modelName === "turizmHotelAllotment" && include) {
+      if (include.roomType) {
+        enriched.roomType =
+          (db.turizmHotelRoomType || []).find((rt: any) => rt.id === item.roomTypeId) ?? null
+      }
+    }
+
+    if (this.modelName === "turizmHotelReservation" && include) {
+      if (include.room) {
+        enriched.room =
+          (db.turizmHotelRoom || []).find((rm: any) => rm.id === item.roomId) ?? null
+      }
+      if (include.roomType) {
+        enriched.roomType =
+          (db.turizmHotelRoomType || []).find((rt: any) => rt.id === item.roomTypeId) ?? null
+      }
+      if (include.customer) {
+        enriched.customer =
+          (db.customer || []).find((c: any) => c.id === item.customerId) ?? null
+      }
+      if (include.allotment && item.allotmentId) {
+        enriched.allotment =
+          (db.turizmHotelAllotment || []).find((a: any) => a.id === item.allotmentId) ?? null
+      }
+      if (include.folioItems) {
+        enriched.folioItems = (db.turizmHotelFolioItem || []).filter(
+          (f: any) => f.reservationId === item.id
+        )
+      }
+      if (include.housekeepingTasks) {
+        enriched.housekeepingTasks = (db.turizmHotelHousekeepingTask || []).filter(
+          (t: any) => t.reservationId === item.id
+        )
+      }
+      if (include.kbsRecords) {
+        enriched.kbsRecords = (db.turizmHotelKbsRecord || []).filter(
+          (k: any) => k.reservationId === item.id
+        )
+      }
+    }
+
+    if (this.modelName === "turizmHotelHousekeepingTask" && include) {
+      if (include.room) {
+        enriched.room =
+          (db.turizmHotelRoom || []).find((rm: any) => rm.id === item.roomId) ?? null
+      }
+    }
+
+    if (this.modelName === "finJournalEntry" && include) {
+      if (include.lines) {
+        enriched.lines = (db.finJournalLine || [])
+          .filter((l: any) => l.entryId === item.id)
+          .sort((a: any, b: any) => Number(a.lineNo || 0) - Number(b.lineNo || 0))
+      }
+    }
+
+    if (this.modelName === "finLoan" && include) {
+      if (include.installments) {
+        enriched.installments = (db.finLoanInstallment || [])
+          .filter((i: any) => i.loanId === item.id)
+          .sort((a: any, b: any) => Number(a.installmentNo || 0) - Number(b.installmentNo || 0))
+      }
+    }
+
     return enriched
   }
 
@@ -838,7 +1932,7 @@ class ModelSimulate {
         let valB = b[orderKey]
         if (valA instanceof Date) valA = valA.getTime()
         if (valB instanceof Date) valB = valB.getTime()
-        
+
         if (valA < valB) return orderDir === "asc" ? -1 : 1
         if (valA > valB) return orderDir === "asc" ? 1 : -1
         return 0
@@ -850,8 +1944,9 @@ class ModelSimulate {
     const take = args.take ?? items.length
     items = items.slice(skip, skip + take)
 
-    // İlişki ve sayaç zenginleştirme
-    return items.map((item) => this.enrichItem(item, args.include))
+    // İlişki ve sayaç zenginleştirme (tek okuma ile O(N) disk G/Ç önlenir)
+    const snapshotDb = items.length > 0 ? readJsonDb() : undefined
+    return items.map((item) => this.enrichItem(item, args.include, snapshotDb))
   }
 
   async findUnique(args: any = {}) {
@@ -954,18 +2049,76 @@ class ModelSimulate {
     return result
   }
 
+  private persistNestedCreates(parentId: string, rawData: any): Record<string, any> {
+    const relationMap: Record<string, Record<string, { childModel: keyof JsonDbData; fk: string }>> = {
+      wmsTask: { lines: { childModel: "wmsTaskLine", fk: "taskId" } },
+      warehouseTransferOrder: { lines: { childModel: "transferOrderLine", fk: "transferOrderId" } },
+      inventoryCountSession: { lines: { childModel: "inventoryCountLine", fk: "sessionId" } },
+      lojistikKitOrder: { components: { childModel: "lojistikKitOrderComponent", fk: "kitOrderId" } },
+      lojistikRfq: { items: { childModel: "lojistikRfqItem", fk: "rfqId" } },
+      lojistikRfqQuote: { lines: { childModel: "lojistikRfqQuoteLine", fk: "quoteId" } },
+      lojistikPurchaseOrder: {
+        lines: { childModel: "lojistikPurchaseOrderLine", fk: "poId" },
+        approvals: { childModel: "lojistikPoApprovalStep", fk: "poId" },
+      },
+      lojistikSupplierAsn: { lines: { childModel: "lojistikSupplierAsnLine", fk: "asnId" } },
+      purchaseRequisition: { lines: { childModel: "purchaseRequisitionLine", fk: "requisitionId" } },
+      licensePlate: { contents: { childModel: "licensePlateContent", fk: "licensePlateId" } },
+      omnichannelOrder: { shipmentLines: { childModel: "orderShipmentLine", fk: "orderId" } },
+      returnRmaRecord: {
+        lines: { childModel: "lojistikRmaLine", fk: "rmaId" },
+        events: { childModel: "lojistikRmaEventLog", fk: "rmaId" },
+      },
+    }
+    const modelRelations = relationMap[String(this.modelName)]
+    if (!modelRelations || !rawData) return rawData
+
+    const cleaned: Record<string, any> = {}
+    const nowIso = new Date().toISOString()
+
+    for (const [key, val] of Object.entries(rawData)) {
+      const relSpec = modelRelations[key]
+      if (relSpec && val && typeof val === "object" && "create" in (val as any)) {
+        const rawChildren = Array.isArray((val as any).create)
+          ? (val as any).create
+          : [(val as any).create]
+        if (rawChildren.length > 0) {
+          const childSim = new ModelSimulate(relSpec.childModel)
+          const childCol = childSim.getCollection()
+          for (const childRow of rawChildren) {
+            if (!childRow) continue
+            childCol.push({
+              id: childRow.id ?? `local-${Date.now()}-${Math.random().toString(36).slice(2)}`,
+              createdAt: nowIso,
+              updatedAt: nowIso,
+              ...childRow,
+              [relSpec.fk]: parentId,
+            })
+          }
+          childSim.saveCollection(childCol)
+        }
+        continue
+      }
+      cleaned[key] = val
+    }
+
+    return cleaned
+  }
+
   async create(args: any = {}) {
     const collection = this.getCollection()
+    const newId = args.data.id ?? `local-${Date.now()}-${Math.random().toString(36).slice(2)}`
+    const cleanedData = this.persistNestedCreates(newId, args.data)
     const newItem = {
-      id: args.data.id ?? `local-${Date.now()}-${Math.random().toString(36).slice(2)}`,
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),
       isActive: args.data?.isActive ?? true,
-      ...args.data,
+      ...cleanedData,
+      id: newId,
     }
     collection.push(newItem)
     this.saveCollection(collection)
-    return newItem
+    return args.include ? this.enrichItem(newItem, args.include) : newItem
   }
 
   async upsert(args: any = {}) {
@@ -980,17 +2133,19 @@ class ModelSimulate {
         updatedAt: new Date().toISOString()
       }
       this.saveCollection(collection)
-      return collection[idx]
+      return args.include ? this.enrichItem(collection[idx], args.include) : collection[idx]
     } else {
+      const newId = args.create.id ?? `local-${Date.now()}-${Math.random().toString(36).slice(2)}`
+      const cleanedCreate = this.persistNestedCreates(newId, args.create)
       const newItem = {
-        id: args.create.id ?? `local-${Date.now()}-${Math.random().toString(36).slice(2)}`,
         createdAt: new Date().toISOString(),
         updatedAt: new Date().toISOString(),
-        ...args.create,
+        ...cleanedCreate,
+        id: newId,
       }
       collection.push(newItem)
       this.saveCollection(collection)
-      return newItem
+      return args.include ? this.enrichItem(newItem, args.include) : newItem
     }
   }
 
@@ -999,14 +2154,14 @@ class ModelSimulate {
     const filtered = this.filterByWhere(collection, args.where)
     const match = filtered[0]
     if (!match) throw new Error(`Kayıt bulunamadı: ${JSON.stringify(args.where)}`)
-    
+
     const idx = collection.findIndex((item) => item.id === match.id)
     collection[idx] = {
       ...this.applyUpdateOperations(collection[idx], args.data),
       updatedAt: new Date().toISOString()
     }
     this.saveCollection(collection)
-    return collection[idx]
+    return args.include ? this.enrichItem(collection[idx], args.include) : collection[idx]
   }
 
   async delete(args: any = {}) {
@@ -1064,9 +2219,67 @@ class ModelSimulate {
 // PRISMA CLIENT PROXY INTERCEPTOR
 // ═══════════════════════════════════════════════════════════════════════════════
 
-let isDbOfflineCached = false
-let lastOfflineCheck = 0
+let isDbOfflineCached = !process.env.DATABASE_URL
+let lastOfflineCheck = isDbOfflineCached ? Date.now() : 0
 const OFFLINE_CACHE_MS = 60000
+
+/**
+ * Veritabanı bağlantı hatalarını, eksik tabloları (P2021) veya DATABASE_URL eksikliği/uyumsuzluğu
+ * durumunu yakalar ve DEVRESILIENCE JSON DB katmanına güvenli geçiş sağlar.
+ */
+function isPrismaOfflineError(err: any): boolean {
+  if (!process.env.DATABASE_URL) return true
+  const name = String(err?.name ?? "")
+  const code = String(err?.errorCode ?? err?.code ?? "")
+  const message = String(err?.message ?? "")
+  return (
+    name === "PrismaClientInitializationError" ||
+    name === "PrismaClientKnownRequestError" ||
+    code === "P1001" ||
+    code === "P1002" ||
+    code === "P1003" ||
+    code === "P2021" || // Table does not exist in the current database
+    code === "P2022" || // Column does not exist
+    code === "P2010" || // Raw query failed
+    message.includes("P1001") ||
+    message.includes("P2021") ||
+    message.includes("does not exist in the current database") ||
+    message.includes("Can't reach database") ||
+    message.includes("Environment variable not found: DATABASE_URL") ||
+    message.includes("connection") ||
+    message.includes("ECONNREFUSED") ||
+    message.includes("ETIMEDOUT") ||
+    message.includes("ENOTFOUND")
+  )
+}
+
+function simulateQueryRawFallback(args: any[]) {
+  const sql = args[0] ? String(args[0]) : ""
+  if (sql.includes("LibraryFile") && sql.includes("mimeType")) {
+    const db = readJsonDb()
+    const activeFiles = db.libraryFile.filter((f) => !f.isTrashed)
+    const breakdown: Record<string, { count: number; total_size: number }> = {}
+    for (const f of activeFiles) {
+      let cat = "other"
+      const mime = f.mimeType ?? ""
+      if (mime.startsWith("image/")) cat = "image"
+      else if (mime.startsWith("video/")) cat = "video"
+      else if (mime.startsWith("audio/")) cat = "audio"
+      else if (mime === "application/pdf" || mime.includes("vnd") || mime.includes("ms") || mime.startsWith("text/")) cat = "document"
+      else if (mime.includes("zip") || mime.includes("rar") || mime.includes("7z")) cat = "archive"
+
+      if (!breakdown[cat]) breakdown[cat] = { count: 0, total_size: 0 }
+      breakdown[cat].count++
+      breakdown[cat].total_size += Number(f.sizeBytes ?? 0)
+    }
+    return Object.entries(breakdown).map(([cat, val]) => ({
+      mime_prefix: cat,
+      count: BigInt(val.count),
+      total_size: BigInt(val.total_size)
+    }))
+  }
+  return []
+}
 
 export const prisma = new Proxy(rawPrisma, {
   get(target, prop) {
@@ -1188,45 +2401,288 @@ export const prisma = new Proxy(rawPrisma, {
       "transferOrderLine",
       "purchaseRequisitionLine",
       "orderShipmentLine",
-      "licensePlateContent"
+      "licensePlateContent",
+      // ── Üretim Modülleri: Ana Veriler ve 1-1 Stok Üretim Profili ──
+      "uretimWorkCalendar",
+      "uretimShift",
+      "uretimCalendarHoliday",
+      "uretimWorkCenter",
+      "uretimCalendarException",
+      "uretimMachineAsset",
+      "uretimParameters",
+      "uretimItemProfile",
+      // ── Üretim Modülleri: Faz 3 BOM & Rotalar ──
+      "uretimBomHeader",
+      "uretimBomItem",
+      "uretimBomSubstitute",
+      "uretimBomRevisionLog",
+      "uretimRoutingHeader",
+      "uretimOperation",
+      "uretimOperationAlternativeWorkCenter",
+      "uretimOperationMaterial",
+      // ── Üretim Modülleri: Faz 4 MRP & MPS ──
+      "uretimMpsPlan",
+      "uretimMpsPlanItem",
+      "uretimMrpRun",
+      "uretimMrpPlannedOrder",
+      "uretimMrpActionMessage",
+      // ── Üretim Modülleri: Faz 5 İş Emri & Atölye İcra ──
+      "uretimWorkOrder",
+      "uretimWorkOrderOperation",
+      "uretimWorkOrderMaterial",
+      "uretimWorkOrderLabor",
+      "uretimWorkOrderStoppage",
+      "uretimIotStaging",
+      // ── Üretim Modülleri: Faz 6 Kapasite Planlama & Çizelgeleme ──
+      "uretimCapacityPlan",
+      "uretimCapacityPlanItem",
+      "uretimScheduledTask",
+      "uretimCapacityAlert",
+      "uretimCtpSimulation",
+      "uretimOperationTimeVariance",
+      // ── Üretim Modülleri: Faz 7 Kalite Kontrol & Muayene ──
+      "uretimQualityCalibration",
+      "uretimQualityPlan",
+      "uretimQualityPlanItem",
+      "uretimQualityInspection",
+      "uretimQualityInspectionResult",
+      "uretimQualityNcr",
+      // ── Üretim Modülleri: Faz 8 Ekipman & Bakım Yönetimi ──
+      "uretimMachineSparePart",
+      "uretimMaintenancePlan",
+      "uretimMaintenancePlanChecklist",
+      "uretimMaintenanceWorkOrder",
+      "uretimMaintenanceWorkOrderSparePart",
+      "uretimMaintenanceChecklistResult",
+      "uretimMaintenanceConditionReading",
+      // ── Üretim Modülleri: Faz 9 Entegrasyon, Bildirim & Dashboard ──
+      "uretimNotificationRule",
+      "uretimNotificationPreference",
+      // ── Lojistik & Depo Modülleri (Faz 2–8 additive modelleri) ──
+      "lojistikTelemetryLog",
+      "lojistikStockReservation",
+      "lojistikCrossDockOrder",
+      "lojistikKitOrder",
+      "lojistikKitOrderComponent",
+      "lojistikRfidTagEvent",
+      "lojistikSupplierItemLink",
+      "lojistikSupplierDocument",
+      "lojistikRfq",
+      "lojistikRfqItem",
+      "lojistikRfqQuote",
+      "lojistikRfqQuoteLine",
+      "lojistikPurchaseOrder",
+      "lojistikPurchaseOrderLine",
+      "lojistikPoApprovalStep",
+      "lojistikSupplierAsn",
+      "lojistikSupplierAsnLine",
+      "lojistikSupplierScoreConfig",
+      "lojistikSupplierScoreSnapshot",
+      "lojistikSupplierPortalInvite",
+      "lojistikRmaLine",
+      "lojistikRmaEventLog",
+      "lojistikRmaCreditNote",
+      "lojistikReturnPolicy",
+      "lojistikRmaWebhookLog",
+      "lojistikVehicle",
+      "lojistikVehicleLease",
+      "lojistikDriver",
+      "lojistikVehicleDocument",
+      "lojistikTrafficPenalty",
+      "lojistikVehicleMaintenancePlan",
+      "lojistikVehicleMaintenanceWorkOrder",
+      "lojistikVehicleMaintenanceSparePart",
+      "lojistikVehicleMaintenanceChecklistResult",
+      "lojistikVehicleFaultLog",
+      "lojistikVehicleTire",
+      "lojistikFuelLog",
+      "lojistikCo2EmissionFactor",
+      "lojistikTelematicConnection",
+      "lojistikVehicleTelematicMap",
+      "lojistikTelemetryEvent",
+      "lojistikTelematicErrorLog",
+      "lojistikShipmentTrip",
+      "lojistikShipmentStop",
+      "lojistikDeliveryProof",
+      "lojistikRouteOptimizationJob",
+      "lojistikTrackingEvent",
+      // ── Turizm, Rent-a-Car, Otel PMS & B2B Partner Modülleri (Faz 1 & Faz 2 additive modelleri) ──
+      "turizmPartnerCompany",
+      "turizmPartnership",
+      "turizmSharedResource",
+      "turizmCrossReservation",
+      "turizmRentVehicleClass",
+      "turizmRentTariff",
+      "turizmRentExtraService",
+      "turizmRentPolicyConfig",
+      "turizmRentReservation",
+      "turizmRentConflictAttemptLog",
+      "turizmRentContract",
+      "turizmRentInspectionForm",
+      "turizmRentDepositAndCharge",
+      "turizmRentTollPassLog",
+      "turizmRentKabisRecord",
+      "turizmHotelRoomType",
+      "turizmHotelRoom",
+      "turizmHotelTariff",
+      "turizmHotelPolicyConfig",
+      "turizmHotelAllotment",
+      "turizmHotelReservation",
+      "turizmHotelConflictAttemptLog",
+      "turizmHotelFolioItem",
+      "turizmHotelHousekeepingTask",
+      "turizmHotelKbsRecord",
+      "turizmTourGuide",
+      "turizmTourAgency",
+      "turizmTourSeatLayout",
+      "turizmTourPackage",
+      "turizmTourPickupStop",
+      "turizmTourBooking",
+      "turizmTourPassenger",
+      "turizmTourExpenseItem",
+      "turizmTourConflictLog",
+      "turizmTourFieldLog",
+      "turizmPartnershipHistoryLog",
+      "turizmPartnerSettlement",
+      "turizmPartnerLedgerEntry",
+      "turizmPartnerMessage",
+      "turizmPartnerConflictLog",
+      // ── Notlar ve Yapılacaklar Faz 1 additive modelleri ──
+      "noteFolder",
+      "noteTemplate",
+      "noteVersion",
+      "noteAttachment",
+      "noteShare",
+      "tag",
+      "tagLink",
+      "follow",
+      "mention",
+      "activityEvent",
+      "taskStatusConfig",
+      "taskChecklist",
+      "checklistItem",
+      "taskDependency",
+      "taskComment",
+      "noteWorkspaceConfig",
+      "taskSavedView",
+      "taskAutomationRule",
+      "taskAutomationRunLog",
+      "taskTimeEntry",
+      "taskAnalyticsConfig",
+      "userNotesTasksPrefs",
+      "notesTasksAiConfig",
+      "notesTasksAiConsent",
+      "notesTasksAiUsageLog",
+      "notesTasksAiDemoOutput",
+      "calcEngineSetting",
+      "pricingModelConfig",
+      "priceTier",
+      "rateCard",
+      "unitOfMeasure",
+      "unitOfMeasureConversion",
+      "bundle",
+      "bundleItem",
+      "subscriptionPlan",
+      "costComponent",
+      "taxRate",
+      "withholdingRate",
+      "exchangeRate",
+      "calcVariable",
+      "pricingRule",
+      "templateCategory",
+      "calcTemplate",
+      "questionnaireForm",
+      "question",
+      "calcLine",
+      "quoteScenario",
+      "quoteTermsTemplate",
+      "quoteApprovalRequest",
+      "quoteShareToken",
+      "quoteCustomerResponse",
+      "quotePdfArchive",
+      "quoteConversionLog",
+      "subscriptionBillingSchedule",
+      "quoteActivityLog",
+      "calendarCategory",
+      "calendarAttendee",
+      "calendarResource",
+      "calendarResourceBooking",
+      "calendarRecurrenceException",
+      "calendarWorkingHours",
+      "calendarHoliday",
+      "calendarFeedToken",
+      "calendarSavedFilter",
+      "calendarShare",
+      "calendarApprovalRule",
+      "calendarReminder",
+      "calendarReminderLog",
+      "calendarMeetingTemplate",
+      "calendarAgendaItem",
+      "calendarSyncConfig",
+      "calendarWebhookSubscription",
+      "calendarWebhookDeliveryLog",
+      "finCompany",
+      "finFiscalPeriod",
+      "finAccount",
+      "finJournalEntry",
+      "finJournalLine",
+      "finCurrentAccount",
+      "finCurrentAccountMovement",
+      "finCashBankAccount",
+      "finCashBankTransaction",
+      "finBankStatementLine",
+      "finBankMatchingRule",
+      "finPaymentOrder",
+      "finCashCount",
+      "finCheckNote",
+      "finLoan",
+      "finLoanInstallment",
+      "finInvoice",
+      "finBudget",
+      "finCostCenter",
+      "finCostAllocation",
+      "finFixedAsset",
+      "finReconciliation",
+      "finApprovalRule",
+      "finApprovalRequest",
+      "finAnomalyAlert",
+      "finSimulationScenario",
+      "finSmartDocument",
+      "finPersonnelExpense",
+      "finAuditChain",
+      "finTeamMetric",
+      "finRecurringSchedule",
+      // ── Akıllı Beyaz Tahta & Zihin Haritası Modülü ──
+      "board",
+      "boardMember",
+      "boardPermission",
+      "boardObject",
+      "boardConnection",
+      "boardFrame",
+      "boardLayer",
+      "boardComment",
+      "boardTag",
+      "boardTemplate",
+      "boardVersion",
+      "boardHistory",
+      "boardErpLink",
+      "boardAttachment",
+      "boardPresence",
+      // ── Çoklu Arayüz Tasarım Sistemi ──
+      "userUiPreference"
     ]
 
     // $queryRaw stats simülasyonu (yerel test için veritabanı kapalıyken istatistik grafiklerini çalıştırır)
     if (propStr === "$queryRaw" || propStr === "$queryRawUnsafe") {
       return async function (...args: any[]) {
+        if (!process.env.DATABASE_URL) {
+          return simulateQueryRawFallback(args)
+        }
         try {
           return await (target as any)[prop].apply(target, args)
         } catch (err: any) {
-          const isConnectionError = 
-            err.message?.includes("P1001") || 
-            err.message?.includes("Can't reach database")
-
-          if (isConnectionError) {
-            const sql = args[0] ? String(args[0]) : ""
-            if (sql.includes("LibraryFile") && sql.includes("mimeType")) {
-              const db = readJsonDb()
-              const activeFiles = db.libraryFile.filter((f) => !f.isTrashed)
-              const breakdown: Record<string, { count: number; total_size: number }> = {}
-              for (const f of activeFiles) {
-                let cat = "other"
-                const mime = f.mimeType ?? ""
-                if (mime.startsWith("image/")) cat = "image"
-                else if (mime.startsWith("video/")) cat = "video"
-                else if (mime.startsWith("audio/")) cat = "audio"
-                else if (mime === "application/pdf" || mime.includes("vnd") || mime.includes("ms") || mime.startsWith("text/")) cat = "document"
-                else if (mime.includes("zip") || mime.includes("rar") || mime.includes("7z")) cat = "archive"
-
-                if (!breakdown[cat]) breakdown[cat] = { count: 0, total_size: 0 }
-                breakdown[cat].count++
-                breakdown[cat].total_size += Number(f.sizeBytes ?? 0)
-              }
-              return Object.entries(breakdown).map(([cat, val]) => ({
-                mime_prefix: cat,
-                count: BigInt(val.count),
-                total_size: BigInt(val.total_size)
-              }))
-            }
-            return []
+          if (isPrismaOfflineError(err)) {
+            return simulateQueryRawFallback(args)
           }
           throw err
         }
@@ -1235,7 +2691,7 @@ export const prisma = new Proxy(rawPrisma, {
 
     if (fallbackModels.includes(propStr)) {
       const dbProp = target[propStr as keyof typeof target]
-      
+
       // Şemada tanımlı değilse doğrudan local simülasyona yönlendir
       if (dbProp === undefined) {
         console.warn(`[DEVRESILIENCE] '${propStr}' şemada bulunamadı, yerel JSON DB kullanılıyor.`)
@@ -1250,7 +2706,12 @@ export const prisma = new Proxy(rawPrisma, {
 
           return async function (...args: any[]) {
             const now = Date.now()
-            if (isDbOfflineCached && now - lastOfflineCheck < OFFLINE_CACHE_MS) {
+            // Canlı demo ortamında veya veritabanı kapalı/eksik tabloluyken doğrudan JSON DB simülatörünü kullan
+            if (
+              !process.env.DATABASE_URL ||
+              (isDbOfflineCached && now - lastOfflineCheck < OFFLINE_CACHE_MS) ||
+              (isDemoEnvironment() && isDbOfflineCached)
+            ) {
               const simulator = new ModelSimulate(propStr as keyof JsonDbData)
               const simMethod = (simulator as any)[modelProp]
               if (typeof simMethod === "function") {
@@ -1264,18 +2725,12 @@ export const prisma = new Proxy(rawPrisma, {
               isDbOfflineCached = false
               return result
             } catch (err: any) {
-              const isConnectionError = 
-                err.message?.includes("P1001") || 
-                err.message?.includes("Can't reach database") ||
-                err.message?.includes("connection") ||
-                err.code === "P1001"
-
-              if (isConnectionError) {
+              if (isPrismaOfflineError(err) || isDemoEnvironment()) {
                 isDbOfflineCached = true
                 lastOfflineCheck = Date.now()
                 console.warn(
-                  `[DEVRESILIENCE] Veritabanı çevrimdışı (P1001). ` +
-                  `'${propStr}.${String(modelProp)}' isteği otomatik olarak yerel JSON DB'ye yönlendirildi.`
+                  `[DEVRESILIENCE] Veritabanı sorgusu başarısız veya tablo eksik (${err?.code || err?.name || "P1001/P2021"}). ` +
+                  `'${propStr}.${String(modelProp)}' isteği güvenli yerel JSON DB'ye yönlendirildi.`
                 )
                 const simulator = new ModelSimulate(propStr as keyof JsonDbData)
                 const simMethod = (simulator as any)[modelProp]
@@ -1298,7 +2753,7 @@ export const prisma = new Proxy(rawPrisma, {
           const res = originalValue.apply(target, args)
           if (res && typeof res.then === "function") {
             return res.catch((err: any) => {
-              if (err.message?.includes("P1001") || err.message?.includes("Can't reach database")) {
+              if (isPrismaOfflineError(err)) {
                 console.warn("[DEVRESILIENCE] Ham Prisma raw sorgusu veritabanı kapalıyken yoksayıldı veya simüle edildi.")
                 return []
               }
@@ -1307,7 +2762,7 @@ export const prisma = new Proxy(rawPrisma, {
           }
           return res
         } catch (err: any) {
-          if (err.message?.includes("P1001") || err.message?.includes("Can't reach database")) {
+          if (isPrismaOfflineError(err)) {
             return []
           }
           throw err
@@ -1318,3 +2773,20 @@ export const prisma = new Proxy(rawPrisma, {
     return originalValue
   }
 })
+
+export const db = prisma
+
+/**
+ * Atomik çoklu koleksiyon okuma/yazma yardımcısı (Beyaz Tahta toplu kayıt/senkronizasyon için).
+ * Tek bir JSON okuma ve tek bir disk yazma ile N nesne güncellemesini yüksek performansla kaydeder.
+ */
+export function runLocalDbBatch<T>(mutator: (data: JsonDbData) => { result: T; dirty?: boolean }): T {
+  const data = readJsonDb()
+  const { result, dirty } = mutator(data)
+  if (dirty) {
+    writeJsonDb(data)
+  }
+  return result
+}
+
+

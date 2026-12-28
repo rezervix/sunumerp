@@ -33,10 +33,10 @@ export function SystemModal() {
           <div
             className={cn(
               'p-3 rounded-full shrink-0',
-              isSuccess && 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400',
-              isInfo && 'bg-blue-500/10 text-blue-600 dark:text-blue-400',
-              isWarning && 'bg-amber-500/10 text-amber-600 dark:text-amber-400',
-              isError && 'bg-rose-500/10 text-rose-600 dark:text-rose-400'
+              isSuccess && 'bg-[var(--brand-soft)] text-[var(--brand)]',
+              isInfo && 'bg-blue-500/10 text-blue-600',
+              isWarning && 'bg-[var(--warn-soft)] text-[var(--warn)]',
+              isError && 'bg-[var(--bad-soft)] text-[var(--bad)]'
             )}
           >
             {isSuccess && <CheckCircle2 className="h-7 w-7" />}
@@ -83,7 +83,7 @@ export function SystemModal() {
             }}
             className={cn(
               'px-4 py-2 text-sm font-semibold rounded-md text-white shadow-sm transition-colors',
-              isSuccess && 'bg-emerald-600 hover:bg-emerald-700',
+              isSuccess && 'bg-[var(--brand)] hover:bg-[var(--brand-hover)]',
               isInfo && 'bg-blue-600 hover:bg-blue-700',
               isWarning && 'bg-amber-600 hover:bg-amber-700',
               isError && 'bg-rose-600 hover:bg-rose-700'

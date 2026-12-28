@@ -1,0 +1,785 @@
+/* ══════════════════════════════════════════════════════════════════════════
+   SUNUM ERP — ÇOKLU ARAYÜZ TASARIM SİSTEMİ (MULTI-INTERFACE DESIGN SYSTEM)
+   Merkezi Token, Yüzey, Bileşen ve Modül Uyumluluk Katmanı
+
+   Desteklenen Preset'ler:
+   1. default          — Berrak Cam (Varsayılan Sunum ERP)
+   2. bento-minimal    — Bento Stüdyo (Ref: Dashboard V15)
+   3. corporate-frame  — Kurumsal Çerçeve (Ref: Dashboard V28)
+   4. frosted-console  — Buzlu Cam Konsol (Ref: Glassy Dashboard V30)
+   5. spatial-glass    — Mekânsal Cam (Ref: Glassy Dashboard V57)
+
+   Marka Kimliği Koruma Kuralı:
+   Tüm preset'ler Sunum ERP Kurumsal Mavi (#1267E6 / #1579F9 / #2A93F3)
+   ve Kurumsal Lacivert (#07254A) kimliğini temel alır.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* ── Varsayılan genişletilmiş token temel değerleri (:root) ─────────────── */
+:root {
+  --surface-card: rgba(255, 255, 255, 0.82);
+  --surface-card-hover: rgba(255, 255, 255, 0.94);
+  --surface-elevated: #FFFFFF;
+  --surface-subtle: #F1F4F9;
+  --surface-input: #FFFFFF;
+  --radius-button: 9999px;
+  --radius-badge: 9999px;
+  --card-backdrop: blur(var(--blur-glass));
+  --ui-heading-weight: 600;
+  --ui-kpi-weight: 300;
+  --ui-table-header-bg: transparent;
+  --ui-table-row-hover: rgba(241, 244, 249, 0.65);
+  --ui-overlay-bg: rgba(11, 27, 51, 0.25);
+  --ui-brand-text: var(--brand);
+}
+
+/* ── Akıcı Arayüz Geçişi (Yalnızca geçiş anında, reduced-motion'a saygılı) ── */
+html.interface-transitioning,
+html.interface-transitioning body,
+html.interface-transitioning aside,
+html.interface-transitioning header,
+html.interface-transitioning main,
+html.interface-transitioning [data-slot="card"],
+html.interface-transitioning [data-slot="button"],
+html.interface-transitioning [data-slot="input"] {
+  transition:
+    background-color 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-radius 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   PRESET 2: BENTO STÜDYO (Referans: Dashboard V15)
+   Yan menüsüz yüzen üst pill bar, ferah taş grisi tuval, saf beyaz 24px
+   bento kartlar ve yüksek kontrastlı kurumsal lacivert aksiyon kapsülleri.
+   ══════════════════════════════════════════════════════════════════════════ */
+:root[data-interface="bento-minimal"] {
+  --bg: #FFFFFF;
+  --page: #EFF2F7;
+  --muted-bg: #E7ECF4;
+  --text: #07254A;
+  --text-2: #2D405B;
+  --text-muted: #62748E;
+  --line: #E5EAF2;
+  --line-soft: #F0F3F8;
+
+  --navy: #07254A;
+  --brand: #1267E6;
+  --brand-hover: #0F5FDB;
+  --blue: #1579F9;
+  --sky: #2A93F3;
+  --brand-soft: #EAF3FF;
+  --brand-soft-2: #D8E9FE;
+  --brand-line: #BBD7FD;
+  --ui-brand-text: #1267E6;
+
+  --surface-card: #FFFFFF;
+  --surface-card-hover: #FFFFFF;
+  --surface-elevated: #FFFFFF;
+  --surface-subtle: #F4F6FA;
+  --surface-input: #FFFFFF;
+
+  --radius: 1.5rem;
+  --radius-card: 24px;
+  --radius-control: 14px;
+  --radius-button: 9999px;
+  --radius-badge: 9999px;
+
+  --shadow-card: 0 2px 10px -2px rgba(7, 37, 74, 0.045), 0 14px 32px -20px rgba(7, 37, 74, 0.11);
+  --shadow-modal: 0 10px 30px -10px rgba(7, 37, 74, 0.14), 0 28px 60px -18px rgba(7, 37, 74, 0.18);
+  --shadow-brand: 0 8px 22px -8px rgba(7, 37, 74, 0.34);
+  --ambient-page: radial-gradient(circle at 50% 0%, rgba(18, 103, 230, 0.045) 0%, transparent 50%);
+  --gradient-brand: linear-gradient(135deg, #07254A 0%, #103A70 100%);
+
+  --blur-glass: 0px;
+  --card-backdrop: none;
+  --ui-heading-weight: 700;
+  --ui-kpi-weight: 500;
+  --ui-table-header-bg: #F8FAFD;
+  --ui-table-row-hover: #F5F8FC;
+  --ui-overlay-bg: rgba(7, 37, 74, 0.28);
+
+  --background: var(--bg);
+  --foreground: var(--text);
+  --card: var(--bg);
+  --card-foreground: var(--text);
+  --popover: #FFFFFF;
+  --popover-foreground: var(--text);
+  --primary: var(--brand);
+  --primary-foreground: #FFFFFF;
+  --secondary: var(--surface-subtle);
+  --secondary-foreground: var(--text-2);
+  --muted: var(--muted-bg);
+  --muted-foreground: var(--text-muted);
+  --accent: var(--brand-soft);
+  --accent-foreground: var(--brand);
+  --border: var(--line);
+  --input: var(--line);
+  --ring: var(--brand);
+  --header: rgba(255, 255, 255, 0.96);
+  --header-border: var(--line);
+}
+
+/* Bento Stüdyo bileşen karakteristikleri */
+[data-interface="bento-minimal"] [data-slot="card"],
+[data-interface="bento-minimal"] .surface-glass,
+[data-interface="bento-minimal"] .surface-opaque,
+[data-interface="bento-minimal"] .glass-card,
+[data-interface="bento-minimal"] .glass-panel,
+[data-interface="bento-minimal"] .glass-table-container {
+  background-color: var(--surface-card) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-radius: var(--radius-card);
+  border-color: var(--line);
+  box-shadow: var(--shadow-card);
+}
+
+[data-interface="bento-minimal"] main :is(.rounded-\[20px\], .rounded-2xl):not([data-preserve-surface="true"]) {
+  border-radius: var(--radius-card);
+}
+
+[data-interface="bento-minimal"] main .bg-white\/80:not([data-preserve-surface="true"]) {
+  background-color: #FFFFFF;
+  box-shadow: var(--shadow-card);
+  border-color: var(--line);
+}
+
+/* V15 yüksek kontrastlı lacivert birincil hap aksiyon butonları */
+[data-interface="bento-minimal"] [data-slot="button"][class*="from-[var(--brand)]"],
+[data-interface="bento-minimal"] .btn-brand-primary {
+  background-image: linear-gradient(135deg, #07254A 0%, #0E3466 100%) !important;
+  color: #FFFFFF !important;
+  border-radius: 9999px;
+  box-shadow: 0 6px 18px -6px rgba(7, 37, 74, 0.36);
+}
+
+[data-interface="bento-minimal"] [data-slot="button"][class*="from-[var(--brand)]"]:hover,
+[data-interface="bento-minimal"] .btn-brand-primary:hover {
+  background-image: linear-gradient(135deg, #1267E6 0%, #1579F9 100%) !important;
+  box-shadow: 0 8px 22px -6px rgba(18, 103, 230, 0.42);
+}
+
+[data-interface="bento-minimal"] h1 {
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+[data-interface="bento-minimal"] [data-slot="table-head"],
+[data-interface="bento-minimal"] table thead th {
+  background-color: var(--ui-table-header-bg);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   PRESET 3: KURUMSAL ÇERÇEVE (Referans: Dashboard V28)
+   Kurumsal Mavi–Lacivert dış çerçeve & geniş yan menü, yuvarlatılmış net
+   beyaz iç çalışma alanı, yapısal 10px–14px kurumsal kart/buton/tablo geometrisi.
+   ══════════════════════════════════════════════════════════════════════════ */
+:root[data-interface="corporate-frame"] {
+  --bg: #FFFFFF;
+  --page: #F6F8FC;
+  --muted-bg: #ECF1F8;
+  --text: #07254A;
+  --text-2: #2C3E58;
+  --text-muted: #5A6B84;
+  --line: #DCE4F0;
+  --line-soft: #EBF0F7;
+
+  --navy: #07254A;
+  --brand: #1267E6;
+  --brand-hover: #0D57C8;
+  --blue: #1579F9;
+  --sky: #2A93F3;
+  --brand-soft: #EAF2FF;
+  --brand-soft-2: #D6E6FE;
+  --brand-line: #B5D2FC;
+  --ui-brand-text: #1267E6;
+
+  --surface-card: #FFFFFF;
+  --surface-card-hover: #FCFDFE;
+  --surface-elevated: #FFFFFF;
+  --surface-subtle: #F1F5FB;
+  --surface-input: #FFFFFF;
+
+  --radius: 0.875rem;
+  --radius-card: 14px;
+  --radius-control: 10px;
+  --radius-button: 10px;
+  --radius-badge: 6px;
+
+  --shadow-card: 0 1px 2px rgba(7, 37, 74, 0.05), 0 4px 14px -6px rgba(7, 37, 74, 0.07);
+  --shadow-modal: 0 8px 24px -6px rgba(7, 37, 74, 0.14), 0 24px 48px -12px rgba(7, 37, 74, 0.18);
+  --shadow-brand: 0 4px 14px -4px rgba(18, 103, 230, 0.34);
+  --ambient-page: none;
+  --gradient-brand: linear-gradient(180deg, #1267E6 0%, #0D57C8 100%);
+
+  --blur-glass: 0px;
+  --card-backdrop: none;
+  --ui-heading-weight: 600;
+  --ui-kpi-weight: 600;
+  --ui-table-header-bg: #F2F6FC;
+  --ui-table-row-hover: #F5F9FF;
+  --ui-overlay-bg: rgba(7, 37, 74, 0.30);
+
+  --background: var(--bg);
+  --foreground: var(--text);
+  --card: var(--bg);
+  --card-foreground: var(--text);
+  --popover: #FFFFFF;
+  --popover-foreground: var(--text);
+  --primary: var(--brand);
+  --primary-foreground: #FFFFFF;
+  --secondary: var(--surface-subtle);
+  --secondary-foreground: var(--text-2);
+  --muted: var(--muted-bg);
+  --muted-foreground: var(--text-muted);
+  --accent: var(--brand-soft);
+  --accent-foreground: var(--brand);
+  --border: var(--line);
+  --input: var(--line);
+  --ring: var(--brand);
+  --sidebar: #1267E6;
+  --sidebar-foreground: #FFFFFF;
+  --sidebar-border: rgba(255, 255, 255, 0.18);
+  --sidebar-accent: #FFFFFF;
+  --sidebar-accent-foreground: #07254A;
+  --header: #FFFFFF;
+  --header-border: var(--line);
+}
+
+/* Kurumsal Çerçeve bileşen geometrisi: keskin 14px kartlar, 10px buton ve inputlar */
+[data-interface="corporate-frame"] [data-slot="card"],
+[data-interface="corporate-frame"] .surface-glass,
+[data-interface="corporate-frame"] .surface-opaque,
+[data-interface="corporate-frame"] .glass-card,
+[data-interface="corporate-frame"] .glass-panel,
+[data-interface="corporate-frame"] .glass-table-container {
+  background-color: #FFFFFF !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-radius: var(--radius-card) !important;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-card);
+}
+
+[data-interface="corporate-frame"] main :is(.rounded-\[20px\], .rounded-2xl):not([data-preserve-surface="true"]) {
+  border-radius: var(--radius-card);
+}
+
+[data-interface="corporate-frame"] main .bg-white\/80:not([data-preserve-surface="true"]) {
+  background-color: #FFFFFF;
+  border-color: var(--line);
+  box-shadow: var(--shadow-card);
+}
+
+[data-interface="corporate-frame"] [data-slot="button"]:not([class*="size-"]),
+[data-interface="corporate-frame"] .btn-brand-primary,
+[data-interface="corporate-frame"] .btn-brand-secondary,
+[data-interface="corporate-frame"] .btn-brand-tertiary {
+  border-radius: var(--radius-button) !important;
+}
+
+[data-interface="corporate-frame"] [data-slot="input"],
+[data-interface="corporate-frame"] [data-slot="select-trigger"],
+[data-interface="corporate-frame"] [data-slot="textarea"] {
+  border-radius: var(--radius-control) !important;
+}
+
+[data-interface="corporate-frame"] [data-slot="dialog-content"],
+[data-interface="corporate-frame"] [data-slot="dropdown-menu-content"] {
+  border-radius: var(--radius-card) !important;
+}
+
+[data-interface="corporate-frame"] [data-slot="badge"] {
+  border-radius: var(--radius-badge);
+}
+
+[data-interface="corporate-frame"] [data-slot="table-head"],
+[data-interface="corporate-frame"] table thead th {
+  background-color: var(--ui-table-header-bg);
+  color: var(--text-2);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border-bottom: 1px solid var(--line);
+}
+
+[data-interface="corporate-frame"] [data-slot="table-cell"] {
+  padding-top: 0.6rem;
+  padding-bottom: 0.6rem;
+}
+
+[data-interface="corporate-frame"] .kpi-value,
+[data-interface="corporate-frame"] main [class*="text-3xl"][class*="font-light"],
+[data-interface="corporate-frame"] main [class*="text-4xl"][class*="font-light"] {
+  font-weight: 600 !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   PRESET 4: BUZLU CAM KONSOL (Referans: Glassy Dashboard V30)
+   Birleşik yüzen koyu füme-lacivert buzlu cam konsol penceresi, bütünleşik
+   sol ikon rayı, ince beyaz-alfa specular kenarlar, berrak beyaz tipografi.
+   ══════════════════════════════════════════════════════════════════════════ */
+:root[data-interface="frosted-console"] {
+  --bg: #18263D;
+  --page: #0F1A2C;
+  --muted-bg: rgba(255, 255, 255, 0.08);
+  --text: #F4F8FF;
+  --text-2: #D4E1F4;
+  --text-muted: #9BB0CD;
+  --line: rgba(255, 255, 255, 0.14);
+  --line-soft: rgba(255, 255, 255, 0.08);
+
+  --navy: #07254A;
+  --brand: #3B9BFF;
+  --brand-hover: #2588F5;
+  --blue: #1579F9;
+  --sky: #66BAFF;
+  --brand-soft: rgba(59, 155, 255, 0.18);
+  --brand-soft-2: rgba(59, 155, 255, 0.30);
+  --brand-line: rgba(102, 186, 255, 0.38);
+  --ui-brand-text: #74C0FF;
+
+  --ok: #68E89A;
+  --ok-soft: rgba(22, 163, 74, 0.22);
+  --ok-fill: #22C55E;
+  --ok-line: rgba(104, 232, 154, 0.36);
+  --warn: #FCD34D;
+  --warn-soft: rgba(245, 165, 36, 0.22);
+  --warn-fill: #F5A524;
+  --warn-line: rgba(252, 211, 77, 0.38);
+  --bad: #FCA5A5;
+  --bad-soft: rgba(229, 72, 77, 0.24);
+  --bad-fill: #E5484D;
+  --bad-line: rgba(252, 165, 165, 0.38);
+
+  --surface-card: rgba(255, 255, 255, 0.075);
+  --surface-card-hover: rgba(255, 255, 255, 0.115);
+  --surface-elevated: rgba(26, 40, 64, 0.94);
+  --surface-subtle: rgba(255, 255, 255, 0.06);
+  --surface-input: rgba(10, 20, 38, 0.48);
+
+  --radius: 1.125rem;
+  --radius-card: 18px;
+  --radius-control: 12px;
+  --radius-button: 9999px;
+  --radius-badge: 9999px;
+
+  --shadow-card: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 12px 30px -14px rgba(3, 10, 24, 0.56);
+  --shadow-modal: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 24px 60px -12px rgba(2, 8, 22, 0.78);
+  --shadow-brand: 0 8px 24px -6px rgba(21, 121, 249, 0.45);
+  --ambient-page:
+    radial-gradient(circle at 18% 12%, rgba(42, 147, 243, 0.22) 0%, transparent 46%),
+    radial-gradient(circle at 86% 85%, rgba(18, 103, 230, 0.20) 0%, transparent 48%),
+    linear-gradient(145deg, #0D1829 0%, #17263D 52%, #0E1A2D 100%);
+  --gradient-brand: linear-gradient(135deg, #1267E6 0%, #2A93F3 100%);
+
+  --blur-glass: 22px;
+  --card-backdrop: blur(20px) saturate(135%);
+  --ui-heading-weight: 600;
+  --ui-kpi-weight: 400;
+  --ui-table-header-bg: rgba(255, 255, 255, 0.04);
+  --ui-table-row-hover: rgba(255, 255, 255, 0.06);
+  --ui-overlay-bg: rgba(4, 10, 22, 0.62);
+
+  --chart-1: #3B9BFF;
+  --chart-2: #74C0FF;
+  --chart-3: #A5D4FF;
+
+  --background: var(--bg);
+  --foreground: var(--text);
+  --card: #1C2C46;
+  --card-foreground: var(--text);
+  --popover: #182740;
+  --popover-foreground: var(--text);
+  --primary: var(--brand);
+  --primary-foreground: #FFFFFF;
+  --secondary: rgba(255, 255, 255, 0.09);
+  --secondary-foreground: var(--text-2);
+  --muted: rgba(255, 255, 255, 0.08);
+  --muted-foreground: var(--text-muted);
+  --accent: var(--brand-soft);
+  --accent-foreground: #89CBFF;
+  --destructive: var(--bad-fill);
+  --destructive-foreground: #FFFFFF;
+  --border: var(--line);
+  --input: rgba(255, 255, 255, 0.16);
+  --ring: var(--brand);
+  --sidebar: rgba(255, 255, 255, 0.04);
+  --sidebar-foreground: var(--text);
+  --sidebar-border: rgba(255, 255, 255, 0.12);
+  --header: rgba(255, 255, 255, 0.03);
+  --header-border: rgba(255, 255, 255, 0.12);
+}
+
+/* V30 karakteristik beyaz hap birincil CTA ("+ New deal" / "+ Add customer" estetiği) */
+[data-interface="frosted-console"] [data-slot="button"][class*="from-[var(--brand)]"] {
+  background-image: none !important;
+  background-color: #FFFFFF !important;
+  color: #07254A !important;
+  font-weight: 600;
+  box-shadow: 0 6px 20px -4px rgba(255, 255, 255, 0.24);
+}
+
+[data-interface="frosted-console"] [data-slot="button"][class*="from-[var(--brand)]"]:hover {
+  background-color: #EAF3FF !important;
+  color: #07254A !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   PRESET 5: MEKÂNSAL CAM (Referans: Glassy Dashboard V57)
+   Dış pencere çerçevesi olmadan panoramik alacakaranlık kurumsal lacivert
+   ufuk atmosferi üzerinde serbest yüzen dikey cam dock, yüzen üst cam
+   kapsülleri ve belirgin cam kenar parıltılı derin mekânsal paneller.
+   ══════════════════════════════════════════════════════════════════════════ */
+:root[data-interface="spatial-glass"] {
+  --bg: #11213B;
+  --page: #091529;
+  --muted-bg: rgba(255, 255, 255, 0.09);
+  --text: #FFFFFF;
+  --text-2: #DCE7F8;
+  --text-muted: #A4B8D4;
+  --line: rgba(255, 255, 255, 0.19);
+  --line-soft: rgba(255, 255, 255, 0.10);
+
+  --navy: #07254A;
+  --brand: #2A93F3;
+  --brand-hover: #1579F9;
+  --blue: #1579F9;
+  --sky: #66BAFF;
+  --brand-soft: rgba(42, 147, 243, 0.22);
+  --brand-soft-2: rgba(42, 147, 243, 0.34);
+  --brand-line: rgba(116, 192, 255, 0.44);
+  --ui-brand-text: #78C3FF;
+
+  --ok: #68E89A;
+  --ok-soft: rgba(22, 163, 74, 0.24);
+  --ok-fill: #22C55E;
+  --ok-line: rgba(104, 232, 154, 0.40);
+  --warn: #FCD34D;
+  --warn-soft: rgba(245, 165, 36, 0.24);
+  --warn-fill: #F5A524;
+  --warn-line: rgba(252, 211, 77, 0.40);
+  --bad: #FCA5A5;
+  --bad-soft: rgba(229, 72, 77, 0.26);
+  --bad-fill: #E5484D;
+  --bad-line: rgba(252, 165, 165, 0.40);
+
+  --surface-card: rgba(15, 29, 54, 0.62);
+  --surface-card-hover: rgba(20, 38, 68, 0.72);
+  --surface-elevated: rgba(16, 31, 58, 0.94);
+  --surface-subtle: rgba(255, 255, 255, 0.08);
+  --surface-input: rgba(8, 17, 34, 0.54);
+
+  --radius: 1.5rem;
+  --radius-card: 24px;
+  --radius-control: 14px;
+  --radius-button: 9999px;
+  --radius-badge: 9999px;
+
+  --shadow-card: inset 0 1px 0 rgba(255, 255, 255, 0.20), 0 18px 40px -16px rgba(2, 8, 22, 0.70);
+  --shadow-modal: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 28px 70px -14px rgba(2, 8, 22, 0.85);
+  --shadow-brand: 0 10px 28px -6px rgba(42, 147, 243, 0.52);
+  --ambient-page:
+    radial-gradient(ellipse 92% 52% at 50% 6%, rgba(42, 147, 243, 0.28) 0%, transparent 60%),
+    radial-gradient(ellipse 72% 48% at 86% 90%, rgba(18, 103, 230, 0.26) 0%, transparent 56%),
+    radial-gradient(ellipse 62% 44% at 14% 76%, rgba(140, 172, 220, 0.16) 0%, transparent 54%),
+    linear-gradient(180deg, #071429 0%, #0F2343 46%, #09162B 100%);
+  --gradient-brand: linear-gradient(135deg, #1579F9 0%, #3BA3FF 100%);
+
+  --blur-glass: 24px;
+  --card-backdrop: blur(22px) saturate(150%);
+  --ui-heading-weight: 600;
+  --ui-kpi-weight: 500;
+  --ui-table-header-bg: rgba(255, 255, 255, 0.05);
+  --ui-table-row-hover: rgba(255, 255, 255, 0.07);
+  --ui-overlay-bg: rgba(3, 9, 20, 0.66);
+
+  --chart-1: #3B9BFF;
+  --chart-2: #7CC6FF;
+  --chart-3: #B5DDFF;
+
+  --background: var(--bg);
+  --foreground: var(--text);
+  --card: #152847;
+  --card-foreground: var(--text);
+  --popover: #11223E;
+  --popover-foreground: var(--text);
+  --primary: var(--brand);
+  --primary-foreground: #FFFFFF;
+  --secondary: rgba(255, 255, 255, 0.10);
+  --secondary-foreground: var(--text-2);
+  --muted: rgba(255, 255, 255, 0.09);
+  --muted-foreground: var(--text-muted);
+  --accent: var(--brand-soft);
+  --accent-foreground: #89CBFF;
+  --destructive: var(--bad-fill);
+  --destructive-foreground: #FFFFFF;
+  --border: var(--line);
+  --input: rgba(255, 255, 255, 0.20);
+  --ring: var(--brand);
+  --sidebar: rgba(10, 22, 44, 0.72);
+  --sidebar-foreground: var(--text);
+  --sidebar-border: rgba(255, 255, 255, 0.20);
+  --header: rgba(10, 22, 44, 0.64);
+  --header-border: rgba(255, 255, 255, 0.20);
+}
+
+[data-interface="spatial-glass"] main :is(.rounded-\[20px\], .rounded-2xl):not([data-preserve-surface="true"]) {
+  border-radius: var(--radius-card);
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   ORTAK KOYU CAM MODU UYUMLULUK KÖPRÜSÜ (frosted-console & spatial-glass)
+   179 ERP modül sayfasındaki ortak kartlar, tablolar, formlar, grafikler,
+   diyaloglar ve yardımcı sınıflar için yüksek kontrastlı otomatik dönüşüm.
+   [data-preserve-surface="true"] taşıyan öğeler (önizleme kartları,
+   switch düğmeleri, renk örnekleri, beyaz tahta tuvali) korunur.
+   ══════════════════════════════════════════════════════════════════════════ */
+[data-interface-mode="dark"] {
+  color-scheme: dark;
+}
+
+/* 1. Scrollbar (Koyu cam uyumlu) */
+[data-interface-mode="dark"] ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.20);
+}
+
+[data-interface-mode="dark"] ::-webkit-scrollbar-thumb:hover {
+  background: rgba(102, 186, 255, 0.45);
+}
+
+/* 2. Radix / Shadcn Slot Bileşenleri */
+[data-interface-mode="dark"] [data-slot="card"],
+[data-interface-mode="dark"] .surface-glass,
+[data-interface-mode="dark"] .surface-opaque,
+[data-interface-mode="dark"] .glass-card,
+[data-interface-mode="dark"] .glass-panel,
+[data-interface-mode="dark"] .glass-table-container {
+  background-color: var(--surface-card) !important;
+  backdrop-filter: var(--card-backdrop);
+  -webkit-backdrop-filter: var(--card-backdrop);
+  border-color: var(--line) !important;
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  color: var(--text);
+}
+
+[data-interface-mode="dark"] [data-slot="dialog-overlay"],
+[data-interface-mode="dark"] [data-slot="sheet-overlay"] {
+  background-color: var(--ui-overlay-bg) !important;
+  backdrop-filter: blur(8px);
+}
+
+[data-interface-mode="dark"] [data-slot="dialog-content"],
+[data-interface-mode="dark"] [data-slot="alert-dialog-content"],
+[data-interface-mode="dark"] [data-slot="sheet-content"],
+[data-interface-mode="dark"] [data-slot="drawer-content"],
+[data-interface-mode="dark"] [data-slot="dropdown-menu-content"],
+[data-interface-mode="dark"] [data-slot="dropdown-menu-sub-content"],
+[data-interface-mode="dark"] [data-slot="popover-content"],
+[data-interface-mode="dark"] [data-slot="select-content"] {
+  background-color: var(--surface-elevated) !important;
+  backdrop-filter: blur(26px) saturate(145%);
+  -webkit-backdrop-filter: blur(26px) saturate(145%);
+  border-color: var(--line) !important;
+  color: var(--text) !important;
+  box-shadow: var(--shadow-modal);
+}
+
+[data-interface-mode="dark"] [data-slot="tooltip-content"] {
+  background-color: rgba(10, 22, 42, 0.94) !important;
+  color: #FFFFFF !important;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(14px);
+}
+
+[data-interface-mode="dark"] [data-slot="input"],
+[data-interface-mode="dark"] [data-slot="textarea"],
+[data-interface-mode="dark"] [data-slot="select-trigger"],
+[data-interface-mode="dark"] .glass-input {
+  background-color: var(--surface-input) !important;
+  border-color: var(--line) !important;
+  color: var(--text) !important;
+}
+
+[data-interface-mode="dark"] [data-slot="input"]::placeholder,
+[data-interface-mode="dark"] [data-slot="textarea"]::placeholder {
+  color: var(--text-muted);
+}
+
+[data-interface-mode="dark"] [data-slot="tabs-list"] {
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--line-soft);
+}
+
+[data-interface-mode="dark"] [data-slot="tabs-trigger"][data-state="active"] {
+  background-color: rgba(255, 255, 255, 0.16) !important;
+  color: #FFFFFF !important;
+  border-color: rgba(255, 255, 255, 0.22) !important;
+}
+
+[data-interface-mode="dark"] [data-slot="table-header"],
+[data-interface-mode="dark"] table thead tr {
+  background-color: var(--ui-table-header-bg);
+  border-color: var(--line);
+}
+
+[data-interface-mode="dark"] [data-slot="table-row"],
+[data-interface-mode="dark"] table tbody tr {
+  border-color: var(--line-soft);
+}
+
+[data-interface-mode="dark"] [data-slot="table-row"]:hover,
+[data-interface-mode="dark"] table tbody tr:hover {
+  background-color: var(--ui-table-row-hover);
+}
+
+[data-interface-mode="dark"] [data-slot="table-head"],
+[data-interface-mode="dark"] table thead th {
+  color: var(--text-muted);
+}
+
+/* 3. Mevcut ERP Modüllerindeki Beyaz / Açık Yüzeylerin Koyu Cam Adaptasyonu */
+[data-interface-mode="dark"] :where(main, [data-slot="dialog-content"], [data-slot="sheet-content"], [data-slot="popover-content"])
+  :is(.bg-white, .bg-white\/80, .bg-white\/85, .bg-white\/90, .bg-white\/95, .bg-white\/70, .bg-white\/60):not([data-preserve-surface="true"]):not([data-preserve-surface="true"] *):not([data-slot="switch-thumb"]):not(button > span.rounded-full) {
+  background-color: var(--surface-card) !important;
+  color: var(--text);
+  border-color: var(--line);
+}
+
+[data-interface-mode="dark"] :where(main, [data-slot="dialog-content"], [data-slot="sheet-content"])
+  :is(.bg-gray-50, .bg-gray-100, .bg-slate-50, .bg-slate-100, .bg-neutral-50, .bg-zinc-50):not([data-preserve-surface="true"]):not([data-preserve-surface="true"] *) {
+  background-color: var(--surface-subtle) !important;
+  color: var(--text);
+}
+
+[data-interface-mode="dark"] :where(main, [data-slot="dialog-content"], [data-slot="sheet-content"])
+  :is(.hover\:bg-gray-50, .hover\:bg-slate-50, .hover\:bg-white):not([data-preserve-surface="true"]):not([data-preserve-surface="true"] *):hover {
+  background-color: var(--surface-card-hover) !important;
+}
+
+/* Koyu camda koyu-metin sınıflarının okunabilirliğini garantiye al */
+[data-interface-mode="dark"] :where(main, [data-slot="dialog-content"], [data-slot="sheet-content"], header)
+  :is(.text-slate-900, .text-slate-800, .text-gray-900, .text-gray-800, .text-zinc-900, .text-black, .text-\[var\(--navy\)\]):not([data-preserve-surface="true"]):not([data-preserve-surface="true"] *) {
+  color: var(--text) !important;
+}
+
+[data-interface-mode="dark"] :where(main, [data-slot="dialog-content"], [data-slot="sheet-content"], header)
+  :is(.text-slate-700, .text-slate-600, .text-gray-700, .text-gray-600, .text-zinc-700, .text-zinc-600):not([data-preserve-surface="true"]):not([data-preserve-surface="true"] *) {
+  color: var(--text-2) !important;
+}
+
+[data-interface-mode="dark"] :where(main, [data-slot="dialog-content"], [data-slot="sheet-content"], header)
+  :is(.text-slate-500, .text-slate-400, .text-gray-500, .text-gray-400, .text-zinc-500):not([data-preserve-surface="true"]):not([data-preserve-surface="true"] *) {
+  color: var(--text-muted) !important;
+}
+
+[data-interface-mode="dark"] :where(main, [data-slot="dialog-content"], [data-slot="sheet-content"])
+  :is(.border-gray-200, .border-gray-100, .border-slate-200, .border-slate-100, .border-zinc-200):not([data-preserve-surface="true"]):not([data-preserve-surface="true"] *) {
+  border-color: var(--line) !important;
+}
+
+/* Doğal form elemanları (input, select, textarea) koyu cam uyumu */
+[data-interface-mode="dark"] :where(main, [data-slot="dialog-content"], [data-slot="sheet-content"])
+  :is(input:not([type="color"]):not([type="checkbox"]):not([type="radio"]):not([type="range"]), select, textarea):not([data-preserve-surface="true"]):not([data-preserve-surface="true"] *) {
+  background-color: var(--surface-input);
+  border-color: var(--line);
+  color: var(--text);
+}
+
+[data-interface-mode="dark"] select option {
+  background-color: #13233D;
+  color: #F4F8FF;
+}
+
+/* 4. Recharts SVG Grafiklerinin Koyu Camda Keskin Görünümü */
+[data-interface-mode="dark"] .recharts-cartesian-grid line {
+  stroke: rgba(255, 255, 255, 0.10) !important;
+}
+
+[data-interface-mode="dark"] .recharts-cartesian-axis-tick-value,
+[data-interface-mode="dark"] .recharts-text {
+  fill: var(--text-muted) !important;
+}
+
+[data-interface-mode="dark"] .recharts-legend-item-text {
+  color: var(--text-2) !important;
+}
+
+[data-interface-mode="dark"] .recharts-default-tooltip {
+  background-color: var(--surface-elevated) !important;
+  border-color: var(--line) !important;
+  color: var(--text) !important;
+  border-radius: 12px !important;
+  backdrop-filter: blur(16px);
+}
+
+/* 5. Logo metni koyu cam modunda berrak beyaz */
+[data-interface-mode="dark"] .sunum-logo-title {
+  color: #FFFFFF;
+}
+
+/* 6. Kurumsal Çerçeve & Bento kabuk yardımcı stilleri */
+.erp-shell-corporate-frame {
+  background: linear-gradient(180deg, #1267E6 0%, #0B4FB8 56%, #07254A 100%);
+}
+
+.erp-shell-frosted-window {
+  background: rgba(23, 36, 58, 0.62);
+  backdrop-filter: blur(26px) saturate(145%);
+  -webkit-backdrop-filter: blur(26px) saturate(145%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 28px 70px -18px rgba(2, 8, 22, 0.72);
+}
+
+.erp-shell-spatial-dock {
+  background: rgba(11, 23, 44, 0.70);
+  backdrop-filter: blur(26px) saturate(155%);
+  -webkit-backdrop-filter: blur(26px) saturate(155%);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 18px 46px -12px rgba(2, 8, 22, 0.70);
+}
+
+.erp-shell-spatial-pill {
+  background: rgba(13, 27, 50, 0.66);
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 10px 26px -10px rgba(2, 8, 22, 0.56);
+}
+
+.erp-shell-spatial-pill-active {
+  background: rgba(42, 147, 243, 0.28);
+  border-color: rgba(124, 198, 255, 0.52);
+  color: #FFFFFF;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.26),
+    0 8px 24px -6px rgba(21, 121, 249, 0.45);
+}
+
+/* Mobil dokunmatik ve küçük ekranlarda gereksiz ağır blur/çerçeve optimizasyonu */
+@media (max-width: 1023px) {
+  .erp-shell-frosted-window {
+    border-radius: 0 !important;
+    border-left: 0;
+    border-right: 0;
+  }
+}
+
+/* Performans: Çok satırlı tablolarda ağır backdrop-filter'dan kaçın */
+[data-interface-mode="dark"] [data-slot="table-container"] {
+  contain: layout style;
+}

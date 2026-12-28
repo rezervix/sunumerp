@@ -221,46 +221,46 @@ export default function IcerikMagazasiPage() {
       {/* Başlık */}
       <div className="flex items-center justify-between gap-4 flex-wrap pb-1">
         <div className="flex items-center gap-3">
-          <div className="size-10 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
+          <div className="size-10 rounded-2xl bg-[var(--brand)]/10 border border-[var(--brand-line)] flex items-center justify-center text-[var(--brand)]">
             <Sparkles size={20} />
           </div>
           <div>
-            <h1 className="text-xl font-light tracking-wide text-white">İçerik Mağazası</h1>
-            <p className="text-xs text-zinc-400">Dijital kreatif varlıklar, görseller ve video arşivi</p>
+            <h1 className="text-xl font-light tracking-wide text-[var(--text)]">İçerik Mağazası</h1>
+            <p className="text-xs text-[var(--text-muted)]">Dijital kreatif varlıklar, görseller ve video arşivi</p>
           </div>
         </div>
         <div className="flex items-center gap-2">
           {/* Arama */}
           <div className="relative hidden sm:block">
-            <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500" />
+            <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)]" />
             <input
               value={search}
               onChange={e => setSearch(e.target.value)}
               placeholder={tText("common.search", "Ara...")}
-              className="h-9 pl-9 pr-8 w-52 text-xs rounded-xl border border-white/[0.08] bg-white/[0.03] text-white focus:outline-none focus:border-emerald-500/50"
+              className="h-9 pl-9 pr-8 w-52 text-xs rounded-xl border border-[var(--line)] bg-white text-[var(--text)] focus:outline-none focus:border-[var(--brand-line)]"
             />
             {search && (
-              <button onClick={() => setSearch("")} className="absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-500 hover:text-white">
+              <button onClick={() => setSearch("")} className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[var(--text-muted)] hover:text-[var(--brand)]">
                 <X size={12} />
               </button>
             )}
           </div>
 
-          <Button variant="outline" size="sm" onClick={() => setFilterOpen(true)} className="flex items-center gap-1.5 text-xs rounded-xl h-9 border-white/[0.08] bg-white/[0.02] text-zinc-300 hover:text-white hover:bg-white/[0.06]">
+          <Button variant="outline" size="sm" onClick={() => setFilterOpen(true)} className="flex items-center gap-1.5 text-xs rounded-xl h-9 border-[var(--line)] bg-[var(--page)] text-[var(--text-2)] hover:text-[var(--brand)] hover:bg-[var(--muted-bg)]">
             <SlidersHorizontal size={14} />
             Filtrele
-            {activeFilterCount > 0 && <span className="ml-1 size-5 rounded-full bg-emerald-500 text-black text-[10px] font-bold flex items-center justify-center">{activeFilterCount}</span>}
+            {activeFilterCount > 0 && <span className="ml-1 size-5 rounded-full bg-[var(--brand)] text-white text-[10px] font-bold flex items-center justify-center">{activeFilterCount}</span>}
           </Button>
 
           {/* Toplu İşlem modu */}
           {canBulkActions && (
-            <Button variant={bulkMode ? "default" : "outline"} size="sm" onClick={() => { setBulkMode(!bulkMode); clearSelection() }} className={`flex items-center gap-1.5 text-xs rounded-xl h-9 ${bulkMode ? "bg-emerald-500 text-black font-semibold" : "border-white/[0.08] bg-white/[0.02] text-zinc-300 hover:text-white"}`}>
+            <Button variant={bulkMode ? "default" : "outline"} size="sm" onClick={() => { setBulkMode(!bulkMode); clearSelection() }} className={`flex items-center gap-1.5 text-xs rounded-xl h-9 ${bulkMode ? "bg-[var(--brand)] text-white font-semibold" : "border-[var(--line)] bg-[var(--page)] text-[var(--text-2)] hover:text-[var(--brand)]"}`}>
               {bulkMode ? <><CheckSquare size={14} /> Toplu: Açık</> : <><Square size={14} /> Toplu İşlem</>}
             </Button>
           )}
 
           {canUpload && (
-            <Button onClick={() => setUploadOpen(true)} size="sm" className="flex items-center gap-1.5 text-xs rounded-xl h-9 bg-emerald-500 hover:bg-emerald-400 text-black font-semibold shadow-[0_0_15px_rgba(16,185,129,0.25)] transition-all">
+            <Button onClick={() => setUploadOpen(true)} size="sm" className="flex items-center gap-1.5 text-xs rounded-xl h-9 bg-gradient-to-r from-[var(--brand)] to-[var(--blue)] hover:from-[var(--brand-hover)] hover:to-[var(--brand)] text-white shadow-sm font-semibold shadow-[0_0_15px_rgba(16,185,129,0.25)] transition-all">
               <Plus size={14} /> İçerik Yükle
             </Button>
           )}
@@ -268,28 +268,26 @@ export default function IcerikMagazasiPage() {
       </div>
 
       {/* Sekmeler */}
-      <div className="flex items-center gap-1 border-b border-white/[0.06] overflow-x-auto whitespace-nowrap hide-scrollbar pb-1">
+      <div className="flex items-center gap-1 border-b border-[var(--line)] overflow-x-auto whitespace-nowrap hide-scrollbar pb-1">
         {tabs.filter(t => t.show).map(tab => {
           const isActive = activeTab === tab.id
           return (
             <button
               key={tab.id}
               onClick={() => { setActiveTab(tab.id); clearSelection() }}
-              className={`relative flex items-center gap-1.5 px-4 py-2 text-xs font-medium transition-colors shrink-0 rounded-xl ${
-                isActive ? "text-white" : "text-zinc-400 hover:text-zinc-200"
-              }`}
+              className={`relative flex items-center gap-1.5 px-4 py-2 text-xs font-medium transition-colors shrink-0 rounded-xl ${ isActive ? "text-white" : "text-[var(--text-muted)] hover:text-[var(--text-2)]" }`}
             >
               {isActive && (
                 <motion.div
                   layoutId="contentStoreActiveTab"
-                  className="absolute inset-0 bg-white/[0.08] border border-white/[0.08] rounded-xl"
+                  className="absolute inset-0 bg-[var(--muted-bg)] border border-[var(--line)] rounded-xl"
                   transition={{ type: "spring", stiffness: 350, damping: 30 }}
                 />
               )}
               <span className="relative z-10">{tab.icon}</span>
               <span className="relative z-10">{tab.label}</span>
               {tab.id === "pending" && pendingCount > 0 && (
-                <span className="relative z-10 ml-1 px-1.5 py-0.2 rounded-full bg-amber-500/20 text-amber-400 border border-amber-500/30 text-[10px] font-bold">
+                <span className="relative z-10 ml-1 px-1.5 py-0.2 rounded-full bg-[var(--warn-soft)] text-[var(--warn)] border border-[var(--warn-line)] text-[10px] font-bold">
                   {pendingCount > 99 ? "99+" : pendingCount}
                 </span>
               )}
@@ -311,7 +309,7 @@ export default function IcerikMagazasiPage() {
             </Button>
             {canApprove && (
               <>
-                <Button size="sm" onClick={() => bulkAction("approve")} disabled={bulkLoading} className="text-xs h-8 rounded-lg bg-emerald-600 hover:bg-emerald-700 flex items-center gap-1.5">
+                <Button size="sm" onClick={() => bulkAction("approve")} disabled={bulkLoading} className="text-xs h-8 rounded-lg bg-[var(--brand)] hover:bg-[var(--brand-hover)] flex items-center gap-1.5">
                   <CheckCircle size={13} /> Tümünü Onayla
                 </Button>
                 <Button size="sm" variant="destructive" onClick={() => setShowBulkRejectModal(true)} disabled={bulkLoading} className="text-xs h-8 rounded-lg flex items-center gap-1.5">

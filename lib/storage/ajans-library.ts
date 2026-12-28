@@ -68,11 +68,11 @@ export const FILE_SIZE_LIMITS: Record<string, number> = {
  * Storage dizinlerini oluşturur (uygulama başlangıcında çağrılır)
  */
 export function ensureStorageDirs() {
-  ;[STORAGE_ROOT, TEMP_DIR, CHUNKS_DIR].forEach((dir) => {
-    if (!fs.existsSync(dir)) {
+  for (const dir of [STORAGE_ROOT, TEMP_DIR, CHUNKS_DIR]) {
+    if (!fs.existsSync(/*turbopackIgnore: true*/ dir)) {
       fs.mkdirSync(dir, { recursive: true })
     }
-  })
+  }
 }
 
 /**

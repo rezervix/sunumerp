@@ -1,16 +1,24 @@
 'use client';
 
-import React, { useState, useEffect, useCallback } from 'react';
-import Link from 'next/link';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import {
   Layers,
   MapPin,
   ClipboardCheck,
   Truck,
-  RotateCcw,
-  RefreshCw
+  Boxes,
+  Split,
+  Lock,
+  Activity,
+  Warehouse,
+  RotateCcw
 } from 'lucide-react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Button } from '@/components/ui/button';
+import { WmsPackagingAndSsccTab } from './components/WmsPackagingAndSsccTab';
+import { WmsCrossDockAndKitTab } from './components/WmsCrossDockAndKitTab';
+import { WmsReservationAndLedgerTab } from './components/WmsReservationAndLedgerTab';
+import { WmsKpiAndRfidTab } from './components/WmsKpiAndRfidTab';
 import { toast } from 'sonner';
 
 import { WmsSummaryCards } from './components/WmsSummaryCards';
@@ -20,22 +28,30 @@ import { InventoryCountManager } from './components/InventoryCountManager';
 import { InterWarehouseTransfers } from './components/InterWarehouseTransfers';
 import { CreateWmsTaskModal } from './components/CreateWmsTaskModal';
 import { InventoryModuleNav } from '../stok/components/InventoryModuleNav';
+import { mockDatabase } from '@/lib/data/mockDatabase';
+import { IconLoader, IconRefresh } from '@/components/ui/app-icons';
+import { safeText } from '@/lib/utils/safe-display';
+
+const EMPTY_WMS_STATS = {
+  totalPendingTasks: 0,
+  inProgressTasks: 0,
+  totalBins: 0,
+  occupiedBins: 0,
+  averageOccupancy: 0,
+  activeTransfers: 0,
+  openCountSessions: 0,
+};
 
 export default function WmsDashboardPage() {
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [activeTab, setActiveTab] = useState('wizard-flow');
+  const [selectedWarehouseId, setSelectedWarehouseId] = useState('ALL');
+  const [demoMode, setDemoMode] = useState(false);
+  const demoModeRef = useRef<boolean | null>(null);
 
   // WMS Data States
-  const [stats, setStats] = useState({
-    totalPendingTasks: 0,
-    inProgressTasks: 0,
-    totalBins: 0,
-    occupiedBins: 0,
-    averageOccupancy: 0,
-    activeTransfers: 0,
-    openCountSessions: 0
-  });
+  const [stats, setStats] = useState(EMPTY_WMS_STATS);
   const [tasks, setTasks] = useState<any[]>([]);
   const [bins, setBins] = useState<any[]>([]);
   const [zones, setZones] = useState<any[]>([]);
@@ -47,37 +63,95 @@ export default function WmsDashboardPage() {
   // Modal State
   const [isTaskModalOpen, setIsTaskModalOpen] = useState(false);
 
-  // Fetch WMS data from real Prisma API
+  const resolveDemoMode = useCallback(async () => {
+    if (demoModeRef.current !== null) return demoModeRef.current;
+    try {
+      const cfgRes = await fetch('/api/system-config');
+      if (cfgRes.ok) {
+        const cfg = await cfgRes.json();
+        const isDemo = Boolean(cfg?.logisticsDemoMode);
+        demoModeRef.current = isDemo;
+        setDemoMode(isDemo);
+        return isDemo;
+      }
+    } catch {
+      // Demo durumu çözülemezse varsayılan kapalı
+    }
+    demoModeRef.current = false;
+    return false;
+  }, []);
+
+  // Canlı Reaktif Mock DB Dinleyicisi
+  useEffect(() => {
+    const handleDbChange = () => {
+      if (demoModeRef.current !== true) return;
+      const ov = mockDatabase.getWmsOverview();
+      setStats(ov.stats);
+      setTasks(ov.tasks);
+      setBins(ov.bins);
+      setZones(ov.zones);
+      setCountSessions(ov.countSessions);
+      setTransfers(ov.transfers);
+      setWarehouses(ov.warehouses);
+      setItems(ov.items);
+    };
+    window.addEventListener('sunum-mockdb-change', handleDbChange);
+    return () => window.removeEventListener('sunum-mockdb-change', handleDbChange);
+  }, []);
+
+  // Fetch WMS data
   const fetchWmsData = useCallback(async (isSilent = false) => {
     try {
       if (!isSilent) setRefreshing(true);
       const res = await fetch('/api/wms', { cache: 'no-store' });
-      const data = await res.json();
-
-      if (data.success) {
-        if (data.stats) setStats(data.stats);
-        if (data.tasks) setTasks(data.tasks);
-        if (data.bins) setBins(data.bins);
-        if (data.zones) setZones(data.zones);
-        if (data.countSessions) setCountSessions(data.countSessions);
-        if (data.transfers) setTransfers(data.transfers);
-        if (data.warehouses) setWarehouses(data.warehouses);
-        if (data.items) setItems(data.items);
-      } else {
-        toast.error(data.error || 'WMS verileri yüklenemedi');
+      if (res.ok) {
+        const data = await res.json();
+        if (data.success && (Array.isArray(data.warehouses) || Array.isArray(data.tasks))) {
+          if (data.stats) setStats(data.stats);
+          if (data.tasks) setTasks(data.tasks);
+          if (data.bins) setBins(data.bins);
+          if (data.zones) setZones(data.zones);
+          if (data.countSessions) setCountSessions(data.countSessions);
+          if (data.transfers) setTransfers(data.transfers);
+          if (data.warehouses) setWarehouses(data.warehouses);
+          if (data.items) setItems(data.items);
+          return;
+        }
+      }
+      if (res.status !== 401 && res.status !== 403 && (await resolveDemoMode())) {
+        const ov = mockDatabase.getWmsOverview();
+        setStats(ov.stats);
+        setTasks(ov.tasks);
+        setBins(ov.bins);
+        setZones(ov.zones);
+        setCountSessions(ov.countSessions);
+        setTransfers(ov.transfers);
+        setWarehouses(ov.warehouses);
+        setItems(ov.items);
       }
     } catch (err: any) {
-      console.error('WMS fetch error:', err);
-      toast.error('WMS sunucu bağlantısında hata oluştu');
+      if (await resolveDemoMode()) {
+        console.warn('WMS fetch error, fallback to demo:', err);
+        const ov = mockDatabase.getWmsOverview();
+        setStats(ov.stats);
+        setTasks(ov.tasks);
+        setBins(ov.bins);
+        setZones(ov.zones);
+        setCountSessions(ov.countSessions);
+        setTransfers(ov.transfers);
+        setWarehouses(ov.warehouses);
+        setItems(ov.items);
+      }
     } finally {
       setLoading(false);
       setRefreshing(false);
     }
-  }, []);
+  }, [resolveDemoMode]);
 
   useEffect(() => {
-    fetchWmsData();
-  }, [fetchWmsData]);
+    resolveDemoMode();
+    fetchWmsData(true);
+  }, [fetchWmsData, resolveDemoMode]);
 
   // Seed / Reset demo data
   const handleResetSeed = async () => {
@@ -96,11 +170,19 @@ export default function WmsDashboardPage() {
       if (data.success) {
         toast.success('Gerçekçi WMS verileri başarıyla yüklendi');
         fetchWmsData();
+      } else if (await resolveDemoMode()) {
+        mockDatabase.resetToDefault();
+        toast.success('Gerçekçi WMS demo verileri sıfırlandı');
       } else {
-        toast.error(data.error || 'Sıfırlama başarısız');
+        toast.error(data.error || 'Bu işlem yalnızca demo ortamında kullanılabilir.');
       }
-    } catch (err: any) {
-      toast.error('Hata oluştu');
+    } catch {
+      if (await resolveDemoMode()) {
+        mockDatabase.resetToDefault();
+        toast.success('Gerçekçi WMS demo verileri sıfırlandı');
+      } else {
+        toast.error('WMS sıfırlama işlemi başarısız.');
+      }
     } finally {
       setRefreshing(false);
     }
@@ -108,9 +190,9 @@ export default function WmsDashboardPage() {
 
   if (loading) {
     return (
-      <div className="flex flex-col items-center justify-center min-h-[500px] space-y-4 bg-[#111513]/90 border border-white/[0.06] rounded-[20px] m-6">
-        <RefreshCw className="w-8 h-8 text-[#34D399] animate-spin" />
-        <p className="text-sm font-medium text-zinc-400">
+      <div className="flex flex-col items-center justify-center min-h-[400px] space-y-3 bg-white/80 border border-[var(--line)] rounded-[20px]">
+        <IconLoader size={28} className="text-[var(--brand)] animate-spin" />
+        <p className="text-xs font-medium text-[var(--text-muted)]">
           WMS Depo ve Raf Veritabanı Yükleniyor...
         </p>
       </div>
@@ -118,7 +200,7 @@ export default function WmsDashboardPage() {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       {/* 0. STOK VE DEPO YÖNETİMİ BİRLEŞİK ÜST SEKME / NAVİGASYON */}
       <InventoryModuleNav />
 
@@ -130,94 +212,161 @@ export default function WmsDashboardPage() {
         onNewCountClick={() => setActiveTab('counts')}
       />
 
-      {/* Yenile & Test Verisi Araç Çubuğu */}
-      <div className="flex items-center justify-between text-xs text-zinc-400 bg-[#111513]/90 border border-white/[0.06] px-4 py-2.5 rounded-xl">
+      {/* Yenile & Test Verisi Araç Çubuğu (Açık Cam Panel) */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs bg-white/80 backdrop-blur-xl border border-[var(--line)] px-4 py-2.5 rounded-2xl shadow-xs">
         <div className="flex items-center gap-2">
-          <span className="inline-block w-2 h-2 rounded-full bg-[#34D399] animate-ping" />
-          <span className="text-zinc-300">Prisma / PostgreSQL Canlı WMS Hattı Aktif</span>
+          <span className="inline-block w-2 h-2 rounded-full bg-[var(--brand)] animate-ping" />
+          <span className="text-[var(--text)] font-medium">Canlı WMS Hattı Aktif</span>
           {refreshing && (
-            <span className="text-[#34D399] font-medium flex items-center gap-1">
-              <RefreshCw className="w-3 h-3 animate-spin" /> Güncelleniyor...
+            <span className="text-[var(--brand)] font-medium flex items-center gap-1 ml-2">
+              <IconLoader size={12} className="animate-spin" /> Güncelleniyor...
             </span>
           )}
         </div>
 
-        <div className="flex items-center gap-3">
-          <button
+        <div className="flex flex-wrap items-center gap-3">
+          <div className="flex items-center gap-1.5 bg-[var(--page)] border border-[var(--line)] rounded-xl px-2.5 py-1">
+            <Warehouse className="w-3.5 h-3.5 text-[var(--brand)]" />
+            <select
+              value={selectedWarehouseId}
+              onChange={(e) => setSelectedWarehouseId(e.target.value)}
+              aria-label="Global Depo Seçimi"
+              className="bg-transparent text-xs text-[var(--text)] focus:outline-none cursor-pointer"
+            >
+              <option value="ALL">Tüm Depolar</option>
+              {warehouses.map((w: any) => (
+                <option key={w.id} value={w.id}>
+                  {safeText(w.name)} ({safeText(w.code)})
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <Button
+            variant="ghost"
+            size="sm"
             onClick={() => fetchWmsData()}
-            className="flex items-center gap-1.5 text-zinc-400 hover:text-white transition cursor-pointer"
+            className="h-8 px-2.5 text-xs text-[var(--text-muted)] hover:text-[var(--text)] gap-1.5 rounded-xl cursor-pointer"
           >
-            <RefreshCw className="w-3.5 h-3.5" />
+            <IconRefresh size={13} />
             Yenile
-          </button>
-          <span className="text-white/20">•</span>
-          <button
-            onClick={handleResetSeed}
-            className="flex items-center gap-1.5 text-zinc-400 hover:text-amber-400 transition cursor-pointer"
-          >
-            <RotateCcw className="w-3.5 h-3.5" />
-            Örnek Verileri Sıfırla
-          </button>
+          </Button>
+
+          {demoMode && (
+            <>
+              <span className="text-[var(--line)]">•</span>
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={handleResetSeed}
+                className="h-8 px-2.5 text-xs text-[var(--text-muted)] hover:text-[var(--warn)] gap-1.5 rounded-xl cursor-pointer"
+              >
+                <RotateCcw className="w-3.5 h-3.5" />
+                Örnek Verileri Sıfırla
+              </Button>
+            </>
+          )}
         </div>
       </div>
 
       {/* 2. MODÜLER TAB YAPISI */}
       <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
-        <TabsList className="grid grid-cols-2 md:grid-cols-4 bg-[#111513]/90 border border-white/[0.06] p-1.5 rounded-2xl h-auto">
+        <TabsList className="grid grid-cols-2 sm:grid-cols-4 xl:grid-cols-8 gap-1 bg-[var(--muted-bg)] border border-[var(--line)] p-1 rounded-2xl h-auto">
           <TabsTrigger
             value="wizard-flow"
-            className="flex items-center gap-2 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-medium text-zinc-400 hover:text-white transition data-[state=active]:bg-white/[0.08] data-[state=active]:text-white data-[state=active]:border data-[state=active]:border-white/[0.1] data-[state=active]:shadow-sm"
+            className="flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl text-xs font-medium transition data-[state=active]:bg-white data-[state=active]:text-[var(--brand)] data-[state=active]:shadow-xs"
           >
-            <Layers className="w-4 h-4 text-zinc-400" />
-            İş Akışları & Sihirbaz
+            <Layers className="w-3.5 h-3.5 shrink-0" />
+            <span className="truncate">İş Akışları</span>
           </TabsTrigger>
 
           <TabsTrigger
             value="bin-map"
-            className="flex items-center gap-2 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-medium text-zinc-400 hover:text-white transition data-[state=active]:bg-white/[0.08] data-[state=active]:text-white data-[state=active]:border data-[state=active]:border-white/[0.1] data-[state=active]:shadow-sm"
+            className="flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl text-xs font-medium transition data-[state=active]:bg-white data-[state=active]:text-[var(--brand)] data-[state=active]:shadow-xs"
           >
-            <MapPin className="w-4 h-4 text-[#34D399]" />
-            Raf & Hücre Haritası
+            <MapPin className="w-3.5 h-3.5 shrink-0" />
+            <span className="truncate">Depo & Raf</span>
           </TabsTrigger>
 
           <TabsTrigger
             value="counts"
-            className="flex items-center gap-2 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-medium text-zinc-400 hover:text-white transition data-[state=active]:bg-white/[0.08] data-[state=active]:text-white data-[state=active]:border data-[state=active]:border-white/[0.1] data-[state=active]:shadow-sm"
+            className="flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl text-xs font-medium transition data-[state=active]:bg-white data-[state=active]:text-[var(--brand)] data-[state=active]:shadow-xs"
           >
-            <ClipboardCheck className="w-4 h-4 text-amber-400" />
-            Sayım & Mahsuplaşma
+            <ClipboardCheck className="w-3.5 h-3.5 shrink-0" />
+            <span className="truncate">Sayım</span>
           </TabsTrigger>
 
           <TabsTrigger
             value="transfers"
-            className="flex items-center gap-2 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-medium text-zinc-400 hover:text-white transition data-[state=active]:bg-white/[0.08] data-[state=active]:text-white data-[state=active]:border data-[state=active]:border-white/[0.1] data-[state=active]:shadow-sm"
+            className="flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl text-xs font-medium transition data-[state=active]:bg-white data-[state=active]:text-[var(--brand)] data-[state=active]:shadow-xs"
           >
-            <Truck className="w-4 h-4 text-zinc-300" />
-            Depolar Arası Transfer
+            <Truck className="w-3.5 h-3.5 shrink-0" />
+            <span className="truncate">Transferler</span>
+          </TabsTrigger>
+
+          <TabsTrigger
+            value="packaging-sscc"
+            className="flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl text-xs font-medium transition data-[state=active]:bg-white data-[state=active]:text-[var(--brand)] data-[state=active]:shadow-xs"
+          >
+            <Boxes className="w-3.5 h-3.5 shrink-0" />
+            <span className="truncate">Ambalaj/SSCC</span>
+          </TabsTrigger>
+
+          <TabsTrigger
+            value="crossdock-kit"
+            className="flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl text-xs font-medium transition data-[state=active]:bg-white data-[state=active]:text-[var(--brand)] data-[state=active]:shadow-xs"
+          >
+            <Split className="w-3.5 h-3.5 shrink-0" />
+            <span className="truncate">Cross-Dock</span>
+          </TabsTrigger>
+
+          <TabsTrigger
+            value="reservations-ledger"
+            className="flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl text-xs font-medium transition data-[state=active]:bg-white data-[state=active]:text-[var(--brand)] data-[state=active]:shadow-xs"
+          >
+            <Lock className="w-3.5 h-3.5 shrink-0" />
+            <span className="truncate">Rezervasyon</span>
+          </TabsTrigger>
+
+          <TabsTrigger
+            value="kpi-rfid"
+            className="flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl text-xs font-medium transition data-[state=active]:bg-white data-[state=active]:text-[var(--brand)] data-[state=active]:shadow-xs"
+          >
+            <Activity className="w-3.5 h-3.5 shrink-0" />
+            <span className="truncate">KPI & RFID</span>
           </TabsTrigger>
         </TabsList>
 
         {/* SEKME 1: İŞ AKIŞLARI SİHİRBAZI */}
         <TabsContent value="wizard-flow" className="focus-visible:outline-none">
           <WmsWorkflowStepper
-            tasks={tasks}
+            tasks={selectedWarehouseId === 'ALL' ? tasks : tasks.filter((t: any) => t.warehouseId === selectedWarehouseId)}
+            warehouses={warehouses}
+            bins={bins}
+            items={items}
+            selectedWarehouseId={selectedWarehouseId}
             onTaskUpdated={() => fetchWmsData(true)}
           />
         </TabsContent>
 
-        {/* SEKME 2: RAF & HÜCRE HARİTASI */}
+        {/* SEKME 2: DEPO HİYERARŞİSİ & RAF HARİTASI */}
         <TabsContent value="bin-map" className="focus-visible:outline-none">
           <StorageBinGrid
             bins={bins}
             warehouses={warehouses}
+            zones={zones}
+            selectedWarehouseId={selectedWarehouseId}
+            onRefresh={() => fetchWmsData(true)}
           />
         </TabsContent>
 
-        {/* SEKME 3: STOK SAYIMI VE KÖR SAYIM */}
+        {/* SEKME 3: STOK SAYIMI VE DÖNEMSEL SAYIM */}
         <TabsContent value="counts" className="focus-visible:outline-none">
           <InventoryCountManager
-            sessions={countSessions}
+            sessions={selectedWarehouseId === 'ALL' ? countSessions : countSessions.filter((c: any) => c.warehouseId === selectedWarehouseId)}
             warehouses={warehouses}
+            zones={zones}
+            selectedWarehouseId={selectedWarehouseId}
             onSessionUpdated={() => fetchWmsData(true)}
           />
         </TabsContent>
@@ -228,8 +377,46 @@ export default function WmsDashboardPage() {
             transfers={transfers}
             warehouses={warehouses}
             items={items}
+            bins={bins}
             onRefresh={() => fetchWmsData(true)}
           />
+        </TabsContent>
+
+        {/* SEKME 5: AMBALAJ & SSCC-18 */}
+        <TabsContent value="packaging-sscc" className="focus-visible:outline-none">
+          <WmsPackagingAndSsccTab
+            warehouses={warehouses}
+            items={items}
+            bins={bins}
+            selectedWarehouseId={selectedWarehouseId}
+            onRefreshParent={() => fetchWmsData(true)}
+          />
+        </TabsContent>
+
+        {/* SEKME 6: CROSS-DOCK & KİTTİNG */}
+        <TabsContent value="crossdock-kit" className="focus-visible:outline-none">
+          <WmsCrossDockAndKitTab
+            warehouses={warehouses}
+            items={items}
+            bins={bins}
+            selectedWarehouseId={selectedWarehouseId}
+            onRefreshParent={() => fetchWmsData(true)}
+          />
+        </TabsContent>
+
+        {/* SEKME 7: REZERVASYON, FEFO/FIFO & STOK DEFTERİ */}
+        <TabsContent value="reservations-ledger" className="focus-visible:outline-none">
+          <WmsReservationAndLedgerTab
+            warehouses={warehouses}
+            items={items}
+            selectedWarehouseId={selectedWarehouseId}
+            onRefreshParent={() => fetchWmsData(true)}
+          />
+        </TabsContent>
+
+        {/* SEKME 8: DEPO KPI & RFID KAPISI */}
+        <TabsContent value="kpi-rfid" className="focus-visible:outline-none">
+          <WmsKpiAndRfidTab selectedWarehouseId={selectedWarehouseId} />
         </TabsContent>
       </Tabs>
 

@@ -384,9 +384,9 @@ async function convertDocument(
 
     // LibreOffice'in oluşturduğu çıktı dosyasını bul ve target path'e taşı
     const sourceBase = path.parse(sourcePath).name
-    const libreOutputPath = path.join(outputDir, `${sourceBase}.${targetFormat}`)
+    const libreOutputPath = path.join(/*turbopackIgnore: true*/ outputDir, `${sourceBase}.${targetFormat}`)
 
-    if (!fs.existsSync(libreOutputPath)) {
+    if (!fs.existsSync(/*turbopackIgnore: true*/ libreOutputPath)) {
       throw new Error(`LibreOffice çıktı dosyası bulunamadı: ${libreOutputPath}\nstderr: ${stderr}`)
     }
 

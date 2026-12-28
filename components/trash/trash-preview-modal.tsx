@@ -77,65 +77,65 @@ export function TrashPreviewModal({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-2xl max-h-[85vh] flex flex-col p-6 rounded-[24px] bg-[#111513] border border-white/10 shadow-2xl text-white">
-        <DialogHeader className="space-y-2 border-b border-white/[0.08] pb-4">
+      <DialogContent className="max-w-2xl max-h-[85vh] flex flex-col p-6 rounded-[24px] bg-white border border-[var(--line)] shadow-2xl text-[var(--text)]">
+        <DialogHeader className="space-y-2 border-b border-[var(--line)] pb-4">
           <div className="flex items-center justify-between gap-2">
-            <Badge variant="outline" className="text-xs uppercase tracking-wider font-semibold px-2.5 py-0.5 border-emerald-500/30 text-emerald-400 bg-emerald-500/10">
+            <Badge variant="outline" className="text-xs uppercase tracking-wider font-semibold px-2.5 py-0.5 border-[var(--brand-line)] text-[var(--brand)] bg-[var(--brand)]/10">
               {item.entityType}
             </Badge>
 
-            <span className="text-xs text-zinc-400 flex items-center gap-1.5">
-              <Clock className="w-3.5 h-3.5 text-amber-400" />
-              Otomatik Silinmeye: <strong className="text-amber-400">{daysLeft} Gün</strong>
+            <span className="text-xs text-[var(--text-muted)] flex items-center gap-1.5">
+              <Clock className="w-3.5 h-3.5 text-[var(--warn)]" />
+              Otomatik Silinmeye: <strong className="text-[var(--warn)]">{daysLeft} Gün</strong>
             </span>
           </div>
 
-          <DialogTitle className="text-lg font-bold text-white truncate">
+          <DialogTitle className="text-lg font-bold text-[var(--text)] truncate">
             {item.title}
           </DialogTitle>
-          <DialogDescription className="text-xs text-zinc-400">
+          <DialogDescription className="text-xs text-[var(--text-muted)]">
             Kaydın Geri Dönüşüm Kutusu Snapshot Detayları ve ilişkili bağımlılık verileri.
           </DialogDescription>
         </DialogHeader>
 
         <div className="flex-1 overflow-y-auto space-y-4 py-4 pr-1">
           {/* Meta bilgileri */}
-          <div className="grid grid-cols-2 gap-3 bg-white/[0.02] p-4 rounded-xl border border-white/10 text-xs">
+          <div className="grid grid-cols-2 gap-3 bg-[var(--page)] p-4 rounded-xl border border-[var(--line)] text-xs">
             <div className="flex items-center gap-2">
-              <User className="w-4 h-4 text-emerald-400 shrink-0" />
-              <span className="text-zinc-500">Silen Kullanıcı:</span>
-              <span className="font-medium text-white truncate">{item.deletedByFullName}</span>
+              <User className="w-4 h-4 text-[var(--brand)] shrink-0" />
+              <span className="text-[var(--text-muted)]">Silen Kullanıcı:</span>
+              <span className="font-medium text-[var(--text)] truncate">{item.deletedByFullName}</span>
             </div>
 
             <div className="flex items-center gap-2">
-              <Calendar className="w-4 h-4 text-emerald-400 shrink-0" />
-              <span className="text-zinc-500">Silinme Tarihi:</span>
-              <span className="font-medium text-zinc-300">{deletedDate}</span>
+              <Calendar className="w-4 h-4 text-[var(--brand)] shrink-0" />
+              <span className="text-[var(--text-muted)]">Silinme Tarihi:</span>
+              <span className="font-medium text-[var(--text-2)]">{deletedDate}</span>
             </div>
 
             <div className="flex items-center gap-2">
-              <Clock className="w-4 h-4 text-amber-400 shrink-0" />
-              <span className="text-zinc-500">Son Kullanma:</span>
-              <span className="font-medium text-zinc-300">{expiresDate}</span>
+              <Clock className="w-4 h-4 text-[var(--warn)] shrink-0" />
+              <span className="text-[var(--text-muted)]">Son Kullanma:</span>
+              <span className="font-medium text-[var(--text-2)]">{expiresDate}</span>
             </div>
 
             <div className="flex items-center gap-2">
-              <FileText className="w-4 h-4 text-emerald-400 shrink-0" />
-              <span className="text-zinc-500">Orijinal ID:</span>
-              <span className="font-mono text-[11px] text-zinc-400 truncate">{item.entityId}</span>
+              <FileText className="w-4 h-4 text-[var(--brand)] shrink-0" />
+              <span className="text-[var(--text-muted)]">Orijinal ID:</span>
+              <span className="font-mono text-[11px] text-[var(--text-muted)] truncate">{item.entityId}</span>
             </div>
           </div>
 
           {/* Karantinadaki Dosyalar */}
           {parsedFiles.length > 0 && (
             <div className="space-y-1.5">
-              <h4 className="text-xs font-semibold text-white flex items-center gap-1.5">
-                <HardDrive className="w-3.5 h-3.5 text-blue-400" />
+              <h4 className="text-xs font-semibold text-[var(--text)] flex items-center gap-1.5">
+                <HardDrive className="w-3.5 h-3.5 text-[var(--brand)]" />
                 Karantinadaki Dosyalar ({parsedFiles.length})
               </h4>
-              <div className="bg-white/[0.02] border border-white/10 rounded-xl p-3 space-y-1.5">
+              <div className="bg-[var(--page)] border border-[var(--line)] rounded-xl p-3 space-y-1.5">
                 {parsedFiles.map((filePath, idx) => (
-                  <div key={idx} className="text-xs font-mono text-zinc-300 truncate bg-black/40 p-2 rounded-lg border border-white/[0.06]">
+                  <div key={idx} className="text-xs font-mono text-[var(--text-2)] truncate bg-[var(--muted-bg)] p-2 rounded-lg border border-[var(--line)]">
                     {filePath}
                   </div>
                 ))}
@@ -145,23 +145,23 @@ export function TrashPreviewModal({
 
           {/* JSON Snapshot Viewer */}
           <div className="space-y-1.5">
-            <h4 className="text-xs font-semibold text-white flex items-center gap-1.5">
-              <FileText className="w-3.5 h-3.5 text-emerald-400" />
+            <h4 className="text-xs font-semibold text-[var(--text)] flex items-center gap-1.5">
+              <FileText className="w-3.5 h-3.5 text-[var(--brand)]" />
               Veri Snapshot (JSON Nesnesi)
             </h4>
-            <pre className="bg-[#080A09] text-zinc-300 p-4 rounded-xl text-[11px] font-mono overflow-x-auto max-h-60 border border-white/10 leading-relaxed scrollbar-thin">
+            <pre className="bg-[#F6F8FB] text-[var(--text-2)] p-4 rounded-xl text-[11px] font-mono overflow-x-auto max-h-60 border border-[var(--line)] leading-relaxed scrollbar-thin">
               {JSON.stringify(parsedPayload, null, 2)}
             </pre>
           </div>
         </div>
 
-        <DialogFooter className="pt-4 border-t border-white/[0.08] gap-2 sm:gap-0">
+        <DialogFooter className="pt-4 border-t border-[var(--line)] gap-2 sm:gap-0">
           <Button
             variant="destructive"
             size="sm"
             onClick={() => onPurge(item.id)}
             disabled={loading}
-            className="gap-1.5 bg-red-500/20 text-red-400 border border-red-500/30 hover:bg-red-500/30 cursor-pointer"
+            className="gap-1.5 bg-[var(--bad-soft)] text-[var(--bad)] border border-[var(--bad-line)] hover:bg-red-500/30 cursor-pointer"
           >
             <Trash2 className="w-4 h-4" />
             Kalıcı Olarak Sil
@@ -172,7 +172,7 @@ export function TrashPreviewModal({
               variant="outline"
               size="sm"
               onClick={() => onOpenChange(false)}
-              className="border-white/10 bg-white/[0.03] text-zinc-400 hover:text-white cursor-pointer"
+              className="border-[var(--line)] bg-white text-[var(--text-muted)] hover:text-[var(--brand)] cursor-pointer"
             >
               Kapat
             </Button>
@@ -180,7 +180,7 @@ export function TrashPreviewModal({
               size="sm"
               onClick={() => onRestore(item.id)}
               disabled={loading}
-              className="gap-1.5 bg-emerald-500 hover:bg-emerald-400 text-black font-semibold cursor-pointer shadow-[0_0_15px_rgba(52,211,153,0.3)]"
+              className="gap-1.5 bg-gradient-to-r from-[var(--brand)] to-[var(--blue)] hover:from-[var(--brand-hover)] hover:to-[var(--brand)] text-white shadow-sm font-semibold cursor-pointer shadow-[0_0_15px_rgba(52,211,153,0.3)]"
             >
               <RefreshCw className="w-4 h-4" />
               Geri Yükle

@@ -112,6 +112,18 @@ export async function PUT(req: Request) {
             },
         })
 
+        // Çift yönlü Beyaz Tahta senkronizasyonu (Proje → Pano)
+        import("@/lib/whiteboard/erpIntegration")
+            .then(({ syncErpRecordToBoards }) =>
+                syncErpRecordToBoards("project", id, {
+                    title: project.name,
+                    description: project.description,
+                    status: project.status,
+                    dueDate: project.endDate ? String(project.endDate) : null,
+                })
+            )
+            .catch(() => {})
+
         return NextResponse.json(project)
     } catch (error) {
         console.error("Error updating project:", error)

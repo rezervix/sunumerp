@@ -1,4 +1,4 @@
-﻿/**
+/**
  * POST /api/chat/import
  *
  * WhatsApp zip export dosyasını alır, parse eder ve veritabanına yazar.
@@ -18,10 +18,8 @@ import { writeFile, mkdir } from "fs/promises"
 import { join } from "path"
 import { v4 as uuidv4 } from "uuid"
 
-// Next.js varsayılan 4MB body limitini devre dışı bırak
-export const config = {
-  api: { bodyParser: false },
-}
+// App Router Route Handler'larda req.formData() doğrudan Web Request stream'i üzerinden okunur;
+// Pages Router'a özgü `export const config = { api: { bodyParser: false } }` geçersizdir ve kullanılmaz.
 
 // Tüm medya tiplerine göre MIME default
 const CONTENT_TYPE_MIME: Record<string, string> = {

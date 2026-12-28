@@ -49,6 +49,19 @@ export async function PUT(req: Request, { params }: { params: Promise<{ id: stri
             },
         })
 
+        // Çift yönlü Beyaz Tahta senkronizasyonu (ERP → Pano)
+        import("@/lib/whiteboard/erpIntegration")
+            .then(({ syncErpRecordToBoards }) =>
+                syncErpRecordToBoards("todo", id, {
+                    title: updated.title,
+                    description: updated.description,
+                    status: updated.status,
+                    priority: updated.priority,
+                    dueDate: updated.dueDate ? String(updated.dueDate) : null,
+                })
+            )
+            .catch(() => {})
+
         return NextResponse.json(updated)
     } catch (error) {
         console.error("Error updating todo:", error)

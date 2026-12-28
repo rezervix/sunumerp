@@ -67,6 +67,20 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ id: st
             })
         }
 
+        // Çift yönlü Beyaz Tahta senkronizasyonu (ERP → Pano)
+        import("@/lib/whiteboard/erpIntegration")
+            .then(({ syncErpRecordToBoards }) =>
+                syncErpRecordToBoards("task", id, {
+                    title: task.title,
+                    description: task.description,
+                    status: task.status,
+                    priority: task.priority,
+                    assigneeId: task.assigneeId,
+                    dueDate: task.dueDate ? String(task.dueDate) : null,
+                })
+            )
+            .catch(() => {})
+
         return NextResponse.json(task)
     } catch (error) {
         console.error("Error updating task:", error)
